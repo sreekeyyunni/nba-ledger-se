@@ -280,8 +280,8 @@ date,time_et,away,home,away_pts,home_pts,ot,home_prob,home_margin,pick,status,co
 2026-11-27,9:30p,GSW,POR,94,116,,0.845,11.7,POR,final,1,live,0.4,5.2,,,,
 2026-11-27,9:30p,LAL,SAS,96,99,,0.676,5.2,SAS,final,1,live,4.4,7.9,,,,
 2026-11-27,9:30p,DEN,UTA,120,107,,0.308,-5.8,DEN,final,1,live,1.4,-5.7,,,,
-2026-11-28,5:00p,ORL,WAS,,,,0.531,0.9,WAS,upcoming,,live,-3.6,-5.0,,"Paolo Banchero (out, 0.3 pts)","Justin Champagnie (out, 0.7 pts)",
-2026-11-28,6:00p,BRK,CHO,,,,0.605,3.1,CHO,upcoming,,live,-6.7,-7.4,BRK on a back-to-back,,"Kon Knueppel (out, 0.4 pts)",
-2026-11-28,8:00p,IND,CHI,,,,0.651,4.5,CHI,upcoming,,live,-4.7,-4.0,IND on a back-to-back,"Tyrese Haliburton (out, 0.7 pts)","Jalen Smith (questionable, 0.6 pts); Norman Powell (out, 0.3 pts)",
-2026-11-28,8:00p,OKC,MIL,,,,0.245,-7.9,OKC,upcoming,,live,-0.1,-8.8,MIL on a back-to-back,"Chet Holmgren (out, 1.0 pts)","Kevin Porter Jr. (out, 0.4 pts)",
-2026-11-28,8:30p,PHI,HOU,,,,0.811,10.1,HOU,upcoming,,live,-0.1,6.2,PHI on a back-to-back,"Jaylen Brown (out, 0.6 pts); Joel Embiid (out, 0.5 pts); LeBron James (out, 0.4 pts)",,
+2026-11-28,5:00p,ORL,WAS,116,91,,0.531,0.9,WAS,final,0,live,-3.6,-5.2,,"Paolo Banchero (out, 0.3 pts)","Anthony Davis (questionable, 1.0 pts); Justin Champagnie (out, 0.7 pts)",
+2026-11-28,6:00p,BRK,CHO,118,116,,0.605,3.1,CHO,final,0,live,-6.7,-6.1,BRK on a back-to-back,,"Moussa Diabaté (questionable, 0.7 pts); Kon Knueppel (out, 0.4 pts)",
+2026-11-28,8:00p,IND,CHI,,,,0.651,4.5,CHI,live,,live,-4.5,-4.0,IND on a back-to-back,"Tyrese Haliburton (out, 0.7 pts)","Norman Powell (out, 0.3 pts)",69-61 5:31 - 3rd
+2026-11-28,8:00p,OKC,MIL,,,,0.245,-7.9,OKC,live,,live,-0.1,-9.5,MIL on a back-to-back,"Chet Holmgren (out, 1.0 pts)","Kevin Porter Jr. (questionable, 0.4 pts); Tyler Herro (out, 0.3 pts)",75-73 5:46 - 3rd
+2026-11-28,8:30p,PHI,HOU,,,,0.811,10.1,HOU,live,,live,-1.4,6.2,PHI on a back-to-back,"Jaylen Brown (out, 0.6 pts); Joel Embiid (out, 0.5 pts); LeBron James (out, 0.4 pts)",,48-60 1:22 - 2nd
