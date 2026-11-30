@@ -1,31 +1,31 @@
 week,Team,record,score,label,preseason_tone,week_tone,gap,mentions,storyline,sources,rank,change
-2026-11-23,MIA,10-6,90,Rolling,1.5,2.0,25,2,Seven straight wins with Giannis carrying the offense; 'title potential',CP BR,1,35
-2026-11-23,SAS,14-3,85,Rolling,2.0,1.5,-25,2,Wembanyama 50 and 18 vs New Orleans; called the title favorite; Harper out (hip),CP BR,2,-15
-2026-11-23,MIN,12-5,65,Rolling,1.0,1.5,25,2,League's best defense with Edwards still out; won in Memphis,CP BR,3,40
-2026-11-23,NYK,11-6,65,Rolling,1.0,1.5,25,2,Nine wins in 11; Towns 22 and 12 in a win at Minnesota,CP BR,4,105
-2026-11-23,PHI,14-3,60,Rolling,1.5,1.0,-25,2,Embiid back in form at 29.7 a night; wins 'not pretty',CP BR,5,25
-2026-11-23,ATL,11-6,55,Rolling,0.5,1.5,50,2,Eight wins in ten; Kispert scored 47 off the bench in four games,CP BR,6,55
-2026-11-23,DAL,10-7,55,Rolling,0.5,1.5,50,2,Three straight wins with Flagg playing like a rising superstar,CP BR,7,110
-2026-11-23,DEN,10-5,55,Rolling,0.5,1.5,50,2,Murray 45 and a Jokic triple-double in a 151-145 OT win; three straight,CP BR,8,70
-2026-11-23,WAS,7-11,55,Rolling,0.5,1.5,50,3,Three straight wins after an eight-game skid; 22 threes in a rout of Orlando,CP AP BR,9,145
-2026-11-23,MEM,12-5,50,Rolling,1.0,1.0,0,2,"Five-game win streak, second-best offense",CP BR,10,10
-2026-11-23,HOU,12-5,35,Warm,1.0,0.5,-25,2,"Durant efficient and Sengun near triple-doubles, but the defense is slipping",CP BR,11,-55
-2026-11-23,CLE,9-8,30,Warm,0.0,1.0,50,2,Harden scored 51 vs Indiana; Mobley out a week (toe),CP BR,12,55
-2026-11-23,LAL,14-3,30,Warm,1.5,0.0,-75,2,"Unimpressive week, though Grimes scored 47 in an OT win; Reaves missed four games",CP BR,13,-60
-2026-11-23,PHO,8-7,30,Warm,0.0,1.0,50,2,Climbing; depth pieces Bridges and Gillespie producing,CP BR,14,25
-2026-11-23,UTA,3-15,10,Mixed,-1.0,1.0,100,2,Won at both LA teams; George and Peterson praised,CP BR,15,80
-2026-11-23,DET,10-6,-5,Mixed,0.5,-0.5,-50,2,Head-scratching losses to Toronto and Atlanta; top-five defense,CP BR,16,10
-2026-11-23,ORL,7-9,-10,Mixed,-0.5,0.0,25,2,Franz Wagner on fire with Banchero out,CP BR,17,-15
-2026-11-23,SAC,2-14,-15,Cooling,-1.5,0.5,100,2,"First home win, over Boston; Acuff 25.4 a night",CP BR,18,55
-2026-11-23,CHI,4-12,-20,Cooling,-1.0,0.0,50,2,"Close losses, including 151-145 in OT to Denver; Giddey had 22 assists",CP BR,19,-15
-2026-11-23,POR,10-6,-30,Cooling,0.0,-1.0,-50,2,Failing to close games and shooting 26th,CP BR,20,-95
-2026-11-23,BOS,11-6,-35,Cooling,0.5,-1.5,-100,2,"Four straight losses, including to Sacramento; worst shooting in the league",CP BR,21,-125
-2026-11-23,CHO,4-11,-50,Gloomy,-1.0,-1.0,0,2,Knueppel out indefinitely; the offense lacks juice,CP BR,22,0
-2026-11-23,TOR,6-10,-50,Gloomy,-1.0,-1.0,0,2,"Kawhi week-to-week, Barrett out until mid-December",CP BR,23,0
-2026-11-23,OKC,10-7,-55,Gloomy,-0.5,-1.5,-50,2,Five losses in seven; SGA a one-man team,CP BR,24,-25
-2026-11-23,BRK,3-12,-60,Gloomy,-1.5,-1.0,25,2,Traore out with a hamstring strain; the rookies are struggling,CP BR,25,-70
-2026-11-23,IND,5-12,-60,Gloomy,-1.5,-1.0,25,2,Haliburton out with a hamstring injury; 25th in offense,CP BR,26,-65
-2026-11-23,LAC,4-11,-60,Gloomy,-1.5,-1.0,25,2,Three straight losses; everyone but Wagler reportedly up for sale,CP BR,27,-65
-2026-11-23,NOP,5-13,-60,Gloomy,-1.5,-1.0,25,2,Nine losses in ten; Murray reportedly asked for a trade,CP BR,28,30
-2026-11-23,GSW,9-8,-65,Gloomy,-1.0,-1.5,-25,2,Five straight losses before an 88-87 win; Curry still out,CP BR,29,-25
-2026-11-23,MIL,1-16,-100,Gloomy,-2.0,-2.0,0,2,14 straight losses and 'built to lose'; Herro scored 50 in a loss,CP BR,30,-15
+2026-11-30,SAS,17-4,100,Rolling,2.0,2.0,0,3,Wembanyama 40+ in three of four; comeback win over the Lakers,CP NBC BR,1,15
+2026-11-30,HOU,15-5,90,Rolling,1.5,2.0,25,3,Eight wins in ten and the best offense; beat Philly by 38,CP NBC BR,2,55
+2026-11-30,POR,14-6,90,Rolling,1.5,2.0,25,2,"Four straight wins; Morant back with 24 and 10, Avdija scoring 24 a night",CP BR,3,120
+2026-11-30,DAL,12-7,80,Rolling,1.0,2.0,50,2,Five straight wins with Flagg at an MVP level,CP BR,4,25
+2026-11-30,MIA,12-7,75,Rolling,1.5,1.5,0,3,Nine wins in ten; Giannis scored 36 off the bench despite Achilles soreness,CP NBC BR,5,-15
+2026-11-30,ATL,13-6,65,Rolling,1.0,1.5,25,2,Six straight wins; Johnson does it all and Daniels is a top two-way player,CP BR,6,10
+2026-11-30,LAL,16-4,45,Warm,1.5,0.5,-50,3,"Out of the NBA Cup, then won in Memphis; three straight holding teams under 100",CP NBC BR,7,15
+2026-11-30,ORL,9-10,40,Warm,0.5,1.0,25,2,Franz Wagner at an All-Star level and the guards healthy again,CP BR,8,50
+2026-11-30,MEM,15-6,35,Warm,1.0,0.5,-25,2,10-1 on the road and second in offense despite Boozer's ankle sprain,CP BR,9,-15
+2026-11-30,MIN,15-6,35,Warm,1.0,0.5,-25,2,Best defense in the league with McDaniels emerging; lost a Cup game to Memphis,CP BR,10,-30
+2026-11-30,NYK,12-8,30,Warm,0.0,1.0,50,2,"Six straight wins, but not yet the title team",CP BR,11,-35
+2026-11-30,CHI,7-12,20,Warm,-0.5,1.0,75,2,"6-3 since a 1-9 start, with Giddey the catalyst",CP BR,12,40
+2026-11-30,TOR,8-11,20,Warm,-0.5,1.0,75,2,Back-to-back double-digit wins; Barnes 28 a night in November,CP BR,13,70
+2026-11-30,PHI,16-5,5,Mixed,1.0,-0.5,-75,2,"Rested Embiid, LeBron and Brown and lost by 38 in Houston",CP BR,14,-55
+2026-11-30,DEN,11-7,-15,Cooling,0.0,-0.5,-25,2,"Jokic and Murray carry it; defense weak, Barnes scored 41 on them",CP BR,15,-70
+2026-11-30,DET,12-7,-15,Cooling,0.0,-0.5,-25,2,Incomplete and inconsistent; Duren and Robinson close to returning,CP BR,16,-10
+2026-11-30,GSW,11-9,-25,Cooling,-0.5,-0.5,0,2,"3-5 without Curry, who could be back Dec 7 or 10",CP BR,17,40
+2026-11-30,PHO,9-10,-25,Cooling,-0.5,-0.5,0,2,Booker carrying it with inconsistent shooting around him,CP BR,18,-55
+2026-11-30,UTA,4-17,-30,Cooling,-1.5,0.0,75,2,Nurkic's debut steadied the frontcourt,CP BR,19,-40
+2026-11-30,CLE,9-11,-40,Cooling,-0.5,-1.0,-25,2,"25th in defense, 119+ allowed in five straight",CP BR,20,-70
+2026-11-30,BOS,12-8,-45,Cooling,0.0,-1.5,-75,2,"1-6 since Nov 16; Tatum a one-man team, White shooting 29.6% from three",CP BR,21,-10
+2026-11-30,BRK,5-14,-45,Cooling,-1.5,-0.5,50,2,All five wins against bottom-10 teams; Randle leading the scoring,CP BR,22,15
+2026-11-30,IND,6-14,-50,Gloomy,-1.0,-1.0,0,2,Still waiting on Haliburton (hamstring),CP BR,23,10
+2026-11-30,MIL,3-18,-55,Gloomy,-2.0,-0.5,75,2,Two surprise wins; Burries had back-to-back 20-point games,CP BR,24,45
+2026-11-30,NOP,6-15,-60,Gloomy,-1.5,-1.0,25,2,"Six losses by six or fewer, no closer late in games",CP BR,25,0
+2026-11-30,OKC,10-10,-65,Gloomy,-1.0,-1.5,-25,2,Holmgren out weeks with a knee injury; 'lost season' talk,CP BR,26,-10
+2026-11-30,CHO,4-14,-85,Gloomy,-2.0,-1.5,25,2,"One win since Oct 26, 13 losses in 14",CP BR,27,-35
+2026-11-30,LAC,4-15,-85,Gloomy,-2.0,-1.5,25,2,"Seven straight losses, no win since Ingram's debut; sell-off talk",CP BR,28,-25
+2026-11-30,SAC,2-17,-85,Gloomy,-2.0,-1.5,25,2,The league's worst team; Acuff the only bright spot,CP BR,29,-70
+2026-11-30,WAS,7-13,-90,Gloomy,-1.5,-2.0,-25,3,"Routed by Orlando without Davis; Keefe reportedly fired, Caporn interim",CP SIW BR,30,-145

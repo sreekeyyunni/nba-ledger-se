@@ -1,41 +1,35 @@
 week,Player,Team,score,label,mentions,note,sources,change
-2026-11-23,Victor Wembanyama,SAS,100,Rolling,1,"50, 18 and 5 blocks vs New Orleans",CP,0
-2026-11-23,Giannis Antetokounmpo,MIA,100,Rolling,1,Carrying a seven-game win streak; MVP talk,CP,0
-2026-11-23,Cooper Flagg,DAL,100,Rolling,1,"A rising superstar at 20: 24, 6 and 6 on 47%",CP,75
-2026-11-23,Anthony Davis,WAS,75,Rolling,2,Playing like an All-NBA player: 25.1 and 9.9; 22 vs Orlando,CP AP,50
-2026-11-23,Joel Embiid,PHI,75,Rolling,1,"29.7, 9.3 and 5.7 on 47% this week",CP,
-2026-11-23,Quentin Grimes,LAL,75,Rolling,1,47 in an OT win over Charlotte,CP,
-2026-11-23,Karl-Anthony Towns,NYK,75,Rolling,1,22 and 12 in a win at Minnesota,CP,
-2026-11-23,Donovan Clingan,POR,75,Rolling,1,"Most Improved candidate, 12 games of 10+ rebounds",CP,
-2026-11-23,Jamal Murray,DEN,75,Rolling,1,45 in an OT win over Chicago,CP,
-2026-11-23,Nikola Jokic,DEN,75,Rolling,1,"37-18-11, his league-leading fourth triple-double",CP,
-2026-11-23,James Harden,CLE,75,Rolling,1,Season-high 51 vs Indiana,CP,125
-2026-11-23,Franz Wagner,ORL,75,Rolling,1,On fire with Banchero out,CP,-25
-2026-11-23,Josh Giddey,CHI,75,Rolling,1,"23, 14 and 22 assists vs Denver",CP,
-2026-11-23,Darius Acuff Jr.,SAC,75,Rolling,1,25.4 and 7.4 a night,CP,25
-2026-11-23,LaMelo Ball,MIN,50,Rolling,1,Praised on defense,CP,
-2026-11-23,Kevin Durant,HOU,50,Rolling,1,Extremely efficient,CP,0
-2026-11-23,Alperen Sengun,HOU,50,Rolling,1,Growing triple-double threat,CP,0
-2026-11-23,Klay Thompson,MIA,50,Rolling,1,Found his shot,CP,
-2026-11-23,Corey Kispert,ATL,50,Rolling,1,47 off the bench in four games,CP,
-2026-11-23,AJ Dybantsa,WAS,50,Rolling,1,"16, 8 and 6 vs Orlando",AP,75
-2026-11-23,Kyshawn George,WAS,50,Rolling,1,24 to lead the Orlando win,AP,
-2026-11-23,Darryn Peterson,UTA,50,Rolling,1,Praised in road wins at both LA teams,CP,-25
-2026-11-23,Cade Cunningham,DET,25,Warm,1,The main offensive piece,CP,0
-2026-11-23,Damian Lillard,POR,25,Warm,1,"Scoring, but Portland can't close",CP,-50
-2026-11-23,Shai Gilgeous-Alexander,OKC,25,Warm,1,A one-man team,CP,0
-2026-11-23,Trae Young,WAS,25,Warm,1,11 and 11 in the Orlando rout,AP,125
-2026-11-23,Pascal Siakam,IND,25,Warm,1,The only productive scorer,CP,-25
-2026-11-23,Tyler Herro,MIL,25,Warm,1,Scored 50 in a narrow loss; trade candidate,CP,
-2026-11-23,Jayson Tatum,BOS,0,Mixed,1,Only Celtic scoring consistently in a four-game skid,CP,
-2026-11-23,Austin Reaves,LAL,-25,Cooling,1,Missed four games (heel),CP,0
-2026-11-23,Anthony Edwards,MIN,-25,Cooling,1,"Recovering, not being rushed",CP,25
-2026-11-23,CJ McCollum,ATL,-25,Cooling,1,Out with a calf strain,CP,
-2026-11-23,Yaxel Lendeborg,GSW,-25,Cooling,1,In a slump at 13.4 a night,CP,-75
-2026-11-23,Dylan Harper,SAS,-50,Gloomy,1,Out at least another week (hip),CP,
-2026-11-23,Evan Mobley,CLE,-50,Gloomy,1,Out at least a week (toe),CP,
-2026-11-23,Stephen Curry,GSW,-50,Gloomy,1,Out another week and a half (oblique),CP,25
-2026-11-23,Tyrese Haliburton,IND,-50,Gloomy,1,Out with a hamstring injury,CP,0
-2026-11-23,Dejounte Murray,NOP,-50,Gloomy,1,Expected to miss time; requested a trade,CP,
-2026-11-23,Kawhi Leonard,TOR,-75,Gloomy,1,"Still out, week-to-week (knee)",CP,0
-2026-11-23,Kon Knueppel,CHO,-75,Gloomy,1,Out indefinitely (hamstring),CP,0
+2026-11-30,Victor Wembanyama,SAS,100,Rolling,1,40+ in three of his last four,CP,0
+2026-11-30,Cooper Flagg,DAL,100,Rolling,1,"MVP level: 28.2 a night, 34-8-5-4 vs Phoenix",CP,0
+2026-11-30,Scottie Barnes,TOR,100,Rolling,1,"28.1, 6.8 and 5.2 in November; 41 vs Denver",CP,
+2026-11-30,Kevin Durant,HOU,75,Rolling,1,Playing like an All-Star,CP,25
+2026-11-30,Alperen Sengun,HOU,75,Rolling,1,Playing like an All-Star,CP,25
+2026-11-30,Deni Avdija,POR,75,Rolling,1,24.3 a night in a four-game streak,CP,
+2026-11-30,Ja Morant,POR,75,Rolling,1,Back from injury with 24 and 10,CP,
+2026-11-30,Jaden McDaniels,MIN,75,Rolling,1,"Leading scorer, potential All-Star",CP,
+2026-11-30,Giannis Antetokounmpo,MIA,75,Rolling,1,36 off the bench despite Achilles soreness,CP,-25
+2026-11-30,Jalen Johnson,ATL,75,Rolling,1,Doing it all in a six-game streak,CP,
+2026-11-30,Dyson Daniels,ATL,75,Rolling,1,Arguably a top-five two-way player,CP,
+2026-11-30,Franz Wagner,ORL,75,Rolling,1,"All-Star level: 24.5, 6.8 and 7.4",CP,0
+2026-11-30,Josh Giddey,CHI,75,Rolling,1,"Three double-doubles in five, 9.2 assists",CP,0
+2026-11-30,Jusuf Nurkic,UTA,75,Rolling,1,10-13-13 in his debut win,CP,
+2026-11-30,Nikola Jokic,DEN,50,Rolling,1,Carrying the offense with Murray,CP,-25
+2026-11-30,Brayden Burries,MIL,50,Rolling,1,Back-to-back 20-point games,CP,
+2026-11-30,Darius Acuff Jr.,SAC,50,Rolling,1,"The only bright spot, ninth in total points",CP,-25
+2026-11-30,Tyrese Maxey,PHI,25,Warm,1,Healthy starter in a short-handed loss,CP,
+2026-11-30,Cade Cunningham,DET,25,Warm,1,The only consistent piece,CP,0
+2026-11-30,Devin Booker,PHO,25,Warm,1,Led the team in scoring in five of seven,CP,
+2026-11-30,Julius Randle,BRK,25,Warm,1,Led Brooklyn in scoring five straight,CP,
+2026-11-30,Joel Embiid,PHI,0,Mixed,1,Held out for injury management,CP,-75
+2026-11-30,Jayson Tatum,BOS,0,Mixed,1,A one-man team at times,CP,0
+2026-11-30,Shai Gilgeous-Alexander,OKC,0,Mixed,1,A one-man team who can't carry them alone,CP,-25
+2026-11-30,Anthony Davis,WAS,0,Mixed,1,Missed the Orlando loss; team 'a mess' without him,SIW,-75
+2026-11-30,Stephen Curry,GSW,-25,Cooling,1,"Rehabbing, target Dec 7 or 10",CP,25
+2026-11-30,AJ Dybantsa,WAS,-25,Cooling,1,Inefficient vs Orlando,SIW,-75
+2026-11-30,Cam Boozer,MEM,-50,Gloomy,1,Ankle sprain,CP,
+2026-11-30,Tyrese Haliburton,IND,-50,Gloomy,1,"Still out, hopes to return early December",CP,0
+2026-11-30,Trae Young,WAS,-50,Gloomy,1,Quiet until the game was gone; 'can't carry' like Davis,SIW,-75
+2026-11-30,Brian Keefe,WAS,-75,Gloomy,2,Coach; reportedly fired after a 7-13 start,CP SIW,
+2026-11-30,Derrick White,BOS,-75,Gloomy,1,"12.4 a night, 29.6% from three",CP,
+2026-11-30,Chet Holmgren,OKC,-75,Gloomy,1,Out several weeks (knee),CP,
+2026-11-30,Kon Knueppel,CHO,-75,Gloomy,1,Hamstring trouble all year,CP,0
