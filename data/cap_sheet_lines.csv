@@ -179,8 +179,8 @@ CHI,2028-29,Cap hold,Nic Claxton,31.415
 CHI,2028-29,Guaranteed,Josh Giddey,25.0
 CHI,2028-29,Draft pick,"2028 1st (CHI, ~#11)",5.691
 CHO,2026-27,Guaranteed,Ryan Nembhard,2.151
-CHO,2026-27,Guaranteed,Sion James,2.411
 CHO,2026-27,Guaranteed,Ryan Kalkbrenner,2.411
+CHO,2026-27,Guaranteed,Sion James,2.411
 CHO,2026-27,Guaranteed,Pat Connaughton,3.816
 CHO,2026-27,Guaranteed,Liam McNeeley,2.902
 CHO,2026-27,Team option,Rob Dillingham,6.889
@@ -198,8 +198,8 @@ CHO,2026-27,Team option,Brandon Miller,15.105
 CHO,2026-27,Guaranteed,Moussa Diabaté,2.461
 CHO,2026-27,Dead money,Waived / stretched salary,9.0
 CHO,2027-28,Cap hold,Ryan Nembhard,4.087
-CHO,2027-28,Guaranteed,Sion James,2.526
 CHO,2027-28,Guaranteed,Ryan Kalkbrenner,2.526
+CHO,2027-28,Guaranteed,Sion James,2.526
 CHO,2027-28,Cap hold,Pat Connaughton,7.25
 CHO,2027-28,Team option,Liam McNeeley,3.04
 CHO,2027-28,Cap hold,Rob Dillingham,17.223
@@ -218,8 +218,8 @@ CHO,2027-28,Cap hold,Moussa Diabaté,4.677
 CHO,2027-28,Draft pick,"2027 1st (DAL, ~#11)",5.318
 CHO,2027-28,Draft pick,"2027 1st (CHO, ~#13)",4.806
 CHO,2027-28,Draft pick,"2027 1st (MIA, ~#15)",4.342
-CHO,2028-29,Team option,Sion James,2.736
 CHO,2028-29,Team option,Ryan Kalkbrenner,2.736
+CHO,2028-29,Team option,Sion James,2.736
 CHO,2028-29,Team option,Liam McNeeley,5.488
 CHO,2028-29,Cap hold,Tidjane Salaün,26.114
 CHO,2028-29,Team option,Christian Anderson Jr.,4.683
@@ -237,8 +237,8 @@ CLE,2026-27,Guaranteed,Khalifa Diop,1.358
 CLE,2026-27,Guaranteed,Tyrese Proctor,2.151
 CLE,2026-27,Team option,Craig Porter Jr.,2.406
 CLE,2026-27,Guaranteed,Nae'Qwan Tomlin,2.411
-CLE,2026-27,Guaranteed,Thomas Bryant,2.449
 CLE,2026-27,Guaranteed,Mario Hezonja,2.449
+CLE,2026-27,Guaranteed,Thomas Bryant,2.449
 CLE,2026-27,Team option,Cam Whitmore,1.819
 CLE,2026-27,Guaranteed,Meleek Thomas,1.358
 CLE,2026-27,Team option,Jaylon Tyson,3.659
@@ -253,8 +253,8 @@ CLE,2027-28,Guaranteed,Khalifa Diop,2.294
 CLE,2027-28,Guaranteed,Tyrese Proctor,2.526
 CLE,2027-28,Cap hold,Craig Porter Jr.,4.572
 CLE,2027-28,Cap hold,Nae'Qwan Tomlin,4.581
-CLE,2027-28,Cap hold,Thomas Bryant,4.654
 CLE,2027-28,Cap hold,Mario Hezonja,4.654
+CLE,2027-28,Cap hold,Thomas Bryant,4.654
 CLE,2027-28,Team option,Cam Whitmore,1.819
 CLE,2027-28,Guaranteed,Meleek Thomas,2.294
 CLE,2027-28,Team option,Jaylon Tyson,5.641
@@ -331,9 +331,9 @@ DAL,2028-29,Guaranteed,P.J. Washington,22.983
 DAL,2028-29,Draft pick,"2028 1st (DAL, ~#13)",5.143
 DAL,2028-29,Draft pick,"2028 1st (DAL, ~#13)",5.143
 DEN,2026-27,Guaranteed,Trevon Brazile,1.358
+DEN,2026-27,Guaranteed,Tyus Jones,2.449
 DEN,2026-27,Guaranteed,Marvin Bagley III,2.449
 DEN,2026-27,Guaranteed,DeMar DeRozan,2.449
-DEN,2026-27,Guaranteed,Tyus Jones,2.449
 DEN,2026-27,Team option,DaRon Holmes,3.372
 DEN,2026-27,Team option,Julian Strawther,4.827
 DEN,2026-27,Guaranteed,Zeke Nnaji,7.467
@@ -346,9 +346,9 @@ DEN,2026-27,Guaranteed,Jamal Murray,50.106
 DEN,2026-27,Guaranteed,Alpha Diallo,1.358
 DEN,2026-27,Dead money,Waived / stretched salary,0.7
 DEN,2027-28,Cap hold,Trevon Brazile,2.58
+DEN,2027-28,Cap hold,Tyus Jones,4.654
 DEN,2027-28,Cap hold,Marvin Bagley III,4.654
 DEN,2027-28,Cap hold,DeMar DeRozan,4.654
-DEN,2027-28,Cap hold,Tyus Jones,4.654
 DEN,2027-28,Team option,DaRon Holmes,5.547
 DEN,2027-28,Cap hold,Julian Strawther,12.067
 DEN,2027-28,Player option,Zeke Nnaji,7.467
@@ -369,8 +369,8 @@ DEN,2028-29,Guaranteed,Christian Braun,25.0
 DEN,2028-29,Guaranteed,Jamal Murray,57.529
 DET,2026-27,Guaranteed,Chaz Lanier,2.151
 DET,2026-27,Guaranteed,Tolu Smith,2.411
-DET,2026-27,Player option,Gary Harris,3.816
 DET,2026-27,Player option,Taurean Prince,3.816
+DET,2026-27,Player option,Gary Harris,3.816
 DET,2026-27,Guaranteed,Javonte Green,3.944
 DET,2026-27,Team option,Daniss Jenkins,4.0
 DET,2026-27,Guaranteed,Ebuka Okorie,4.481
@@ -386,8 +386,8 @@ DET,2026-27,Guaranteed,Paul Reed,5.603
 DET,2026-27,Dead money,Waived / stretched salary,3.8
 DET,2027-28,Guaranteed,Chaz Lanier,2.526
 DET,2027-28,Cap hold,Tolu Smith,4.581
-DET,2027-28,Cap hold,Gary Harris,7.25
 DET,2027-28,Cap hold,Taurean Prince,7.25
+DET,2027-28,Cap hold,Gary Harris,7.25
 DET,2027-28,Cap hold,Javonte Green,7.493
 DET,2027-28,Cap hold,Daniss Jenkins,7.6
 DET,2027-28,Guaranteed,Ebuka Okorie,4.705
@@ -413,8 +413,8 @@ DET,2028-29,Guaranteed,Cade Cunningham,57.529
 DET,2028-29,Cap hold,Duncan Robinson,22.727
 DET,2028-29,Draft pick,"2028 1st (DET, ~#21)",3.591
 GSW,2026-27,Guaranteed,Will Richard,2.151
-GSW,2026-27,Guaranteed,Charles Bassey,2.449
 GSW,2026-27,Guaranteed,Gary Payton II,2.449
+GSW,2026-27,Guaranteed,Charles Bassey,2.449
 GSW,2026-27,Guaranteed,De'Anthony Melton,5.477
 GSW,2026-27,Guaranteed,Gui Santos,4.63
 GSW,2026-27,Guaranteed,Yaxel Lendeborg,6.096
@@ -428,8 +428,8 @@ GSW,2026-27,Guaranteed,Stephen Curry,62.587
 GSW,2026-27,Guaranteed,Georges Niang,2.449
 GSW,2026-27,Guaranteed,Brandon Williams,2.449
 GSW,2027-28,Guaranteed,Will Richard,2.526
-GSW,2027-28,Cap hold,Charles Bassey,4.654
 GSW,2027-28,Cap hold,Gary Payton II,4.654
+GSW,2027-28,Cap hold,Charles Bassey,4.654
 GSW,2027-28,Player option,De'Anthony Melton,5.751
 GSW,2027-28,Guaranteed,Gui Santos,5.0
 GSW,2027-28,Guaranteed,Yaxel Lendeborg,6.401
@@ -454,8 +454,8 @@ GSW,2028-29,Guaranteed,Brandin Podziemski,20.483
 GSW,2028-29,Player option,Stephen Curry,60.156
 GSW,2028-29,Draft pick,"2028 1st (GSW, ~#17)",4.199
 HOU,2026-27,Guaranteed,Bruce Thornton,1.358
-HOU,2026-27,Guaranteed,Jae'Sean Tate,2.449
 HOU,2026-27,Guaranteed,Bogdan Bogdanović,2.449
+HOU,2026-27,Guaranteed,Jae'Sean Tate,2.449
 HOU,2026-27,Guaranteed,Isaiah Crawford,2.449
 HOU,2026-27,Guaranteed,Marcus Smart,6.064
 HOU,2026-27,Guaranteed,Clint Capela,7.035
@@ -468,8 +468,8 @@ HOU,2026-27,Guaranteed,Alperen Şengün,35.642
 HOU,2026-27,Guaranteed,Jabari Smith Jr.,23.643
 HOU,2026-27,Team option,Amen Thompson,12.259
 HOU,2027-28,Guaranteed,Bruce Thornton,2.294
-HOU,2027-28,Cap hold,Jae'Sean Tate,4.654
 HOU,2027-28,Cap hold,Bogdan Bogdanović,4.654
+HOU,2027-28,Cap hold,Jae'Sean Tate,4.654
 HOU,2027-28,Guaranteed,Isaiah Crawford,2.664
 HOU,2027-28,Player option,Marcus Smart,6.367
 HOU,2027-28,Guaranteed,Clint Capela,7.37
@@ -585,8 +585,8 @@ LAL,2026-27,Guaranteed,Ziaire Williams,2.449
 LAL,2026-27,Guaranteed,Matisse Thybulle,2.449
 LAL,2026-27,Guaranteed,Kevon Looney,2.449
 LAL,2026-27,Team option,Dalton Knecht,4.201
-LAL,2026-27,Guaranteed,Jaden Hardy,6.0
 LAL,2026-27,Guaranteed,Jake LaRavia,6.0
+LAL,2026-27,Guaranteed,Jaden Hardy,6.0
 LAL,2026-27,Guaranteed,Cameron Carr,3.315
 LAL,2026-27,Guaranteed,Jarred Vanderbilt,12.429
 LAL,2026-27,Guaranteed,Collin Sexton,9.366
@@ -602,8 +602,8 @@ LAL,2027-28,Cap hold,Ziaire Williams,4.654
 LAL,2027-28,Cap hold,Matisse Thybulle,4.654
 LAL,2027-28,Cap hold,Kevon Looney,4.654
 LAL,2027-28,Cap hold,Dalton Knecht,10.503
-LAL,2027-28,Team option,Jaden Hardy,6.0
 LAL,2027-28,Cap hold,Jake LaRavia,11.4
+LAL,2027-28,Team option,Jaden Hardy,6.0
 LAL,2027-28,Guaranteed,Cameron Carr,3.481
 LAL,2027-28,Player option,Jarred Vanderbilt,13.286
 LAL,2027-28,Guaranteed,Collin Sexton,9.834
@@ -682,8 +682,8 @@ MEM,2028-29,Cap hold,Jerami Grant,54.621
 MEM,2028-29,Cap hold,Scotty Pippen Jr.,5.3
 MEM,2028-29,Cap hold,Jaylen Wells,4.725
 MEM,2028-29,Draft pick,"2028 1st (MEM, ~#16)",4.412
-MIA,2026-27,Guaranteed,Nick Richards,2.449
 MIA,2026-27,Guaranteed,Simone Fontecchio,2.449
+MIA,2026-27,Guaranteed,Nick Richards,2.449
 MIA,2026-27,Guaranteed,Ryan Conwell,1.358
 MIA,2026-27,Guaranteed,Klay Thompson,13.26
 MIA,2026-27,Guaranteed,Tim Hardaway Jr.,6.5
@@ -696,8 +696,8 @@ MIA,2026-27,Guaranteed,Nikola Jović,16.2
 MIA,2026-27,Guaranteed,Bam Adebayo,49.8
 MIA,2026-27,Guaranteed,Dru Smith,2.585
 MIA,2026-27,Guaranteed,Myron Gardner,2.151
-MIA,2027-28,Cap hold,Nick Richards,4.654
 MIA,2027-28,Cap hold,Simone Fontecchio,4.654
+MIA,2027-28,Cap hold,Nick Richards,4.654
 MIA,2027-28,Guaranteed,Ryan Conwell,2.294
 MIA,2027-28,Player option,Klay Thompson,5.88
 MIA,2027-28,Cap hold,Tim Hardaway Jr.,12.35

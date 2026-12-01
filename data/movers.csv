@@ -1,446 +1,446 @@
 kind,key,team,value,prev_value,rank,prev_rank,since
-player,Victor Wembanyama,SAS,188.28,183.27,1,1,2026-11-23
-player,Neemias Queta,BOS,152.45,151.67,2,2,2026-11-23
-player,Jalen Duren,DET,131.41,131.41,3,3,2026-11-23
-player,Shai Gilgeous-Alexander,OKC,113.27,124.51,4,4,2026-11-23
-player,Amen Thompson,HOU,105.94,97.5,5,5,2026-11-23
-player,Cam Spencer,MEM,87.4,85.31,6,7,2026-11-23
-player,Kon Knueppel,CHO,82.3,80.97,7,9,2026-11-23
-player,Payton Pritchard,BOS,79.9,83.24,8,8,2026-11-23
-player,Cameron Boozer,MEM,75.37,86.52,10,6,2026-11-23
-player,Ryan Kalkbrenner,CHO,76.25,76.24,9,10,2026-11-23
-player,Meleek Thomas,CLE,74.4,70.48,11,13,2026-11-23
-player,Donovan Clingan,POR,74.17,73.81,12,11,2026-11-23
-player,Mark Williams,PHO,71.2,71.22,13,12,2026-11-23
-player,Luke Kornet,SAS,67.97,65.63,14,15,2026-11-23
-player,Jordan Walsh,BOS,66.54,66.85,15,14,2026-11-23
-player,Yaxel Lendeborg,GSW,64.39,64.18,16,16,2026-11-23
-player,Oso Ighodaro,PHO,64.05,63.41,17,18,2026-11-23
-player,Jabari Smith Jr.,HOU,63.3,58.97,18,20,2026-11-23
-player,Allen Graves,TOR,61.56,54.31,19,22,2026-11-23
-player,Deni Avdija,POR,59.15,57.75,20,21,2026-11-23
-player,Bennett Stirtz,OKC,55.48,63.96,21,17,2026-11-23
-player,Aday Mara,OKC,53.6,60.45,22,19,2026-11-23
-player,Alperen Şengün,HOU,52.81,49.35,23,27,2026-11-23
-player,Collin Murray-Boyles,TOR,52.8,53.03,24,24,2026-11-23
-player,Ajay Mitchell,OKC,52.61,53.94,25,23,2026-11-23
-player,Dyson Daniels,ATL,51.41,45.14,26,32,2026-11-23
-player,Brayden Burries,MIL,50.33,41.24,27,38,2026-11-23
-player,LeBron James,PHI,48.52,44.39,28,34,2026-11-23
-player,Nikola Jokić,DEN,48.21,52.68,29,25,2026-11-23
-player,Mitchell Robinson,BOS,46.22,46.24,30,29,2026-11-23
-player,Tre Jones,CHI,46.1,45.54,31,31,2026-11-23
-player,Sandro Mamukelashvili,LAL,45.94,45.96,32,30,2026-11-23
-player,Joan Beringer,MIN,45.17,42.33,33,35,2026-11-23
-player,Collin Gillespie,PHO,44.92,46.33,34,28,2026-11-23
-player,Jordan Miller,LAC,33.96,32.95,55,53,2026-11-23
-player,Landry Shamet,NYK,43.74,44.73,35,33,2026-11-23
-player,Chet Holmgren,OKC,30.76,28.27,60,70,2026-11-23
-player,Stephon Castle,SAS,43.19,40.92,36,39,2026-11-23
-player,Jordan Goodwin,PHO,42.01,40.57,37,40,2026-11-23
-player,Dylan Harper,SAS,41.42,38.45,38,42,2026-11-23
-player,Ty Jerome,MEM,41.16,51.58,39,26,2026-11-23
-player,Cedric Coward,MEM,40.99,38.99,40,41,2026-11-23
-player,Kel'el Ware,MIL,40.98,38.39,41,43,2026-11-23
-player,Julian Champagnie,SAS,40.71,41.35,42,37,2026-11-23
-player,Brandin Podziemski,GSW,39.21,37.12,43,44,2026-11-23
-player,Pelle Larsson,MIA,38.72,41.73,44,36,2026-11-23
-player,Isaiah Joe,DET,36.74,34.83,45,49,2026-11-23
-player,Zuby Ejiofor,ATL,36.06,26.57,46,72,2026-11-23
-player,Jaxson Hayes,UTA,35.85,37.11,47,45,2026-11-23
-player,Jalen Johnson,ATL,35.78,31.17,48,58,2026-11-23
-player,Ausar Thompson,DET,35.65,32.43,49,56,2026-11-23
-player,Robert Williams,POR,35.01,31.65,50,57,2026-11-23
-player,Cooper Flagg,DAL,34.86,29.38,51,67,2026-11-23
-player,Sam Hauser,BOS,34.43,35.99,52,47,2026-11-23
-player,Kasparas Jakučionis,MIL,34.24,34.86,53,48,2026-11-23
-player,Moussa Diabaté,CHO,34.08,33.56,54,51,2026-11-23
-player,John Konchar,MIN,33.94,33.97,56,50,2026-11-23
-player,Nickeil Alexander-Walker,ATL,33.39,32.5,57,55,2026-11-23
-player,Walker Kessler,LAL,32.18,20.12,58,101,2026-11-23
-player,Sam Merrill,CLE,32.05,36.4,59,46,2026-11-23
-player,Cason Wallace,OKC,30.58,30.59,61,60,2026-11-23
-player,Isaiah Hartenstein,OKC,30.56,32.71,62,54,2026-11-23
-player,VJ Edgecombe,PHI,30.19,29.37,63,68,2026-11-23
-player,Will Richard,GSW,29.63,29.61,64,66,2026-11-23
-player,Jarrett Allen,CLE,29.58,30.11,65,63,2026-11-23
-player,Justin Champagnie,WAS,23.32,22.48,89,90,2026-11-23
-player,Ryan Conwell,MIA,29.15,33.23,66,52,2026-11-23
-player,Mo Bamba,UTA,29.05,30.14,67,62,2026-11-23
-player,Ayo Dosunmu,MIN,28.84,19.36,68,106,2026-11-23
-player,Baylor Scheierman,BOS,28.67,29.91,69,64,2026-11-23
-player,Olivier-Maxence Prosper,DAL,28.41,27.78,70,71,2026-11-23
-player,Wendell Carter Jr.,ORL,27.89,26.21,71,75,2026-11-23
-player,Luke Kennard,PHO,27.71,28.35,72,69,2026-11-23
-player,Reed Sheppard,HOU,26.94,26.44,73,73,2026-11-23
-player,Onyeka Okongwu,ATL,26.8,26.38,74,74,2026-11-23
-player,Jaylon Tyson,CLE,26.48,30.68,75,59,2026-11-23
-player,Gui Santos,GSW,25.64,22.53,76,89,2026-11-23
-player,Kingston Flemings,ATL,25.56,30.18,77,61,2026-11-23
-player,Saddiq Bey,NOP,25.53,29.76,78,65,2026-11-23
-player,Tobias Harris,SAS,25.38,25.4,79,78,2026-11-23
-player,Duncan Robinson,DET,25.22,25.21,80,80,2026-11-23
-player,Bryce McGowens,NOP,25.05,23.98,81,85,2026-11-23
-player,Jaylin Williams,OKC,24.99,25.01,82,81,2026-11-23
-player,Ja'Kobe Walter,TOR,24.93,25.28,83,79,2026-11-23
-player,Dru Smith,MIA,24.77,24.78,84,83,2026-11-23
-player,Khaman Maluach,PHO,24.63,24.84,85,82,2026-11-23
-player,Vít Krejčí,POR,24.33,24.24,86,84,2026-11-23
-player,Hugo González,BOS,24.22,25.43,87,77,2026-11-23
-player,Josh Minott,BRK,23.65,25.5,88,76,2026-11-23
-player,Zach Edey,MEM,23.19,19.45,90,104,2026-11-23
-player,Luka Dončić,LAL,23.12,22.08,91,94,2026-11-23
-player,Maxime Raynaud,SAC,23.0,23.01,92,86,2026-11-23
-player,Jaylen Clark,MIN,21.95,22.1,95,92,2026-11-23
-player,Christian Anderson Jr.,CHO,22.45,-3.21,93,287,2026-11-23
-player,Luka Garza,BOS,22.26,22.64,94,87,2026-11-23
-player,Deandre Ayton,WAS,21.26,22.13,96,91,2026-11-23
-player,Anfernee Simons,PHI,21.2,22.1,97,93,2026-11-23
-player,Baba Miller,LAC,21.18,19.9,98,102,2026-11-23
-player,Miles McBride,NYK,20.83,21.22,99,96,2026-11-23
-player,Marvin Bagley III,DEN,20.68,20.68,100,97,2026-11-23
-player,Asa Newell,ATL,14.02,13.67,136,137,2026-11-23
-player,Hannes Steinbach,CHO,20.13,13.54,101,140,2026-11-23
-player,Daniel Gafford,DAL,19.69,20.24,102,99,2026-11-23
-player,Ryan Dunn,PHO,19.57,19.47,103,103,2026-11-23
-player,Kevin Porter Jr.,MIL,19.47,19.39,104,105,2026-11-23
-player,Trey Lyles,MIN,19.4,16.4,105,119,2026-11-23
-player,Nikola Vučević,ORL,18.99,18.21,106,109,2026-11-23
-player,Sion James,CHO,18.67,20.44,107,98,2026-11-23
-player,Collin Sexton,LAL,18.4,17.68,108,110,2026-11-23
-player,DeMar DeRozan,DEN,18.23,18.88,109,107,2026-11-23
-player,Javonte Green,DET,18.17,18.35,110,108,2026-11-23
-player,Jaylen Wells,MEM,18.07,14.75,111,130,2026-11-23
-player,Day'Ron Sharpe,BRK,17.85,16.34,112,120,2026-11-23
-player,Tristan Da Silva,ORL,17.81,16.64,113,118,2026-11-23
-player,Isaiah Stewart,MEM,17.71,16.92,114,114,2026-11-23
-player,Dean Wade,PHI,17.64,22.63,115,88,2026-11-23
-player,Tyrese Proctor,CLE,17.41,20.17,116,100,2026-11-23
-player,Dominick Barlow,PHI,17.22,16.17,117,121,2026-11-23
-player,Noah Penda,ORL,16.87,16.9,118,116,2026-11-23
-player,Terrence Shannon Jr.,MIN,16.87,17.49,119,111,2026-11-23
-player,Matisse Thybulle,LAL,16.86,14.44,120,134,2026-11-23
-player,Mohamed Diawara,NYK,16.6,16.95,121,113,2026-11-23
-player,Paul Reed,DET,16.31,15.76,122,125,2026-11-23
-player,Bones Hyland,MIN,16.16,15.87,123,123,2026-11-23
-player,Chaz Lanier,DET,15.85,13.15,124,145,2026-11-23
-player,Adem Bona,PHI,15.82,16.88,125,117,2026-11-23
-player,Jose Alvarado,NYK,15.51,11.88,126,157,2026-11-23
-player,Tyler Kolek,NYK,15.49,16.92,127,115,2026-11-23
-player,Scotty Pippen Jr.,MEM,15.31,15.27,128,128,2026-11-23
-player,Darryn Peterson,UTA,15.3,17.36,129,112,2026-11-23
-player,Jay Huff,IND,15.18,14.5,130,133,2026-11-23
-player,Jonathan Kuminga,MIN,14.91,15.61,131,126,2026-11-23
-player,Grayson Allen,CHO,14.87,15.86,132,124,2026-11-23
-player,Kelly Oubre Jr.,IND,14.73,11.42,133,160,2026-11-23
-player,Justin Edwards,PHI,14.29,13.62,134,138,2026-11-23
-player,Isaiah Jackson,LAC,14.07,13.19,135,144,2026-11-23
-player,Gary Payton II,GSW,13.97,14.11,137,135,2026-11-23
-player,Goga Bitadze,ORL,13.81,14.62,138,131,2026-11-23
-player,Kyle Filipowski,UTA,13.73,12.2,139,153,2026-11-23
-player,Jamal Shead,TOR,13.69,11.89,140,156,2026-11-23
-player,Harrison Barnes,SAS,13.44,13.55,141,139,2026-11-23
-player,Andre Drummond,NYK,13.36,13.47,142,142,2026-11-23
-player,Kyle Anderson,TOR,12.99,13.0,143,148,2026-11-23
-player,Micah Potter,POR,12.94,12.02,144,154,2026-11-23
-player,Spencer Jones,DEN,12.89,14.03,145,136,2026-11-23
-player,Charles Bassey,GSW,12.77,13.53,146,141,2026-11-23
-player,Moussa Cissé,DAL,12.75,12.84,147,149,2026-11-23
-player,Derik Queen,NOP,12.56,11.66,148,159,2026-11-23
-player,Yves Missi,NOP,12.28,14.52,149,132,2026-11-23
-player,Craig Porter Jr.,CLE,12.27,12.23,150,151,2026-11-23
-player,Mike Conley,BOS,12.16,12.23,151,152,2026-11-23
-player,Josh Hart,NYK,11.99,13.01,152,147,2026-11-23
-player,John Collins,DET,11.88,14.78,153,129,2026-11-23
-player,Trey Murphy III,NOP,11.46,8.91,154,184,2026-11-23
-player,Moses Moody,GSW,11.37,11.39,155,161,2026-11-23
-player,Kenrich Williams,OKC,11.35,10.35,156,166,2026-11-23
-player,Alijah Martin,TOR,11.1,13.07,157,146,2026-11-23
-player,Karlo Matković,NOP,10.96,10.19,158,170,2026-11-23
-player,Trevon Brazile,DEN,10.61,12.47,159,150,2026-11-23
-player,Ivica Zubac,IND,10.56,10.22,160,169,2026-11-23
-player,Pacôme Dadiet,NYK,10.47,,161,,2026-11-23
-player,Chris Cenac Jr.,BOS,10.42,15.46,162,127,2026-11-23
-player,DeAndre Jordan,NOP,10.36,13.43,163,143,2026-11-23
-player,Mouhamed Gueye,ATL,9.38,8.92,180,183,2026-11-23
-player,Jaime Jaquez Jr.,MIL,10.09,9.96,164,175,2026-11-23
-player,Daniss Jenkins,DET,10.09,11.01,165,164,2026-11-23
-player,Ziaire Williams,LAL,10.06,10.09,166,171,2026-11-23
-player,Brandon Williams,GSW,10.0,9.81,167,179,2026-11-23
-player,Kris Dunn,LAC,9.99,9.82,168,178,2026-11-23
-player,Nae'Qwan Tomlin,CLE,9.97,9.98,169,173,2026-11-23
-player,Simone Fontecchio,MIA,9.9,9.97,170,174,2026-11-23
-player,Fred VanVleet,HOU,9.87,7.03,171,209,2026-11-23
-player,Tyrese Maxey,PHI,9.86,16.07,172,122,2026-11-23
-player,Kobe Sanders,LAC,9.84,10.55,173,165,2026-11-23
-player,Keldon Johnson,SAS,9.84,11.26,174,162,2026-11-23
-player,Thomas Bryant,CLE,9.78,10.31,175,167,2026-11-23
-player,Kevin Durant,HOU,9.62,7.29,176,203,2026-11-23
-player,Myron Gardner,MIA,9.62,8.62,177,188,2026-11-23
-player,Davion Mitchell,MIA,9.57,9.84,178,177,2026-11-23
-player,Ryan Rollins,MIL,9.48,9.92,179,176,2026-11-23
-player,Jake LaRavia,LAL,9.36,8.39,181,192,2026-11-23
-player,Rasheer Fleming,PHO,9.33,9.35,182,181,2026-11-23
-player,Clint Capela,HOU,9.32,8.64,183,187,2026-11-23
-player,Tidjane Salaün,CHO,9.14,9.98,184,172,2026-11-23
-player,Johnny Furphy,IND,8.94,9.04,186,182,2026-11-23
-player,Christian Braun,DEN,8.99,2.92,185,243,2026-11-23
-player,Mario Hezonja,CLE,8.74,11.94,187,155,2026-11-23
-player,Leonard Miller,CHI,8.59,8.6,188,189,2026-11-23
-player,Precious Achiuwa,SAC,8.57,6.0,189,215,2026-11-23
-player,Jericho Sims,MIL,8.51,8.52,190,190,2026-11-23
-player,Isaiah Crawford,HOU,8.5,8.13,191,196,2026-11-23
-player,Bogdan Bogdanović,HOU,8.48,8.29,192,194,2026-11-23
-player,Tim Hardaway Jr.,MIA,8.36,8.5,193,191,2026-11-23
-player,Kris Murray,MEM,8.3,7.24,194,204,2026-11-23
-player,Jabari Walker,PHI,8.3,8.78,195,186,2026-11-23
-player,Tarris Reed Jr.,SAS,8.25,5.05,196,220,2026-11-23
-player,Jase Richardson,ORL,8.14,6.82,197,212,2026-11-23
-player,Donte DiVincenzo,MIN,8.14,8.13,198,195,2026-11-23
-player,Daeqwon Plowden,SAC,8.09,10.26,199,168,2026-11-23
-player,Anthony Gill,WAS,8.03,8.08,200,197,2026-11-23
-player,Jamaree Bouyea,PHO,7.86,7.82,201,199,2026-11-23
-player,Miles Bridges,PHO,7.75,8.88,202,185,2026-11-23
-player,Isaiah Collier,UTA,7.61,7.83,203,198,2026-11-23
-player,Tari Eason,HOU,7.47,2.52,204,246,2026-11-23
-player,Jalen Smith,CHI,7.46,6.98,205,211,2026-11-23
-player,Jordan Clarkson,NYK,7.41,7.48,206,202,2026-11-23
-player,Trayce Jackson-Davis,TOR,7.41,7.07,207,207,2026-11-23
-player,Larry Nance Jr.,IND,7.16,7.07,209,206,2026-11-23
-player,Trendon Watford,NOP,7.09,7.6,210,201,2026-11-23
-player,Steven Adams,HOU,7.07,6.75,211,213,2026-11-23
-player,Derrick Jones Jr.,LAC,6.97,7.05,212,208,2026-11-23
-player,Jordan McLaughlin,SAS,6.88,7.65,213,200,2026-11-23
-player,Keaton Wagler,LAC,6.79,21.77,214,95,2026-11-23
-player,Josh Okogie,UTA,6.78,8.37,215,193,2026-11-23
-player,Royce O'Neale,CHO,6.73,9.52,216,180,2026-11-23
-player,Moritz Wagner,BRK,6.68,6.57,217,214,2026-11-23
-player,Aaron Wiggins,ATL,6.43,4.66,218,224,2026-11-23
-player,Carter Bryant,SAS,6.28,5.09,219,219,2026-11-23
-player,Sidy Cissoko,POR,5.9,4.99,220,221,2026-11-23
-player,Pete Nance,MIL,5.76,5.49,221,217,2026-11-23
-player,Ron Holland,DET,5.67,4.81,222,222,2026-11-23
-player,Emanuel Sharp,SAC,5.39,7.2,223,205,2026-11-23
-player,T.J. McConnell,IND,5.37,3.97,224,229,2026-11-23
-player,Immanuel Quickley,TOR,5.13,3.42,225,233,2026-11-23
-player,Jevon Carter,ORL,5.0,2.98,226,241,2026-11-23
-player,Jalen Brunson,NYK,7.3,11.23,208,163,2026-11-23
-player,Jamison Battle,TOR,4.38,4.45,227,225,2026-11-23
-player,Julian Strawther,DEN,4.37,3.86,228,230,2026-11-23
-player,Noa Essengue,CHI,4.31,2.97,229,242,2026-11-23
-player,Ron Harper Jr.,BOS,4.08,5.13,230,218,2026-11-23
-player,Kevon Looney,LAL,4.03,4.03,231,227,2026-11-23
-player,Rudy Gobert,MIN,4.03,4.03,232,228,2026-11-23
-player,Yanic Konan Niederhäuser,LAC,3.92,,233,,2026-11-23
-player,James Wiseman,NYK,3.79,3.13,235,239,2026-11-23
-player,Matas Buzelis,CHI,3.72,1.94,236,250,2026-11-23
-player,GG Jackson II,MEM,3.63,3.64,237,231,2026-11-23
-player,Georges Niang,GSW,3.18,2.67,238,244,2026-11-23
-player,Taurean Prince,DET,2.19,3.14,246,238,2026-11-23
-player,Marcus Sasser,DAL,3.11,1.5,239,254,2026-11-23
-player,Quentin Grimes,LAL,3.07,1.94,240,249,2026-11-23
-player,Grant Williams,CHO,2.91,4.67,241,223,2026-11-23
-player,Liam McNeeley,CHO,2.85,3.18,242,237,2026-11-23
-player,Gary Harris,DET,2.51,2.52,243,245,2026-11-23
-player,Danny Wolf,BRK,2.39,5.89,244,216,2026-11-23
-player,Jock Landale,ATL,2.22,1.64,245,253,2026-11-23
-player,Nicolas Batum,LAC,1.97,1.98,247,248,2026-11-23
-player,Jaden McDaniels,MIN,1.91,-3.37,248,288,2026-11-23
-player,Ben Sheppard,IND,1.48,1.49,249,255,2026-11-23
-player,Morez Johnson Jr.,DAL,1.48,-0.02,250,267,2026-11-23
-player,Devin Vassell,SAS,1.39,3.28,251,235,2026-11-23
-player,Tyus Jones,DEN,1.34,1.38,252,257,2026-11-23
-player,Marcus Smart,HOU,1.28,1.25,253,258,2026-11-23
-player,Al Horford,GSW,1.21,0.91,254,261,2026-11-23
-player,Nate Ament,MIL,1.07,11.8,255,158,2026-11-23
-player,Kevin Huerter,DET,1.0,1.65,256,252,2026-11-23
-player,Yang Hansen,POR,0.96,3.22,257,236,2026-11-23
-player,Anthony Black,ORL,0.8,1.21,258,259,2026-11-23
-player,Micah Peavy,MEM,0.75,0.63,259,263,2026-11-23
-player,Ryan Nembhard,CHO,0.72,1.48,260,256,2026-11-23
-player,Branden Carlson,POR,0.67,3.63,261,232,2026-11-23
-player,Gabe Vincent,SAC,0.66,,262,,2026-11-23
-player,Brook Lopez,LAC,0.55,0.05,263,265,2026-11-23
-player,Nic Claxton,CHI,0.52,0.76,264,262,2026-11-23
-player,Quinten Post,MEM,0.5,3.01,265,240,2026-11-23
-player,Jamal Cain,ORL,0.44,2.29,266,247,2026-11-23
-player,Max Christie,DAL,0.32,-1.46,267,279,2026-11-23
-player,Taylor Hendricks,MEM,0.31,1.19,268,260,2026-11-23
-player,Labaron Philon Jr.,PHI,0.24,3.41,269,234,2026-11-23
-player,Jared McCain,OKC,0.17,4.05,270,226,2026-11-23
-player,Santi Aldama,DAL,0.13,-0.86,271,275,2026-11-23
-player,Zeke Nnaji,DEN,0.0,0.08,272,264,2026-11-23
-player,Jimmy Butler,GSW,-0.05,-0.04,273,268,2026-11-23
-player,Gradey Dick,LAC,-0.06,-0.02,274,266,2026-11-23
-player,Dalton Knecht,LAL,-0.07,-0.07,275,269,2026-11-23
-player,Svi Mykhailiuk,UTA,-0.19,1.91,276,251,2026-11-23
-player,Bennedict Mathurin,NOP,-0.22,-0.2,277,270,2026-11-23
-player,Corey Kispert,ATL,-0.79,-1.41,279,278,2026-11-23
-player,Jakob Poeltl,TOR,-0.89,-4.68,280,298,2026-11-23
-player,Nick Richards,MIA,-1.09,-1.09,281,276,2026-11-23
-player,Keon Ellis,BRK,-1.18,-0.82,282,274,2026-11-23
-player,Naji Marshall,DAL,-1.29,-1.26,283,277,2026-11-23
-player,Alex Karaban,SAC,-1.99,-0.41,284,273,2026-11-23
-player,Kristaps Porziņģis,GSW,-2.02,-2.0,285,281,2026-11-23
-player,Max Strus,LAC,-2.05,-0.36,286,271,2026-11-23
-player,De'Anthony Melton,GSW,-2.13,-3.52,287,289,2026-11-23
-player,Kyshawn George,WAS,-2.15,-2.53,288,284,2026-11-23
-player,Cameron Johnson,DEN,-2.19,-1.53,289,280,2026-11-23
-player,Brice Sensabaugh,UTA,-2.35,-2.51,290,283,2026-11-23
-player,Isaac Okoro,CHI,-2.37,-2.73,291,285,2026-11-23
-player,James Harden,CLE,3.91,7.03,234,210,2026-11-23
-player,Walter Clayton,MEM,-2.83,-2.83,292,286,2026-11-23
-player,Caleb Martin,DAL,-2.95,-5.16,293,303,2026-11-23
-player,Jonathan Isaac,ORL,-3.6,-3.59,295,290,2026-11-23
-player,Noah Clowney,BRK,-3.63,-3.66,296,291,2026-11-23
-player,Devin Carter,ATL,-3.8,-3.8,297,293,2026-11-23
-player,Norman Powell,CHI,-4.35,-5.56,301,306,2026-11-23
-player,Cole Anthony,MEM,-4.42,-4.42,302,297,2026-11-23
-player,Luguentz Dort,ATL,-4.62,-5.11,303,301,2026-11-23
-player,Caleb Wilson,CHI,-5.39,-5.58,309,307,2026-11-23
-player,Buddy Hield,CHI,-4.85,-6.61,304,313,2026-11-23
-player,Jarred Vanderbilt,LAL,-4.87,-5.42,305,304,2026-11-23
-player,Bilal Coulibaly,WAS,-4.91,-5.15,306,302,2026-11-23
-player,Josh Green,UTA,-4.93,-4.21,307,295,2026-11-23
-player,Caris LeVert,MIL,-5.17,-4.89,308,299,2026-11-23
-player,Obi Toppin,IND,-5.48,-4.96,310,300,2026-11-23
-player,Rob Dillingham,CHO,-5.53,-5.53,311,305,2026-11-23
-player,Jordan Hawkins,MEM,-5.66,-5.66,312,308,2026-11-23
-player,Zaccharie Risacher,DAL,-5.68,-6.77,313,314,2026-11-23
-player,Rui Hachimura,LAC,-5.73,-6.57,314,312,2026-11-23
-player,Will Riley,WAS,-6.57,-6.48,315,311,2026-11-23
-player,Ben Saraf,BRK,-6.84,-6.84,316,315,2026-11-23
-player,Toumani Camara,POR,-6.86,-6.34,317,310,2026-11-23
-player,Jarace Walker,IND,-7.12,-7.12,318,316,2026-11-23
-player,RJ Barrett,TOR,-8.01,-8.82,324,321,2026-11-23
-player,Nique Clifford,OKC,-7.52,-7.52,321,318,2026-11-23
-player,Tyler Herro,MIL,-7.8,-9.0,322,324,2026-11-23
-player,Alex Sarr,WAS,-8.13,-6.13,325,309,2026-11-23
-player,Drake Powell,BRK,-8.17,-8.17,326,320,2026-11-23
-player,Jaden Hardy,LAL,-8.85,-8.85,327,322,2026-11-23
-player,Scoot Henderson,POR,-8.86,-11.38,328,334,2026-11-23
-player,Bub Carrington,WAS,-8.92,-8.92,329,323,2026-11-23
-player,Jusuf Nurkić,UTA,-9.22,-13.82,330,344,2026-11-23
-player,Nolan Traoré,BRK,-9.38,-9.38,331,326,2026-11-23
-player,CJ McCollum,ATL,-10.57,-11.44,336,335,2026-11-23
-player,Bobby Portis,MIA,-9.65,-10.9,332,332,2026-11-23
-player,Zion Williamson,NOP,-10.08,-9.74,333,327,2026-11-23
-player,Cody Williams,MIN,-10.41,-10.41,334,330,2026-11-23
-player,Julius Randle,BRK,-11.81,-10.32,337,329,2026-11-23
-player,Ousmane Dieng,MIL,-11.97,-11.97,338,336,2026-11-23
-player,Jamal Murray,DEN,-3.06,-2.43,294,282,2026-11-23
-player,Khris Middleton,WAS,-12.26,-12.26,339,337,2026-11-23
-player,Kentavious Caldwell-Pope,PHI,-12.26,-12.62,340,338,2026-11-23
-player,Alex Caruso,OKC,-12.3,-13.38,341,341,2026-11-23
-player,Tre Mann,WAS,-12.7,-12.7,342,339,2026-11-23
-player,Keyonte George,UTA,-12.82,-16.17,343,349,2026-11-23
-player,Zach Collins,CHI,-13.25,-12.71,344,340,2026-11-23
-player,Damian Lillard,POR,-13.42,-30.07,345,374,2026-11-23
-player,Egor Dëmin,BRK,-13.5,-11.3,346,333,2026-11-23
-player,Derrick White,BOS,-7.8,-7.54,323,319,2026-11-23
-player,Andrew Wiggins,MIA,-13.9,-14.75,348,346,2026-11-23
-player,Kawhi Leonard,TOR,-0.39,-0.39,278,272,2026-11-23
-player,Austin Reaves,LAL,-15.26,-16.73,350,351,2026-11-23
-player,Klay Thompson,MIA,-15.8,-15.4,351,347,2026-11-23
-player,Mikel Brown Jr.,BRK,-15.82,-9.85,352,328,2026-11-23
-player,Kyle Kuzma,MIL,-16.25,-16.22,353,350,2026-11-23
-player,Giannis Antetokounmpo,MIA,-4.12,-3.94,298,294,2026-11-23
-player,Andrew Nembhard,IND,-16.92,-13.66,354,343,2026-11-23
-player,Cade Cunningham,DET,-4.26,-4.28,299,296,2026-11-23
-player,Karl-Anthony Towns,NYK,-4.27,-3.78,300,292,2026-11-23
-player,Terance Mann,BRK,-19.56,-18.07,357,353,2026-11-23
-player,De'Andre Hunter,SAC,-19.59,-18.7,358,355,2026-11-23
-player,Jeremiah Fears,NOP,-20.53,-20.12,360,357,2026-11-23
-player,Tre Johnson,WAS,-22.86,-22.86,363,363,2026-11-23
-player,Jrue Holiday,POR,-23.31,-23.03,364,364,2026-11-23
-player,Draymond Green,GSW,-23.79,-22.76,365,362,2026-11-23
-player,Jerami Grant,MEM,-25.42,-26.3,369,370,2026-11-23
-player,Kyrie Irving,DAL,-24.69,-17.32,366,352,2026-11-23
-player,Josh Giddey,CHI,-25.18,-25.29,367,367,2026-11-23
-player,Michael Porter Jr.,BRK,-25.33,-23.7,368,365,2026-11-23
-player,Ace Bailey,UTA,-25.56,-25.56,370,368,2026-11-23
-player,Dennis Schröder,CHO,-26.07,-26.09,371,369,2026-11-23
-player,AJ Dybantsa,WAS,-26.1,-20.85,372,358,2026-11-23
-player,Jordan Poole,NOP,-26.76,-30.07,373,373,2026-11-23
-player,Darius Acuff Jr.,SAC,-26.93,-21.02,374,359,2026-11-23
-player,A.J. Green,MIL,-27.17,-25.02,375,366,2026-11-23
-player,Anthony Edwards,MIN,-7.29,-7.29,319,317,2026-11-23
-player,Dorian Finney-Smith,ATL,-29.23,-29.12,376,371,2026-11-23
-player,Scottie Barnes,TOR,-7.36,-9.28,320,325,2026-11-23
-player,Coby White,CHO,-31.79,-39.44,378,381,2026-11-23
-player,LaMelo Ball,MIN,-20.04,-19.48,359,356,2026-11-23
-player,Desmond Bane,ORL,-34.25,-35.06,379,376,2026-11-23
-player,OG Anunoby,NYK,-36.07,-34.65,380,375,2026-11-23
-player,Mikal Bridges,NYK,-21.76,-21.07,362,360,2026-11-23
-player,Malik Monk,SAC,-36.5,-37.32,381,379,2026-11-23
-player,Aaron Gordon,DEN,-38.81,-36.17,382,378,2026-11-23
-player,Zach LaVine,SAC,-39.17,-38.8,383,380,2026-11-23
-player,Peyton Watson,CLE,-39.48,-35.69,384,377,2026-11-23
-player,Tyrese Haliburton,IND,-10.55,-10.6,335,331,2026-11-23
-player,Dejounte Murray,NOP,-42.8,-48.38,385,385,2026-11-23
-player,Aaron Nesmith,IND,-42.92,-42.92,386,382,2026-11-23
-player,Patrick Williams,CHI,-46.06,-46.06,387,384,2026-11-23
-player,Shaedon Sharpe,POR,-50.95,-51.15,389,388,2026-11-23
-player,Nikola Jović,MIA,-50.45,-50.45,388,386,2026-11-23
-player,Brandon Ingram,LAC,-50.98,-45.25,390,383,2026-11-23
-player,Bam Adebayo,MIA,-51.31,-51.0,391,387,2026-11-23
-player,Gary Trent Jr.,MIL,-51.79,-51.79,392,389,2026-11-23
-player,Franz Wagner,ORL,-52.21,-59.03,393,393,2026-11-23
-player,Evan Mobley,CLE,-17.15,-14.29,355,345,2026-11-23
-player,Jalen Williams,OKC,-13.65,-13.63,347,342,2026-11-23
-player,Domantas Sabonis,SAC,-55.95,-60.18,394,394,2026-11-23
-player,Naz Reid,CHO,-56.13,-53.21,395,390,2026-11-23
-player,Stephen Curry,GSW,-14.32,-15.77,349,348,2026-11-23
-player,Darius Garland,LAC,-59.38,-57.83,396,391,2026-11-23
-player,Paul George,BOS,-59.92,-57.95,397,392,2026-11-23
-player,P.J. Washington,DAL,-60.41,-61.06,398,396,2026-11-23
-player,Myles Turner,MIL,-63.4,-64.29,399,398,2026-11-23
-player,Lauri Markkanen,UTA,-65.89,-66.88,403,401,2026-11-23
-player,Jalen Suggs,ORL,-64.24,-60.57,400,395,2026-11-23
-player,Ja Morant,POR,-64.52,-63.5,401,397,2026-11-23
-player,Anthony Davis,WAS,-65.13,-65.25,402,399,2026-11-23
-player,Jalen Green,PHO,-66.88,-66.88,404,402,2026-11-23
-player,Herbert Jones,NOP,-67.38,-67.38,405,403,2026-11-23
-player,Dillon Brooks,PHO,-67.4,-66.5,406,400,2026-11-23
-player,Pascal Siakam,IND,-76.96,-74.29,407,404,2026-11-23
-player,Jayson Tatum,BOS,-19.28,-18.64,356,354,2026-11-23
-player,Jaylen Brown,PHI,-21.39,-21.31,361,361,2026-11-23
-player,Brandon Miller,CHO,-92.51,-79.09,408,405,2026-11-23
-player,De'Aaron Fox,SAS,-93.26,-88.15,409,406,2026-11-23
-player,Paolo Banchero,ORL,-94.37,-96.07,410,407,2026-11-23
-player,Joel Embiid,PHI,-104.77,-103.28,411,408,2026-11-23
-player,Devin Booker,PHO,-108.95,-106.02,412,409,2026-11-23
-player,Keegan Murray,SAC,-112.8,-112.8,413,410,2026-11-23
-player,Trae Young,WAS,-119.07,-124.51,414,411,2026-11-23
-player,Donovan Mitchell,CLE,-30.56,-29.48,377,372,2026-11-23
-player,Jaren Jackson Jr.,UTA,-177.35,-177.4,415,412,2026-11-23
-team,SAS,SAS,153.8,151.7,1,2,2026-11-23
-team,OKC,OKC,137.9,143.6,3,3,2026-11-23
-team,BOS,BOS,149.3,154.9,2,1,2026-11-23
-team,DET,DET,131.2,131.0,4,4,2026-11-23
-team,HOU,HOU,118.5,108.9,5,5,2026-11-23
-team,MIN,MIN,98.0,91.5,6,7,2026-11-23
-team,TOR,TOR,85.2,81.3,9,10,2026-11-23
-team,NYK,NYK,85.5,82.7,8,9,2026-11-23
-team,DEN,DEN,80.5,86.0,10,8,2026-11-23
-team,CHO,CHO,74.4,70.4,11,11,2026-11-23
-team,CLE,CLE,86.3,99.6,7,6,2026-11-23
-team,LAL,LAL,72.1,64.0,12,14,2026-11-23
-team,MEM,MEM,64.0,68.8,14,12,2026-11-23
-team,GSW,GSW,70.8,68.4,13,13,2026-11-23
-team,POR,POR,42.0,35.2,16,16,2026-11-23
-team,ATL,ATL,34.9,27.2,17,18,2026-11-23
-team,PHI,PHI,50.9,53.1,15,15,2026-11-23
-team,PHO,PHO,30.2,32.6,18,17,2026-11-23
-team,MIA,MIA,15.6,17.3,19,19,2026-11-23
-team,DAL,DAL,7.5,4.2,20,20,2026-11-23
-team,CHI,CHI,-1.8,-5.5,21,21,2026-11-23
-team,NOP,NOP,-5.8,-9.7,22,22,2026-11-23
-team,ORL,ORL,-6.5,-10.6,23,23,2026-11-23
-team,MIL,MIL,-12.0,-11.9,24,24,2026-11-23
-team,LAC,LAC,-22.0,-17.0,25,25,2026-11-23
-team,UTA,UTA,-27.0,-27.5,27,27,2026-11-23
-team,IND,IND,-24.3,-23.7,26,26,2026-11-23
-team,BRK,BRK,-36.3,-30.0,28,28,2026-11-23
-team,WAS,WAS,-64.8,-64.1,29,29,2026-11-23
-team,SAC,SAC,-113.1,-114.6,30,30,2026-11-23
+player,Victor Wembanyama,SAS,188.28,188.28,1,1,2026-11-30
+player,Neemias Queta,BOS,152.45,152.45,2,2,2026-11-30
+player,Jalen Duren,DET,131.41,131.41,3,3,2026-11-30
+player,Shai Gilgeous-Alexander,OKC,113.27,113.27,4,4,2026-11-30
+player,Amen Thompson,HOU,105.94,105.94,5,5,2026-11-30
+player,Cam Spencer,MEM,87.4,87.4,6,6,2026-11-30
+player,Kon Knueppel,CHO,82.75,82.3,7,7,2026-11-30
+player,Payton Pritchard,BOS,79.9,79.9,8,8,2026-11-30
+player,Cameron Boozer,MEM,75.37,75.37,10,10,2026-11-30
+player,Ryan Kalkbrenner,CHO,76.25,76.25,9,9,2026-11-30
+player,Meleek Thomas,CLE,74.4,74.4,11,11,2026-11-30
+player,Donovan Clingan,POR,74.17,74.17,12,12,2026-11-30
+player,Mark Williams,PHO,71.2,71.2,13,13,2026-11-30
+player,Luke Kornet,SAS,67.97,67.97,14,14,2026-11-30
+player,Jordan Walsh,BOS,66.54,66.54,15,15,2026-11-30
+player,Yaxel Lendeborg,GSW,64.39,64.39,16,16,2026-11-30
+player,Oso Ighodaro,PHO,64.05,64.05,17,17,2026-11-30
+player,Jabari Smith Jr.,HOU,63.3,63.3,18,18,2026-11-30
+player,Allen Graves,TOR,61.56,61.56,19,19,2026-11-30
+player,Deni Avdija,POR,59.15,59.15,20,20,2026-11-30
+player,Bennett Stirtz,OKC,55.48,55.48,21,21,2026-11-30
+player,Aday Mara,OKC,53.6,53.6,22,22,2026-11-30
+player,Alperen Şengün,HOU,52.81,52.81,23,23,2026-11-30
+player,Collin Murray-Boyles,TOR,52.8,52.8,24,24,2026-11-30
+player,Ajay Mitchell,OKC,52.61,52.61,25,25,2026-11-30
+player,Dyson Daniels,ATL,51.41,51.41,26,26,2026-11-30
+player,Brayden Burries,MIL,50.33,50.33,27,27,2026-11-30
+player,LeBron James,PHI,48.52,48.52,28,28,2026-11-30
+player,Nikola Jokić,DEN,48.21,48.21,29,29,2026-11-30
+player,Mitchell Robinson,BOS,46.22,46.22,30,30,2026-11-30
+player,Tre Jones,CHI,46.1,46.1,31,31,2026-11-30
+player,Sandro Mamukelashvili,LAL,45.94,45.94,32,32,2026-11-30
+player,Joan Beringer,MIN,45.17,45.17,33,33,2026-11-30
+player,Collin Gillespie,PHO,44.92,44.92,34,34,2026-11-30
+player,Jordan Miller,LAC,33.96,33.96,55,55,2026-11-30
+player,Landry Shamet,NYK,43.74,43.74,35,35,2026-11-30
+player,Chet Holmgren,OKC,30.76,30.76,60,60,2026-11-30
+player,Stephon Castle,SAS,43.19,43.19,36,36,2026-11-30
+player,Jordan Goodwin,PHO,42.01,42.01,37,37,2026-11-30
+player,Dylan Harper,SAS,41.42,41.42,38,38,2026-11-30
+player,Ty Jerome,MEM,41.16,41.16,39,39,2026-11-30
+player,Cedric Coward,MEM,40.99,40.99,40,40,2026-11-30
+player,Kel'el Ware,MIL,40.98,40.98,41,41,2026-11-30
+player,Julian Champagnie,SAS,40.71,40.71,42,42,2026-11-30
+player,Brandin Podziemski,GSW,39.21,39.21,43,43,2026-11-30
+player,Pelle Larsson,MIA,38.72,38.72,44,44,2026-11-30
+player,Isaiah Joe,DET,36.74,36.74,45,45,2026-11-30
+player,Zuby Ejiofor,ATL,36.06,36.06,46,46,2026-11-30
+player,Jaxson Hayes,UTA,35.85,35.85,47,47,2026-11-30
+player,Jalen Johnson,ATL,35.78,35.78,48,48,2026-11-30
+player,Ausar Thompson,DET,35.65,35.65,49,49,2026-11-30
+player,Robert Williams,POR,35.01,35.01,50,50,2026-11-30
+player,Cooper Flagg,DAL,34.86,34.86,51,51,2026-11-30
+player,Sam Hauser,BOS,34.43,34.43,52,52,2026-11-30
+player,Kasparas Jakučionis,MIL,34.24,34.24,53,53,2026-11-30
+player,Moussa Diabaté,CHO,34.08,34.08,54,54,2026-11-30
+player,John Konchar,MIN,33.94,33.94,56,56,2026-11-30
+player,Nickeil Alexander-Walker,ATL,33.39,33.39,57,57,2026-11-30
+player,Walker Kessler,LAL,32.18,32.18,58,58,2026-11-30
+player,Sam Merrill,CLE,32.05,32.05,59,59,2026-11-30
+player,Cason Wallace,OKC,30.58,30.58,61,61,2026-11-30
+player,Isaiah Hartenstein,OKC,30.56,30.56,62,62,2026-11-30
+player,VJ Edgecombe,PHI,30.19,30.19,63,63,2026-11-30
+player,Will Richard,GSW,29.63,29.63,64,64,2026-11-30
+player,Jarrett Allen,CLE,29.58,29.58,65,65,2026-11-30
+player,Justin Champagnie,WAS,23.32,23.32,89,89,2026-11-30
+player,Ryan Conwell,MIA,29.15,29.15,66,66,2026-11-30
+player,Mo Bamba,UTA,29.05,29.05,67,67,2026-11-30
+player,Ayo Dosunmu,MIN,28.84,28.84,68,68,2026-11-30
+player,Baylor Scheierman,BOS,28.67,28.67,69,69,2026-11-30
+player,Olivier-Maxence Prosper,DAL,28.41,28.41,70,70,2026-11-30
+player,Wendell Carter Jr.,ORL,27.89,27.89,71,71,2026-11-30
+player,Luke Kennard,PHO,27.71,27.71,72,72,2026-11-30
+player,Reed Sheppard,HOU,26.94,26.94,73,73,2026-11-30
+player,Onyeka Okongwu,ATL,26.8,26.8,74,74,2026-11-30
+player,Jaylon Tyson,CLE,26.48,26.48,75,75,2026-11-30
+player,Gui Santos,GSW,25.64,25.64,76,76,2026-11-30
+player,Kingston Flemings,ATL,25.56,25.56,77,77,2026-11-30
+player,Saddiq Bey,NOP,25.53,25.53,78,78,2026-11-30
+player,Tobias Harris,SAS,25.38,25.38,79,79,2026-11-30
+player,Duncan Robinson,DET,25.22,25.22,80,80,2026-11-30
+player,Bryce McGowens,NOP,25.05,25.05,81,81,2026-11-30
+player,Jaylin Williams,OKC,24.99,24.99,82,82,2026-11-30
+player,Ja'Kobe Walter,TOR,24.93,24.93,83,83,2026-11-30
+player,Dru Smith,MIA,24.77,24.77,84,84,2026-11-30
+player,Khaman Maluach,PHO,24.63,24.63,85,85,2026-11-30
+player,Vít Krejčí,POR,24.33,24.33,86,86,2026-11-30
+player,Hugo González,BOS,24.22,24.22,87,87,2026-11-30
+player,Josh Minott,BRK,23.65,23.65,88,88,2026-11-30
+player,Zach Edey,MEM,23.19,23.19,90,90,2026-11-30
+player,Luka Dončić,LAL,23.12,23.12,91,91,2026-11-30
+player,Maxime Raynaud,SAC,23.0,23.0,92,92,2026-11-30
+player,Jaylen Clark,MIN,21.95,21.95,95,95,2026-11-30
+player,Christian Anderson Jr.,CHO,22.45,22.45,93,93,2026-11-30
+player,Luka Garza,BOS,22.26,22.26,94,94,2026-11-30
+player,Deandre Ayton,WAS,21.26,21.26,96,96,2026-11-30
+player,Anfernee Simons,PHI,21.2,21.2,97,97,2026-11-30
+player,Baba Miller,LAC,21.18,21.18,98,98,2026-11-30
+player,Miles McBride,NYK,20.83,20.83,99,99,2026-11-30
+player,Marvin Bagley III,DEN,20.68,20.68,100,100,2026-11-30
+player,Asa Newell,ATL,14.14,14.02,135,136,2026-11-30
+player,Hannes Steinbach,CHO,20.13,20.13,101,101,2026-11-30
+player,Daniel Gafford,DAL,19.69,19.69,102,102,2026-11-30
+player,Ryan Dunn,PHO,19.57,19.57,103,103,2026-11-30
+player,Kevin Porter Jr.,MIL,19.47,19.47,104,104,2026-11-30
+player,Trey Lyles,MIN,19.4,19.4,105,105,2026-11-30
+player,Nikola Vučević,ORL,18.99,18.99,106,106,2026-11-30
+player,Sion James,CHO,18.67,18.67,107,107,2026-11-30
+player,Collin Sexton,LAL,18.4,18.4,108,108,2026-11-30
+player,DeMar DeRozan,DEN,18.23,18.23,109,109,2026-11-30
+player,Javonte Green,DET,18.17,18.17,110,110,2026-11-30
+player,Jaylen Wells,MEM,18.07,18.07,111,111,2026-11-30
+player,Day'Ron Sharpe,BRK,17.85,17.85,112,112,2026-11-30
+player,Tristan Da Silva,ORL,17.81,17.81,113,113,2026-11-30
+player,Isaiah Stewart,MEM,17.71,17.71,114,114,2026-11-30
+player,Dean Wade,PHI,17.64,17.64,115,115,2026-11-30
+player,Tyrese Proctor,CLE,17.41,17.41,116,116,2026-11-30
+player,Dominick Barlow,PHI,17.22,17.22,117,117,2026-11-30
+player,Noah Penda,ORL,16.87,16.87,118,118,2026-11-30
+player,Terrence Shannon Jr.,MIN,16.87,16.87,119,119,2026-11-30
+player,Matisse Thybulle,LAL,16.86,16.86,120,120,2026-11-30
+player,Mohamed Diawara,NYK,16.6,16.6,121,121,2026-11-30
+player,Paul Reed,DET,16.31,16.31,122,122,2026-11-30
+player,Bones Hyland,MIN,16.16,16.16,123,123,2026-11-30
+player,Chaz Lanier,DET,15.85,15.85,124,124,2026-11-30
+player,Adem Bona,PHI,15.82,15.82,125,125,2026-11-30
+player,Jose Alvarado,NYK,15.51,15.51,126,126,2026-11-30
+player,Tyler Kolek,NYK,15.49,15.49,127,127,2026-11-30
+player,Scotty Pippen Jr.,MEM,15.31,15.31,128,128,2026-11-30
+player,Darryn Peterson,UTA,15.3,15.3,129,129,2026-11-30
+player,Jay Huff,IND,15.18,15.18,130,130,2026-11-30
+player,Jonathan Kuminga,MIN,14.91,14.91,131,131,2026-11-30
+player,Grayson Allen,CHO,14.87,14.87,132,132,2026-11-30
+player,Kelly Oubre Jr.,IND,14.73,14.73,133,133,2026-11-30
+player,Justin Edwards,PHI,14.29,14.29,134,134,2026-11-30
+player,Isaiah Jackson,LAC,14.07,14.07,136,135,2026-11-30
+player,Gary Payton II,GSW,13.97,13.97,137,137,2026-11-30
+player,Goga Bitadze,ORL,13.81,13.81,138,138,2026-11-30
+player,Kyle Filipowski,UTA,13.73,13.73,139,139,2026-11-30
+player,Jamal Shead,TOR,13.69,13.69,140,140,2026-11-30
+player,Harrison Barnes,SAS,13.44,13.44,141,141,2026-11-30
+player,Andre Drummond,NYK,13.36,13.36,142,142,2026-11-30
+player,Kyle Anderson,TOR,12.99,12.99,143,143,2026-11-30
+player,Micah Potter,POR,12.94,12.94,144,144,2026-11-30
+player,Spencer Jones,DEN,12.89,12.89,145,145,2026-11-30
+player,Charles Bassey,GSW,12.77,12.77,146,146,2026-11-30
+player,Moussa Cissé,DAL,12.75,12.75,147,147,2026-11-30
+player,Derik Queen,NOP,12.56,12.56,148,148,2026-11-30
+player,Yves Missi,NOP,12.28,12.28,149,149,2026-11-30
+player,Craig Porter Jr.,CLE,12.27,12.27,150,150,2026-11-30
+player,Mike Conley,BOS,12.16,12.16,151,151,2026-11-30
+player,Josh Hart,NYK,11.99,11.99,152,152,2026-11-30
+player,John Collins,DET,11.88,11.88,153,153,2026-11-30
+player,Trey Murphy III,NOP,11.46,11.46,154,154,2026-11-30
+player,Moses Moody,GSW,11.37,11.37,155,155,2026-11-30
+player,Kenrich Williams,OKC,11.35,11.35,156,156,2026-11-30
+player,Alijah Martin,TOR,11.1,11.1,157,157,2026-11-30
+player,Karlo Matković,NOP,10.96,10.96,158,158,2026-11-30
+player,Trevon Brazile,DEN,10.61,10.61,159,159,2026-11-30
+player,Ivica Zubac,IND,10.56,10.56,160,160,2026-11-30
+player,Pacôme Dadiet,NYK,10.47,10.47,161,161,2026-11-30
+player,Chris Cenac Jr.,BOS,10.42,10.42,162,162,2026-11-30
+player,DeAndre Jordan,NOP,10.36,10.36,163,163,2026-11-30
+player,Mouhamed Gueye,ATL,9.53,9.38,179,180,2026-11-30
+player,Jaime Jaquez Jr.,MIL,10.09,10.09,164,164,2026-11-30
+player,Daniss Jenkins,DET,10.09,10.09,165,165,2026-11-30
+player,Ziaire Williams,LAL,10.06,10.06,166,166,2026-11-30
+player,Brandon Williams,GSW,10.0,10.0,167,167,2026-11-30
+player,Kris Dunn,LAC,9.99,9.99,168,168,2026-11-30
+player,Nae'Qwan Tomlin,CLE,9.97,9.97,169,169,2026-11-30
+player,Simone Fontecchio,MIA,9.9,9.9,170,170,2026-11-30
+player,Fred VanVleet,HOU,9.87,9.87,171,171,2026-11-30
+player,Tyrese Maxey,PHI,9.86,9.86,172,172,2026-11-30
+player,Kobe Sanders,LAC,9.84,9.84,173,173,2026-11-30
+player,Keldon Johnson,SAS,9.84,9.84,174,174,2026-11-30
+player,Thomas Bryant,CLE,9.78,9.78,175,175,2026-11-30
+player,Kevin Durant,HOU,9.62,9.62,176,176,2026-11-30
+player,Myron Gardner,MIA,9.62,9.62,177,177,2026-11-30
+player,Davion Mitchell,MIA,9.57,9.57,178,178,2026-11-30
+player,Ryan Rollins,MIL,9.48,9.48,180,179,2026-11-30
+player,Jake LaRavia,LAL,9.36,9.36,181,181,2026-11-30
+player,Rasheer Fleming,PHO,9.33,9.33,182,182,2026-11-30
+player,Clint Capela,HOU,9.32,9.32,183,183,2026-11-30
+player,Tidjane Salaün,CHO,9.14,9.14,184,184,2026-11-30
+player,Johnny Furphy,IND,9.02,8.94,185,186,2026-11-30
+player,Christian Braun,DEN,8.99,8.99,186,185,2026-11-30
+player,Mario Hezonja,CLE,8.74,8.74,187,187,2026-11-30
+player,Leonard Miller,CHI,8.59,8.59,188,188,2026-11-30
+player,Precious Achiuwa,SAC,8.57,8.57,189,189,2026-11-30
+player,Jericho Sims,MIL,8.51,8.51,190,190,2026-11-30
+player,Isaiah Crawford,HOU,8.5,8.5,191,191,2026-11-30
+player,Bogdan Bogdanović,HOU,8.48,8.48,192,192,2026-11-30
+player,Tim Hardaway Jr.,MIA,8.36,8.36,193,193,2026-11-30
+player,Kris Murray,MEM,8.3,8.3,194,194,2026-11-30
+player,Jabari Walker,PHI,8.3,8.3,195,195,2026-11-30
+player,Tarris Reed Jr.,SAS,8.25,8.25,196,196,2026-11-30
+player,Jase Richardson,ORL,8.14,8.14,197,197,2026-11-30
+player,Donte DiVincenzo,MIN,8.14,8.14,198,198,2026-11-30
+player,Daeqwon Plowden,SAC,8.09,8.09,199,199,2026-11-30
+player,Anthony Gill,WAS,8.03,8.03,200,200,2026-11-30
+player,Jamaree Bouyea,PHO,7.86,7.86,201,201,2026-11-30
+player,Miles Bridges,PHO,7.75,7.75,202,202,2026-11-30
+player,Isaiah Collier,UTA,7.61,7.61,203,203,2026-11-30
+player,Tari Eason,HOU,7.47,7.47,204,204,2026-11-30
+player,Jalen Smith,CHI,7.46,7.46,205,205,2026-11-30
+player,Jordan Clarkson,NYK,7.41,7.41,206,206,2026-11-30
+player,Trayce Jackson-Davis,TOR,7.41,7.41,207,207,2026-11-30
+player,Larry Nance Jr.,IND,7.16,7.16,209,209,2026-11-30
+player,Trendon Watford,NOP,7.09,7.09,210,210,2026-11-30
+player,Steven Adams,HOU,7.07,7.07,211,211,2026-11-30
+player,Derrick Jones Jr.,LAC,6.97,6.97,212,212,2026-11-30
+player,Jordan McLaughlin,SAS,6.88,6.88,213,213,2026-11-30
+player,Keaton Wagler,LAC,6.79,6.79,214,214,2026-11-30
+player,Josh Okogie,UTA,6.78,6.78,215,215,2026-11-30
+player,Royce O'Neale,CHO,6.73,6.73,216,216,2026-11-30
+player,Moritz Wagner,BRK,6.68,6.68,217,217,2026-11-30
+player,Aaron Wiggins,ATL,6.43,6.43,218,218,2026-11-30
+player,Carter Bryant,SAS,6.28,6.28,219,219,2026-11-30
+player,Sidy Cissoko,POR,5.9,5.9,220,220,2026-11-30
+player,Pete Nance,MIL,5.76,5.76,221,221,2026-11-30
+player,Ron Holland,DET,5.67,5.67,222,222,2026-11-30
+player,Emanuel Sharp,SAC,5.39,5.39,223,223,2026-11-30
+player,T.J. McConnell,IND,5.37,5.37,224,224,2026-11-30
+player,Immanuel Quickley,TOR,5.13,5.13,225,225,2026-11-30
+player,Jevon Carter,ORL,5.0,5.0,226,226,2026-11-30
+player,Jalen Brunson,NYK,7.3,7.3,208,208,2026-11-30
+player,Jamison Battle,TOR,4.38,4.38,227,227,2026-11-30
+player,Julian Strawther,DEN,4.37,4.37,228,228,2026-11-30
+player,Noa Essengue,CHI,4.31,4.31,229,229,2026-11-30
+player,Ron Harper Jr.,BOS,4.08,4.08,230,230,2026-11-30
+player,Kevon Looney,LAL,4.03,4.03,231,231,2026-11-30
+player,Rudy Gobert,MIN,4.03,4.03,232,232,2026-11-30
+player,Yanic Konan Niederhäuser,LAC,3.92,3.92,233,233,2026-11-30
+player,James Wiseman,NYK,3.79,3.79,235,235,2026-11-30
+player,Matas Buzelis,CHI,3.72,3.72,236,236,2026-11-30
+player,GG Jackson II,MEM,3.63,3.63,237,237,2026-11-30
+player,Georges Niang,GSW,3.18,3.18,238,238,2026-11-30
+player,Taurean Prince,DET,2.27,2.19,245,246,2026-11-30
+player,Marcus Sasser,DAL,3.11,3.11,239,239,2026-11-30
+player,Quentin Grimes,LAL,3.07,3.07,240,240,2026-11-30
+player,Grant Williams,CHO,2.91,2.91,241,241,2026-11-30
+player,Liam McNeeley,CHO,2.85,2.85,242,242,2026-11-30
+player,Gary Harris,DET,2.51,2.51,243,243,2026-11-30
+player,Danny Wolf,BRK,2.39,2.39,244,244,2026-11-30
+player,Jock Landale,ATL,2.22,2.22,246,245,2026-11-30
+player,Nicolas Batum,LAC,1.97,1.97,247,247,2026-11-30
+player,Jaden McDaniels,MIN,1.91,1.91,248,248,2026-11-30
+player,Ben Sheppard,IND,1.48,1.48,249,249,2026-11-30
+player,Morez Johnson Jr.,DAL,1.48,1.48,250,250,2026-11-30
+player,Devin Vassell,SAS,1.39,1.39,251,251,2026-11-30
+player,Tyus Jones,DEN,1.34,1.34,252,252,2026-11-30
+player,Marcus Smart,HOU,1.28,1.28,253,253,2026-11-30
+player,Al Horford,GSW,1.21,1.21,254,254,2026-11-30
+player,Nate Ament,MIL,1.07,1.07,255,255,2026-11-30
+player,Kevin Huerter,DET,1.0,1.0,256,256,2026-11-30
+player,Yang Hansen,POR,0.96,0.96,257,257,2026-11-30
+player,Anthony Black,ORL,0.8,0.8,258,258,2026-11-30
+player,Micah Peavy,MEM,0.75,0.75,259,259,2026-11-30
+player,Ryan Nembhard,CHO,0.72,0.72,260,260,2026-11-30
+player,Branden Carlson,POR,0.67,0.67,261,261,2026-11-30
+player,Gabe Vincent,SAC,0.66,0.66,262,262,2026-11-30
+player,Brook Lopez,LAC,0.55,0.55,263,263,2026-11-30
+player,Nic Claxton,CHI,0.52,0.52,264,264,2026-11-30
+player,Quinten Post,MEM,0.5,0.5,265,265,2026-11-30
+player,Jamal Cain,ORL,0.44,0.44,266,266,2026-11-30
+player,Max Christie,DAL,0.32,0.32,267,267,2026-11-30
+player,Taylor Hendricks,MEM,0.31,0.31,268,268,2026-11-30
+player,Labaron Philon Jr.,PHI,0.24,0.24,269,269,2026-11-30
+player,Jared McCain,OKC,0.17,0.17,270,270,2026-11-30
+player,Santi Aldama,DAL,0.13,0.13,271,271,2026-11-30
+player,Zeke Nnaji,DEN,0.0,0.0,272,272,2026-11-30
+player,Jimmy Butler,GSW,-0.05,-0.05,273,273,2026-11-30
+player,Gradey Dick,LAC,-0.06,-0.06,274,274,2026-11-30
+player,Dalton Knecht,LAL,-0.07,-0.07,275,275,2026-11-30
+player,Svi Mykhailiuk,UTA,-0.19,-0.19,276,276,2026-11-30
+player,Bennedict Mathurin,NOP,-0.22,-0.22,277,277,2026-11-30
+player,Corey Kispert,ATL,-0.79,-0.79,279,279,2026-11-30
+player,Jakob Poeltl,TOR,-0.89,-0.89,280,280,2026-11-30
+player,Nick Richards,MIA,-1.09,-1.09,281,281,2026-11-30
+player,Keon Ellis,BRK,-1.18,-1.18,282,282,2026-11-30
+player,Naji Marshall,DAL,-1.29,-1.29,283,283,2026-11-30
+player,Alex Karaban,SAC,-1.99,-1.99,284,284,2026-11-30
+player,Kristaps Porziņģis,GSW,-2.02,-2.02,285,285,2026-11-30
+player,Max Strus,LAC,-2.05,-2.05,286,286,2026-11-30
+player,De'Anthony Melton,GSW,-2.13,-2.13,287,287,2026-11-30
+player,Kyshawn George,WAS,-2.15,-2.15,288,288,2026-11-30
+player,Cameron Johnson,DEN,-2.19,-2.19,289,289,2026-11-30
+player,Brice Sensabaugh,UTA,-2.35,-2.35,290,290,2026-11-30
+player,Isaac Okoro,CHI,-2.37,-2.37,291,291,2026-11-30
+player,James Harden,CLE,3.91,3.91,234,234,2026-11-30
+player,Walter Clayton,MEM,-2.83,-2.83,292,292,2026-11-30
+player,Caleb Martin,DAL,-2.95,-2.95,293,293,2026-11-30
+player,Jonathan Isaac,ORL,-3.6,-3.6,295,295,2026-11-30
+player,Noah Clowney,BRK,-3.63,-3.63,296,296,2026-11-30
+player,Devin Carter,ATL,-3.8,-3.8,297,297,2026-11-30
+player,Norman Powell,CHI,-4.35,-4.35,301,301,2026-11-30
+player,Cole Anthony,MEM,-4.42,-4.42,302,302,2026-11-30
+player,Luguentz Dort,ATL,-4.62,-4.62,303,303,2026-11-30
+player,Caleb Wilson,CHI,-5.39,-5.39,309,309,2026-11-30
+player,Buddy Hield,CHI,-4.85,-4.85,304,304,2026-11-30
+player,Jarred Vanderbilt,LAL,-4.87,-4.87,305,305,2026-11-30
+player,Bilal Coulibaly,WAS,-4.91,-4.91,306,306,2026-11-30
+player,Josh Green,UTA,-4.93,-4.93,307,307,2026-11-30
+player,Caris LeVert,MIL,-5.17,-5.17,308,308,2026-11-30
+player,Obi Toppin,IND,-5.48,-5.48,310,310,2026-11-30
+player,Rob Dillingham,CHO,-5.53,-5.53,311,311,2026-11-30
+player,Jordan Hawkins,MEM,-5.66,-5.66,312,312,2026-11-30
+player,Zaccharie Risacher,DAL,-5.68,-5.68,313,313,2026-11-30
+player,Rui Hachimura,LAC,-5.73,-5.73,314,314,2026-11-30
+player,Will Riley,WAS,-6.57,-6.57,315,315,2026-11-30
+player,Ben Saraf,BRK,-6.84,-6.84,316,316,2026-11-30
+player,Toumani Camara,POR,-6.86,-6.86,317,317,2026-11-30
+player,Jarace Walker,IND,-7.12,-7.12,318,318,2026-11-30
+player,RJ Barrett,TOR,-7.74,-8.01,322,324,2026-11-30
+player,Nique Clifford,OKC,-7.52,-7.52,321,321,2026-11-30
+player,Tyler Herro,MIL,-7.8,-7.8,323,322,2026-11-30
+player,Alex Sarr,WAS,-8.13,-8.13,325,325,2026-11-30
+player,Drake Powell,BRK,-8.17,-8.17,326,326,2026-11-30
+player,Jaden Hardy,LAL,-8.85,-8.85,327,327,2026-11-30
+player,Scoot Henderson,POR,-8.86,-8.86,328,328,2026-11-30
+player,Bub Carrington,WAS,-8.92,-8.92,329,329,2026-11-30
+player,Jusuf Nurkić,UTA,-9.22,-9.22,330,330,2026-11-30
+player,Nolan Traoré,BRK,-9.38,-9.38,331,331,2026-11-30
+player,CJ McCollum,ATL,-10.43,-10.57,335,336,2026-11-30
+player,Bobby Portis,MIA,-9.65,-9.65,332,332,2026-11-30
+player,Zion Williamson,NOP,-10.08,-10.08,333,333,2026-11-30
+player,Cody Williams,MIN,-10.41,-10.41,334,334,2026-11-30
+player,Julius Randle,BRK,-11.81,-11.81,337,337,2026-11-30
+player,Ousmane Dieng,MIL,-11.97,-11.97,338,338,2026-11-30
+player,Jamal Murray,DEN,-3.06,-3.06,294,294,2026-11-30
+player,Khris Middleton,WAS,-12.26,-12.26,339,339,2026-11-30
+player,Kentavious Caldwell-Pope,PHI,-12.26,-12.26,340,340,2026-11-30
+player,Alex Caruso,OKC,-12.3,-12.3,341,341,2026-11-30
+player,Tre Mann,WAS,-12.7,-12.7,342,342,2026-11-30
+player,Keyonte George,UTA,-12.82,-12.82,343,343,2026-11-30
+player,Zach Collins,CHI,-13.25,-13.25,344,344,2026-11-30
+player,Damian Lillard,POR,-13.42,-13.42,345,345,2026-11-30
+player,Egor Dëmin,BRK,-13.5,-13.5,346,346,2026-11-30
+player,Derrick White,BOS,-7.8,-7.8,324,323,2026-11-30
+player,Andrew Wiggins,MIA,-13.9,-13.9,348,348,2026-11-30
+player,Kawhi Leonard,TOR,-0.39,-0.39,278,278,2026-11-30
+player,Austin Reaves,LAL,-15.26,-15.26,350,350,2026-11-30
+player,Klay Thompson,MIA,-15.8,-15.8,351,351,2026-11-30
+player,Mikel Brown Jr.,BRK,-15.82,-15.82,352,352,2026-11-30
+player,Kyle Kuzma,MIL,-16.25,-16.25,353,353,2026-11-30
+player,Giannis Antetokounmpo,MIA,-4.12,-4.12,298,298,2026-11-30
+player,Andrew Nembhard,IND,-16.92,-16.92,355,354,2026-11-30
+player,Cade Cunningham,DET,-4.26,-4.26,299,299,2026-11-30
+player,Karl-Anthony Towns,NYK,-4.27,-4.27,300,300,2026-11-30
+player,Terance Mann,BRK,-19.56,-19.56,357,357,2026-11-30
+player,De'Andre Hunter,SAC,-19.59,-19.59,358,358,2026-11-30
+player,Jeremiah Fears,NOP,-20.53,-20.53,360,360,2026-11-30
+player,Tre Johnson,WAS,-22.86,-22.86,363,363,2026-11-30
+player,Jrue Holiday,POR,-23.31,-23.31,364,364,2026-11-30
+player,Draymond Green,GSW,-23.79,-23.79,365,365,2026-11-30
+player,Jerami Grant,MEM,-25.13,-25.42,367,369,2026-11-30
+player,Kyrie Irving,DAL,-24.69,-24.69,366,366,2026-11-30
+player,Josh Giddey,CHI,-25.18,-25.18,368,367,2026-11-30
+player,Michael Porter Jr.,BRK,-25.33,-25.33,369,368,2026-11-30
+player,Ace Bailey,UTA,-25.56,-25.56,370,370,2026-11-30
+player,Dennis Schröder,CHO,-26.07,-26.07,371,371,2026-11-30
+player,AJ Dybantsa,WAS,-26.1,-26.1,372,372,2026-11-30
+player,Jordan Poole,NOP,-26.76,-26.76,373,373,2026-11-30
+player,Darius Acuff Jr.,SAC,-26.93,-26.93,374,374,2026-11-30
+player,A.J. Green,MIL,-27.17,-27.17,375,375,2026-11-30
+player,Anthony Edwards,MIN,-7.29,-7.29,319,319,2026-11-30
+player,Dorian Finney-Smith,ATL,-29.23,-29.23,376,376,2026-11-30
+player,Scottie Barnes,TOR,-7.36,-7.36,320,320,2026-11-30
+player,Coby White,CHO,-31.79,-31.79,378,378,2026-11-30
+player,LaMelo Ball,MIN,-20.04,-20.04,359,359,2026-11-30
+player,Desmond Bane,ORL,-34.25,-34.25,379,379,2026-11-30
+player,OG Anunoby,NYK,-36.07,-36.07,380,380,2026-11-30
+player,Mikal Bridges,NYK,-21.76,-21.76,362,362,2026-11-30
+player,Malik Monk,SAC,-36.5,-36.5,381,381,2026-11-30
+player,Aaron Gordon,DEN,-38.81,-38.81,382,382,2026-11-30
+player,Zach LaVine,SAC,-39.17,-39.17,383,383,2026-11-30
+player,Peyton Watson,CLE,-39.48,-39.48,384,384,2026-11-30
+player,Tyrese Haliburton,IND,-10.55,-10.55,336,335,2026-11-30
+player,Dejounte Murray,NOP,-42.8,-42.8,385,385,2026-11-30
+player,Aaron Nesmith,IND,-42.92,-42.92,386,386,2026-11-30
+player,Patrick Williams,CHI,-46.06,-46.06,387,387,2026-11-30
+player,Shaedon Sharpe,POR,-50.87,-50.95,389,389,2026-11-30
+player,Nikola Jović,MIA,-50.45,-50.45,388,388,2026-11-30
+player,Brandon Ingram,LAC,-50.98,-50.98,390,390,2026-11-30
+player,Bam Adebayo,MIA,-51.31,-51.31,391,391,2026-11-30
+player,Gary Trent Jr.,MIL,-51.79,-51.79,392,392,2026-11-30
+player,Franz Wagner,ORL,-52.21,-52.21,393,393,2026-11-30
+player,Evan Mobley,CLE,-16.58,-17.15,354,355,2026-11-30
+player,Jalen Williams,OKC,-13.65,-13.65,347,347,2026-11-30
+player,Domantas Sabonis,SAC,-55.95,-55.95,394,394,2026-11-30
+player,Naz Reid,CHO,-56.13,-56.13,395,395,2026-11-30
+player,Stephen Curry,GSW,-14.32,-14.32,349,349,2026-11-30
+player,Darius Garland,LAC,-59.38,-59.38,396,396,2026-11-30
+player,Paul George,BOS,-59.92,-59.92,397,397,2026-11-30
+player,P.J. Washington,DAL,-60.41,-60.41,398,398,2026-11-30
+player,Myles Turner,MIL,-63.29,-63.4,399,399,2026-11-30
+player,Lauri Markkanen,UTA,-65.55,-65.89,403,403,2026-11-30
+player,Jalen Suggs,ORL,-64.24,-64.24,400,400,2026-11-30
+player,Ja Morant,POR,-64.52,-64.52,401,401,2026-11-30
+player,Anthony Davis,WAS,-65.13,-65.13,402,402,2026-11-30
+player,Jalen Green,PHO,-66.88,-66.88,404,404,2026-11-30
+player,Herbert Jones,NOP,-67.38,-67.38,405,405,2026-11-30
+player,Dillon Brooks,PHO,-67.4,-67.4,406,406,2026-11-30
+player,Pascal Siakam,IND,-76.96,-76.96,407,407,2026-11-30
+player,Jayson Tatum,BOS,-19.28,-19.28,356,356,2026-11-30
+player,Jaylen Brown,PHI,-21.39,-21.39,361,361,2026-11-30
+player,Brandon Miller,CHO,-92.51,-92.51,408,408,2026-11-30
+player,De'Aaron Fox,SAS,-93.26,-93.26,409,409,2026-11-30
+player,Paolo Banchero,ORL,-94.37,-94.37,410,410,2026-11-30
+player,Joel Embiid,PHI,-104.77,-104.77,411,411,2026-11-30
+player,Devin Booker,PHO,-108.95,-108.95,412,412,2026-11-30
+player,Keegan Murray,SAC,-112.8,-112.8,413,413,2026-11-30
+player,Trae Young,WAS,-119.07,-119.07,414,414,2026-11-30
+player,Donovan Mitchell,CLE,-30.56,-30.56,377,377,2026-11-30
+player,Jaren Jackson Jr.,UTA,-177.33,-177.35,415,415,2026-11-30
+team,SAS,SAS,153.8,153.8,1,1,2026-11-30
+team,OKC,OKC,137.9,137.9,3,3,2026-11-30
+team,BOS,BOS,149.3,149.3,2,2,2026-11-30
+team,DET,DET,131.3,131.2,4,4,2026-11-30
+team,HOU,HOU,118.5,118.5,5,5,2026-11-30
+team,MIN,MIN,98.0,98.0,6,6,2026-11-30
+team,TOR,TOR,85.5,85.2,8,9,2026-11-30
+team,NYK,NYK,85.5,85.5,9,8,2026-11-30
+team,DEN,DEN,80.5,80.5,10,10,2026-11-30
+team,CHO,CHO,74.8,74.4,11,11,2026-11-30
+team,CLE,CLE,86.9,86.3,7,7,2026-11-30
+team,LAL,LAL,72.1,72.1,12,12,2026-11-30
+team,MEM,MEM,64.3,64.0,14,14,2026-11-30
+team,GSW,GSW,70.8,70.8,13,13,2026-11-30
+team,POR,POR,42.1,42.0,16,16,2026-11-30
+team,ATL,ATL,35.4,34.9,17,17,2026-11-30
+team,PHI,PHI,50.9,50.9,15,15,2026-11-30
+team,PHO,PHO,30.2,30.2,18,18,2026-11-30
+team,MIA,MIA,15.6,15.6,19,19,2026-11-30
+team,DAL,DAL,7.5,7.5,20,20,2026-11-30
+team,CHI,CHI,-1.8,-1.8,21,21,2026-11-30
+team,NOP,NOP,-5.8,-5.8,22,22,2026-11-30
+team,ORL,ORL,-6.5,-6.5,23,23,2026-11-30
+team,MIL,MIL,-11.9,-12.0,24,24,2026-11-30
+team,LAC,LAC,-22.0,-22.0,25,25,2026-11-30
+team,UTA,UTA,-26.6,-27.0,27,27,2026-11-30
+team,IND,IND,-24.2,-24.3,26,26,2026-11-30
+team,BRK,BRK,-36.3,-36.3,28,28,2026-11-30
+team,WAS,WAS,-64.8,-64.8,29,29,2026-11-30
+team,SAC,SAC,-113.1,-113.1,30,30,2026-11-30
