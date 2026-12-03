@@ -1,4 +1,8 @@
 id,date,type,team,player,description,group_id,source,years,total_m
+espn-54345a23ef50,2026-12-03,other,SAC,Doug Christie,Fired head coach Doug Christie.,,espn,,
+nba-2026019-0-1610612740,2026-12-03,trade,PHO,,Phoenix Suns received draft consideration from New Orleans Pelicans.,2026019,nba,,
+nba-2026019-1627749-1610612740,2026-12-03,trade,PHO,Dejounte Murray,Phoenix Suns received guard Dejounte Murray from New Orleans Pelicans.,2026019,nba,,
+nba-2026019-1630224-1610612756,2026-12-03,trade,NOP,Jalen Green,New Orleans Pelicans received guard Jalen Green from Phoenix Suns.,2026019,nba,,
 nba-1158904-1630560-0,2026-11-30,signing,UTA,Cam Thomas,Utah Jazz signed guard Cam Thomas to a Rest-of-Season Contract.,,nba,,
 nba-1158906-1628396-0,2026-11-30,waive,UTA,Tony Bradley,Utah Jazz waived center Tony Bradley.,,nba,,
 espn-ee04f3fec4cd,2026-11-29,signing,DAL,Moussa Cissé,Assigned C Moussa Cisse to the G-League.,,espn,,
