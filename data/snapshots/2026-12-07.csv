@@ -1,0 +1,453 @@
+kind,key,team,value
+player,Victor Wembanyama,SAS,192.62
+player,Neemias Queta,BOS,149.96
+player,Jalen Duren,DET,131.56
+player,Shai Gilgeous-Alexander,OKC,110.41
+player,Amen Thompson,HOU,104.42
+player,Cam Spencer,MEM,88.62
+player,Cameron Boozer,MEM,83.92
+player,Kon Knueppel,CHO,83.71
+player,Payton Pritchard,BOS,82.46
+player,Ryan Kalkbrenner,CHO,77.87
+player,Donovan Clingan,POR,75.38
+player,Jordan Walsh,BOS,71.36
+player,Mark Williams,PHO,71.21
+player,Allen Graves,TOR,69.25
+player,Luke Kornet,SAS,66.92
+player,Jabari Smith Jr.,HOU,64.64
+player,Meleek Thomas,CLE,62.53
+player,Joan Beringer,MIN,61.09
+player,Oso Ighodaro,PHO,60.69
+player,Yaxel Lendeborg,GSW,59.95
+player,Deni Avdija,POR,59.78
+player,Alperen Şengün,HOU,58.83
+player,Aday Mara,OKC,58.23
+player,Bennett Stirtz,OKC,53.06
+player,Collin Murray-Boyles,TOR,51.63
+player,Dyson Daniels,ATL,51.39
+player,Ajay Mitchell,OKC,51.35
+player,LeBron James,PHI,50.91
+player,Brayden Burries,MIL,48.42
+player,Sandro Mamukelashvili,LAL,47.05
+player,Tre Jones,CHI,46.99
+player,Nikola Jokić,DEN,45.94
+player,Mitchell Robinson,BOS,45.85
+player,Collin Gillespie,PHO,45.08
+player,Jordan Miller,LAC,34.98
+player,Kel'el Ware,MIL,43.6
+player,Chet Holmgren,OKC,33.36
+player,Landry Shamet,NYK,43.25
+player,Zuby Ejiofor,ATL,42.81
+player,Stephon Castle,SAS,42.23
+player,Dylan Harper,SAS,41.42
+player,Ausar Thompson,DET,41.16
+player,Julian Champagnie,SAS,40.4
+player,Brandin Podziemski,GSW,39.77
+player,Jaxson Hayes,UTA,39.29
+player,Jordan Goodwin,PHO,38.11
+player,Jalen Johnson,ATL,37.98
+player,Cedric Coward,MEM,37.76
+player,Isaiah Joe,DET,37.25
+player,Kevin Porter Jr.,ORL,37.17
+player,Sam Merrill,CLE,36.5
+player,Ty Jerome,MEM,36.17
+player,Pelle Larsson,MIA,36.0
+player,Cooper Flagg,DAL,35.8
+player,Ryan Conwell,MIA,35.75
+player,Moussa Diabaté,CHO,34.77
+player,John Konchar,MIN,34.11
+player,Kasparas Jakučionis,MIL,34.11
+player,Sam Hauser,BOS,34.01
+player,Robert Williams,POR,33.98
+player,Nickeil Alexander-Walker,ATL,33.1
+player,Jarrett Allen,CLE,32.09
+player,VJ Edgecombe,PHI,31.84
+player,Darryn Peterson,UTA,31.72
+player,Cason Wallace,OKC,30.8
+player,Khaman Maluach,PHO,30.49
+player,Will Richard,GSW,29.37
+player,Baylor Scheierman,BOS,29.21
+player,Reed Sheppard,HOU,29.16
+player,Wendell Carter Jr.,ORL,28.36
+player,Justin Champagnie,WAS,22.97
+player,Bryce McGowens,NOP,27.79
+player,Isaiah Hartenstein,OKC,27.2
+player,Mo Bamba,UTA,27.08
+player,Olivier-Maxence Prosper,DAL,26.56
+player,Onyeka Okongwu,ATL,26.4
+player,Gui Santos,GSW,26.38
+player,Luke Kennard,PHO,26.13
+player,Hugo González,BOS,25.55
+player,Christian Anderson Jr.,CHO,25.55
+player,Zach Edey,MEM,25.4
+player,Tobias Harris,SAS,25.39
+player,Jaylin Williams,OKC,24.99
+player,Saddiq Bey,NOP,24.91
+player,Dru Smith,MIA,24.86
+player,Vít Krejčí,POR,24.31
+player,Ja'Kobe Walter,TOR,23.82
+player,Josh Minott,BRK,23.63
+player,Walker Kessler,LAL,23.36
+player,Duncan Robinson,DET,23.02
+player,Maxime Raynaud,SAC,22.64
+player,Jaylen Clark,MIN,22.59
+player,Luka Garza,BOS,22.46
+player,Jaylon Tyson,CLE,22.19
+player,Baba Miller,LAC,21.59
+player,Deandre Ayton,WAS,21.04
+player,Marvin Bagley III,DEN,21.0
+player,Daniel Gafford,DAL,20.93
+player,Luka Dončić,LAL,20.72
+player,Ryan Dunn,PHO,20.58
+player,Asa Newell,ATL,14.48
+player,Tristan Da Silva,ORL,20.34
+player,Ayo Dosunmu,MIN,20.17
+player,Hannes Steinbach,CHO,20.13
+player,Trey Lyles,MIN,20.0
+player,Miles McBride,NYK,19.78
+player,Jaylen Wells,MEM,19.65
+player,Anfernee Simons,PHI,19.65
+player,Day'Ron Sharpe,BRK,19.45
+player,Keaton Wagler,LAC,19.16
+player,DeMar DeRozan,DEN,18.84
+player,Kingston Flemings,ATL,18.76
+player,Chaz Lanier,DET,18.74
+player,Kelly Oubre Jr.,IND,18.55
+player,Terrence Shannon Jr.,MIN,18.47
+player,Mohamed Diawara,NYK,18.45
+player,Nikola Vučević,ORL,18.13
+player,Sion James,CHO,18.03
+player,Adem Bona,PHI,17.97
+player,Javonte Green,DET,17.8
+player,Dean Wade,PHI,17.62
+player,Dominick Barlow,PHI,17.57
+player,Bones Hyland,MIN,17.41
+player,Isaiah Stewart,MEM,17.08
+player,Isaiah Jackson,LAC,17.0
+player,Noah Penda,ORL,16.84
+player,Collin Sexton,LAL,16.59
+player,Paul Reed,DET,16.58
+player,Scotty Pippen Jr.,MEM,15.31
+player,Jay Huff,IND,14.95
+player,Jonathan Kuminga,MIN,14.89
+player,Derik Queen,NOP,14.63
+player,Jose Alvarado,NYK,14.58
+player,Matisse Thybulle,LAL,14.55
+player,Tyler Kolek,NYK,14.32
+player,Grayson Allen,CHO,14.3
+player,Goga Bitadze,ORL,14.0
+player,Jamal Shead,TOR,13.88
+player,Gary Payton II,GSW,13.82
+player,Justin Edwards,PHI,13.66
+player,DeAndre Jordan,NOP,13.58
+player,John Collins,DET,13.46
+player,Charles Bassey,GSW,13.42
+player,Kyle Filipowski,UTA,13.34
+player,Tyrese Proctor,CLE,13.34
+player,Mike Conley,BOS,13.28
+player,Josh Hart,NYK,13.23
+player,Andre Drummond,NYK,13.2
+player,Harrison Barnes,SAS,13.14
+player,Spencer Jones,DEN,12.87
+player,Moussa Cissé,DAL,12.54
+player,Micah Potter,POR,12.24
+player,Tyrese Maxey,PHI,12.11
+player,Yves Missi,NOP,11.99
+player,Kyle Anderson,TOR,11.98
+player,Trevon Brazile,DEN,11.96
+player,Jaden Bradley,TOR,11.73
+player,Ziaire Williams,LAL,11.61
+player,Craig Porter Jr.,CLE,11.56
+player,Moses Moody,GSW,11.49
+player,Alijah Martin,TOR,11.11
+player,Kobe Sanders,LAC,10.96
+player,Karlo Matković,NOP,10.84
+player,Ivica Zubac,IND,10.58
+player,Kenrich Williams,OKC,10.43
+player,Chris Cenac Jr.,BOS,10.42
+player,Mouhamed Gueye,ATL,9.99
+player,Davion Mitchell,MIA,10.23
+player,Fred VanVleet,HOU,10.2
+player,Daniss Jenkins,DET,9.99
+player,Nae'Qwan Tomlin,CLE,9.96
+player,Clint Capela,HOU,9.92
+player,Keldon Johnson,SAS,9.9
+player,Simone Fontecchio,MIA,9.89
+player,Tidjane Salaün,CHO,9.84
+player,Brandon Williams,GSW,9.82
+player,Jaime Jaquez Jr.,MIL,9.7
+player,Tari Eason,HOU,9.56
+player,Pacôme Dadiet,NYK,9.41
+player,Kris Dunn,LAC,9.39
+player,Rasheer Fleming,PHO,9.2
+player,Johnny Furphy,IND,9.13
+player,Thomas Bryant,CLE,9.12
+player,Kevin Durant,HOU,9.09
+player,Yanic Konan Niederhäuser,LAC,9.08
+player,Myron Gardner,MIA,8.96
+player,Jake LaRavia,LAL,8.83
+player,Isaiah Collier,UTA,8.53
+player,Kris Murray,MEM,8.48
+player,Leonard Miller,CHI,8.46
+player,Jericho Sims,MIL,8.43
+player,Tim Hardaway Jr.,MIA,8.38
+player,Ryan Rollins,MIL,8.28
+player,Trey Murphy III,NOP,8.28
+player,Derrick Jones Jr.,LAC,8.24
+player,Bogdan Bogdanović,HOU,8.24
+player,Jase Richardson,ORL,8.22
+player,Donte DiVincenzo,MIN,8.15
+player,Miles Bridges,PHO,8.09
+player,Anthony Gill,WAS,8.01
+player,Isaiah Crawford,HOU,7.95
+player,Precious Achiuwa,SAC,7.93
+player,Emanuel Sharp,SAC,7.9
+player,Mario Hezonja,CLE,7.85
+player,Jabari Walker,PHI,7.81
+player,Tarris Reed Jr.,SAS,7.77
+player,Larry Nance Jr.,IND,7.68
+player,Jordan Clarkson,NYK,7.45
+player,Jalen Smith,CHI,7.34
+player,Trendon Watford,NOP,7.25
+player,Daeqwon Plowden,SAC,7.1
+player,Jamaree Bouyea,PHO,6.9
+player,Noa Essengue,CHI,6.82
+player,Royce O'Neale,CHO,6.75
+player,Trayce Jackson-Davis,TOR,5.9
+player,Moritz Wagner,BRK,6.66
+player,Ron Holland,DET,6.64
+player,T.J. McConnell,IND,6.33
+player,Jordan McLaughlin,SAS,6.31
+player,Carter Bryant,SAS,6.16
+player,Josh Okogie,UTA,6.08
+player,Pete Nance,MIL,5.87
+player,Steven Adams,HOU,5.8
+player,Aaron Wiggins,ATL,5.77
+player,Adou Thiero,LAL,5.75
+player,Immanuel Quickley,TOR,5.28
+player,Jevon Carter,ORL,4.97
+player,Sidy Cissoko,POR,4.97
+player,Matas Buzelis,CHI,4.88
+player,GG Jackson II,MEM,4.27
+player,James Wiseman,NYK,4.19
+player,Kevon Looney,LAL,4.03
+player,Jamison Battle,TOR,3.99
+player,Devin Vassell,SAS,3.91
+player,Julian Strawther,DEN,3.78
+player,Grant Williams,CHO,3.7
+player,Christian Braun,DEN,3.62
+player,Lawson Lovering,MEM,3.25
+player,Taurean Prince,DET,2.42
+player,Ron Harper Jr.,BOS,3.08
+player,Rudy Gobert,MIN,3.06
+player,Tony Bradley,UTA,2.98
+player,Liam McNeeley,CHO,2.85
+player,Alpha Diallo,DEN,2.65
+player,Jared McCain,OKC,2.56
+player,Gary Harris,DET,2.56
+player,Quentin Grimes,LAL,2.45
+player,Jock Landale,ATL,2.17
+player,Tolu Smith,DET,2.02
+player,Nicolas Batum,LAC,1.96
+player,Santi Aldama,DAL,1.66
+player,Jamal Cain,ORL,1.64
+player,Georges Niang,GSW,1.54
+player,Ben Sheppard,IND,1.53
+player,Danny Wolf,BRK,1.45
+player,Taylor Hendricks,MEM,1.41
+player,Anthony Black,ORL,1.38
+player,Tyus Jones,DEN,1.26
+player,Brook Lopez,LAC,1.15
+player,Marcus Sasser,DAL,1.12
+player,Gabe Vincent,SAC,1.04
+player,Kevin Huerter,DET,1.01
+player,Yang Hansen,POR,0.96
+player,Al Horford,GSW,0.84
+player,Max Christie,DAL,0.63
+player,Jaden McDaniels,MIN,0.6
+player,Quinten Post,MEM,0.44
+player,Branden Carlson,POR,0.37
+player,Micah Peavy,MEM,0.07
+player,Jimmy Butler,GSW,-0.04
+player,Dalton Knecht,LAL,-0.08
+player,Nic Claxton,CHI,-0.11
+player,Gradey Dick,LAC,-0.11
+player,Zeke Nnaji,DEN,-0.18
+player,Labaron Philon Jr.,PHI,-0.19
+player,Svi Mykhailiuk,UTA,-0.22
+player,Bennedict Mathurin,NOP,-0.34
+player,Ryan Nembhard,CHO,-0.35
+player,Jalen Brunson,NYK,3.5
+player,Corey Kispert,ATL,-0.84
+player,Nick Richards,MIA,-1.09
+player,Keon Ellis,BRK,-1.85
+player,Brice Sensabaugh,UTA,-1.9
+player,Alex Karaban,SAC,-2.01
+player,Kristaps Porziņģis,GSW,-2.05
+player,Kyshawn George,WAS,-2.19
+player,Cam Thomas,UTA,-2.45
+player,De'Anthony Melton,GSW,-2.52
+player,Walter Clayton,MEM,-2.83
+player,Isaac Okoro,CHI,-3.3
+player,Noah Clowney,BRK,-3.35
+player,James Harden,CLE,3.52
+player,Cameron Johnson,DEN,-3.37
+player,Buddy Hield,CHI,-3.5
+player,Marcus Smart,HOU,-3.56
+player,Jonathan Isaac,ORL,-3.6
+player,Devin Carter,ATL,-3.8
+player,Morez Johnson Jr.,DAL,-3.89
+player,Caleb Martin,DAL,-3.96
+player,Norman Powell,CHI,-4.28
+player,Cole Anthony,MEM,-4.42
+player,Rui Hachimura,LAC,-4.62
+player,Luguentz Dort,ATL,-5.52
+player,Caleb Wilson,CHI,-5.23
+player,Obi Toppin,IND,-4.81
+player,Jakob Poeltl,TOR,-4.82
+player,Josh Green,UTA,-5.4
+player,Naji Marshall,DAL,-4.95
+player,Toumani Camara,POR,-4.98
+player,Caris LeVert,MIL,-5.33
+player,Bilal Coulibaly,WAS,-5.38
+player,Jarred Vanderbilt,LAL,-5.43
+player,Rob Dillingham,CHO,-5.53
+player,Jordan Hawkins,MEM,-5.66
+player,Max Strus,LAC,-6.16
+player,Will Riley,WAS,-6.78
+player,Nate Ament,MIL,-6.79
+player,Ben Saraf,BRK,-6.84
+player,Jarace Walker,IND,-7.12
+player,RJ Barrett,TOR,-7.46
+player,Nique Clifford,OKC,-7.52
+player,Alex Sarr,WAS,-7.65
+player,Zaccharie Risacher,DAL,-7.89
+player,Scoot Henderson,POR,-8.15
+player,Drake Powell,BRK,-8.17
+player,Zion Williamson,NOP,-8.34
+player,Jaden Hardy,LAL,-8.85
+player,Bub Carrington,WAS,-8.92
+player,Jusuf Nurkić,UTA,-9.01
+player,Nolan Traoré,BRK,-9.38
+player,CJ McCollum,ATL,-9.99
+player,Tyler Herro,MIL,-9.6
+player,Derrick White,BOS,-5.02
+player,Bobby Portis,MIA,-10.23
+player,Cody Williams,MIN,-10.41
+player,Alex Caruso,OKC,-11.01
+player,Zach Collins,CHI,-11.22
+player,Julius Randle,BRK,-11.62
+player,Mikel Brown Jr.,BRK,-11.84
+player,Ousmane Dieng,MIL,-11.97
+player,Khris Middleton,WAS,-12.26
+player,Jamal Murray,DEN,-3.16
+player,Tre Mann,WAS,-12.7
+player,Keyonte George,UTA,-13.42
+player,Kentavious Caldwell-Pope,PHI,-13.45
+player,Damian Lillard,POR,-13.48
+player,Kawhi Leonard,TOR,-0.35
+player,Klay Thompson,MIA,-15.12
+player,Andrew Wiggins,MIA,-15.15
+player,Egor Dëmin,BRK,-15.18
+player,Kyle Kuzma,MIL,-16.16
+player,Giannis Antetokounmpo,MIA,-4.07
+player,Andrew Nembhard,IND,-16.89
+player,Cade Cunningham,DET,-4.24
+player,Terance Mann,BRK,-18.22
+player,Karl-Anthony Towns,NYK,-4.63
+player,Jeremiah Fears,NOP,-20.53
+player,De'Andre Hunter,SAC,-21.02
+player,Austin Reaves,LAL,-22.85
+player,Tre Johnson,WAS,-22.86
+player,Draymond Green,GSW,-23.4
+player,A.J. Green,MIL,-23.69
+player,Jerami Grant,MEM,-24.23
+player,Ace Bailey,UTA,-24.82
+player,Jrue Holiday,POR,-24.99
+player,Michael Porter Jr.,BRK,-24.99
+player,AJ Dybantsa,WAS,-25.34
+player,Dennis Schröder,CHO,-26.08
+player,Darius Acuff Jr.,SAC,-26.14
+player,Josh Giddey,CHI,-27.04
+player,Coby White,CHO,-27.78
+player,Jordan Poole,NOP,-27.91
+player,Anthony Edwards,MIN,-7.27
+player,Dorian Finney-Smith,ATL,-29.26
+player,Scottie Barnes,TOR,-7.37
+player,Kyrie Irving,DAL,-29.94
+player,LaMelo Ball,MIN,-20.01
+player,Desmond Bane,ORL,-33.9
+player,Peyton Watson,CLE,-35.0
+player,OG Anunoby,NYK,-35.99
+player,Malik Monk,SAC,-37.03
+player,Mikal Bridges,NYK,-22.45
+player,Zach LaVine,SAC,-39.12
+player,Aaron Gordon,DEN,-39.51
+player,Dejounte Murray,PHO,-42.85
+player,Aaron Nesmith,IND,-42.92
+player,Patrick Williams,CHI,-46.06
+player,Franz Wagner,ORL,-46.49
+player,Tyrese Haliburton,IND,-11.72
+player,Shaedon Sharpe,POR,-50.48
+player,Brandon Ingram,LAC,-50.03
+player,Nikola Jović,MIA,-50.45
+player,Bam Adebayo,MIA,-51.4
+player,Gary Trent Jr.,MIL,-51.79
+player,Jalen Williams,OKC,-13.53
+player,Evan Mobley,CLE,-15.98
+player,Domantas Sabonis,SAC,-57.19
+player,Stephen Curry,GSW,-14.32
+player,Naz Reid,CHO,-57.87
+player,Darius Garland,LAC,-58.64
+player,P.J. Washington,DAL,-59.33
+player,Paul George,BOS,-60.91
+player,Myles Turner,MIL,-63.07
+player,Anthony Davis,WAS,-61.28
+player,Jalen Suggs,ORL,-63.7
+player,Lauri Markkanen,UTA,-64.55
+player,Dillon Brooks,PHO,-66.66
+player,Jalen Green,NOP,-66.88
+player,Herbert Jones,NOP,-67.38
+player,Ja Morant,POR,-67.91
+player,Pascal Siakam,IND,-72.6
+player,Jayson Tatum,BOS,-19.94
+player,Jaylen Brown,PHI,-21.38
+player,Paolo Banchero,ORL,-91.28
+player,De'Aaron Fox,SAS,-94.72
+player,Brandon Miller,CHO,-96.43
+player,Joel Embiid,PHI,-101.52
+player,Trae Young,WAS,-106.4
+player,Devin Booker,PHO,-108.97
+player,Keegan Murray,SAC,-112.8
+player,Donovan Mitchell,CLE,-30.58
+player,Jaren Jackson Jr.,UTA,-177.3
+team,SAS,SAS,153.0
+team,OKC,OKC,139.4
+team,BOS,BOS,152.9
+team,DET,DET,135.4
+team,HOU,HOU,118.3
+team,MIN,MIN,103.9
+team,TOR,TOR,86.2
+team,DEN,DEN,81.0
+team,CHO,CHO,77.4
+team,NYK,NYK,82.2
+team,MEM,MEM,70.8
+team,CLE,CLE,82.4
+team,LAL,LAL,67.5
+team,GSW,GSW,68.7
+team,ATL,ATL,35.5
+team,PHO,PHO,42.9
+team,POR,POR,39.5
+team,PHI,PHI,53.1
+team,ORL,ORL,14.7
+team,MIA,MIA,17.6
+team,CHI,CHI,-0.0
+team,DAL,DAL,0.0
+team,LAC,LAC,-15.8
+team,NOP,NOP,-16.9
+team,UTA,UTA,-18.7
+team,IND,IND,-19.3
+team,MIL,MIL,-33.8
+team,BRK,BRK,-33.8
+team,WAS,WAS,-59.7
+team,SAC,SAC,-115.4
