@@ -1,11 +1,11 @@
 rank,team,rating,roster_healthy,roster_tonight,form,wins,losses,out
-1,SAS,8.0,5.0,5.3,2.7,19,5,
+1,SAS,7.1,5.0,4.4,2.7,19,5,
 2,HOU,7.0,3.9,3.9,3.1,18,5,
 3,BOS,6.0,3.6,3.6,2.4,15,8,
 4,MIN,5.6,2.4,1.7,4.0,18,6,"Anthony Edwards (out, 0.4 pts)"
 5,LAL,4.7,2.9,2.9,1.8,18,5,
 6,POR,4.5,0.2,0.6,3.9,15,8,"Damian Lillard (out, 0.7 pts); Jrue Holiday (questionable, 0.5 pts)"
-7,MEM,3.6,0.7,-0.8,4.4,16,8,"Ty Jerome (questionable, 0.3 pts)"
+7,MEM,3.1,0.7,-1.2,4.4,16,8,"Ty Jerome (out, 0.3 pts)"
 8,ATL,2.0,-0.0,0.2,1.8,14,8,
 9,NYK,1.7,2.9,2.6,-0.9,12,11,"OG Anunoby (questionable, 0.7 pts)"
 10,PHI,1.0,1.0,0.2,0.8,18,6,"Jaylen Brown (out, 0.5 pts)"
