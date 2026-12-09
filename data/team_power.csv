@@ -1,13 +1,13 @@
 rank,team,rating,roster_healthy,roster_tonight,form,wins,losses,out
-1,SAS,7.1,5.0,4.4,2.7,19,5,
+1,SAS,7.2,5.0,4.1,3.1,20,5,
 2,HOU,7.0,3.9,3.9,3.1,18,5,
-3,BOS,6.0,3.6,3.6,2.4,15,8,
+3,BOS,6.3,3.6,3.6,2.7,16,8,
 4,MIN,5.6,2.4,1.7,4.0,18,6,"Anthony Edwards (out, 0.4 pts)"
-5,LAL,4.7,2.9,2.9,1.8,18,5,
-6,POR,4.5,0.2,0.6,3.9,15,8,"Damian Lillard (out, 0.7 pts); Jrue Holiday (questionable, 0.5 pts)"
-7,MEM,3.1,0.7,-1.2,4.4,16,8,"Ty Jerome (out, 0.3 pts)"
-8,ATL,2.0,-0.0,0.2,1.8,14,8,
-9,NYK,1.7,2.9,2.6,-0.9,12,11,"OG Anunoby (questionable, 0.7 pts)"
+5,POR,4.5,0.2,0.6,3.9,15,8,"Damian Lillard (out, 0.7 pts); Jrue Holiday (questionable, 0.5 pts)"
+6,LAL,3.0,2.9,1.2,1.8,18,5,"Luka Dončić (questionable, 2.2 pts); Austin Reaves (questionable, 1.2 pts)"
+7,MEM,2.6,0.7,-1.2,3.8,16,9,"Ty Jerome (questionable, 0.3 pts)"
+8,NYK,1.7,2.9,2.6,-0.9,12,11,"OG Anunoby (questionable, 0.7 pts)"
+9,ATL,1.5,-0.0,0.2,1.3,14,9,
 10,PHI,1.0,1.0,0.2,0.8,18,6,"Jaylen Brown (out, 0.5 pts)"
 11,DET,0.8,4.5,0.8,0.1,14,8,"Jalen Duren (out, 2.0 pts); Cade Cunningham (out, 1.2 pts); Paul Reed (questionable, 1.0 pts)"
 12,DEN,-0.3,2.3,1.4,-1.7,12,9,"Jamal Murray (questionable, 1.8 pts)"
