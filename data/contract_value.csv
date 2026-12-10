@@ -44,7 +44,7 @@ Baylor Scheierman,BOS,BOS,77.0,1429.0,1521.792,3.8,0.128,0.9,2.744,17.504,14.76,
 Gary Payton II,GSW,GSW,73.0,1142.0,1282.795,3.5,0.147,1.1,2.449,17.127,14.678,16.164,16.692,14.242,14.983,18.09,19.0,0.054,13.819,14.196,False,,0,0,0,0,
 Luke Kennard,PHO,2TM,78.0,1681.0,1767.205,4.5,0.128,0.9,6.064,20.536,14.472,15.507,18.675,12.611,13.048,12.683,21.0,0.106,14.429,12.731,False,,0,0,0,0,
 Julian Champagnie,SAS,SAS,82.0,2266.0,2266.0,6.2,0.131,1.9,13.889,28.039,14.15,13.294,21.55,7.661,7.445,12.45,24.0,0.138,13.697,7.547,False,,0,0,0,0,
-Keldon Johnson,SAS,SAS,82.0,1911.0,1911.0,6.4,0.161,1.4,17.5,31.108,13.608,12.021,21.858,4.358,3.962,5.421,24.0,0.119,9.898,3.418,False,,0,0,0,0,
+Keldon Johnson,SAS,SAS,82.0,1911.0,1911.0,6.4,0.161,1.4,17.5,31.108,13.608,12.021,21.858,4.358,3.962,5.421,24.0,0.119,6.557,0.867,False,,0,0,10,3.34,"Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
 Andre Drummond,NYK,PHI,63.0,1231.0,1602.254,3.4,0.133,0.4,2.449,16.05,13.6,13,16.477,14.027,14.479,10.512,19.0,0.111,13.205,14.549,False,,0,0,0,0,
 Dominick Barlow,PHI,PHI,71.0,1689.0,1950.676,3.9,0.111,0.4,3.415,16.782,13.367,15.711,17.518,14.103,15.254,9.547,6.0,0.246,17.575,15.803,False,,0,0,0,0,
 Jaylon Tyson,CLE,CLE,66.0,1777.0,2207.788,4.0,0.108,0.9,3.659,16.947,13.288,17.887,17.718,14.059,16.094,15.088,14.0,-0.028,11.951,14.339,True,,0,0,0,0,
@@ -355,7 +355,7 @@ AJ Dybantsa,WAS,,,,2826.842,,,,14.748,0,0,0,0,0,0,0,19.0,0.015,-11.222,0.131,Tru
 Fred VanVleet,HOU,,,,2425.474,,,,25.0,0,0,0,0,0,0,0,19.0,0.171,10.202,-1.551,False,small sample,0,0,0,0,
 Kyrie Irving,DAL,,,,2555.667,,,,39.491,0,0,0,0,0,0,0,18.0,0.128,-11.601,-17.607,False,small sample,0,0,0,0,
 Brayden Burries,MIL,,,,1906.5,,,,6.417,0,0,0,0,0,0,0,24.0,0.086,9.482,11.178,True,small sample,0,0,0,0,
-Ty Jerome,MEM,,,,2390.947,,,,9.22,0,0,0,0,0,0,0,19.0,0.139,18.991,12.533,False,small sample,0,0,0,0,
+Ty Jerome,MEM,,,,2390.947,,,,9.22,0,0,0,0,0,0,0,19.0,0.139,15.551,9.88,False,small sample,0,0,10,3.44,"Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports."
 Matisse Thybulle,LAL,,,,1971.565,,,,2.449,0,0,0,0,0,0,0,23.0,0.095,14.551,15.602,False,small sample,0,0,0,0,
 Damian Lillard,POR,,,,2450.889,,,,35.915,0,0,0,0,0,0,0,18.0,0.161,-2.658,-12.881,False,"split contract, small sample",0,0,0,0,
 Cameron Boozer,MEM,,,,2531.75,,,,11.85,0,0,0,0,0,0,0,16.0,0.136,15.138,8.683,True,small sample,0,0,6,2.13,"Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com reports."
@@ -382,7 +382,7 @@ Trevon Brazile,DEN,,,,1394.0,,,,1.358,0,0,0,0,0,0,0,21.0,0.108,11.963,14.441,Fal
 Mo Bamba,UTA,,,,1582.118,,,,3.286,0,0,0,0,0,0,0,17.0,0.176,14.288,14.31,False,small sample,0,0,0,0,
 Charles Bassey,GSW,,,,1398.316,,,,2.449,0,0,0,0,0,0,0,19.0,0.178,13.417,14.263,False,small sample,0,0,0,0,
 Christian Anderson Jr.,CHO,,,,1333.579,,,,4.257,0,0,0,0,0,0,0,19.0,0.062,4.425,9.566,True,small sample,0,0,0,0,
-Caleb Wilson,CHI,,,,2525.6,,,,10.684,0,0,0,0,0,0,0,10.0,0.0,-5.962,2.956,True,small sample,0,0,7,0.44,"Wilson (hand) is expected to miss four to six weeks, Shams Charania of ESPN reports."
+Caleb Wilson,CHI,,,,2525.6,,,,10.684,0,0,0,0,0,0,0,10.0,0.0,-5.773,3.502,True,small sample,0,0,4,0.25,"Wilson (hand) has been dribbling, shooting and doing conditioning work for over a week, though he has yet to be cleared for contact or practice, K.C. Johnson of Chicago Sports Network reports."
 Moritz Wagner,BRK,,,,1398.824,,,,9.268,0,0,0,0,0,0,0,17.0,0.149,3.799,6.446,False,small sample,0,0,0,0,
 Dejounte Murray,PHO,,,,2569.333,,,,32.785,0,0,0,0,0,0,0,9.0,0.034,-21.558,-15.6,False,small sample,0,0,0,0,
 Noa Essengue,CHI,,,,1078.3,,,,5.701,0,0,0,0,0,0,0,20.0,0.055,1.366,6.765,True,small sample,0,0,0,0,

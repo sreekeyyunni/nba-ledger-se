@@ -50,7 +50,7 @@ Cedric Coward,MEM,23.0,3.0,20.63,6.0,37.76,12,14.73,14.14,,,,True,,0,0
 Isaiah Joe,DET,27.0,2.0,22.65,11.32,37.25,19.01,19.7,,,,,False,,0,0
 Kevin Porter Jr.,ORL,26.0,2.0,11.27,7.82,37.17,16.38,22.45,,,,,False,split contract,0,0
 Sam Merrill,CLE,30.0,3.0,29.52,9.16,36.5,15.86,13.34,9.66,,,,False,,0,0
-Ty Jerome,MEM,29.0,2.0,18.88,9.22,36.17,18.99,18.55,,,,,False,small sample,0,0
+Ty Jerome,MEM,29.0,2.0,18.88,9.22,32.73,15.55,18.55,,,,,False,small sample,0,3.44
 Pelle Larsson,MIA,25.0,5.0,62.3,2.3,36,16.55,6.77,7.11,5.5,3.7,,False,,0,0
 Cooper Flagg,DAL,20.0,3.0,48.9,14.52,35.8,9.16,13.92,16.04,,,,True,,0,0
 Ryan Conwell,MIA,22.0,3.0,6.35,1.36,35.75,11.4,12.67,14.72,,,,False,small sample,0,0
@@ -171,7 +171,7 @@ Fred VanVleet,HOU,32.0,1.0,25.0,25.0,10.2,10.2,,,,,,False,small sample,0,0
 Daniss Jenkins,DET,25.0,1.0,4.0,4.0,9.99,9.99,,,,,,False,,0,0
 Nae'Qwan Tomlin,CLE,26.0,1.0,2.41,2.41,9.96,9.96,,,,,,False,,0,0
 Clint Capela,HOU,32.0,2.0,14.4,7.04,9.92,5.89,4.35,,,,,False,,0,0
-Keldon Johnson,SAS,27.0,1.0,17.5,17.5,9.9,9.9,,,,,,False,,0,0
+Keldon Johnson,SAS,27.0,1.0,17.5,17.5,6.56,6.56,,,,,,False,,0,3.34
 Simone Fontecchio,MIA,31.0,1.0,2.45,2.45,9.89,9.89,,,,,,False,,0,0
 Tidjane Salaün,CHO,21.0,2.0,18.68,8.24,9.84,4.88,5.35,,,,,True,,0,0
 Brandon Williams,GSW,27.0,1.0,2.45,2.45,9.82,9.82,,,,,,False,,0,0
@@ -302,7 +302,7 @@ Norman Powell,CHI,33.0,2.0,44.08,21.5,-4.28,0.76,-5.44,,,,,False,,0,0
 Cole Anthony,MEM,26.0,2.0,7.4,3.7,-4.42,-2.34,-2.25,,,,,False,,0,0
 Rui Hachimura,LAC,28.0,2.0,28.0,14.0,-4.62,-1.88,-2.96,,,,,False,,0,0
 Luguentz Dort,ATL,27.0,1.0,18.22,18.22,-5.35,-5.35,,,,,,False,,0,0.66
-Caleb Wilson,CHI,20.0,4.0,48.52,10.68,-5.17,-5.96,-2.21,1.61,1.83,,,True,small sample,0,0.44
+Caleb Wilson,CHI,20.0,4.0,48.52,10.68,-4.98,-5.77,-2.21,1.61,1.83,,,True,small sample,0,0.25
 Obi Toppin,IND,28.0,2.0,31.02,15.0,-4.81,-1.79,-3.26,,,,,False,small sample,0,0
 Jakob Poeltl,TOR,31.0,4.0,103.58,19.5,-4.82,8.72,-1.51,-6.27,-8.54,,,False,,0,0
 Josh Green,UTA,26.0,1.0,14.68,14.68,-5.16,-5.16,,,,,,False,,0,0.24
