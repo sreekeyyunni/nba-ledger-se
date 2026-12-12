@@ -1,11 +1,11 @@
 rank,team,rating,roster_healthy,roster_tonight,form,wins,losses,out
 1,HOU,7.2,3.9,3.9,3.3,19,5,
-2,BOS,6.3,3.6,3.6,2.7,16,8,
-3,MIN,5.4,2.4,1.9,3.6,18,7,"Anthony Edwards (out, 0.4 pts)"
-4,SAS,4.2,5.0,1.1,3.1,20,5,"Victor Wembanyama (questionable, 1.8 pts)"
+2,BOS,6.5,3.6,3.6,2.9,17,8,
+3,SAS,5.7,5.0,2.9,2.7,20,6,
+4,MIN,5.4,2.4,1.9,3.6,18,7,"Anthony Edwards (out, 0.4 pts)"
 5,MEM,3.7,0.7,-0.0,3.8,16,9,"Ty Jerome (out, 0.3 pts)"
-6,POR,3.6,0.2,0.5,3.0,15,9,"Damian Lillard (out, 0.7 pts); Jrue Holiday (questionable, 0.5 pts)"
-7,LAL,3.4,2.9,2.0,1.5,18,6,"Luka Dončić (questionable, 2.2 pts)"
+6,LAL,3.4,2.9,2.0,1.5,18,6,"Luka Dončić (questionable, 2.2 pts)"
+7,POR,3.1,0.2,0.0,3.0,15,9,"Damian Lillard (out, 0.7 pts); Jrue Holiday (out, 0.5 pts)"
 8,NYK,1.6,2.9,2.2,-0.6,13,11,"OG Anunoby (questionable, 0.7 pts)"
 9,ATL,1.5,-0.0,0.2,1.3,14,9,
 10,DET,1.4,4.5,0.8,0.6,15,8,"Jalen Duren (out, 2.0 pts); Cade Cunningham (out, 1.2 pts); Paul Reed (questionable, 1.0 pts)"
@@ -21,7 +21,7 @@ rank,team,rating,roster_healthy,roster_tonight,form,wins,losses,out
 20,IND,-2.5,-2.5,-3.0,0.5,9,15,"Quenton Jackson (out, 0.6 pts)"
 21,PHO,-2.6,0.2,-1.1,-1.5,10,13,"Mark Williams (out, 0.9 pts)"
 22,CHI,-3.5,-3.1,-2.5,-1.1,9,14,
-23,UTA,-4.4,-3.2,-3.5,-0.9,7,18,"Jaren Jackson Jr. (out, 0.4 pts)"
+23,UTA,-4.2,-3.2,-3.3,-0.9,7,18,"Jusuf Nurkić (questionable, 0.8 pts); Jaren Jackson Jr. (out, 0.4 pts)"
 24,NOP,-4.5,-3.6,-3.3,-1.2,7,18,
 25,BRK,-4.9,-5.5,-5.4,0.6,8,15,
 26,LAC,-5.0,-2.9,-3.5,-1.5,5,18,"Jordan Miller (out, 0.6 pts)"
