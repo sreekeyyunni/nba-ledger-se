@@ -1,0 +1,59 @@
+# Odds backtest (experiment; does not touch live picks): do betting lines improve the predictor?
+# Fills this season's closing lines from ESPN once, downloads past closing lines once
+# (Bet Better on Mendeley, CC BY 4.0), then runs pipeline/ml/odds_backtest.py.
+# Runs on pushes to claude/ branches that change these files, or by hand.
+name: Odds backtest
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["pipeline/odds.py", "pipeline/ml/odds_backtest.py", "pipeline/ml/fetch_market.py", ".github/workflows/odds-backtest.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: odds-backtest-${{ github.ref }}
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: America/New_York
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r ml/requirements.txt
+      - name: Check the Odds API key (the sports list is free, no credits used)
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          [ -n "$ODDS_API_KEY" ] || { echo "ODDS_API_KEY secret is missing"; exit 1; }
+          curl -sS -D - -o /dev/null "https://api.the-odds-api.com/v4/sports/?apiKey=$ODDS_API_KEY" | grep -iE "^HTTP|x-requests"
+      - name: This season's closing lines (ESPN, only games not saved yet; no Odds API credits used)
+        run: python odds.py --no-api --backfill-from 2026-10-20
+      - name: Past closing lines (one download, cached)
+        run: python ml/fetch_market.py
+      - name: Save the data first
+        run: |
+          cd ..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/data/odds.csv pipeline/ml/data/market_history.csv
+          if git diff --cached --quiet; then echo "No new data"; exit 0; fi
+          git commit -m "Odds backtest: closing lines"
+          git pull --rebase origin ${GITHUB_REF_NAME}
+          git push origin HEAD:${GITHUB_REF_NAME}
+      - name: Backtest
+        run: python ml/odds_backtest.py
+      - name: Save results to this branch
+        run: |
+          cd ..
+          git add -A pipeline/ml/results
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Odds backtest: results"
+          git pull --rebase origin ${GITHUB_REF_NAME}
+          git push origin HEAD:${GITHUB_REF_NAME}
