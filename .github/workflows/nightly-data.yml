@@ -55,7 +55,8 @@ jobs:
         run: python transactions.py
       - name: Copy to the site and push
         run: |
-          cp outputs/predictions.csv outputs/team_power.csv outputs/sim_data.json data/odds.csv ../data/
+          cp outputs/predictions.csv outputs/team_power.csv outputs/sim_data.json ../data/
+          [ -f data/odds.csv ] && cp data/odds.csv ../data/
           [ -f outputs/transactions.csv ] && cp outputs/transactions.csv ../data/
           cd ..
           git config user.name "github-actions[bot]"
