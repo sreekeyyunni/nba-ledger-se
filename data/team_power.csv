@@ -3,13 +3,13 @@ rank,team,rating,roster_healthy,roster_tonight,form,wins,losses,out
 2,BOS,6.3,3.6,3.6,2.7,16,8,
 3,MIN,5.4,2.4,1.9,3.6,18,7,"Anthony Edwards (out, 0.4 pts)"
 4,SAS,4.2,5.0,1.1,3.1,20,5,"Victor Wembanyama (questionable, 1.8 pts)"
-5,POR,3.6,0.2,0.5,3.0,15,9,"Damian Lillard (out, 0.7 pts); Jrue Holiday (questionable, 0.5 pts)"
-6,LAL,3.4,2.9,2.0,1.5,18,6,"Luka Dončić (questionable, 2.2 pts)"
-7,MEM,2.6,0.7,-1.2,3.8,16,9,"Ty Jerome (out, 0.3 pts)"
-8,NYK,2.0,2.9,2.6,-0.6,13,11,"OG Anunoby (questionable, 0.7 pts)"
+5,MEM,3.7,0.7,-0.0,3.8,16,9,"Ty Jerome (out, 0.3 pts)"
+6,POR,3.6,0.2,0.5,3.0,15,9,"Damian Lillard (out, 0.7 pts); Jrue Holiday (questionable, 0.5 pts)"
+7,LAL,3.4,2.9,2.0,1.5,18,6,"Luka Dončić (questionable, 2.2 pts)"
+8,NYK,1.6,2.9,2.2,-0.6,13,11,"OG Anunoby (questionable, 0.7 pts)"
 9,ATL,1.5,-0.0,0.2,1.3,14,9,
 10,DET,1.4,4.5,0.8,0.6,15,8,"Jalen Duren (out, 2.0 pts); Cade Cunningham (out, 1.2 pts); Paul Reed (questionable, 1.0 pts)"
-11,MIA,1.0,0.3,0.3,0.7,15,8,
+11,MIA,0.7,0.3,0.0,0.7,15,8,"Pelle Larsson (questionable, 0.3 pts)"
 12,DAL,0.6,-1.7,-1.7,2.3,13,10,
 13,PHI,0.5,1.0,0.2,0.3,18,7,"Jaylen Brown (out, 0.5 pts)"
 14,DEN,-0.2,2.3,2.2,-2.4,12,10,
@@ -17,7 +17,7 @@ rank,team,rating,roster_healthy,roster_tonight,form,wins,losses,out
 16,OKC,-0.9,4.9,1.9,-2.8,12,12,"Chet Holmgren (out, 1.4 pts); Jalen Williams (out, 0.4 pts)"
 17,ORL,-1.1,-0.1,-0.3,-0.8,11,11,
 18,CLE,-1.4,1.2,1.2,-2.6,10,14,
-19,GSW,-1.4,0.7,-0.8,-0.7,13,10,"Jimmy Butler (out, 1.8 pts); Kristaps Porziņģis (out, 0.5 pts)"
+19,GSW,-2.0,0.7,-1.3,-0.7,13,10,"Jimmy Butler (out, 1.8 pts); Kristaps Porziņģis (out, 0.5 pts)"
 20,IND,-2.5,-2.5,-3.0,0.5,9,15,"Quenton Jackson (out, 0.6 pts)"
 21,PHO,-2.6,0.2,-1.1,-1.5,10,13,"Mark Williams (out, 0.9 pts)"
 22,CHI,-3.5,-3.1,-2.5,-1.1,9,14,
@@ -27,5 +27,5 @@ rank,team,rating,roster_healthy,roster_tonight,form,wins,losses,out
 26,LAC,-5.0,-2.9,-3.5,-1.5,5,18,"Jordan Miller (out, 0.6 pts)"
 27,WAS,-5.5,-4.6,-5.4,-0.0,9,15,"Justin Champagnie (out, 0.8 pts)"
 28,CHO,-5.9,-1.6,-2.1,-3.8,5,17,"Kon Knueppel (out, 0.5 pts)"
-29,MIL,-6.8,-4.1,-3.8,-3.0,5,20,
+29,MIL,-6.4,-4.1,-3.4,-3.0,5,20,
 30,SAC,-10.3,-6.1,-6.5,-3.8,3,20,"Zach LaVine (out, 0.4 pts)"

@@ -1,4 +1,9 @@
 id,date,type,team,player,description,group_id,source,years,total_m
+nba-2026020-0-1610612751,2026-12-11,trade,NOP,,New Orleans Pelicans received draft consideration from Brooklyn Nets.,2026020,nba,,
+nba-2026020-1629008-1610612751,2026-12-11,trade,NOP,Michael Porter Jr.,New Orleans Pelicans received forward Michael Porter Jr. from Brooklyn Nets.,2026020,nba,,
+nba-2026020-1629611-1610612751,2026-12-11,trade,NOP,Terance Mann,New Orleans Pelicans received guard Terance Mann from Brooklyn Nets.,2026020,nba,,
+nba-2026020-1629673-1610612740,2026-12-11,trade,BRK,Jordan Poole,Brooklyn Nets received guard Jordan Poole from New Orleans Pelicans.,2026020,nba,,
+nba-2026020-1630530-1610612740,2026-12-11,trade,BRK,Trey Murphy III,Brooklyn Nets received forward Trey Murphy III from New Orleans Pelicans.,2026020,nba,,
 nba-1159573-1642578-0,2026-12-08,two_way,WAS,John Ukomadu,Washington Wizards signed forward John Ukomadu to a Two-Way Contract.,,nba,,
 nba-1159581-1641736-0,2026-12-08,waive,WAS,Reece Beekman,Washington Wizards waived guard Reece Beekman.,,nba,,
 nba-1159562-203486-0,2026-12-07,waive,SAC,Mason Plumlee,Sacramento Kings waived forward Mason Plumlee.,,nba,,
