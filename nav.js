@@ -2,10 +2,11 @@
 (function(){
   // Five sections, each with its own tab row; [href, label, page key]
   var SECTIONS=[["Home",[["home.html","Home","landing"]]],
+    ["This week",[["recap.html","Why they're winning","recap"],["predict.html","Tonight's picks","predict"],["sentiment.html","Sentiment","sentiment"],["grader.html","Transactions","grader"]]],
     ["My team",[["index.html#home","Roster & value","home"],["capsheet.html","Cap sheet","capsheet"],["styles.html","Play styles","styles"]]],
-    ["League",[["index.html#players","Players","players"],["index.html#teams","Teams & standings","teams"],["outlook.html","Outlook","outlook"],["tough.html","Tough spots","tough"],["grader.html","Transactions","grader"],["sentiment.html","Sentiment","sentiment"]]],
+    ["League",[["index.html#players","Players","players"],["index.html#teams","Teams & standings","teams"],["outlook.html","Outlook","outlook"],["tough.html","Tough spots","tough"]]],
     ["Front office",[["index.html#trade","Trade machine","trade"],["gm.html","Be the GM","gm"],["desk.html","AI GM","desk"],["offseason.html","Offseason","offseason"]]],
-    ["Games",[["predict.html","Predictions","predict"],["sim.html","Season sim","sim"],["series.html","Starting 5","series"],["guess.html","Guess the player","guess"]]]];
+    ["Games",[["sim.html","Season sim","sim"],["series.html","Starting 5","series"],["guess.html","Guess the player","guess"]]]];
   // One theme everywhere (phone and desktop, light or dark system setting): navy with a fluorescent pink accent.
   // Every page already has a [data-theme="dark"] variant; this pins it and swaps in the navy palette.
   document.documentElement.dataset.theme="dark";
