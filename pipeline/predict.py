@@ -47,7 +47,10 @@ SCHEDULE_FILE = Path("data/schedule_2026_27.csv")
 INJURY_FILE = Path("data/injuries.csv")
 LOG_FILE = Path("outputs/predictions_log.csv")
 ODDS_FILE = Path("data/odds.csv")
-MARKET_BLEND = None     # {"market": a, "formula": b, "intercept": c}, set from ml/results/odds_blend.json
+SIDE_LOG = Path("outputs/formula_vs_market_log.csv")   # formula-only and market chance for each locked live pick
+# Blend weights (logit scale) fit on 2021-22 to 2025-26 closing lines (ml/results/odds_blend.json).
+# Over 4,670 past games the line alone picked 68.0% vs. the formula's 65.3%; set to None to turn off.
+MARKET_BLEND = {"market": 1.034, "formula": -0.012, "intercept": -0.032}
 
 HOME_COURT = 2.3        # points
 BACK_TO_BACK = 1.5      # points lost by a team on the second night
@@ -438,6 +441,8 @@ def build(today):
             played_dates.setdefault(t, set()).add(g["date"])
 
     lines = load_pregame_lines()
+    side = {(r["date"], r["away"], r["home"]): r for r in read_csv(SIDE_LOG)} if SIDE_LOG.exists() else {}
+    new_side = []
     log = {}
     if LOG_FILE.exists():
         for r in read_csv(LOG_FILE):
@@ -482,6 +487,11 @@ def build(today):
                 mode = "live" if live else "backtest"
                 new_log.append([d, a, h, f"{p_home:.4f}", f"{margin:.2f}", mode,
                                 datetime.now().isoformat(timespec="minutes")])
+                if live:
+                    side[gkey] = {"formula_prob": f"{p_formula:.4f}",
+                                  "market_prob": f"{p_market:.4f}" if p_market != "" else "",
+                                  "market_spread": spread_market}
+                    new_side.append([d, a, h] + list(side[gkey].values()))
             pick = h if p_home >= 0.5 else a
             final = g["home_pts"] != "" and g["away_pts"] != ""
             correct = ""
@@ -495,8 +505,11 @@ def build(today):
                 why.append(f"{h} on a back-to-back")
             inj_a = "; ".join(notes[a]) if live else ""
             inj_h = "; ".join(notes[h]) if live else ""
-            extra = [f"{p_formula:.3f}" if live and gkey not in log else "",
-                     f"{p_market:.3f}" if p_market != "" else "", spread_market]
+            sd = side.get(gkey, {})
+            fp = sd.get("formula_prob", "")
+            mp = sd.get("market_prob", "") or (f"{p_market:.4f}" if p_market != "" else "")
+            extra = [f"{float(fp):.3f}" if fp else "", f"{float(mp):.3f}" if mp else "",
+                     sd.get("market_spread", "") or spread_market]
             day_rows.append((g, a, h, p_home, margin, pick, final, correct, mode, why, inj_a, inj_h, ra, rh, extra))
         # results of this date feed form for later dates only
         for (g, a, h, p_home, margin, pick, final, correct, mode, why, inj_a, inj_h, ra, rh, extra) in day_rows:
@@ -532,6 +545,13 @@ def build(today):
                 w.writerow(["date", "away", "home", "home_prob", "home_margin", "mode", "logged_at"])
             w.writerows(new_log)
         print(f"  locked {len(new_log)} new picks in {LOG_FILE}")
+    if new_side:
+        exists = SIDE_LOG.exists()
+        with open(SIDE_LOG, "a", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            if not exists:
+                w.writerow(["date", "away", "home", "formula_prob", "market_prob", "market_spread"])
+            w.writerows(new_side)
 
     done = [r for r in out_rows if r[11] != ""]
     for mode in ("backtest", "live"):

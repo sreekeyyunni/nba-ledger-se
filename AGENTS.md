@@ -9,7 +9,7 @@ This repo is the source of truth for the NBA Asset Tracker. The public site is G
    (only the nightly GitHub Action and the integrator do that).
 2. Never edit, reorder or rewrite `pipeline/outputs/predictions_log.csv`. It is the locked record of picks.
 3. `nav.js` is the only menu. Pages sit in five sections with tabs (Home, My team, League, Front office, Games); add a page as a tab in `SECTIONS` in `nav.js`; do not build a second menu.
-4. No secrets in the repo. Keys live in GitHub secrets (`BALLDONTLIE_API_KEY`) or on the Mac in `.env`.
+4. No secrets in the repo. Keys live in GitHub secrets (`BALLDONTLIE_API_KEY`, `ODDS_API_KEY`) or on the Mac in `.env`.
 5. Data: polite API requests only, no scraping or crawling. Contracts are pulled weekly (one Basketball Reference page, Mondays).
 6. Keep it static: plain HTML/JS/CSV, no build step, no frameworks, no new runtime dependencies.
 7. Keep CSV columns stable. Pages read columns by name; if you add one, add it at the end.
@@ -57,7 +57,9 @@ Mondays 9am ET (`pipeline/stats.py`, `contracts.py`, `contract_value.py`, `trade
 | `player_styles.csv`, `team_styles.csv`, `team_styles_league.csv` | play-type frequencies and efficiency | Mac (NBA.com, which times out from GitHub) |
 | `player_ids.csv` | Player, nba_id (for headshots) | Mac |
 | `sentiment_teams.csv`, `sentiment_players.csv`, `sentiment_sources.csv` | week, Team/Player, score, label, ... | Claude (Mondays) |
-| `predictions.csv` | date, away, home, home_prob, pick, status, correct, mode, ... | Actions |
+| `predictions.csv` | date, away, home, home_prob, pick, status, correct, mode, ..., formula_prob, market_prob, market_spread | Actions. Since Dec 13, 2026 `home_prob` blends the betting line with the formula (`MARKET_BLEND` in `predict.py`, from `pipeline/ml/odds_backtest.py`) |
+| `odds.csv` (copy of `pipeline/data/odds.csv`) | date, away, home, kind (pregame/close), source, books, home_spread, total, home_prob, fetched_at | Actions (`pipeline/odds.py`: pregame line from The Odds API once a day, 2 of the free 500 monthly credits, ESPN DraftKings as backup; ESPN closing lines after games) |
+| `pipeline/outputs/formula_vs_market_log.csv` | date, away, home, formula_prob, market_prob, market_spread for each locked live pick (append only) | Actions (`predict.py`) |
 | `team_power.csv` | rank, team, rating, form, wins, losses, out | Actions |
 | `sim_data.json` | teams and players for the season sim | Actions |
 | `transactions.csv` | id, date, type, team, player, description, source, years, total_m | Actions |

@@ -26,3 +26,16 @@ No model clearly beats the formula, so live picks stay as they are.
 
 Caveat: past rosters come from each season's stats page, so a player who never played that season
 is missing. That helps the formula replay and the models equally.
+
+## Odds backtest (Dec 12, 2026)
+
+`fetch_market.py` downloads past closing lines once (Bet Better, "Closing odds vs results",
+Mendeley Data doi:10.17632/5mygfmbjsj.1, CC BY 4.0, 2021-22 to 2025-26), `../odds.py` fills this
+season's ESPN (DraftKings) closing lines, and `odds_backtest.py` compares the line, the formula and
+blends. Run by `.github/workflows/odds-backtest.yml`. Results in `results/odds_summary.md`.
+
+Verdict: the betting line beats the formula clearly. 2022-23 to 2025-26 (4,670 games): line 68.0% /
+log loss 0.596, formula replay 65.3% / 0.619. This season (356 games): line 66.9% / 0.589, locked
+formula picks 65.4% / 0.617. Adding the formula on top of the line barely helps, so the live
+predictor now leans almost fully on the line (`MARKET_BLEND` in `predict.py`). Caveat: live picks
+lock with the morning line, a bit less sharp than the closing line tested here.
