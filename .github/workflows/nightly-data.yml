@@ -53,6 +53,15 @@ jobs:
       - name: Transactions (NBA.com feed plus ESPN)
         continue-on-error: true   # keep yesterday's list if NBA.com is down
         run: python transactions.py
+      - name: Why they're winning recap (Mon, Wed and Fri, on the 2am ET run; no network requests)
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] \
+             || { [[ "$(date +%u)" =~ ^[135]$ ]] && [ "$(date +%-H)" -lt 12 ]; }; then
+            python recap.py ../data
+          else
+            echo "Recap runs Monday, Wednesday and Friday mornings; skipping."
+          fi
       - name: Copy to the site and push
         run: |
           cp outputs/predictions.csv outputs/team_power.csv outputs/sim_data.json ../data/
@@ -62,7 +71,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/predictions.csv data/odds.csv data/team_power.csv data/sim_data.json data/transactions.csv \
-                  data/contract_value.csv data/trade_values.csv data/team_summary.csv data/accolades.csv data/positions.csv data/live_values.csv \
+                  data/contract_value.csv data/trade_values.csv data/team_summary.csv data/accolades.csv data/positions.csv data/live_values.csv data/recap.csv \
                   pipeline/data pipeline/outputs/predictions_log.csv
           if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
           git commit -m "Data: $(date '+%b %-d %-I:%M%p ET') nightly run"

@@ -29,7 +29,8 @@ CODES = {"BKN": "BRK", "CHA": "CHO", "PHX": "PHO", "GS": "GSW", "NY": "NYK", "NO
          "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}
 KEEP_DAYS, WEEK_DAYS, MIN_GAMES = 21, 7, 4
 PER_POINT_M, CAP_M = 0.25, 10.0
-COLS = ["date", "event", "player", "team", "opp", "min", "pts", "reb", "ast", "gmsc"]
+COLS = ["date", "event", "player", "team", "opp", "min", "pts", "reb", "ast", "gmsc",
+        "starter", "fg3", "fg3a", "pm"]   # last four feed recap.py; added Dec 2026, older rows are blank
 
 
 def norm(name):
@@ -64,6 +65,7 @@ def box_lines(summary, day, event):
                 if a.get("didNotPlay") or not st or mins <= 0:
                     continue
                 fg, fga = pair(st.get("FG"))
+                fg3, fg3a = pair(st.get("3PT"))
                 ft, fta = pair(st.get("FT"))
                 pts, orb, drb = num(st.get("PTS")), num(st.get("OREB")), num(st.get("DREB"))
                 reb = num(st.get("REB")) or orb + drb
@@ -75,7 +77,9 @@ def box_lines(summary, day, event):
                 rows.append({"date": day, "event": event, "player": a["athlete"]["displayName"],
                              "team": abbrs[i], "opp": abbrs[1 - i] if len(abbrs) == 2 else "",
                              "min": f"{mins:.0f}", "pts": f"{pts:.0f}", "reb": f"{reb:.0f}",
-                             "ast": f'{num(st.get("AST")):.0f}', "gmsc": f"{gmsc:.1f}"})
+                             "ast": f'{num(st.get("AST")):.0f}', "gmsc": f"{gmsc:.1f}",
+                             "starter": "1" if a.get("starter") else "0", "fg3": f"{fg3:.0f}",
+                             "fg3a": f"{fg3a:.0f}", "pm": f'{num(st.get("+/-")):.0f}'})
     return rows
 
 
@@ -133,7 +137,7 @@ def main(today=None, fetch=bref.fetch):
             new += 1
     LINES.parent.mkdir(parents=True, exist_ok=True)
     with open(LINES, "w", newline="") as f:
-        w = csv.DictWriter(f, COLS, lineterminator="\n")
+        w = csv.DictWriter(f, COLS, restval="", lineterminator="\n")
         w.writeheader()
         w.writerows(sorted(lines, key=lambda r: (r["date"], r["event"], r["team"], r["player"])))
 
