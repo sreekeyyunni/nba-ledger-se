@@ -18,6 +18,7 @@ jobs:
     env:
       TZ: America/New_York   # "tonight" means tonight in the US, like on the Mac
       BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}   # backup for final scores if ESPN fails
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # The Odds API free tier: one 2-credit call a day for tonight's lines
     defaults:
       run:
         working-directory: pipeline
@@ -31,6 +32,9 @@ jobs:
       - run: pip install -r requirements.txt requests
       - name: Use the site's latest contracts (the Mac's weekly refresh pushes them)
         run: mkdir -p outputs && cp ../data/contract_value.csv ../data/contracts_clean.csv outputs/
+      - name: Betting lines (tonight's from The Odds API once a day, ESPN as backup; closing lines from ESPN)
+        continue-on-error: true   # predictions still run on the formula alone
+        run: python odds.py
       - name: Predictions (ESPN scores and injuries; balldontlie or Basketball Reference as backup)
         run: |
           # ESPN sometimes times out; try up to 3 times, a minute apart
@@ -61,11 +65,12 @@ jobs:
       - name: Copy to the site and push
         run: |
           cp outputs/predictions.csv outputs/team_power.csv outputs/sim_data.json ../data/
+          [ -f data/odds.csv ] && cp data/odds.csv ../data/
           [ -f outputs/transactions.csv ] && cp outputs/transactions.csv ../data/
           cd ..
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/predictions.csv data/team_power.csv data/sim_data.json data/transactions.csv \
+          git add data/predictions.csv data/odds.csv data/team_power.csv data/sim_data.json data/transactions.csv \
                   data/contract_value.csv data/trade_values.csv data/team_summary.csv data/accolades.csv data/positions.csv data/live_values.csv data/recap.csv \
                   pipeline/data pipeline/outputs/predictions_log.csv
           if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi

@@ -1,0 +1,36 @@
+model,season,games,n,accuracy,log_loss,brier,beats_formula,beats_market
+Formula replay (no injuries),2023,,1223,0.6255,0.6440,0.2265,,
+Formula replay (no injuries),2024,,1227,0.6561,0.6101,0.2116,,
+Formula replay (no injuries),2025,,1226,0.6639,0.6060,0.2101,,
+Formula replay (no injuries),2026,,994,0.6700,0.6159,0.2127,,
+Formula replay (no injuries),2023-2026,,4670,0.6531,0.6192,0.2153,0.0000,0.0000
+Market (closing line),2023,,1223,0.6582,0.6240,0.2169,,
+Market (closing line),2024,,1227,0.6911,0.5817,0.1988,,
+Market (closing line),2025,,1226,0.6949,0.5822,0.1995,,
+Market (closing line),2026,,994,0.6740,0.5956,0.2051,,
+Market (closing line),2023-2026,,4670,0.6799,0.5959,0.2050,1.0000,0.0000
+Market + formula blend,2023,,1223,0.6566,0.6297,0.2192,,
+Market + formula blend,2024,,1227,0.6911,0.5822,0.1989,,
+Market + formula blend,2025,,1226,0.6974,0.5825,0.1996,,
+Market + formula blend,2026,,994,0.6761,0.5955,0.2051,,
+Market + formula blend,2023-2026,,4670,0.6805,0.5976,0.2057,1.0000,0.0032
+Logistic regression + market,2023,,1223,0.6460,0.6319,0.2209,,
+Logistic regression + market,2024,,1227,0.6903,0.5865,0.2006,,
+Logistic regression + market,2025,,1226,0.6835,0.5849,0.2006,,
+Logistic regression + market,2026,,994,0.6740,0.5967,0.2054,,
+Logistic regression + market,2023-2026,,4670,0.6734,0.6001,0.2069,1.0000,0.0016
+Hist. gradient boosting + market,2023,,1223,0.6296,0.6586,0.2310,,
+Hist. gradient boosting + market,2024,,1227,0.6813,0.5972,0.2050,,
+Hist. gradient boosting + market,2025,,1226,0.6762,0.5960,0.2049,,
+Hist. gradient boosting + market,2026,,994,0.6700,0.6041,0.2088,,
+Hist. gradient boosting + market,2023-2026,,4670,0.6640,0.6144,0.2126,0.8888,0.0000
+Current formula (locked picks),,all,356,0.6545,0.6170,0.2128,0.0000,
+Market (closing line),,all,356,0.6685,0.5890,0.2035,0.9878,
+Market + formula blend (past-season weights),,all,356,0.6685,0.5881,0.2032,0.9884,
+Logistic regression + market,,all,356,0.6798,0.5950,0.2059,0.9764,
+Hist. gradient boosting + market,,all,356,0.6545,0.6009,0.2077,0.9046,
+Current formula (locked picks),,live,320,0.6531,0.6248,0.2161,0.0000,
+Market (closing line),,live,320,0.6656,0.5919,0.2049,0.9914,
+Market + formula blend (past-season weights),,live,320,0.6687,0.5913,0.2046,0.9928,
+Logistic regression + market,,live,320,0.6813,0.5975,0.2070,0.9926,
+Hist. gradient boosting + market,,live,320,0.6469,0.6057,0.2098,0.9242,
