@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#060E24"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="NBA Ledger"><!--/pwa--><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Why They're Winning</title>
+<meta name="description" content="Didn't watch? Every NBA team's last two weeks in plain English: why they're winning or losing, who's hot, and how hard the schedule was.">
+<style>
+/* Layout: header with filters, then one card per team (verdict, up to three reasons, schedule check, two-week numbers). Your team is pinned first. */
+:root{--bg:#070F26;--surface:#0F1C3F;--ink:#F8FAFC;--muted:#94A3B8;--line:#24345F;--accent:#FF2E88;--good:#3EE08F;--bad:#FF6B6B;--warn:#FFC53D;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,-apple-system,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+h1{font:700 clamp(30px,6vw,46px)/1.05 'Barlow Condensed','Arial Narrow',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:8px 0 10px}
+.lede{font-size:16px;color:var(--muted);max-width:680px;margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.bar button{cursor:pointer;font:600 13px system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+.bar button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar button:focus-visible,.rc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stamp{margin-left:auto;color:var(--muted);font-size:12.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.rc{background:rgba(15,28,63,.7);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.rc.mine{border-color:var(--accent);box-shadow:0 0 22px rgba(255,46,136,.2)}
+.rh{display:flex;align-items:center;gap:10px}.rh img{width:34px;height:34px;object-fit:contain;flex:none}
+.rh b{display:block;font-size:16px;line-height:1.2}.rh span{color:var(--muted);font-size:12.5px}
+.chip{margin-left:auto;font:700 11.5px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.up{background:rgba(62,224,143,.14);color:var(--good)}.down{background:rgba(255,107,107,.14);color:var(--bad)}.even{background:rgba(255,255,255,.08);color:var(--muted)}.turning{background:rgba(255,197,61,.14);color:var(--warn)}
+.vd{margin:0;font-weight:600;font-size:14.5px;line-height:1.4}
+.rc ul{margin:0;padding-left:18px;color:#CBD5E1;font-size:13.5px;line-height:1.45}.rc li+li{margin-top:3px}
+.sch{margin:0;color:var(--muted);font-size:13px;border-left:3px solid var(--line);padding-left:9px}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.nums span{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;background:rgba(255,255,255,.06);border-radius:5px;padding:2px 7px;color:#CBD5E1}
+.rc a.more{color:#FF7EB6;font-size:13px;font-weight:600;text-decoration:none}
+.empty{color:var(--muted)}
+.note{color:var(--muted);font-size:12.5px;max-width:760px;margin-top:22px}
+</style></head><body>
+<script src="nav.js" data-page="recap"></script>
+<main>
+<h1>Why they're winning</h1>
+<p class="lede">Didn't watch? Here's every team's last two weeks in plain English: what's working, who's hot or cold, and whether the schedule helped.</p>
+<div class="bar" role="group" aria-label="Filter teams"><button data-f="all" aria-pressed="true">All 30</button><button data-f="up" aria-pressed="false">Rising</button><button data-f="down" aria-pressed="false">Sliding</button><button data-f="turning" aria-pressed="false">Turning</button><span class="stamp" id="stamp"></span></div>
+<div class="grid" id="grid"><p class="empty">Loading…</p></div>
+<p class="note">Built from box scores, injuries and team ratings three times a week (Monday, Wednesday and Friday). "Last two weeks" counts games in the past 14 days; opponent rating is the average power rating of who they played (above 0 means tougher than average).</p>
+</main>
+<script>
+function csv(t){var r=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);r.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}var h=r.shift();return r.filter(function(x){return x.length>1}).map(function(x){var o={};h.forEach(function(k,j){o[k]=x[j]});return o})}
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var LBL={up:"Rising",down:"Sliding",even:"Steady",turning:"Turning"},ORD={up:0,turning:1,even:2,down:3},rows=[],filt="all";
+function mine(){try{return localStorage.getItem("myTeam")||""}catch(e){return""}}
+function card(r,my){var m=parseFloat(r.l2_margin),o=parseFloat(r.opp_rating),name=(r.headline||"").split(":")[0];
+ var lines=[r.line1,r.line2,r.line3].filter(Boolean);
+ return '<article class="rc'+(my?" mine":"")+'" id="t-'+r.Team+'"><div class="rh"><img src="logos/'+r.Team+'.png" alt=""><div><b>'+esc(name||r.Team)+(my?" · your team":"")+'</b><span>'+esc(r.season_w+"-"+r.season_l)+' season</span></div><span class="chip '+(r.trend||"even")+'">'+(LBL[r.trend]||"Steady")+'</span></div>'+
+  '<p class="vd">'+esc(r.verdict)+'</p>'+(lines.length?'<ul>'+lines.map(function(l){return"<li>"+esc(l)+"</li>"}).join("")+'</ul>':"")+
+  (r.schedule?'<p class="sch">'+esc(r.schedule)+'</p>':"")+
+  '<div class="nums"><span>Last 2 wks '+esc(r.l2_w+"-"+r.l2_l)+'</span>'+(isNaN(m)?"":'<span>'+(m>0?"+":"")+m.toFixed(1)+' a game</span>')+(isNaN(o)?"":'<span>Opp. rating '+(o>0?"+":"")+o.toFixed(1)+'</span>')+'</div>'+
+  '<a class="more" href="index.html#teams">Balance sheet and contracts →</a></article>'}
+function draw(){var my=mine(),g=document.getElementById("grid");
+ var list=rows.filter(function(r){return filt==="all"||r.trend===filt||r.Team===my}).sort(function(a,b){if(a.Team===my)return -1;if(b.Team===my)return 1;return(ORD[a.trend]-ORD[b.trend])||(b.l2_margin-a.l2_margin)});
+ g.innerHTML=list.length?list.map(function(r){return card(r,r.Team===my)}).join(""):'<p class="empty">No teams fit that filter this time.</p>'}
+document.querySelector(".bar").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;filt=b.dataset.f;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()});
+window.addEventListener("storage",function(e){if(e.key==="myTeam")draw()});
+fetch("data/recap.csv").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){rows=csv(t);if(!rows.length)throw 0;
+ var u=rows.map(function(r){return r.updated}).sort().pop();if(u){var d=new Date(u.replace(" ","T"));document.getElementById("stamp").textContent="Updated "+(isNaN(d)?u:d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}))}
+ draw();if(location.hash){var el=document.getElementById("t-"+location.hash.slice(1));if(el)el.scrollIntoView()}}).catch(function(){document.getElementById("grid").innerHTML='<p class="empty">The first recap lands with the next data run (Monday, Wednesday or Friday).</p>'});
+</script></body></html>
