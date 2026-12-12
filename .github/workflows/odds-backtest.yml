@@ -26,6 +26,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt -r ml/requirements.txt
+      - name: Check the Odds API key (the sports list is free, no credits used)
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          [ -n "$ODDS_API_KEY" ] || { echo "ODDS_API_KEY secret is missing"; exit 1; }
+          curl -sS -D - -o /dev/null "https://api.the-odds-api.com/v4/sports/?apiKey=$ODDS_API_KEY" | grep -iE "^HTTP|x-requests"
       - name: This season's closing lines (ESPN, only games not saved yet; no Odds API credits used)
         run: python odds.py --no-api --backfill-from 2026-10-20
       - name: Past closing lines (one download, cached)

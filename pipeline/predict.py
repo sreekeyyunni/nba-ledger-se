@@ -18,6 +18,11 @@ Nightly game predictor: python predict.py
    Games played before the predictor existed are filled in as "backtest" picks
    that only use results from earlier dates and no injury news.
 
+6. Betting lines (data/odds.csv from odds.py) are blended in for tonight's games
+   when a line is there: win chance = logistic(a*logit(market) + b*logit(formula) + c),
+   with the weights in MARKET_BLEND fit on past seasons (ml/odds_backtest.py).
+   Picks locked before the lines were added stay as they were.
+
 Writes outputs/predictions.csv (every game with pick, probability, result) and
 outputs/team_power.csv (ratings), which the app's Predictions page reads.
 """
@@ -41,6 +46,8 @@ ESPN_CODES = {"BKN": "BRK", "CHA": "CHO", "PHX": "PHO", "GS": "GSW", "NY": "NYK"
 SCHEDULE_FILE = Path("data/schedule_2026_27.csv")
 INJURY_FILE = Path("data/injuries.csv")
 LOG_FILE = Path("outputs/predictions_log.csv")
+ODDS_FILE = Path("data/odds.csv")
+MARKET_BLEND = None     # {"market": a, "formula": b, "intercept": c}, set from ml/results/odds_blend.json
 
 HOME_COURT = 2.3        # points
 BACK_TO_BACK = 1.5      # points lost by a team on the second night
@@ -286,6 +293,31 @@ def fetch_injuries_bdl(today, api_key, out=INJURY_FILE):
 
 # ---------- model ----------
 
+def load_pregame_lines():
+    """(date, away, home) -> (home win chance, home spread) from odds.py's pregame lines."""
+    if not ODDS_FILE.exists():
+        return {}
+    return {(r["date"], r["away"], r["home"]): (float(r["home_prob"]), r["home_spread"])
+            for r in read_csv(ODDS_FILE) if r["kind"] == "pregame" and r["home_prob"]}
+
+
+def blend_with_market(p_formula, p_market):
+    def logit(p):
+        p = min(max(p, 1e-4), 1 - 1e-4)
+        return math.log(p / (1 - p))
+    w = MARKET_BLEND
+    z = w["market"] * logit(p_market) + w["formula"] * logit(p_formula) + w["intercept"]
+    return 1 / (1 + math.exp(-z))
+
+
+def norm_inv(p):
+    lo, hi = -10.0, 10.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if norm_cdf(mid) < p else (lo, mid)
+    return (lo + hi) / 2
+
+
 def norm_cdf(x):
     return 0.5 * (1 + math.erf(x / math.sqrt(2)))
 
@@ -405,6 +437,7 @@ def build(today):
         for t in (g["away"], g["home"]):
             played_dates.setdefault(t, set()).add(g["date"])
 
+    lines = load_pregame_lines()
     log = {}
     if LOG_FILE.exists():
         for r in read_csv(LOG_FILE):
@@ -437,6 +470,11 @@ def build(today):
             margin = rh - ra + HOME_COURT - BACK_TO_BACK * b2b_h + BACK_TO_BACK * b2b_a
             p_home = norm_cdf(margin / MARGIN_SD)
             gkey = (d, a, h)
+            p_formula = p_home
+            p_market, spread_market = lines.get(gkey, ("", ""))
+            if live and MARKET_BLEND and p_market != "":
+                p_home = blend_with_market(p_formula, p_market)
+                margin = MARGIN_SD * norm_inv(p_home)
             if gkey in log:                  # locked earlier: keep the original pick
                 L = log[gkey]
                 p_home, margin, mode = float(L["home_prob"]), float(L["home_margin"]), L["mode"]
@@ -457,12 +495,14 @@ def build(today):
                 why.append(f"{h} on a back-to-back")
             inj_a = "; ".join(notes[a]) if live else ""
             inj_h = "; ".join(notes[h]) if live else ""
-            day_rows.append((g, a, h, p_home, margin, pick, final, correct, mode, why, inj_a, inj_h, ra, rh))
+            extra = [f"{p_formula:.3f}" if live and gkey not in log else "",
+                     f"{p_market:.3f}" if p_market != "" else "", spread_market]
+            day_rows.append((g, a, h, p_home, margin, pick, final, correct, mode, why, inj_a, inj_h, ra, rh, extra))
         # results of this date feed form for later dates only
-        for (g, a, h, p_home, margin, pick, final, correct, mode, why, inj_a, inj_h, ra, rh) in day_rows:
+        for (g, a, h, p_home, margin, pick, final, correct, mode, why, inj_a, inj_h, ra, rh, extra) in day_rows:
             out_rows.append([d, g["time_et"], a, h, g["away_pts"], g["home_pts"], g.get("ot", ""),
                              f"{p_home:.3f}", f"{margin:.1f}", pick, "final" if final else ("live" if g.get("live") else "upcoming"),
-                             correct, mode, f"{ra:.1f}", f"{rh:.1f}", " | ".join(why), inj_a, inj_h, g.get("live", "")])
+                             correct, mode, f"{ra:.1f}", f"{rh:.1f}", " | ".join(why), inj_a, inj_h, g.get("live", "")] + extra)
             if final:
                 actual = max(-MARGIN_CAP, min(MARGIN_CAP, num(g["home_pts"]) - num(g["away_pts"])))
                 expected = healthy[h] - healthy[a] + HOME_COURT
@@ -477,7 +517,7 @@ def build(today):
     write_csv("outputs/predictions.csv",
               ["date", "time_et", "away", "home", "away_pts", "home_pts", "ot", "home_prob", "home_margin",
                "pick", "status", "correct", "mode", "away_rating", "home_rating", "factors",
-               "away_injuries", "home_injuries", "live"], out_rows)
+               "away_injuries", "home_injuries", "live", "formula_prob", "market_prob", "market_spread"], out_rows)
     power = sorted(TEAMS.values(), key=lambda t: -(tonight[t] + form(t)))
     write_csv("outputs/team_power.csv",
               ["rank", "team", "rating", "roster_healthy", "roster_tonight", "form", "wins", "losses", "out"],
