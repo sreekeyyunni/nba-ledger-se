@@ -54,7 +54,7 @@ def market_lookup():
     if MARKET.exists():
         for r in read_csv(MARKET):
             d = date.fromisoformat(r["date"])
-            for dd in (d, d - timedelta(days=1)):     # date-only UTC stamps can be a day late
+            for dd in ((d,) if r["has_time"] == "1" else (d, d - timedelta(days=1))):   # a UTC date can be a day late
                 m.setdefault((dd.isoformat(), r["away"], r["home"]), float(r["home_prob"]))
     pregame = {}
     if ODDS.exists():

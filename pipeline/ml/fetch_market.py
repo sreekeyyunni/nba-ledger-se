@@ -56,12 +56,15 @@ def main():
             unknown.update(x for x, c in ((r["home_team"], h), (r["away_team"], a)) if not c)
             continue
         ts = r["date_utc"].strip().replace("Z", "+00:00")
-        dt = datetime.fromisoformat(ts if "T" in ts or " " in ts else ts + "T00:00:00+00:00")
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=ZoneInfo("UTC"))
-        et = dt.astimezone(ZoneInfo("America/New_York"))
-        out.append([et.date().isoformat(), "T" in ts or " " in ts, a, h, r["home_no_vig_close_prob"],
-                    r.get("n_books", "")])
+        timed = "T" in ts or " " in ts
+        if timed:        # a full timestamp: convert to the US date of the game
+            dt = datetime.fromisoformat(ts)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=ZoneInfo("UTC"))
+            day = dt.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+        else:            # a UTC date only: the US date is that day or the day before (matched both ways later)
+            day = ts[:10]
+        out.append([day, int(timed), a, h, r["home_no_vig_close_prob"], r.get("n_books", "")])
     if unknown:
         print("skipped unknown teams:", sorted(unknown))
     OUT.parent.mkdir(parents=True, exist_ok=True)
