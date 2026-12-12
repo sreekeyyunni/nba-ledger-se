@@ -61,6 +61,7 @@ Mondays 9am ET (`pipeline/stats.py`, `contracts.py`, `contract_value.py`, `trade
 | `team_power.csv` | rank, team, rating, form, wins, losses, out | Actions |
 | `sim_data.json` | teams and players for the season sim | Actions |
 | `transactions.csv` | id, date, type, team, player, description, source, years, total_m | Actions |
+| `recap.csv` | Team, headline, verdict, line1..line3, schedule, l2_w, l2_l, l2_margin, opp_rating, season_w, season_l, trend, updated ("Why they're winning" cards from `pipeline/recap.py`: schedule, box scores in `pipeline/data/game_lines.csv`, injuries, team power; no network) | Actions, Mon/Wed/Fri 2am ET run |
 | `movers.csv`, `snapshots/` | kind, key, team, value, prev_value, rank, prev_rank, since | Weekly (`scripts/movers.py`) |
 
 Weekly alerts for the followed teams (`pipeline/follow.json`) are posted as a GitHub issue each Monday.
