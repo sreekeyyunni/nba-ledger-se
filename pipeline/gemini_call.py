@@ -26,9 +26,9 @@ def client():
     return genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip())
 
 
-def generate_json(contents, schema, system=None):
+def generate_json(contents, schema, system=None, models=None):
     """Ask Gemini for JSON matching schema (a JSON Schema dict). Returns the parsed object.
-    Tries each model in MODELS; a missing or retired model moves on to the next one."""
+    Tries each model in models (default MODELS); a missing or retired model moves on to the next one."""
     from google.genai import types, errors
     c = client()
     cfg = types.GenerateContentConfig(
@@ -37,7 +37,7 @@ def generate_json(contents, schema, system=None):
         system_instruction=system,
     )
     last = None
-    for model in MODELS:
+    for model in (models or MODELS):
         for attempt in range(2):
             try:
                 r = c.models.generate_content(model=model, contents=contents, config=cfg)
