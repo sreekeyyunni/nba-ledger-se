@@ -82,6 +82,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .starters{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
 .starters button{background:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;text-align:left}
 .starters button:hover{border-color:var(--team)}
+.presets{padding:10px 16px 0;border-top:1px solid var(--line)}.presets button{font-weight:600;border-color:var(--team);color:var(--ink)}
 .ask{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);align-items:flex-end}
 .ask textarea{flex:1;min-width:0;resize:none;font:15px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;max-height:160px}
 .finder{display:flex;flex-direction:column;gap:10px;padding:12px 16px 16px;border-top:1px solid var(--line)}
@@ -140,9 +141,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <section class="strip" id="strip" aria-label="Team snapshot"></section>
     <div class="desk">
       <section class="panel" aria-label="Ask Claude">
-        <div class="phead"><h2>Ask your GM</h2><span class="sub" id="chatSub">Answers use your Claude account</span></div>
+        <div class="phead"><h2>Ask your GM</h2><span class="sub" id="chatSub">Answers use your Claude account</span><button class="btn ghost" id="newSession" type="button" style="margin-left:auto;padding:5px 10px;font-size:13px">Clear / New trade session</button></div>
         <div class="log" id="log" aria-live="polite"></div>
         <div class="starters" id="starters"></div>
+        <div class="starters presets" id="presets" aria-label="Preset scenarios"></div>
         <form class="ask" id="askForm">
           <textarea id="q" rows="1" placeholder="e.g. What should we do with our worst contract?" aria-label="Ask a question"></textarea>
           <button class="btn" id="send" type="submit">Ask</button>
@@ -196,7 +198,7 @@ function teamCode(x){
   return null;
 }
 
-let tvals=[],caps={},summary={},picks=[];
+let tvals=[],caps={},summary={},picks=[],pos={};
 const norm=s=>String(s).normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[.'’]/g,"").replace(/\b(jr|sr|ii|iii|iv)\b/g,"").replace(/\s+/g," ").trim();
 const roster=t=>tvals.filter(p=>p.team===t).sort((a,b)=>b.sal-a.sal);
 function findPlayer(name,team){
@@ -324,7 +326,7 @@ function show(){
   $("#eyebrow").textContent=`Front office · ${tname(st.team)}`;
   $("#h1").textContent=`${nick(st.team)} GM Desk`;
   document.title="AI GM Desk";
-  drawStrip();drawStarters();drawBoard();drawPartner();drawFinder();
+  drawStrip();drawStarters();drawPresets();drawBoard();drawPartner();drawFinder();
   if(!$("#log").children.length)greet();
 }
 
@@ -418,6 +420,16 @@ function drawStarters(){
   $("#starters").innerHTML=qs.map(q=>`<button type="button">${esc(q)}</button>`).join("");
   $("#starters").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>ask(qs[i]));
 }
+// One-click scenarios, kept visible for the whole session
+function drawPresets(){
+  const t=st.team,c=caps[t],n=nick(t),worst=roster(t).slice().sort((a,b)=>a.tv-b.tv)[0];
+  const ps=[["2nd-apron escape routes",`We're at ${money(c.payroll)} against a second apron of ${money(c.apron2)}. What are the ${n}' cleanest escape routes to get or stay under the second apron without gutting the rotation? Use the pre-checked trades where they fit.`],
+    ["Best value $15M–$22M wings",`Which wings making $15M to $22M this season are the best value in the league, and which one could the ${n} realistically get with salary that matches?`],
+    ["3-team salary dump check",`Could a three-team trade dump ${worst?worst.name+"'s":"our worst"} contract? Name a third team with the cap room or space under the tax to absorb it, what sweetener each side would want, and flag that the page only checks two-team trades.`]];
+  $("#presets").innerHTML=ps.map(p=>`<button type="button">${esc(p[0])}</button>`).join("");
+  $("#presets").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>ask(ps[i][1]));
+}
+function newSession(){if(st.busy&&ctl)ctl.abort();st.turns=[];$("#log").innerHTML="";greet();drawStarters();$("#starters").hidden=false;$("#q").focus()}
 function leagueTable(){
   return Object.keys(caps).sort((a,b)=>caps[b].payroll-caps[a].payroll).map(t=>{const s=summary[t]||{},ps=roster(t).slice().sort((a,b)=>b.tv-a.tv);
     return `${t} ${tname(t)} | payroll ${caps[t].payroll.toFixed(1)} (${status(caps[t],caps[t].payroll)}) | asset net ${r1(s.net)} | picks ${r1(s.picks)} | top chip ${ps[0]?ps[0].name+" "+r1(ps[0].tv):"-"} | heaviest ${ps.length?ps[ps.length-1].name+" "+r1(ps[ps.length-1].tv):"-"}`}).join("\n");
@@ -551,19 +563,21 @@ How to work:
 `)+`
 
 Pre-checked legal trades for the ${tname(t)} (balanced goal, salary rules verified by the page):
-${legalIdeas(t)}`;
+${legalIdeas(t)}
+
+Best trade value among players making $15M-$22M this season (name | team | position | salary | trade value):
+${tvals.filter(p=>p.sal>=15&&p.sal<=22&&!p.small).sort((a,b)=>b.tv-a.tv).slice(0,15).map(p=>`${p.name} | ${p.team} | ${pos[p.name]||"?"} | ${money(p.sal)} | ${sgn(p.tv)}`).join("\n")}`;
 }
 async function askProxy(q){
   st.busy=true;$("#q").value="";$("#send").disabled=true;$("#stop").hidden=false;$("#starters").hidden=true;
   bubble("me",q);const b=bubble("ai"),body=b.querySelector(".body");
   body.innerHTML=`<p class="sub">Thinking… (usually 5-15 seconds)</p>`;
-  // The Worker takes up to 4,000 characters: keep the newest earlier turns that fit
-  q=q.slice(0,1500);let prior="";
-  for(const x of st.turns.slice(-6).reverse()){const t=`${x.role==="user"?"Fan":"You"}: ${x.content}`;if(prior.length+t.length>2200)break;prior=t+(prior?"\n\n"+prior:"")}
-  const userPrompt=prior?`Earlier in this conversation:\n${prior}\n\nNew question: ${q}`:q;
+  // Multi-turn: the Worker gets this session's last 6 turns (800 characters each) as history
+  q=q.slice(0,1500);const userPrompt=q;
+  const history=st.turns.slice(-6).map(x=>({role:x.role==="user"?"user":"model",text:String(x.content).slice(0,800)}));
   ctl=new AbortController();const timer=setTimeout(()=>ctl.abort("timeout"),60000);
   try{
-    const r=await fetch(PROXY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userPrompt,teamContext:proxyContext()}),signal:ctl.signal});
+    const r=await fetch(PROXY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userPrompt,teamContext:proxyContext(),history}),signal:ctl.signal});
     if(r.status===429){const wait=parseInt(r.headers.get("Retry-After")||"",10);
       throw Object.assign(new Error("rate"),{ui:`The AI GM is getting a lot of questions right now. ${wait>0?`Try again in about ${wait<120?wait+" seconds":Math.round(wait/60)+" minutes"}.`:"Give it a minute and ask again."} The trade finder below still works.`})}
     let data=null;try{data=await r.json()}catch(e){}
@@ -580,6 +594,7 @@ $("#askForm").addEventListener("submit",e=>{e.preventDefault();ask($("#q").value
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask($("#q").value)}});
 $("#q").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(160,e.target.scrollHeight)+"px"});
 $("#stop").onclick=()=>ctl&&ctl.abort();
+$("#newSession").onclick=newSession;
 
 // --- Trade finder: the AI GM's search engine without Claude (public site, or Claude unavailable)
 let finds=[];
@@ -612,6 +627,7 @@ async function boot(){
     tvals=parseCSV(vc).map(r=>({name:r.Player,team:r.Team,age:N(r.Age),yrs:N(r.years_left),sal:N(r.salary_2026_27_m),tot:N(r.total_salary_m),tv:N(r.trade_value_m),y1:N(r.sv_y1),rookie:r.rookie_scale==="True",small:(r.flag||"").includes("small")})).filter(p=>p.sal!=null&&p.tv!=null);
     parseCSV(cc).forEach(r=>caps[r.Team]={payroll:N(r.payroll_m),cap:N(r.cap_m),tax:N(r.tax_m),apron1:N(r.apron1_m),apron2:N(r.apron2_m)});
     parseCSV(sc).forEach(r=>summary[r.Team]={team:r.Team,net:N(r.net_m),dead:N(r.dead_m),picks:N(r.pick_value_m),best:r.best_contract,worst:r.worst_contract});
+    fetch("data/positions.csv").then(r=>r.ok?r.text():"").then(t=>{if(t)parseCSV(t).forEach(r=>pos[r.Player]=r.Pos)}).catch(()=>{});
     try{const pc=await fetch("data/draft_picks.csv").then(r=>{if(!r.ok)throw 0;return r.text()});picks=parseCSV(pc).map(pickOf)}catch(e){picks=[]}
   }catch(e){$("#lede").textContent="The data files didn't load. Reload the page to try again.";return}
   drawPicker();

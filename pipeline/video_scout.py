@@ -143,7 +143,7 @@ def main():
         try:
             out = gemini_call.generate_json(
                 types.Content(role="user", parts=[video_part(v["url"]), types.Part(text=PROMPT.format(title=v["title"]))]),
-                SCHEMA, temperature=0.2)
+                SCHEMA)
         except Exception as e:
             print(f"Skipped {v['url']}: {e}")
             continue
