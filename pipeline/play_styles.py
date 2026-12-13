@@ -47,7 +47,8 @@ CALIBRATION = HERE / "data" / "style_calibration.json"
 SEASON, LAST_SEASON = "2026-27", "2025-26"
 MIN_CURRENT_MINUTES = 150
 MIN_GAMES = 30             # fewer saved games than this: keep last week's files
-TRANS_SECONDS = 7          # shot, trip or turnover this soon after a defensive rebound or steal
+TRANS_SECONDS = 9          # shot, trip or turnover this soon after a defensive rebound or steal
+TRANS_AFTER_MAKE = 0       # ... or this soon after the other team scored
 PUTBACK_SECONDS = 3        # shot this soon after the shooter's own offensive rebound
 PLAY_TYPES = ["prbh", "prroll", "iso", "post", "trans", "spotup", "cut", "handoff", "offscreen", "putback"]
 ZONES = ["ra", "paint", "mid", "corner3", "atb3"]
@@ -116,7 +117,7 @@ def shot_family(t):
         return "putback"
     if "Cutting" in t:
         return "cut"
-    if ("Hook" in t and "Driving" not in t) or (t.startswith("Turnaround") and "Fade" not in t):
+    if ("Hook" in t and "Driving" not in t) or t.startswith("Turnaround"):
         return "post"
     if any(k in t for k in ("Pullup", "Step Back", "Driving", "Fade Away", "Floating")):
         return "onball"
@@ -207,7 +208,8 @@ def walk(game, P, T, names, teams_of):
             continue
         if owner is None:
             owner, start, how = team, clock, "start"
-        fast = owner == team and how in ("dreb", "steal") and start - clock <= TRANS_SECONDS
+        fast = owner == team and (how in ("dreb", "steal") and start - clock <= TRANS_SECONDS
+                                  or how == "make" and start - clock <= TRANS_AFTER_MAKE)
 
         def after_oreb(pid):
             rb = last_oreb.get(team)
@@ -384,7 +386,7 @@ def team_raw(t, split):
            "cs_efg": t["cs_pts"] / (2 * t["cs_a"]) if t["cs_a"] else None,
            "pullup_efg": t["pu_pts"] / (2 * t["pu_a"]) if t["pu_a"] else None}
     for side, pre in (("off", ""), ("def", "d_")):
-        types, total = play_types(t, split, pre)
+        types, total = play_types(t, split if not pre else {}, pre)   # defense: league split
         for k, (pos, pts) in types.items():
             raw[f"{side}_{k}_freq"] = pos / total if total else None
             raw[f"{side}_{k}_ppp"] = pts / pos if pos else None
@@ -405,28 +407,43 @@ def derive(games, adv, cal):
     for g in games:
         walk(g, P, T, names, teams_of)
     psplit, tsplit = cal.get("player_split", {}), cal.get("team_split", {})
-    players = {}
+    players, members = {}, defaultdict(list)
     for pid, acc in P.items():
         if pid in names and acc["g"]:
             key = normalize(names[pid])
-            if key in players and players[key][2]["mp"] >= acc["min"]:
-                continue
             raw, feats = player_raw(acc, adv.get(key), psplit.get(key, {}))
-            players[key] = (names[pid], teams_of[pid][1], raw, feats)
+            members[teams_of[pid][1]].append((feats, acc["g"]))
+            if key not in players or players[key][2]["mp"] < acc["min"]:
+                players[key] = (names[pid], teams_of[pid][1], raw, feats)
     teams = {team: team_raw(t, tsplit.get(team, {})) for team, t in T.items() if t["g"]}
+    for team, (raw, feats) in teams.items():
+        g = T[team]["g"]
+        for c in TEAM_FROM_PLAYERS:   # team total = its players' modelled values, game-weighted
+            m = cal.get("player_models", {}).get(c)
+            if m:
+                raw[c] = sum(predict(m, fe) * n for fe, n in members[team]) / g
     return players, teams
 
 
-def calibrated(cal, kind, raw, feats, cols):
+TEAM_FROM_PLAYERS = ("drives_pg", "passes_pg")
+
+
+def predict(m, feats):
+    v = m["b"] + sum(w * feats.get(k, 0.0) for k, w in m["w"].items())
+    lo, hi = m.get("range", (None, None))
+    return min(max(v, lo), hi) if lo is not None else v
+
+
+def calibrated(cal, kind, raw, feats, cols, frozen_key=None):
     """Final values: scale lines for derived columns, models for the ones ESPN can't see."""
     out = {}
     scale, models = cal.get(f"{kind}_scale", {}), cal.get(f"{kind}_models", {})
+    frozen = cal.get(f"{kind}_frozen", {})
     for c in cols:
-        if c in models:
-            m = models[c]
-            v = m["b"] + sum(w * feats.get(k, 0.0) for k, w in m["w"].items())
-            lo, hi = m.get("range", (None, None))
-            out[c] = min(max(v, lo), hi) if lo is not None else v
+        if c in frozen:      # ESPN can't see it: last NBA.com value
+            out[c] = frozen[c].get(frozen_key)
+        elif c in models:
+            out[c] = predict(models[c], feats)
         elif raw.get(c) is not None:
             a, b = scale.get(c, (1.0, 0.0))
             out[c] = a * raw[c] + b
@@ -478,7 +495,7 @@ def main():
     tcols = [c for c in TEAM_COLS if c != "Team"]
     for team in sorted(teams):
         raw, feats = teams[team]
-        team_out.append({"Team": team} | {c: fmt(v) for c, v in calibrated(cal, "team", raw, feats, tcols).items()})
+        team_out.append({"Team": team} | {c: fmt(v) for c, v in calibrated(cal, "team", raw, feats, tcols, team).items()})
     if len(team_out) != 30 or len(rows) < 300:
         sys.exit(f"play_styles.py: {len(team_out)} teams, {len(rows)} players; keeping last week's files")
     league = {"Team": "League average"}
