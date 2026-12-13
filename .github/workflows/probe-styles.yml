@@ -1,36 +1,21 @@
-# TEMPORARY: looks at ESPN play-by-play for deriving play styles. Deleted before merge.
-name: Probe play-style sources
+# TEMPORARY: backfills this season's ESPN play-by-play on this branch. Deleted before merge.
+name: Backfill play-by-play (temporary)
 on:
   push:
     branches: [claude/project-thread-bjnyyj]
-    paths: [".github/workflows/probe-styles.yml"]
+    paths: [".github/workflows/probe-styles.yml", "pipeline/pbp.py"]
 permissions:
-  contents: read
+  contents: write
 jobs:
-  probe:
+  backfill:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
-      - name: ESPN play-by-play fields (3 games)
-        run: |
-          for ev in 401910029 401910030 401910031; do curl -s --max-time 30 -o "s_$ev.json" "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=$ev"; sleep 1; done
-          python3 - <<'PY'
-          import json, glob, collections
-          c = collections.Counter(); keys = collections.Counter()
-          for f in glob.glob("s_*.json"):
-              d = json.load(open(f))
-              print(f, list(d.keys()))
-              plays = d.get("plays", [])
-              print(len(plays), "plays")
-              for p in plays:
-                  c[(p["type"]["text"], p.get("shootingPlay"), p.get("scoringPlay"))] += 1
-                  keys.update(p.keys())
-          print(keys)
-          for k, v in sorted(c.items(), key=lambda x: -x[1]): print(v, k)
-          d = json.load(open(sorted(glob.glob("s_*.json"))[0]))
-          for p in d["plays"][:60]: print(json.dumps({k: p.get(k) for k in ("type","text","period","clock","team","participants","coordinate","scoreValue","shootingPlay","wallclock")}))
-          bp = d["boxscore"]["players"][0]
-          print(json.dumps(bp["statistics"][0]["names"] if "names" in bp["statistics"][0] else bp["statistics"][0]["labels"]))
-          print(json.dumps(bp["statistics"][0]["athletes"][0])[:800])
-          print(json.dumps(d["boxscore"]["teams"][0])[:1500])
-          PY
+      - uses: actions/checkout@v5
+      - run: python3 pbp.py
+        working-directory: pipeline
+      - run: |
+          du -sh pipeline/data/pbp; ls pipeline/data/pbp/2026-27 | wc -l
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/data/pbp && git commit -qm "Backfill play-by-play" && git push origin HEAD:claude/project-thread-bjnyyj
