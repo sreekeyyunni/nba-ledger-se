@@ -101,7 +101,7 @@ h2{font:700 14px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.0
 .b2{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;white-space:nowrap}.b2 small{display:block;color:var(--muted);font-size:11px}.pos{color:var(--good)}.neg{color:var(--bad)}
 .bw{color:#CBD5E1;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bn{font-size:12px;color:var(--muted);line-height:1.3}.bn b{color:var(--ink);font-weight:600}.bn .vs{color:#FFC53D}
-.ml{display:none}@media (max-width:700px){.ml{display:inline!important}}
+.b2 small.ml{display:none}@media (max-width:700px){.b2 small.ml{display:inline!important}}
 .bstamp{margin:6px 0 0;font-size:11.5px;color:var(--muted);text-align:right}
 @media (max-width:700px){.bhead{display:none}.brow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t l" "w w" "n s";gap:3px 10px;padding:9px 6px}
 .bt{grid-area:t}.b2.l2{grid-area:l;text-align:right}.b2.l2 small{display:inline;margin-left:4px}.b2.se{grid-area:s;text-align:right;align-self:end}.bw{grid-area:w;font-size:12.5px}.bn{grid-area:n}}
@@ -115,6 +115,8 @@ h2{font:700 14px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.0
 .pg button:hover,.pg button[aria-pressed=true]{border-color:#FF2E88;background:rgba(255,46,136,.14)}.pg button:focus-visible,.chg:focus-visible{outline:2px solid #FF7EB6;outline-offset:2px}.pg img{width:32px;height:32px}
 .chg{cursor:pointer;font:600 12px system-ui,sans-serif;color:#fff;background:rgba(255,46,136,.18);border:1px solid #FF2E88;border-radius:999px;padding:3px 10px;text-transform:none;letter-spacing:0}
 @media (max-width:420px){.pg{grid-template-columns:repeat(4,1fr)}.pg span{font-size:10.5px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{font:600 13px system-ui,sans-serif;color:var(--ink);text-decoration:none;background:rgba(15,28,63,.65);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:7px 13px}.chips a:hover{border-color:#FF7EB6;color:#FF7EB6}.chips a:focus-visible{outline:2px solid #FF7EB6;outline-offset:2px}
+.hero{min-height:0!important}
 .sub{color:var(--muted);font-size:13.5px}
 .brief{border-left:3px solid #FF2E88}.brief h3{margin:0 0 10px;font:700 clamp(20px,3.4vw,26px)/1.15 'Barlow Condensed','Arial Narrow',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em}
 .brief ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:b}
@@ -134,13 +136,12 @@ footer{margin-top:28px;color:var(--muted);font-size:12.5px}
 <div class="splash" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>
 <div class="hero-in"><span class="pill">Didn't watch? Catch up in 2 minutes</span>
 <h1>Who's winning this week</h1>
-<p class="lede">Every team's last two weeks in plain English, tonight's picks and who's hot. Updated Monday, Wednesday and Friday.</p>
+<p class="lede">The 10 teams moving most, and why, in plain English.</p>
 <div class="debate rcap" id="myCard"></div>
-<div class="board" id="board"><div class="bh"><span>🏀 All 30 teams this week</span><div class="bf" role="group" aria-label="Filter teams"><button data-f="all" aria-pressed="true">All</button><button data-f="up" aria-pressed="false">Rising</button><button data-f="down" aria-pressed="false">Sliding</button><button data-f="turning" aria-pressed="false">Turning</button></div>
-<label class="bs">Sort <select id="bSort"><option value="trend">Hot to cold</option><option value="season">Season record</option><option value="name">Team</option></select></label></div>
+<div class="board" id="board"><div class="bh"><span>📈 Top 10 trending</span><a class="more" style="margin:0" href="recap.html">All 30 teams →</a></div>
 <div class="bhead" aria-hidden="true"><span>Team</span><span>Last 2 wks</span><span>Season</span><span>Why</span><span>Next game</span></div>
 <div id="bRows"><p class="sch1">Loading…</p></div><p class="bstamp" id="bStamp"></p></div>
-<div class="ctas"><a class="btn" href="recap.html">All 30 teams →</a><a class="btn ghost" href="predict.html">Tonight's picks</a></div></div>
+</div>
 </section>
 
 <h2 id="tnH">Tonight</h2>
@@ -150,37 +151,19 @@ footer{margin-top:28px;color:var(--muted);font-size:12.5px}
 <h2>Daily Front-Office Briefing</h2>
 <div class="panel brief" id="brief" aria-live="polite"><p class="sub">Loading today's briefing…</p></div>
 
-<div id="mvWrap" hidden><h2>Who's hot, who's sliding</h2>
-<div class="screw"><div><h3>Hot</h3><ol id="mvUp"></ol></div><div><h3>Sliding</h3><ol id="mvDn"></ol></div></div>
-<p class="sub" style="margin-top:6px">▲▼ is how much a player's trade value moved this week against his own norm. "In the news" is from this week's media sentiment.</p></div>
-
-<h2>Play</h2>
+<h2>Today's debate</h2>
 <div class="play">
 <div class="debate" id="wsn"><div class="dh"><span>🔥 Today's "Who Says No?"</span><span id="wsnDate"></span></div>
 <div class="tbox"><div class="side"><small id="wsnA">Contender receives</small><p id="wsnAp">Loading…</p></div><div class="swap">⇄</div><div class="side"><small id="wsnB">Rebuilder receives</small><p id="wsnBp"></p></div></div>
 <div class="poll"><button data-v="a" id="vA">Contender says no</button><button data-v="fair">Fair deal</button><button data-v="b" id="vB">Rebuilder says no</button></div>
 <p class="verdict" id="wsnV" hidden></p></div>
-<div class="wiz"><h3>Fix the Wizards</h3><p>Washington needs help. Use the Trade machine and Be the GM to turn the Wizards around, then check the Season sim to see if your moves moved the odds.</p>
-<a class="btn" href="gm.html">Take the challenge</a> <a class="more" href="guess.html" style="margin-left:10px">or Guess the player →</a></div>
 </div>
 
-<h2>Front office corner</h2>
-<p class="sub" style="margin-top:-4px">Every contract priced against production: who's a bargain, who's stuck, which front offices are winning.</p>
-<div class="bento">
-<div class="panel"><div class="ph2"><h2>Trade value top 5</h2><a href="index.html#players">All players →</a></div><ul class="rank" id="tvTop"><li>Loading…</li></ul></div>
-<div class="panel"><div class="ph2"><h2>Front office index</h2><a href="index.html#teams">All 30 teams →</a></div><ul class="rank" id="foTop"><li>Loading…</li></ul></div>
-<div class="panel"><div class="ph2"><h2>Cap corner</h2><a href="capsheet.html">Cap sheet →</a></div><div class="notes" id="capNotes"></div></div>
-</div>
-<h3 class="sh3">Who's screwed this week</h3>
-<div class="screw"><div><h3>Teams in a tough spot</h3><ol id="scT"><li><span>Loading…</span></li></ol></div>
-<div><h3>Players who could get squeezed</h3><ol id="scP"><li><span>Loading…</span></li></ol></div></div>
-<a class="more" href="tough.html">See all tough spots →</a>
-
-<div class="note" style="margin-top:28px">The AI GM chat works in any browser (answered by Gemini on the public site). "Read it with Claude" and shared leaderboards need the Claude app.</div>
+<h2>More</h2>
+<div class="chips"><a href="recap.html">All 30 teams</a><a href="sentiment.html">Who's hot in the news</a><a href="index.html#players">Trade values</a><a href="index.html#teams">Front office rankings</a><a href="tough.html">Tough spots</a><a href="gm.html">Be the GM</a><a href="guess.html">Guess the player</a></div>
 <footer>Recaps Monday, Wednesday and Friday; picks and trade values twice a day. Contracts from public sources; not affiliated with the NBA.</footer>
 </main>
 <script src="sim.js"></script>
-<script src="tough.js"></script>
 <script>
 function csv(t){var r=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);r.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}var h=r.shift();return r.filter(function(x){return x.length>1}).map(function(x){var o={};h.forEach(function(k,j){o[k]=x[j]});return o})}
 function get(u,j){return fetch(u).then(function(r){if(!r.ok)throw 0;return j?r.json():r.text()})}
@@ -191,13 +174,6 @@ get("data/sim_data.json",1).then(function(d){var o=SeasonSim.run(d,{sims:1500}).
  document.getElementById("ttl").innerHTML='<img src="logos/'+k+'.png" alt="">'+k+" "+Math.round(o[k].title*100)+"%"}).catch(function(){document.getElementById("ttl").textContent="–"});
 get("data/transactions.csv").then(function(t){var r=csv(t);if(!r.length)throw 0;var x=r[r.length-1],k=Object.keys(x);
  var s=(r.sort(function(a,b){return (b.date||"")>(a.date||"")?1:-1})[0]);document.getElementById("trx").textContent=(s.summary||s.description||s.player||s[k[1]]||"").slice(0,60)}).catch(function(){document.getElementById("trx").textContent="–"});
-toughData().then(function(D){if(!D)throw 0;
- var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
- var li=function(href,t,name,why){return '<li><img src="logos/'+t+'.png" alt=""><a href="'+href+'"><b>'+esc(name)+'</b><span>'+esc(why)+'</span></a></li>'};
- document.getElementById("scT").innerHTML=D.teams.slice(0,3).map(function(x){return li(D.href(x),x.t,D.NAMES[x.t],x.why.slice(0,2).join(" · ")||"a little of everything")}).join("");
- var seen={},ps=D.dispute.slice(0,2).concat(D.good.slice(0,2)).filter(function(x){if(seen[x.p.Player])return false;return seen[x.p.Player]=1}).slice(0,3);
- document.getElementById("scP").innerHTML=ps.map(function(x){return li("index.html#player/"+encodeURIComponent(x.p.Player),x.p.Team,x.p.Player,(D.dispute.indexOf(x)>=0?"Up for a new deal: ":"Stuck: ")+x.why)}).join("")||'<li><span>Nobody fits right now.</span></li>';
-}).catch(function(){document.getElementById("scT").innerHTML=document.getElementById("scP").innerHTML='<li><span>Couldn\'t load this week\'s data.</span></li>'});
 // Daily Front-Office Briefing: three podcast-style takes written by Gemini from our own numbers (pipeline/briefing.py)
 get("data/daily_recap.json",1).then(function(d){var b=(d&&d.bullets||[]).filter(Boolean);if(!d.headline||!b.length)throw 0;
  var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
@@ -205,33 +181,19 @@ get("data/daily_recap.json",1).then(function(d){var b=(d&&d.bullets||[]).filter(
  document.getElementById("brief").innerHTML='<h3>'+e(d.headline)+'</h3><ol>'+b.map(function(x){return '<li><span>'+e(x)+'</span></li>'}).join("")+'</ol>'+
   '<p class="ft">'+(ok?"Updated "+e(t.toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))+". ":"")+'Written by Gemini from the site\'s contract, trade value and pick numbers. AI-generated: double-check before you quote it.</p>'
 }).catch(function(){document.getElementById("brief").innerHTML='<p class="sub">Today\'s briefing isn\'t out yet. It lands with the next data run (about 4:30pm and 2am ET). Meanwhile, <a class="more" style="margin:0" href="recap.html">read why every team is winning or losing →</a></p>'});
-// Who's hot, who's sliding: trade value movers this week plus media sentiment
 var esc0=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-Promise.all([get("data/live_values.csv").then(csv).catch(function(){return[]}),get("data/sentiment_players.csv").then(csv).catch(function(){return[]})]).then(function(d){
- var r=d[0].filter(function(x){return +x.week_m}),sp=d[1],wk=sp.map(function(x){return x.week}).sort().pop();sp=sp.filter(function(x){return x.week===wk&&x.Team});
- if(!r.length&&!sp.length)return;
- var li=function(x){var w=+x.week_m;return '<li><img src="logos/'+x.Team+'.png" alt=""><a href="index.html#player/'+encodeURIComponent(x.Player)+'"><b>'+esc0(x.Player)+' <span style="color:var(--'+(w>0?"good":"bad")+')">'+(w>0?"▲ +":"▼ −")+"$"+Math.abs(w).toFixed(1)+'M</span></b><span>Last game: '+esc0(x.last_line)+'</span></a></li>'};
- var ls=function(x){return '<li><img src="logos/'+x.Team+'.png" alt=""><a href="sentiment.html"><b>'+esc0(x.Player)+'<span class="tagn">In the news</span></b><span>'+esc0(x.note)+'</span></a></li>'};
- r.sort(function(a,b){return b.week_m-a.week_m});var up=r.filter(function(x){return x.week_m>0}).slice(0,3),dn=r.filter(function(x){return x.week_m<0}).slice(-3).reverse();
- var has=function(L,x){return L.some(function(y){return y.Player===x.Player})};
- var sH=sp.filter(function(x){return +x.score>=75&&!has(up,x)}).sort(function(a,b){return b.score-a.score}).slice(0,2),sD=sp.filter(function(x){return +x.score<=-50&&!has(dn,x)}).sort(function(a,b){return a.score-b.score}).slice(0,2);
- var none="<li><span>Nobody yet.</span></li>";
- document.getElementById("mvUp").innerHTML=(up.map(li).join("")+sH.map(ls).join(""))||none;document.getElementById("mvDn").innerHTML=(dn.map(li).join("")+sD.map(ls).join(""))||none;
- document.getElementById("mvWrap").hidden=false});
 // All-30 board: trend, last two weeks, season, the one-line why, and next game with our pick (and Vegas when saved)
 var BF="all",NEXT={};
-function drawBoard(){if(!REC)return;var my=myTeam0(),O={up:0,turning:1,even:2,down:3},srt=document.getElementById("bSort").value,pc=function(r){var g=+r.season_w+ +r.season_l;return g?r.season_w/g:0};
- var L=REC.filter(function(r){return BF==="all"||r.trend===BF||r.Team===my}).sort(function(a,b){if(a.Team===my)return -1;if(b.Team===my)return 1;
-  if(srt==="season")return pc(b)-pc(a);if(srt==="name")return NM0[a.Team].localeCompare(NM0[b.Team]);return(O[a.trend]-O[b.trend])||(b.l2_margin-a.l2_margin)});
+function drawBoard(){if(!REC)return;var my=myTeam0();
+ var by=function(t,d){return REC.filter(function(r){return r.trend===t}).sort(function(a,b){return d*(b.l2_margin-a.l2_margin)}).slice(0,5)};
+ var L=by("up",1).concat(by("down",-1));if(my&&!L.some(function(r){return r.Team===my})){var mr=REC.filter(function(r){return r.Team===my})[0];if(mr)L.unshift(mr)}else L.sort(function(a,b){return a.Team===my?-1:b.Team===my?1:0});
  var AR={up:"▲",down:"▼",turning:"↻",even:"–"};
  document.getElementById("bRows").innerHTML=L.map(function(r){var m=parseFloat(r.l2_margin),n=NEXT[r.Team],why=(r.verdict||r.line1||"").replace(/^Why they're (winning|losing): /,"").replace(/^./,function(c){return c.toUpperCase()});
   var nx=n?((n.home===r.Team?"vs ":"at ")+'<b>'+(n.home===r.Team?n.away:n.home)+'</b> · '+(n.d===TODAY0?"tonight":n.day)+'<br>Pick '+n.pick+" "+n.p+'%'+(n.v?' · <span class="vs">Vegas '+n.v+'</span>':"")):(function(){var m=/Next: ([^.]*)/.exec(r.schedule||"");return m?"Off tonight<br>Next: "+esc0(m[1].split(",")[0]):"Off tonight"})();
   return '<a class="brow'+(r.Team===my?" me":"")+'" href="recap.html#'+r.Team+'"><span class="bt"><span class="ar '+(r.trend||"even")+'" title="'+(LB0[r.trend]||"Steady")+'">'+(AR[r.trend]||"–")+'</span><img src="logos/'+r.Team+'.png" alt=""><span>'+NM0[r.Team]+'</span></span>'+
    '<span class="b2 l2">'+esc0(r.l2_w+"-"+r.l2_l)+(isNaN(m)?"":' <small class="'+(m>0?"pos":m<0?"neg":"")+'">'+(m>0?"+":"")+m.toFixed(1)+'/g</small>')+'</span><span class="b2 se">'+esc0(r.season_w+"-"+r.season_l)+'<small class="ml"> season</small></span><span class="bw">'+esc0(why)+'</span><span class="bn">'+nx+'</span></a>'}).join("")||'<p class="sch1">No teams fit that filter this time.</p>';
- var u=REC.map(function(r){return r.updated}).sort().pop();if(u){var d=new Date(u.replace(" ","T"));document.getElementById("bStamp").textContent="Updated "+(isNaN(d)?u:d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}))+" · tap a team for the full recap"}}
+ var u=REC.map(function(r){return r.updated}).sort().pop();if(u){var d=new Date(u.replace(" ","T"));document.getElementById("bStamp").textContent="Updated "+(isNaN(d)?u:d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}))+" · 5 hottest and 5 coldest over the last two weeks · tap a team for its recap"}}
 var TODAY0=new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"});
-document.querySelector(".bf").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;BF=b.dataset.f;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});drawBoard()});
-document.getElementById("bSort").addEventListener("change",drawBoard);
 // Recap: your team this week, plus the biggest risers and fallers
 var NM0={ATL:"Hawks",BOS:"Celtics",BRK:"Nets",CHO:"Hornets",CHI:"Bulls",CLE:"Cavaliers",DAL:"Mavericks",DEN:"Nuggets",DET:"Pistons",GSW:"Warriors",HOU:"Rockets",IND:"Pacers",LAC:"Clippers",LAL:"Lakers",MEM:"Grizzlies",MIA:"Heat",MIL:"Bucks",MIN:"Timberwolves",NOP:"Pelicans",NYK:"Knicks",OKC:"Thunder",ORL:"Magic",PHI:"76ers",PHO:"Suns",POR:"Trail Blazers",SAC:"Kings",SAS:"Spurs",TOR:"Raptors",UTA:"Jazz",WAS:"Wizards"};
 var LB0={up:"Rising",down:"Sliding",even:"Steady",turning:"Turning"},REC=null,myT0=null;
@@ -259,8 +221,8 @@ get("data/predictions.csv").then(csv).then(function(r){var today=new Date().toLo
  drawBoard();
  var g=up.filter(function(x){return x.date===d}),el=document.getElementById("tonight");
  if(d!==today)document.getElementById("tnH").textContent="Next games · "+new Date(d+"T12:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
- el.innerHTML=g.slice(0,8).map(function(x){var hp=+x.home_prob,p=x.pick===x.home?hp:1-hp,fin=x.status==="final";
-  return '<a class="gm" href="predict.html"><div class="tm"><img src="logos/'+x.away+'.png" alt="">'+x.away+' <small>at</small> <img src="logos/'+x.home+'.png" alt="">'+x.home+' <small style="margin-left:auto">'+(fin?esc0(x.away_pts+"-"+x.home_pts):esc0(x.time_et))+'</small></div><div class="pk">Pick: '+x.pick+' · '+Math.round(p*100)+'%'+(fin?(x.correct==="1"?" ✓":" ✗"):"")+'</div></a>'}).join("")+(g.length>8?'<a class="gm" href="predict.html"><b>+'+(g.length-8)+' more games →</b></a>':"")}).catch(function(){document.getElementById("tonight").innerHTML='<p class="sub">No games on the schedule right now.</p>'});
+ el.innerHTML=g.slice(0,4).map(function(x){var hp=+x.home_prob,p=x.pick===x.home?hp:1-hp,fin=x.status==="final";
+  return '<a class="gm" href="predict.html"><div class="tm"><img src="logos/'+x.away+'.png" alt="">'+x.away+' <small>at</small> <img src="logos/'+x.home+'.png" alt="">'+x.home+' <small style="margin-left:auto">'+(fin?esc0(x.away_pts+"-"+x.home_pts):esc0(x.time_et))+'</small></div><div class="pk">Pick: '+x.pick+' · '+Math.round(p*100)+'%'+(fin?(x.correct==="1"?" ✓":" ✗"):"")+'</div></a>'}).join("")+(g.length>4?'<a class="gm" href="predict.html"><b>+'+(g.length-4)+' more games →</b></a>':"")}).catch(function(){document.getElementById("tonight").innerHTML='<p class="sub">No games on the schedule right now.</p>'});
 // ---- Ticker title favorite text is set by the sim block above; trim its image size via CSS ----
 Promise.all(["trade_values","team_power","team_summary","live_values","draft_picks"].map(function(n){return get("data/"+n+".csv").then(csv).catch(function(){return[]})})).then(function(d){
  var tv=d[0],pw=d[1],ts=d[2],lv=d[3],pk=d[4],N=function(x){var v=parseFloat(x);return isNaN(v)?0:v};
@@ -272,15 +234,15 @@ Promise.all(["trade_values","team_power","team_summary","live_values","draft_pic
  var P=tv.filter(function(r){return !/small/.test(r.flag||"")}).map(function(r){return{n:r.Player,t:r.Team,age:N(r.Age),sal:N(r.salary_2026_27_m),v:N(r.trade_value_m)+(L[r.Player+"|"+r.Team]||0),w:L[r.Player+"|"+r.Team]||0}});
  // Trade value top 5
  var top=P.slice().sort(function(a,b){return b.v-a.v}).slice(0,5);
- document.getElementById("tvTop").innerHTML=top.map(function(p,i){return '<li><a href="index.html#player/'+encodeURIComponent(p.n)+'"><span class="n">#'+(i+1)+'</span>'+lg(p.t)+'<span class="nm">'+esc(p.n)+'</span></a><span class="r tv">'+m(p.v)+(p.w?' <small style="color:var(--'+(p.w>0?"good":"bad")+')">'+(p.w>0?"▲":"▼")+'</small>':"")+'</span></li>'}).join("");
+ if(document.getElementById("tvTop"))document.getElementById("tvTop").innerHTML=top.map(function(p,i){return '<li><a href="index.html#player/'+encodeURIComponent(p.n)+'"><span class="n">#'+(i+1)+'</span>'+lg(p.t)+'<span class="nm">'+esc(p.n)+'</span></a><span class="r tv">'+m(p.v)+(p.w?' <small style="color:var(--'+(p.w>0?"good":"bad")+')">'+(p.w>0?"▲":"▼")+'</small>':"")+'</span></li>'}).join("");
  // Front office index: net surplus (minus dead money) plus picks, graded by rank
  var G=["A+","A+","A","A","A-","A-","B+","B+","B","B","B","B-","B-","C+","C+","C","C","C","C-","C-","D+","D+","D","D","D","D-","D-","F","F","F"];
  var fo=ts.map(function(r){return{t:r.Team,s:N(r.net_m)+N(r.pick_value_m),best:r.best_contract}}).sort(function(a,b){return b.s-a.s});
- document.getElementById("foTop").innerHTML=fo.slice(0,5).map(function(x,i){return '<li><a href="index.html#teams"><span class="n">#'+(i+1)+'</span>'+lg(x.t)+'<span class="nm" title="Best contract: '+esc(x.best||"")+'">'+NM[x.t]+'</span></a><span class="r gr">'+G[i]+'</span></li>'}).join("");
+ if(document.getElementById("foTop"))document.getElementById("foTop").innerHTML=fo.slice(0,5).map(function(x,i){return '<li><a href="index.html#teams"><span class="n">#'+(i+1)+'</span>'+lg(x.t)+'<span class="nm" title="Best contract: '+esc(x.best||"")+'">'+NM[x.t]+'</span></a><span class="r gr">'+G[i]+'</span></li>'}).join("");
  // Cap corner: real notes that link to the deep pages
  var worst=P.slice().sort(function(a,b){return a.v-b.v})[0],own={};pk.forEach(function(r){if(r.round==="1"&&!/SWAP/.test(r.pick_id))own[r.owner]=(own[r.owner]||0)+1});
  var hoard=Object.keys(own).sort(function(a,b){return own[b]-own[a]})[0],last=fo[fo.length-1];
- document.getElementById("capNotes").innerHTML=(worst?'<a class="note-b" href="index.html#player/'+encodeURIComponent(worst.n)+'"><b>Worst contract in the league</b><span>'+esc(worst.n)+' ('+worst.t+'): trade value '+m(worst.v)+' over the rest of his deal.</span></a>':"")+
+ if(document.getElementById("capNotes"))document.getElementById("capNotes").innerHTML=(worst?'<a class="note-b" href="index.html#player/'+encodeURIComponent(worst.n)+'"><b>Worst contract in the league</b><span>'+esc(worst.n)+' ('+worst.t+'): trade value '+m(worst.v)+' over the rest of his deal.</span></a>':"")+
   (hoard?'<a class="note-b" href="outlook.html"><b>Pick hoarder</b><span>'+NM[hoard]+' own '+own[hoard]+' first-round picks through 2033, the most in the league.</span></a>':"")+
   '<a class="note-b" href="tough.html"><b>Rock bottom</b><span>'+NM[last.t]+' rank 30th in the front office index. See who else is in a tough spot.</span></a>';
  // Who Says No: one trade a day, the same for everyone. A contender gets a rebuilder's best deal for salary-matched players.
