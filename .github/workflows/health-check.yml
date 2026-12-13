@@ -25,7 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: main            # check what the site serves, also after a workflow_run
+          # main is what the site serves (also after a workflow_run); a PR test runs its own copy
+          ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
           fetch-depth: 0       # file ages come from git history
           filter: blob:none
       - name: Run the checks
