@@ -1,5 +1,5 @@
 // nba-gm-proxy: the public AI GM chat's bridge to Gemini (the key never reaches the browser).
-// POST {userPrompt, teamContext, history = [], tradeReceipt?} -> {reply}.
+// POST {userPrompt, teamContext, history = [], tradeReceipt?, capAudit?} -> {reply}.
 // POST /query {query, schemas} -> {plan} (a validated JSON filter/sort/chart spec; the page executes it). history is [{role: "user"|"model", text}], last 6 kept, 800 chars each. 429 when a visitor asks more than 10 times a minute
 // or Gemini's quota is hit. Deployed from the repo; see wrangler.toml.
 
@@ -134,9 +134,9 @@ export default {
     if (!env.GEMINI_API_KEY) return json({ reply: "The AI GM isn't set up yet." }, 503, headers);
     if (new URL(request.url).pathname === "/query") return queryRoute(request, env, headers);
 
-    let userPrompt, teamContext, history, tradeReceipt;
+    let userPrompt, teamContext, history, tradeReceipt, capAudit;
     try {
-      ({ userPrompt, teamContext, history = [], tradeReceipt } = await request.json());
+      ({ userPrompt, teamContext, history = [], tradeReceipt, capAudit } = await request.json());
     } catch {
       return json({ reply: "Invalid request." }, 400, headers);
     }
@@ -151,6 +151,13 @@ export default {
       ? `\n\nVERIFIED TRADE RECEIPT (cap math already checked by the page's CBA validator; amounts in $M):\n${JSON.stringify(tradeReceipt).slice(0, MAX_RECEIPT)}\n` +
         "Do not redo or second-guess the salary matching, apron tiers or payroll arithmetic in this receipt; take its " +
         "legal/tier/payroll figures as given. Grade only basketball fit, timeline alignment and asset strategy, and quote its numbers exactly."
+      : "";
+    // A 5-year cap & pick audit from gm.html's sandbox: cap/tax/apron projections, repeater status and the
+    // Stepien pick check are already computed there; Gemini judges the multi-year plan only.
+    const auditText = capAudit && typeof capAudit === "object"
+      ? `\n\nVERIFIED 5-YEAR CAP & PICK AUDIT (computed by the page; amounts in $M):\n${JSON.stringify(capAudit).slice(0, MAX_RECEIPT)}\n` +
+        "Do not recompute cap, tax, apron, repeater or Stepien figures; take them as given. Act as a Board of Governors / " +
+        "front-office advisor: grade title-window alignment against repeater-tax and apron lockouts and pick flexibility, quoting its numbers exactly."
       : "";
 
     // Earlier turns of this trade session, oldest first. Gemini needs user/model to alternate,
@@ -169,7 +176,7 @@ export default {
 
     const payload = {
       // teamContext goes in the system instruction so every turn stays grounded in it
-      system_instruction: { parts: [{ text: `${SYSTEM}\n\nteamContext:\n${contextText}${receiptText}` }] },
+      system_instruction: { parts: [{ text: `${SYSTEM}\n\nteamContext:\n${contextText}${receiptText}${auditText}` }] },
       contents: [...turns, { role: "user", parts: [{ text: userPrompt }] }],
       // Newer Flash models think before answering and that counts against maxOutputTokens,
       // so leave plenty of room; the 200-word answer itself is ~300 tokens.
