@@ -1,7 +1,7 @@
 // Shared top bar and theme for every page: section links, day/night toggle, and team colors from the team picked on Home or My team.
 (function(){
-  // Five sections, each with its own tab row; [href, label, page key]
-  var SECTIONS=[["Home",[["home.html","Home","landing"]]],
+  // Six sections, each with its own tab row; [href, label, page key]
+  var SECTIONS=[["Home",[["home.html","Home","landing"],["about.html","About","about"]]],
     ["This week",[["recap.html","Who's winning","recap"],["predict.html","Tonight's picks","predict"],["sentiment.html","Sentiment","sentiment"],["grader.html","Transactions","grader"]]],
     ["My team",[["index.html#home","Roster & value","home"],["capsheet.html","Cap sheet","capsheet"],["styles.html","Play styles","styles"]]],
     ["League",[["index.html#players","Players","players"],["index.html#teams","Teams & standings","teams"],["outlook.html","Outlook","outlook"],["tough.html","Tough spots","tough"],["query.html","Ledger query","query"]]],
