@@ -30,6 +30,7 @@
     ".appnav .mt{display:flex;align-items:center;gap:6px;color:#fff;white-space:nowrap;font-size:12.5px}"+
     ".appnav .mt img{width:22px;height:22px;object-fit:contain;background:#fff;border-radius:50%;padding:1px}"+
     ".appnav .mt select{font:600 12.5px 'IBM Plex Sans',system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:5px;padding:4px 6px;max-width:190px;cursor:pointer}"+
+    ".appnav .mt.none select{background:#FF2E88;border-color:#FF2E88;font-weight:700}"+
     ".appnav .mt select option{color:#F8FAFC;background:#0F1C3F}"+
     ".appnav .mt select:focus-visible{outline:2px solid #FF2E88;outline-offset:2px}"+
     ".appnav .tabs{order:4;flex-basis:100%;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.12);padding-top:6px;margin-top:2px}"+
@@ -45,7 +46,7 @@
   // Your-team switcher: every page reads the saved team on load, so a change reloads the page
   function teamPicker(t){
     var ok=t&&TEAMS[t];
-    return '<label class="mt" title="Your team">'+(ok?'<img src="logos/'+t+'.png" alt="">':"")+'<select aria-label="Your team">'+(ok?"":'<option value="">Pick your team</option>')+
+    return '<label class="mt'+(ok?"":" none")+'" title="Your team">'+(ok?'<img src="logos/'+t+'.png" alt="">':"")+'<select aria-label="Your team">'+(ok?"":'<option value="">Pick your team</option>')+
       Object.keys(TEAMS).sort(function(a,b){return TEAMS[a].localeCompare(TEAMS[b])}).map(function(k){return '<option value="'+k+'"'+(k===t?" selected":"")+">"+TEAMS[k]+"</option>"}).join("")+"</select></label>";
   }
   nav.addEventListener("change",function(e){if(e.target.matches(".mt select")&&e.target.value){try{localStorage.setItem("myTeam",e.target.value)}catch(_){}location.reload()}});
