@@ -1,0 +1,41 @@
+{
+  "updated_at": "2026-12-13T00:43:04Z",
+  "items": [
+    {
+      "title": "Grizzlies dominate Bucks behind Coward and Spencer",
+      "url": "https://www.youtube.com/watch?v=8TdsQeZZRo4",
+      "teams": [
+        "MEM",
+        "MIL"
+      ],
+      "video_title": "BUCKS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 12, 2026",
+      "published": "2026-12-13T00:35:07+00:00",
+      "injury_notes": [
+        "Kyle Kuzma was unavailable for Milwaukee.",
+        "Jerami Grant returned for Memphis after missing nine games.",
+        "Memphis guard Ty was out of the lineup."
+      ],
+      "rotation_shifts": [
+        "Pete Nance started for the Bucks with Kyle Kuzma out.",
+        "Cam Spencer started in place of the injured Ty for Memphis."
+      ],
+      "sentiment_signal": "positive",
+      "sentiment_note": "Cedric Coward was pleased with the blowout victory, praising Memphis's ball movement, spacing, and next-man-up mindset.",
+      "analyzed_at": "2026-12-13T00:42:48Z"
+    },
+    {
+      "title": "Keyonte George hits game-winner vs Lakers",
+      "url": "https://www.youtube.com/watch?v=y_40LqyIcG4",
+      "teams": [
+        "UTA"
+      ],
+      "video_title": "The Jazz bench could not contain their excitement 🔥",
+      "published": "2026-12-12T18:55:33+00:00",
+      "injury_notes": [],
+      "rotation_shifts": [],
+      "sentiment_signal": "positive",
+      "sentiment_note": "The Jazz bench and Keyonte George erupt in ecstatic celebration after he hits a clutch step-back game-winning three-pointer.",
+      "analyzed_at": "2026-12-13T00:43:04Z"
+    }
+  ]
+}
