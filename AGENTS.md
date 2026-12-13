@@ -6,7 +6,8 @@ This repo is the source of truth for the NBA Asset Tracker. The public site is G
 ## Rules
 
 1. Work on a branch and open a pull request. Do not push straight to `main`
-   (only the nightly GitHub Action and the integrator do that).
+   (only the scheduled GitHub Actions data jobs and the Mac's play-style push do that).
+   See "Working with multiple AI models" below.
 2. Never edit, reorder or rewrite `pipeline/outputs/predictions_log.csv`. It is the locked record of picks.
 3. `nav.js` is the only menu. Pages sit in five sections with tabs (Home, My team, League, Front office, Games); add a page as a tab in `SECTIONS` in `nav.js`; do not build a second menu.
 4. No secrets in the repo. Keys live in GitHub secrets (`BALLDONTLIE_API_KEY`, `ODDS_API_KEY`, `GEMINI_API_KEY2`) or on the Mac in `.env`. The public AI GM chat reaches Gemini only through Sreekar's Cloudflare Worker (`https://nba-gm-proxy.sreekar-e.workers.dev`, POST `{userPrompt, teamContext}` returns `{reply}`); never put a Gemini key in a page. The Worker's code is in `worker/` (`worker.js`, `wrangler.toml`: 10 questions a minute per IP via the Rate Limiting binding) and `.github/workflows/deploy-worker.yml` deploys it on pushes to `worker/**` with repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then smoke-tests it. The Worker's `GEMINI_API_KEY` is an encrypted Cloudflare secret that each deploy copies from the repo secret `GEMINI_API_KEY2` (rotated Dec 13, 2026; to rotate again, update that secret and rerun the deploy). Never keep the key as a plain-text Worker variable: wrangler prints those in public deploy logs. Edit the Worker here, not in the Cloudflare dashboard, or the next deploy overwrites it.
@@ -14,6 +15,36 @@ This repo is the source of truth for the NBA Asset Tracker. The public site is G
 6. Keep it static: plain HTML/JS/CSV, no build step, no frameworks, no new runtime dependencies.
 7. Keep CSV columns stable. Pages read columns by name; if you add one, add it at the end.
 8. Don't hand-edit the `<!--pwa-->` blocks; `scripts/pwa.py` writes them.
+
+## Working with multiple AI models
+
+Several AI tools (Claude, Gemini, Codex, Jules, Cursor, Copilot) may work in this repo. This file is
+the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. Put new rules here.
+
+1. **Branch and pull request, always.** Each AI works on its own branch (name it after the tool and
+   the task, e.g. `gemini/fix-recap-copy`) and opens a pull request into `main`. No AI pushes to `main`.
+   `main` is protected by a ruleset that requires a pull request; only GitHub Actions (the data jobs)
+   and the repo admin can bypass it. Sreekar, or one reviewer he picks, merges.
+2. **One owner per area.** Stay in your lane unless Sreekar asks otherwise:
+
+   | Area | Owner |
+   |---|---|
+   | Data pipeline: `pipeline/`, `scripts/`, `.github/workflows/`, `data/` files the jobs write | Claude |
+   | Pages: `*.html`, `nav.js`, page JS (`sim.js`, `simui.js`, `fit.js`, `tough.js`), styling and copy | Any AI |
+   | `worker/` (Cloudflare Worker) | Any AI, through a pull request here only; never edit it in the Cloudflare dashboard (the next deploy overwrites it) |
+   | Secrets | Nobody in code. Keys live in GitHub secrets or the Mac's `.env` (see rule 4) |
+
+3. **Don't edit the same files at once.** Before starting, check open pull requests and open branches;
+   if another pull request already touches a file you need, wait for it to merge or build on top of it.
+   Keep pull requests small and about one thing. Rebase on `main` before asking for a merge.
+4. **Data commits land on `main` all day.** The nightly and weekly jobs commit `data/` and
+   `pipeline/data/` straight to `main`. Don't hand-edit files those jobs write (see the data table);
+   change the script that writes them instead, or your edit is overwritten on the next run.
+5. **The Mac clone is pull-only.** `~/nba-ledger-se-sync` on Sreekar's Mac pulls `main` every 15 minutes
+   (launchd `com.sreekar.nba-site-sync`). Don't edit files there: local edits pause the sync.
+   The Mac's only push is the Monday play-style files (`push_styles.sh`).
+6. **Say what you did.** Pull request description: what changed, which pages or files, how you tested
+   it (see "Testing a change"). If you change a rule or the layout, update this file in the same pull request.
 
 ## Layout
 
