@@ -47,3 +47,9 @@ jobs:
           [ "$code" = "200" ] || exit 1
           # a 200 with an empty or stock reply still means the chat is broken
           python3 -c "import json,sys; r=json.load(open('reply.json')).get('reply',''); sys.exit(0 if len(r)>60 and not r.startswith('No ') else 'Reply looks empty: '+r)"
+          # /query must return a validated JSON plan
+          code=$(curl -s -o plan.json -w "%{http_code}" -X POST "$URL/query" \
+            -H "Content-Type: application/json" -H "Origin: https://sreekeyyunni.github.io" \
+            -d '{"query":"Top 10 teams by 2nd-apron exposure"}')
+          echo "QUERY $code"; head -c 600 plan.json; echo
+          [ "$code" = "200" ] && python3 -c "import json; p=json.load(open('plan.json'))['plan']; assert p['dataset'] in ('team_cap','trade_values','predictions')"
