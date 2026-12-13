@@ -62,7 +62,7 @@ jobs:
           else
             echo "Recap runs Monday, Wednesday and Friday mornings; skipping."
           fi
-      - name: Gemini daily briefing and postgame video scout (skip cleanly without GEMINI_API_KEY)
+      - name: Gemini daily briefing, postgame video scout and model-vs-Vegas edge notes (skip cleanly without the key)
         continue-on-error: true   # a Gemini outage or quota hit keeps yesterday's files
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY2 }}
@@ -73,6 +73,7 @@ jobs:
           [ -f outputs/transactions.csv ] && cp outputs/transactions.csv ../data/ || true
           python briefing.py ../data || echo "briefing.py failed"
           python video_scout.py ../data || echo "video_scout.py failed"
+          python edge_notes.py ../data || echo "edge_notes.py failed"
       - name: Copy to the site and push
         run: |
           cp outputs/predictions.csv outputs/team_power.csv outputs/sim_data.json ../data/
@@ -85,7 +86,7 @@ jobs:
                   data/contract_value.csv data/trade_values.csv data/team_summary.csv data/accolades.csv data/positions.csv data/live_values.csv data/recap.csv \
                   pipeline/data pipeline/outputs/predictions_log.csv
           # Gemini files exist only once GEMINI_API_KEY has produced them
-          for f in data/daily_recap.json data/video_intel.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in data/daily_recap.json data/video_intel.json data/edge_notes.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
           git commit -m "Data: $(date '+%b %-d %-I:%M%p ET') nightly run"
           for i in 1 2 3 4; do
