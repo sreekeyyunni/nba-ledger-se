@@ -3,6 +3,24 @@
 <meta name="description" content="Every NBA team as a balance sheet: contracts, trades, cap math, season odds and daily picks.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <script>(function(){var m=null;try{m=localStorage.getItem("mode")}catch(e){}if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-mode",m)})()</script>
+<script>
+// Team colors: the picked team's color becomes the accent (red-first teams use their second color, so red stays a small accent) (links, labels, highlights, the debate panel).
+// Backgrounds, text and the good/bad data colors stay fixed. Each shade is nudged until it reads (WCAG AA) on this mode's background.
+(function(){
+ var C={ATL:"#E0A000",BOS:"#007A33",BRK:"#555555",CHO:"#00788C",CHI:"#555555",CLE:"#041E42",DAL:"#00538C",DEN:"#0E2240",DET:"#1D42BA",GSW:"#1D428A",HOU:"#7A8691",IND:"#002D62",LAC:"#1D428A",LAL:"#552583",MEM:"#5D76A9",MIA:"#E58A00",MIL:"#00471B",MIN:"#236192",NOP:"#0C2340",NYK:"#006BB6",OKC:"#007AC1",ORL:"#0077C0",PHI:"#006BB6",PHO:"#1D1160",POR:"#555555",SAC:"#5A2D81",SAS:"#555555",TOR:"#753BBD",UTA:"#002B5C",WAS:"#002B5C"};
+ var rgb=function(h){h=h.replace("#","");return[0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})},hex=function(c){return"#"+c.map(function(v){return("0"+Math.round(Math.max(0,Math.min(255,v))).toString(16)).slice(-2)}).join("")};
+ var lum=function(c){c=c.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ var con=function(a,b){var x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ var mix=function(c,t,k){return c.map(function(v,i){return v+(t[i]-v)*k})};
+ var fit=function(c,bg,toward,min){for(var k=0;k<=1.001&&con(c,bg)<min;k+=.05)c=mix(c,toward,.05);return c};
+ window.teamAccent=function(){var t=null,m=document.documentElement.getAttribute("data-mode");try{t=localStorage.getItem("myTeam")}catch(e){}
+  var st=document.documentElement.style;if(!t||!C[t]){["--blue","--blueblock","--me"].forEach(function(v){st.removeProperty(v)});return}
+  var c=rgb(C[t]),dark=m==="dark",bg=dark?[13,16,21]:[255,255,255];
+  var acc=fit(c.slice(),bg,dark?[255,255,255]:[0,0,0],4.5),blk=fit(c.slice(),[255,255,255],[0,0,0],5);
+  st.setProperty("--blue",hex(acc));st.setProperty("--blueblock",hex(blk));st.setProperty("--me","rgba("+acc.map(Math.round).join(",")+","+(dark?.14:.08)+")")};
+ teamAccent();
+})();
+</script>
 <style>
 /* Preview: same newspaper + terminal layout, NBA blue with black and white, day and night modes, Inter everywhere for legibility. */
 html:root[data-mode=dark][data-theme],html:root[data-mode=dark]{--bg:#0D1015;--surface:#151A22;--ink:#F4F6F9;--muted:#A7B0BE;--rule:#283040;--rule2:#3A4458;--blue:#6E9BFF;--blueblock:#1D428A;--red:#E0243F;--good:#2FBF71;--bad:#FF8A3D;--warn:#F2B53A;--row:rgba(255,255,255,.035);--me:rgba(110,155,255,.12);color-scheme:dark}
@@ -163,7 +181,7 @@ function drawMine(force){var t=myTeam0(),el=document.getElementById("myCard");if
  el.innerHTML=head+'<div class="mt1"><img src="logos/'+t+'.png" alt=""><b>'+NM0[t]+' <small class="b2">'+esc0(r.season_w+"-"+r.season_l)+'</small></b><span class="chip c-'+(r.trend||"even")+'">'+(LB0[r.trend]||"Steady")+'</span></div>'+
   '<p class="vd">'+esc0(r.verdict)+'</p>'+(r.line1?'<p class="why1">'+esc0(r.line1)+'</p>':"")+(r.schedule?'<p class="sch1">'+esc0(r.schedule)+'</p>':"")+'<a class="more" href="recap.html#'+t+'">Full recap →</a> <a class="more" href="index.html#home" style="margin-left:12px">My team →</a>'}
 document.getElementById("myCard").addEventListener("change",function(e){if(!e.target.matches("select"))return;var v=e.target.value;
- try{v?localStorage.setItem("myTeam",v):localStorage.removeItem("myTeam")}catch(_){}drawMine(1);drawBoard()});
+ try{v?localStorage.setItem("myTeam",v):localStorage.removeItem("myTeam")}catch(_){}teamAccent();drawMine(1);drawBoard()});
 get("data/recap.csv").then(csv).then(function(r){if(!r.length)throw 0;REC=r;
  drawBoard();
  drawMine()}).catch(function(){document.getElementById("bRows").innerHTML='<p class="sch1">The first recap lands with the next data run.</p>';drawMine()});
@@ -227,6 +245,6 @@ Promise.all(["trade_values","team_power","team_summary","live_values","draft_pic
 });
 (function(){var nav=document.querySelector(".appnav");if(!nav)return;var b=document.createElement("button");b.className="mode";b.type="button";
  var set=function(){var m=document.documentElement.getAttribute("data-mode");b.textContent=m==="dark"?"☀ Day":"☾ Night";b.setAttribute("aria-label","Switch to "+(m==="dark"?"day":"night")+" mode")};
- b.onclick=function(){var m=document.documentElement.getAttribute("data-mode")==="dark"?"light":"dark";document.documentElement.setAttribute("data-mode",m);try{localStorage.setItem("mode",m)}catch(e){}set()};set();nav.appendChild(b)})();
+ b.onclick=function(){var m=document.documentElement.getAttribute("data-mode")==="dark"?"light":"dark";document.documentElement.setAttribute("data-mode",m);try{localStorage.setItem("mode",m)}catch(e){}set();teamAccent()};set();nav.appendChild(b)})();
 document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})+" · Daily edition";
 </script></body></html>
