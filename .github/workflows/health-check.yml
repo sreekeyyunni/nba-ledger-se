@@ -1,0 +1,70 @@
+# Site health check: data files fresh for their schedule and non-empty, scheduled jobs
+# succeeding, site and AI GM Worker answering (scripts/health_check.py).
+# On a problem it opens one "Site health check failing" issue (GitHub emails the owner),
+# updates that issue on later runs and comments only when something new breaks,
+# and closes it once everything passes. Free: GITHUB_TOKEN only, no other secrets.
+name: Health check
+on:
+  schedule:
+    - cron: "40 13 * * *"   # daily, 8:40am EST / 9:40am EDT, after the 2am ET nightly run
+  workflow_run:             # and right after each data job finishes
+    workflows: ["Nightly data", "Weekly data", "Weekly digest"]
+    types: [completed]
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/health-check.yml", "scripts/health_check.py"]
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency: health-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # main is what the site serves (also after a workflow_run); a PR test runs its own copy
+          ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
+          fetch-depth: 0       # file ages come from git history
+          filter: blob:none
+      - name: Run the checks
+        id: run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 scripts/health_check.py   # prints the report to the log too
+          echo "failed=$?" >> "$GITHUB_OUTPUT"
+          cat health_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the issue
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: ${{ steps.run.outputs.failed }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Site health check failing"
+          num=$(gh issue list --state open --limit 50 --json number,title \
+                --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          keys=$(cat health_problems.txt)
+          { echo "<!-- problems: $(echo "$keys" | tr '\n' '|') -->"; cat health_report.md; echo; echo "[Latest run]($RUN_URL)"; } > body.md
+          if [ "$FAILED" != "0" ]; then
+            if [ -z "$num" ]; then
+              gh issue create --title "$TITLE" --body-file body.md
+            else
+              old=$(gh issue view "$num" --json body --jq .body | head -1)
+              gh issue edit "$num" --body-file body.md
+              # comment (which emails) only when the set of broken things changed
+              if [ "$old" != "$(head -1 body.md)" ]; then
+                gh issue comment "$num" --body "Something else broke. See the updated list above ([run]($RUN_URL))."
+              fi
+            fi
+          elif [ -n "$num" ]; then
+            gh issue comment "$num" --body "All checks pass again ([run]($RUN_URL)). Closing."
+            gh issue close "$num"
+          fi
+      - name: Fail the PR test run on problems
+        if: github.event_name == 'pull_request' && steps.run.outputs.failed != '0'
+        run: exit 1
