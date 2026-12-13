@@ -1,31 +1,31 @@
 rank,team,rating,roster_healthy,roster_tonight,form,wins,losses,out
 1,HOU,7.2,3.9,3.9,3.3,19,5,
-2,BOS,5.8,3.6,2.9,2.9,17,8,"Neemias Queta (questionable, 1.0 pts)"
-3,MEM,4.1,0.7,-0.0,4.2,17,9,"Ty Jerome (out, 0.3 pts)"
-4,MIN,4.1,2.4,0.2,3.8,19,7,"Anthony Edwards (out, 0.4 pts)"
+2,MEM,4.1,0.7,-0.0,4.2,17,9,"Ty Jerome (out, 0.3 pts)"
+3,MIN,4.1,2.4,0.2,3.8,19,7,"Anthony Edwards (out, 0.4 pts)"
+4,BOS,4.0,3.6,1.1,2.9,18,8,"Neemias Queta (out, 1.0 pts); Payton Pritchard (out, 0.6 pts)"
 5,SAS,3.7,5.0,1.0,2.7,20,6,"Victor Wembanyama (questionable, 1.8 pts)"
 6,LAL,3.4,2.9,2.0,1.5,18,6,"Luka Dončić (questionable, 2.2 pts)"
 7,POR,2.7,0.2,0.0,2.7,15,10,"Damian Lillard (out, 0.7 pts); Jrue Holiday (out, 0.5 pts)"
 8,NYK,2.0,2.9,2.7,-0.7,13,12,
-9,MIA,0.9,0.3,0.0,0.9,16,8,"Pelle Larsson (out, 0.3 pts)"
-10,DET,0.3,4.5,-0.3,0.6,15,8,"Jalen Duren (out, 2.0 pts); Cade Cunningham (out, 1.2 pts); Paul Reed (out, 1.0 pts)"
-11,DEN,0.2,2.3,2.2,-2.0,13,10,
-12,ATL,0.0,-0.0,-1.5,1.5,15,9,"Jalen Johnson (out, 0.6 pts)"
+9,ATL,0.9,-0.0,-0.6,1.5,15,9,"Jalen Johnson (questionable, 0.6 pts)"
+10,MIA,0.9,0.3,0.0,0.9,16,8,"Pelle Larsson (questionable, 0.3 pts)"
+11,DET,0.3,4.5,-0.3,0.6,15,8,"Jalen Duren (out, 2.0 pts); Cade Cunningham (out, 1.2 pts); Paul Reed (out, 1.0 pts)"
+12,DEN,0.2,2.3,2.2,-2.0,13,10,
 13,DAL,-0.0,-1.7,-2.3,2.3,13,10,"Kyrie Irving (questionable, 0.8 pts)"
-14,PHI,-0.1,1.0,0.2,-0.4,18,8,"Jaylen Brown (out, 0.5 pts)"
-15,OKC,-0.3,4.9,2.5,-2.8,12,12,"Chet Holmgren (out, 1.4 pts); Jalen Williams (out, 0.4 pts)"
-16,TOR,-0.7,2.1,0.5,-1.2,10,13,"Kawhi Leonard (out, 1.3 pts)"
-17,ORL,-0.9,-0.1,-0.8,-0.1,12,11,"Franz Wagner (out, 0.6 pts)"
-18,GSW,-1.1,0.7,-0.8,-0.3,14,10,"Jimmy Butler (out, 1.8 pts); Kristaps Porziņģis (out, 0.5 pts)"
-19,CLE,-1.7,1.2,1.2,-2.9,10,15,
-20,PHO,-3.0,0.2,-1.1,-1.9,10,14,"Mark Williams (out, 0.9 pts)"
-21,IND,-3.0,-2.5,-3.6,0.5,9,15,"Tyrese Haliburton (questionable, 1.3 pts); Quenton Jackson (out, 0.6 pts)"
+14,PHI,-0.7,1.0,-0.3,-0.4,18,8,"Jaylen Brown (out, 0.5 pts)"
+15,TOR,-0.7,2.1,0.5,-1.2,10,13,"Kawhi Leonard (out, 1.3 pts)"
+16,ORL,-0.9,-0.1,-0.8,-0.1,12,11,"Franz Wagner (out, 0.6 pts)"
+17,GSW,-1.1,0.7,-0.8,-0.3,14,10,"Jimmy Butler (out, 1.8 pts); Kristaps Porziņģis (out, 0.5 pts)"
+18,CLE,-1.7,1.2,1.2,-2.9,10,15,
+19,OKC,-1.9,4.9,0.9,-2.8,12,12,"Chet Holmgren (out, 1.4 pts); Isaiah Hartenstein (out, 0.8 pts); Jalen Williams (out, 0.4 pts)"
+20,IND,-2.8,-2.5,-3.3,0.5,9,15,"Tyrese Haliburton (out, 1.3 pts); Quenton Jackson (out, 0.6 pts)"
+21,PHO,-3.0,0.2,-1.1,-1.9,10,14,"Mark Williams (out, 0.9 pts)"
 22,CHI,-4.4,-3.1,-3.3,-1.1,9,14,"Norman Powell (out, 0.3 pts)"
 23,UTA,-4.8,-3.2,-3.7,-1.2,7,19,"Jaren Jackson Jr. (out, 0.4 pts)"
 24,NOP,-4.8,-3.6,-3.6,-1.2,7,18,
-25,BRK,-4.9,-5.5,-5.4,0.6,8,15,
-26,LAC,-5.0,-2.9,-3.5,-1.5,5,18,"Jordan Miller (out, 0.6 pts)"
-27,CHO,-5.6,-1.6,-2.1,-3.5,6,17,"Kon Knueppel (out, 0.5 pts)"
-28,WAS,-5.6,-4.6,-5.4,-0.2,9,16,"Justin Champagnie (out, 0.8 pts)"
+25,WAS,-5.0,-4.6,-4.8,-0.2,9,16,"Justin Champagnie (out, 0.8 pts)"
+26,BRK,-5.0,-5.5,-5.4,0.5,8,16,
+27,LAC,-5.0,-2.9,-3.5,-1.5,5,18,"Jordan Miller (out, 0.6 pts)"
+28,CHO,-5.6,-1.6,-2.1,-3.5,6,17,"Kon Knueppel (out, 0.5 pts)"
 29,MIL,-6.8,-4.1,-3.4,-3.5,5,21,
-30,SAC,-9.7,-6.1,-5.9,-3.8,3,20,
+30,SAC,-9.6,-6.1,-5.8,-3.8,3,20,

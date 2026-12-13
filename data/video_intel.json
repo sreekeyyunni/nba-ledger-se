@@ -1,6 +1,38 @@
 {
-  "updated_at": "2026-12-13T09:18:30Z",
+  "updated_at": "2026-12-13T22:37:31Z",
   "items": [
+    {
+      "title": "Jordan Poole Scores First Bucket in Brooklyn",
+      "url": "https://www.youtube.com/watch?v=3fA9DHdfqYY",
+      "teams": [
+        "BRK"
+      ],
+      "video_title": "Jordan Poole Gets The Shooter’s Bounce For His First Nets Bucket",
+      "published": "2026-12-13T20:40:28+00:00",
+      "injury_notes": [],
+      "rotation_shifts": [
+        "Jordan Poole is active and playing for the Brooklyn Nets, scoring his first bucket with the team."
+      ],
+      "sentiment_signal": "positive",
+      "sentiment_note": "The Nets bench celebrates enthusiastically as Jordan Poole hits a three-pointer to extend their lead.",
+      "analyzed_at": "2026-12-13T22:37:06Z"
+    },
+    {
+      "title": "Trey Murphy makes Brooklyn Nets debut and scores first basket",
+      "url": "https://www.youtube.com/watch?v=i2R90YlGVb4",
+      "teams": [
+        "BRK"
+      ],
+      "video_title": "Trey Murphy III Debuts in Brooklyn in Style, Then Gets His First Bucket",
+      "published": "2026-12-13T20:27:59+00:00",
+      "injury_notes": [],
+      "rotation_shifts": [
+        "Trey Murphy makes his debut for the Brooklyn Nets, playing in the starting unit early in the first quarter."
+      ],
+      "sentiment_signal": "positive",
+      "sentiment_note": "The mood is positive as Trey Murphy scores his first bucket as a member of the Brooklyn Nets.",
+      "analyzed_at": "2026-12-13T22:37:31Z"
+    },
     {
       "title": "Hawks vs. Trail Blazers Highlights & Postgame",
       "url": "https://www.youtube.com/watch?v=YDaCXB3vdIU",

@@ -365,9 +365,9 @@ date,time_et,away,home,away_pts,home_pts,ot,home_prob,home_margin,pick,status,co
 2026-12-12,8:30p,NYK,MIA,98,104,,0.548,1.4,MIA,final,1,live,2.3,1.0,,,,,,0.551,-2.5
 2026-12-12,9:00p,MIN,PHO,131,119,,0.309,-5.8,MIN,final,1,live,6.0,-1.3,,,,,,0.468,1.5
 2026-12-12,9:30p,DEN,UTA,137,123,,0.443,-1.6,DEN,final,1,live,-0.1,-4.1,,,,,,0.331,5.5
-2026-12-13,3:00p,BOS,BRK,,,,0.263,-7.3,BOS,upcoming,,live,5.8,-4.9,,"Neemias Queta (questionable, 1.0 pts)",,,0.233,0.274,8.0
-2026-12-13,3:30p,TOR,OKC,,,,0.618,3.5,OKC,upcoming,,live,-0.7,-0.3,,"Kawhi Leonard (out, 1.3 pts)","Chet Holmgren (out, 1.4 pts); Jalen Williams (out, 0.4 pts)",,0.596,0.623,-4.5
-2026-12-13,5:00p,DET,IND,,,,0.504,0.1,IND,upcoming,,live,0.3,-3.0,,"Jalen Duren (out, 2.0 pts); Cade Cunningham (out, 1.2 pts); Paul Reed (out, 1.0 pts)","Tyrese Haliburton (questionable, 1.3 pts); Quenton Jackson (out, 0.6 pts)",,0.465,0.511,-1.0
-2026-12-13,6:00p,HOU,CHI,,,,0.205,-9.5,HOU,upcoming,,live,7.2,-4.4,,,"Norman Powell (out, 0.3 pts)",,0.210,0.214,10.5
-2026-12-13,7:00p,LAC,SAS,,,,0.670,5.1,SAS,upcoming,,live,-5.0,3.7,,"Jordan Miller (out, 0.6 pts)","Victor Wembanyama (questionable, 1.8 pts)",,0.832,0.675,-6.5
-2026-12-13,9:00p,NOP,SAC,,,,0.394,-3.1,NOP,upcoming,,live,-4.8,-9.7,,,,,0.411,0.404,3.5
+2026-12-13,3:00p,BOS,BRK,115,105,,0.264,-7.3,BOS,final,1,live,4.0,-4.9,,"Neemias Queta (out, 1.0 pts); Payton Pritchard (out, 0.6 pts)",,,,0.274,8.0
+2026-12-13,3:30p,TOR,OKC,,,,0.618,3.5,OKC,live,,live,-0.7,-1.9,,"Kawhi Leonard (out, 1.3 pts)","Chet Holmgren (out, 1.4 pts); Isaiah Hartenstein (out, 0.8 pts); Jalen Williams (out, 0.4 pts)",93-94 8:29 - 4th,,0.623,-4.5
+2026-12-13,5:00p,DET,IND,,,,0.504,0.1,IND,live,,live,0.3,-2.8,,"Jalen Duren (out, 2.0 pts); Cade Cunningham (out, 1.2 pts); Paul Reed (out, 1.0 pts)","Tyrese Haliburton (out, 1.3 pts); Quenton Jackson (out, 0.6 pts)",24-23 End of 1st,,0.511,-1.0
+2026-12-13,6:00p,HOU,CHI,,,,0.204,-9.5,HOU,upcoming,,live,7.2,-4.4,,,"Norman Powell (out, 0.3 pts)",,,0.214,10.5
+2026-12-13,7:00p,LAC,SAS,,,,0.670,5.0,SAS,upcoming,,live,-5.0,3.7,,"Jordan Miller (out, 0.6 pts)","Victor Wembanyama (questionable, 1.8 pts)",,,0.675,-6.5
+2026-12-13,9:00p,NOP,SAC,,,,0.394,-3.1,NOP,upcoming,,live,-4.8,-9.6,,,,,,0.404,3.5

@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-13T09:19:08Z",
+  "updated_at": "2026-12-13T22:38:26Z",
   "windows": {
     "season": {
-      "games": 328,
-      "record": "213-115",
-      "brier_model": 0.217,
+      "games": 329,
+      "record": "214-115",
+      "brier_model": 0.2166,
       "brier_market": 0.2046,
       "brier_market_games": 328,
       "brier_model_same_games": 0.217,
@@ -20,9 +20,9 @@
       }
     },
     "last_14_days": {
-      "games": 78,
-      "record": "42-36",
-      "brier_model": 0.2545,
+      "games": 79,
+      "record": "43-36",
+      "brier_model": 0.2521,
       "brier_market": 0.2165,
       "brier_market_games": 78,
       "brier_model_same_games": 0.2545,
@@ -53,9 +53,9 @@
     },
     {
       "bucket": "70-80%",
-      "games": 77,
+      "games": 78,
       "predicted": 0.747,
-      "actual": 0.701
+      "actual": 0.705
     },
     {
       "bucket": "80-100%",
@@ -65,9 +65,9 @@
     }
   ],
   "diagnosis": [
-    "The model is consistently overconfident across all tiers; in the 70-80% bucket across 77 games, it predicted an average win probability of 0.747 against an actual win rate of 0.701.",
-    "It trails closing lines with season Brier 0.217 versus market 0.2046, despite a 175-149 ATS record; CLV shows -8.71 points and 0.25 beat share, but n=8 is too small to judge.",
-    "A persistent favorite bias inflates win probabilities across the board; apply Platt scaling or temperature scaling post-processing to compress extreme win estimates closer to 0.50."
+    "The model is consistently too confident across all buckets, overestimating win chances\u2014for example, in the 70-80% bucket it predicted 0.747 (74.7%) win probability but actual outcomes yielded only 0.705 (70.5%).",
+    "The model trails market Brier overall (0.2166 vs. 0.2046). While season ATS is 175-149, CLV metrics (-8.71 avg pts, 0.25 beat share) look poor, though n=8 is too small a sample to judge.",
+    "Recent 14-day Brier decay (0.2521 vs 0.2165 market) exposes a blind spot reacting to dynamic roster/form shifts. Concrete fix: apply temperature scaling or logistic calibration to shrink probabilities toward 0.50."
   ],
-  "diagnosis_at": "2026-12-13T09:19:08Z"
+  "diagnosis_at": "2026-12-13T22:38:26Z"
 }
