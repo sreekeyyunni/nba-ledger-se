@@ -8,16 +8,17 @@
 // Backgrounds, text and the good/bad data colors stay fixed. Each shade is nudged until it reads (WCAG AA) on this mode's background.
 (function(){
  var C={ATL:"#E0A000",BOS:"#007A33",BRK:"#555555",CHO:"#00788C",CHI:"#555555",CLE:"#041E42",DAL:"#00538C",DEN:"#0E2240",DET:"#1D42BA",GSW:"#1D428A",HOU:"#7A8691",IND:"#002D62",LAC:"#1D428A",LAL:"#552583",MEM:"#5D76A9",MIA:"#E58A00",MIL:"#00471B",MIN:"#236192",NOP:"#0C2340",NYK:"#006BB6",OKC:"#007AC1",ORL:"#0077C0",PHI:"#006BB6",PHO:"#1D1160",POR:"#555555",SAC:"#5A2D81",SAS:"#555555",TOR:"#753BBD",UTA:"#002B5C",WAS:"#002B5C"};
+ var S={ATL:"#C8102E",BOS:"#BA9653",BRK:"#000000",CHO:"#1D1160",CHI:"#CE1141",CLE:"#860038",DAL:"#B8C4CA",DEN:"#FEC524",DET:"#C8102E",GSW:"#FFC72C",HOU:"#CE1141",IND:"#FDBB30",LAC:"#C8102E",LAL:"#FDB927",MEM:"#12173F",MIA:"#98002E",MIL:"#EEE1C6",MIN:"#78BE20",NOP:"#C8102E",NYK:"#F58426",OKC:"#EF3B24",ORL:"#C4CED4",PHI:"#ED174C",PHO:"#E56020",POR:"#E03A3E",SAC:"#63727A",SAS:"#C4CED4",TOR:"#CE1141",UTA:"#F9A01B",WAS:"#E31837"},P={ATL:"#C8102E",CHI:"#CE1141",CLE:"#860038",HOU:"#CE1141",MIA:"#98002E",POR:"#E03A3E",TOR:"#CE1141",BRK:"#000000",SAS:"#000000"};
  var rgb=function(h){h=h.replace("#","");return[0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})},hex=function(c){return"#"+c.map(function(v){return("0"+Math.round(Math.max(0,Math.min(255,v))).toString(16)).slice(-2)}).join("")};
  var lum=function(c){c=c.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
  var con=function(a,b){var x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
  var mix=function(c,t,k){return c.map(function(v,i){return v+(t[i]-v)*k})};
  var fit=function(c,bg,toward,min){for(var k=0;k<=1.001&&con(c,bg)<min;k+=.05)c=mix(c,toward,.05);return c};
  window.teamAccent=function(){var t=null,m=document.documentElement.getAttribute("data-mode");try{t=localStorage.getItem("myTeam")}catch(e){}
-  var st=document.documentElement.style;if(!t||!C[t]){["--blue","--blueblock","--me"].forEach(function(v){st.removeProperty(v)});return}
+  var st=document.documentElement.style;if(!t||!C[t]){["--blue","--blueblock","--me","--t1","--t2"].forEach(function(v){st.removeProperty(v)});return}
   var c=rgb(C[t]),dark=m==="dark",bg=dark?[13,16,21]:[255,255,255];
   var acc=fit(c.slice(),bg,dark?[255,255,255]:[0,0,0],4.5),blk=fit(c.slice(),[255,255,255],[0,0,0],5);
-  st.setProperty("--blue",hex(acc));st.setProperty("--blueblock",hex(blk));st.setProperty("--me","rgba("+acc.map(Math.round).join(",")+","+(dark?.14:.08)+")")};
+  st.setProperty("--blue",hex(acc));st.setProperty("--blueblock",hex(blk));st.setProperty("--t1",P[t]||C[t]);st.setProperty("--t2",S[t]);st.setProperty("--me","rgba("+acc.map(Math.round).join(",")+","+(dark?.14:.08)+")")};
  teamAccent();
 })();
 </script>
@@ -47,6 +48,9 @@ main{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right
 .mast h1{margin:0;font:900 clamp(32px,5.6vw,58px)/.95 Inter,sans-serif;text-transform:uppercase;letter-spacing:-.03em;display:flex;align-items:center;gap:12px}
 .mast h1::before{content:"";width:14px;height:.8em;background:var(--red);transform:skewX(-12deg)}
 .mast h1 span{color:var(--blue)}
+.appnav{border-bottom:5px solid transparent!important;border-image:linear-gradient(90deg,var(--t1,#1D428A) 0 72%,var(--t2,#C8102E) 72%) 1!important}
+.appnav .links a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--t2,#3E7BFA)!important}
+.mast{border-bottom:6px solid transparent;border-image:linear-gradient(90deg,var(--t1,var(--ink)) 0 80%,var(--t2,var(--ink)) 80%) 1}
 .mast .date{font:600 12.5px Inter,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;text-align:right}
 .kick{font:800 12.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:2px solid var(--ink);margin:36px 0 0;padding-top:10px}
@@ -185,7 +189,7 @@ document.getElementById("myCard").addEventListener("change",function(e){if(!e.ta
 get("data/recap.csv").then(csv).then(function(r){if(!r.length)throw 0;REC=r;
  drawBoard();
  drawMine()}).catch(function(){document.getElementById("bRows").innerHTML='<p class="sch1">The first recap lands with the next data run.</p>';drawMine()});
-setInterval(function(){var t=myTeam0();if(t!==myT0){drawMine();drawBoard()}},1000);
+setInterval(function(){var t=myTeam0();if(t!==myT0){teamAccent();drawMine();drawBoard()}},1000);
 // Tonight: today's games with our pick (or the next game day)
 get("data/predictions.csv").then(csv).then(function(r){var today=new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"});
  var up=r.filter(function(x){return x.mode==="live"&&x.date>=today}),d=up.map(function(x){return x.date}).sort()[0];if(!d)throw 0;
