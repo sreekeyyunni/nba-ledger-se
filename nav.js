@@ -20,7 +20,7 @@
     "--blue:#1D428A;--blueblock:#1D428A;--red:#C8102E;--good:#13804A;--bad:#C2510C;--warn:#9A6A00;--row:rgba(11,13,18,.035);--me:rgba(29,66,138,.08);"+
     "--goodtint:rgba(19,128,74,.08);--badtint:rgba(194,81,12,.08);--warntint:rgba(154,106,0,.08);--tint:rgba(11,13,18,.035);--base:#0B0D12;--z2:#3D5FA8;--z3:#8A93A3;--z4:#2F6DB5;--z5:#1D428A;--seg1:#2F6DB5;--seg2:#8A93A3;--seg4:#13804A;--up:#1D428A;--mid:#8A93A3;"+shared+"}"+
     "html:root[data-theme] body{background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}"+
-    // One readable font everywhere (Sreekar 2026-12-13: the serif and condensed fonts were hard to read)
+    // One readable font everywhere (2026-12-13: the serif and condensed fonts were hard to read)
     "html:root[data-theme] body,html:root[data-theme] body :not(code):not(pre):not(kbd){font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif!important}"+
     "::selection{background:color-mix(in srgb,var(--blue) 35%,transparent)}"+
     "html:root[data-theme] :is(.card,.stat,.panel,.box,.tile){border-radius:3px!important;box-shadow:none!important}"+
