@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 10
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}   # secret or variable; wrangler finds it from the token if empty
       URL: https://nba-gm-proxy.sreekar-e.workers.dev
     steps:
       - uses: actions/checkout@v5
@@ -26,10 +26,11 @@ jobs:
       - name: Deploy with Wrangler (skipped until the Cloudflare secrets are added)
         working-directory: worker
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set; testing the live Worker without deploying."
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN not set; testing the live Worker without deploying."
             exit 0
           fi
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::notice::No CLOUDFLARE_ACCOUNT_ID; letting wrangler look it up from the token."; unset CLOUDFLARE_ACCOUNT_ID; }
           npx -y wrangler@4 deploy
       - name: Smoke test (CORS preflight, then one real question)
         run: |
