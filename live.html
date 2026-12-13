@@ -60,7 +60,7 @@ td:first-child{white-space:normal}td b{font-weight:800}
 .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 footer{margin-top:32px;font-size:12.5px;color:var(--muted)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media (max-width:520px){.big img{width:36px;height:36px}.big .t{gap:8px}.plays li{grid-template-columns:52px 20px minmax(0,1fr) auto;font-size:13.5px}}
+@media (max-width:520px){.big img{width:34px;height:34px}.big .t,.big .t.h{flex-direction:column;text-align:center;gap:4px}.big b{font-size:15px}.plays li{grid-template-columns:52px 20px minmax(0,1fr) auto;font-size:13.5px}}
 </style></head><body>
 <script src="nav.js?v=20261213e" data-page="live"></script>
 <main>
@@ -173,7 +173,7 @@ function drawChart(sm,g,p0){var plays=sm.plays||[],el=$("chart");
  var qs="";for(var q=1;q<4;q++)qs+='<line x1="'+x(q*720)+'" x2="'+x(q*720)+'" y1="10" y2="'+(Hh-10)+'" stroke="var(--rule)"/>';
  el.innerHTML='<svg class="chart" viewBox="0 0 '+W+" "+Hh+'" role="img" aria-label="Win probability through the game">'+qs+
   '<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+y(.5)+'" y2="'+y(.5)+'" stroke="var(--rule2)" stroke-dasharray="4 4"/>'+
-  '<text x="'+pad+'" y="24" fill="var(--muted)" font-size="12" font-weight="700">'+g.home+'</text><text x="'+pad+'" y="'+(Hh-14)+'" fill="var(--muted)" font-size="12" font-weight="700">'+g.away+"</text>"+
+  '<text x="'+pad+'" y="28" fill="var(--muted)" font-size="16" font-weight="700">'+g.home+'</text><text x="'+pad+'" y="'+(Hh-14)+'" fill="var(--muted)" font-size="16" font-weight="700">'+g.away+"</text>"+
   (espn.length?'<polyline points="'+pts(espn)+'" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/>':"")+
   '<polyline points="'+pts(ours)+'" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/></svg>'+
   '<div class="leg"><span><i style="background:var(--blue)"></i>Our model</span>'+(espn.length?'<span><i style="background:var(--muted)"></i>ESPN</span>':"")+"<span>Up means "+g.home+", down means "+g.away+"</span></div>"}
