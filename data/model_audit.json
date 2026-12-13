@@ -1,55 +1,55 @@
 {
-  "updated_at": "2026-12-13T02:22:16Z",
+  "updated_at": "2026-12-13T09:19:08Z",
   "windows": {
     "season": {
-      "games": 321,
-      "record": "210-111",
-      "brier_model": 0.2155,
-      "brier_market": 0.2049,
-      "brier_market_games": 320,
-      "brier_model_same_games": 0.2161,
+      "games": 328,
+      "record": "213-115",
+      "brier_model": 0.217,
+      "brier_market": 0.2046,
+      "brier_market_games": 328,
+      "brier_model_same_games": 0.217,
       "ats": {
-        "w": 172,
-        "l": 144,
+        "w": 175,
+        "l": 149,
         "p": 0
       },
       "clv": {
-        "n": 0,
-        "avg_pts": null,
-        "beat_close_share": null
+        "n": 8,
+        "avg_pts": -8.71,
+        "beat_close_share": 0.25
       }
     },
     "last_14_days": {
-      "games": 76,
-      "record": "41-35",
-      "brier_model": 0.2529,
-      "brier_market": 0.2263,
-      "brier_market_games": 75,
-      "brier_model_same_games": 0.256,
+      "games": 78,
+      "record": "42-36",
+      "brier_model": 0.2545,
+      "brier_market": 0.2165,
+      "brier_market_games": 78,
+      "brier_model_same_games": 0.2545,
       "ats": {
         "w": 38,
-        "l": 36,
+        "l": 39,
         "p": 0
       },
       "clv": {
-        "n": 0,
-        "avg_pts": null,
-        "beat_close_share": null
+        "n": 8,
+        "avg_pts": -8.71,
+        "beat_close_share": 0.25
       }
     }
   },
   "calibration": [
     {
       "bucket": "50-60%",
-      "games": 94,
-      "predicted": 0.552,
-      "actual": 0.521
+      "games": 97,
+      "predicted": 0.553,
+      "actual": 0.526
     },
     {
       "bucket": "60-70%",
-      "games": 89,
+      "games": 93,
       "predicted": 0.645,
-      "actual": 0.629
+      "actual": 0.613
     },
     {
       "bucket": "70-80%",
@@ -65,9 +65,9 @@
     }
   ],
   "diagnosis": [
-    "The model is consistently too confident across all buckets, overestimating win probabilities, most visibly in the 70-80% bucket where it predicted 0.747 against an actual win rate of 0.701 across 77 games.",
-    "The model trails market accuracy on Brier score (0.2161 vs. 0.2049 market on 320 games), though it maintains a 172-144 ATS record; with n=0, CLV has too small a sample to judge.",
-    "Systematic overconfidence in favorites (predicting 0.862 vs 0.836 actual in 80-100%) suggests a blind spot in accounting for high-variance outcomes; apply Platt scaling to recalibrate probability outputs toward market reality."
+    "The model is consistently overconfident across all tiers; in the 70-80% bucket across 77 games, it predicted an average win probability of 0.747 against an actual win rate of 0.701.",
+    "It trails closing lines with season Brier 0.217 versus market 0.2046, despite a 175-149 ATS record; CLV shows -8.71 points and 0.25 beat share, but n=8 is too small to judge.",
+    "A persistent favorite bias inflates win probabilities across the board; apply Platt scaling or temperature scaling post-processing to compress extreme win estimates closer to 0.50."
   ],
-  "diagnosis_at": "2026-12-13T02:22:16Z"
+  "diagnosis_at": "2026-12-13T09:19:08Z"
 }
