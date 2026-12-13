@@ -10,22 +10,24 @@
   // One theme everywhere (phone and desktop, light or dark system setting): navy with a fluorescent pink accent.
   // Every page already has a [data-theme="dark"] variant; this pins it and swaps in the navy palette.
   document.documentElement.dataset.theme="dark";
-  var theme="html:root[data-theme]{color-scheme:dark;--bg:#070F26;--surface:#0F1C3F;--sunk:#0D1838;--soft:#16255A;--ink:#F8FAFC;--muted:#94A3B8;--line:#24345F;--track:#1C2B55;--dim:#2A3A66;"+
-    "--accent:#FF2E88;--team:#FF2E88;--good:#3EE08F;--bad:#FF6B6B;--warn:#FFC53D;--goodtint:rgba(62,224,143,.08);--badtint:rgba(255,107,107,.08);--warntint:rgba(255,197,61,.10);--tint:rgba(234,240,255,.04);"+
+  var theme="html:root[data-theme]{color-scheme:dark;--bg:#0B1020;--surface:#111830;--sunk:#0D1328;--soft:#18213F;--ink:#F4F1EA;--muted:#9AA3B5;--line:#2A3350;--track:#1C2440;--dim:#2E3858;--amber:#FFB020;"+
+    "--accent:#FF2E88;--team:#FF2E88;--good:#3EE08F;--bad:#FF6B6B;--warn:#FFB020;--goodtint:rgba(62,224,143,.08);--badtint:rgba(255,107,107,.08);--warntint:rgba(255,197,61,.10);--tint:rgba(234,240,255,.04);"+
     "--base:#F8FAFC;--z1:#FF2E88;--z2:#B8407E;--z3:#6B7AA0;--z4:#4F8DD6;--z5:#2F5F95;--seg1:#5B9BD5;--seg2:#6B7AA0;--seg3:#FF2E88;--seg4:#3EE08F;--up:#4F8DD6;--down:#FF6B6B;--mid:#5C6A90}"+
     "html:root[data-theme] body{background:var(--bg)}"+
-    "::selection{background:rgba(255,46,136,.35)}";
+    "::selection{background:rgba(255,46,136,.35)}"+
+    "html:root[data-theme] :is(.card,.stat,.panel,.box,.tile){border-radius:3px!important;box-shadow:none!important}"+
+    "html:root[data-theme] :is(.btn,button){border-radius:2px}";
   // Same fonts on every page, so the bar and headings look alike on phone and desktop
-  if(!document.querySelector('link[href*="Barlow+Condensed"]')){var fl=document.createElement("link");fl.rel="stylesheet";fl.href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap";document.head.appendChild(fl)}
+  if(!document.querySelector('link[href*="Barlow+Condensed"]')){var fl=document.createElement("link");fl.rel="stylesheet";fl.href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap";document.head.appendChild(fl)}
   var page=(document.currentScript&&document.currentScript.dataset.page)||"";
-  var css=".appnav{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:rgba(7,15,38,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,46,136,.55);box-shadow:0 1px 18px rgba(255,46,136,.15);font:500 13px 'IBM Plex Sans',system-ui,-apple-system,sans-serif;line-height:1.3;position:relative;z-index:40}"+
+  var css=".appnav{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:#05080F;color:#fff;border-bottom:1px solid #2A3350;font:500 13px 'IBM Plex Sans',system-ui,-apple-system,sans-serif;line-height:1.3;position:relative;z-index:40}"+
     ".appnav a{text-decoration:none}"+".appnav .brand span{color:#FF2E88}"+
     ".appnav .brand{font:700 16px 'Barlow Condensed','Arial Narrow',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;white-space:nowrap}"+
     ".appnav .links{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;min-width:0;flex:1 1 auto;scrollbar-width:none}"+
     ".appnav .links::-webkit-scrollbar{display:none}"+
     ".appnav .links a{color:#B9C4E4;padding:5px 9px;border-radius:5px;white-space:nowrap}"+
     ".appnav .links a:hover{color:#fff;background:rgba(255,255,255,.09)}"+
-    ".appnav .links a[aria-current=page]{background:#FF2E88;color:#fff}"+
+    ".appnav .links a[aria-current=page]{color:#fff;box-shadow:inset 0 -2px 0 #FF2E88;border-radius:0}"+
     ".appnav .links a:focus-visible,.appnav .mt:focus-visible,.appnav .brand:focus-visible{outline:2px solid #FF2E88;outline-offset:2px}"+
     ".appnav .mt{display:flex;align-items:center;gap:6px;color:#fff;white-space:nowrap;font-size:12.5px}"+
     ".appnav .mt img{width:22px;height:22px;object-fit:contain;background:#fff;border-radius:50%;padding:1px}"+
