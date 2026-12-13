@@ -105,6 +105,11 @@ h2{font:700 14px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.0
 .bstamp{margin:6px 0 0;font-size:11.5px;color:var(--muted);text-align:right}
 @media (max-width:700px){.bhead{display:none}.brow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t l" "w w" "n s";gap:3px 10px;padding:9px 6px}
 .bt{grid-area:t}.b2.l2{grid-area:l;text-align:right}.b2.l2 small{display:inline;margin-left:4px}.b2.se{grid-area:s;text-align:right;align-self:end}.bw{grid-area:w;font-size:12.5px}.bn{grid-area:n}}
+.tpick{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:0 auto 16px;max-width:640px}
+.tsel{display:inline-flex;align-items:center;gap:8px;font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#FF7EB6}
+.tsel select{font:600 14px 'IBM Plex Sans',system-ui,sans-serif;text-transform:none;letter-spacing:0;color:#fff;background:#12214A;border:1px solid #FF2E88;border-radius:8px;padding:7px 10px;cursor:pointer}
+.tsel select option{background:#0F1C3F;color:#F8FAFC}.tsel select:focus-visible{outline:2px solid #FF7EB6;outline-offset:2px}
+.dh .tsel{font-size:11px}.dh .tsel select{font-size:12.5px;padding:3px 6px}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
 .pg button{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;background:#12214A;border:1px solid rgba(255,255,255,.08);border-radius:10px;color:var(--ink);font:600 11.5px system-ui,sans-serif}
 .pg button:hover,.pg button[aria-pressed=true]{border-color:#FF2E88;background:rgba(255,46,136,.14)}.pg button:focus-visible,.chg:focus-visible{outline:2px solid #FF7EB6;outline-offset:2px}.pg img{width:32px;height:32px}
@@ -231,17 +236,16 @@ document.getElementById("bSort").addEventListener("change",drawBoard);
 var NM0={ATL:"Hawks",BOS:"Celtics",BRK:"Nets",CHO:"Hornets",CHI:"Bulls",CLE:"Cavaliers",DAL:"Mavericks",DEN:"Nuggets",DET:"Pistons",GSW:"Warriors",HOU:"Rockets",IND:"Pacers",LAC:"Clippers",LAL:"Lakers",MEM:"Grizzlies",MIA:"Heat",MIL:"Bucks",MIN:"Timberwolves",NOP:"Pelicans",NYK:"Knicks",OKC:"Thunder",ORL:"Magic",PHI:"76ers",PHO:"Suns",POR:"Trail Blazers",SAC:"Kings",SAS:"Spurs",TOR:"Raptors",UTA:"Jazz",WAS:"Wizards"};
 var LB0={up:"Rising",down:"Sliding",even:"Steady",turning:"Turning"},REC=null,myT0=null;
 function myTeam0(){try{return localStorage.getItem("myTeam")||""}catch(e){return""}}
-var PICK0=false;
-function grid0(t){return '<div class="pg" role="group" aria-label="Pick your team">'+Object.keys(NM0).sort(function(a,b){return NM0[a].localeCompare(NM0[b])}).map(function(k){return '<button type="button" data-t="'+k+'"'+(k===t?' aria-pressed="true"':"")+'><img src="logos/'+k+'.png" alt=""><span>'+NM0[k]+'</span></button>'}).join("")+'</div>'}
+function sel0(t){return '<label class="tsel"><span>'+(t?"Change team":"Pick your team")+'</span><select aria-label="Your team"><option value="">'+(t?"No team":"Choose…")+'</option>'+Object.keys(NM0).sort(function(a,b){return NM0[a].localeCompare(NM0[b])}).map(function(k){return '<option value="'+k+'"'+(k===t?" selected":"")+'>'+NM0[k]+'</option>'}).join("")+'</select></label>'}
 function drawMine(force){var t=myTeam0(),el=document.getElementById("myCard");if(!force&&t===myT0&&el.innerHTML)return;myT0=t;
- if(!t||PICK0){el.innerHTML='<div class="dh"><span>⭐ '+(t?"Change your team":"Pick your team")+'</span>'+(t?'<button type="button" class="chg" data-x="1">Cancel</button>':"")+'</div><p class="sch1" style="margin-bottom:10px">'+(t?"":"Tap your team to see its week first, and get it pinned on every page.")+'</p>'+grid0(t);return}
- var r=REC&&REC.filter(function(x){return x.Team===t})[0],head='<div class="dh"><span>⭐ Your team this week</span><button type="button" class="chg">Change team</button></div>';
+ if(!t){el.className="tpick";el.innerHTML=sel0("")+'<span class="sch1">Optional: see your team\'s week first. It also becomes the team on My team.</span>';return}
+ el.className="debate rcap";
+ var r=REC&&REC.filter(function(x){return x.Team===t})[0],head='<div class="dh"><span>⭐ Your team this week</span>'+sel0(t)+'</div>';
  if(!r){el.innerHTML=head+'<div class="mt1"><img src="logos/'+t+'.png" alt=""><b>'+NM0[t]+'</b></div><p class="sch1">'+(REC?"No recap for this team yet.":"The first recap lands with the next data run (Monday, Wednesday or Friday).")+'</p>';return}
  el.innerHTML=head+'<div class="mt1"><img src="logos/'+t+'.png" alt=""><b>'+NM0[t]+' <small class="b2">'+esc0(r.season_w+"-"+r.season_l)+'</small></b><span class="chip c-'+(r.trend||"even")+'">'+(LB0[r.trend]||"Steady")+'</span></div>'+
-  '<p class="vd">'+esc0(r.verdict)+'</p>'+(r.line1?'<p class="why1">'+esc0(r.line1)+'</p>':"")+(r.schedule?'<p class="sch1">'+esc0(r.schedule)+'</p>':"")+'<a class="more" href="recap.html#'+t+'">Full recap →</a>'}
-document.getElementById("myCard").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
- if(b.dataset.t){try{localStorage.setItem("myTeam",b.dataset.t)}catch(_){}if(window.appNav)appNav.setTeam(b.dataset.t);PICK0=false;drawMine(1);drawBoard();this.scrollIntoView({block:"nearest"});return}
- PICK0=!b.dataset.x;drawMine(1)});
+  '<p class="vd">'+esc0(r.verdict)+'</p>'+(r.line1?'<p class="why1">'+esc0(r.line1)+'</p>':"")+(r.schedule?'<p class="sch1">'+esc0(r.schedule)+'</p>':"")+'<a class="more" href="recap.html#'+t+'">Full recap →</a> <a class="more" href="index.html#home" style="margin-left:12px">My team →</a>'}
+document.getElementById("myCard").addEventListener("change",function(e){if(!e.target.matches("select"))return;var v=e.target.value;
+ try{v?localStorage.setItem("myTeam",v):localStorage.removeItem("myTeam")}catch(_){}drawMine(1);drawBoard()});
 get("data/recap.csv").then(csv).then(function(r){if(!r.length)throw 0;REC=r;
  drawBoard();
  drawMine()}).catch(function(){document.getElementById("bRows").innerHTML='<p class="sch1">The first recap lands with the next data run.</p>';drawMine()});
