@@ -51,7 +51,7 @@ the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. P
 | Path | What it is |
 |---|---|
 | `home.html` | Landing page |
-| `about.html` | About: what the site is for, what it does, data sources (Home section tab, linked from the Home footer) |
+| `about.html` | About: what the site is for and what it does, no backend details (Home section tab, linked from the Home footer) |
 | `index.html` | Main app: Home, My team, Players, Teams, Trade machine (hash routes) |
 | `gm.html`, `desk.html`, `grader.html`, `offseason.html`, `styles.html`, `sim.html`, `series.html`, `capsheet.html`, `predict.html`, `sentiment.html`, `guess.html` | Be the GM, AI GM, Transactions, Offseason, Play styles, Season sim, Starting 5, Cap sheet, Predictions, Sentiment, Guess the player |
 | `pipeline/live.py`, `data/live_values.csv` | Trade values that move with each night's games (ESPN box scores, game score vs. the player's own three-week norm, $0.25M a point, capped at $10M); `index.html` adds `week_m` to trade values, Home shows movers |
