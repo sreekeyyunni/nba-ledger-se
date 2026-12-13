@@ -43,3 +43,5 @@ It runs `pipeline/predict.py` (ESPN scores and injuries), `pipeline/sim_data.py`
   so they still update from the Mac's weekly refresh.
 - The balldontlie key (score backup if ESPN fails) is the repo secret `BALLDONTLIE_API_KEY`.
 - Run it now: Actions tab, "Nightly data", "Run workflow".
+
+Small tasks can be handed to Gemini by opening an issue that mentions `@gemini-cli`. See the [Handing a task to Gemini](AGENTS.md#handing-a-task-to-gemini) section of `AGENTS.md`.
