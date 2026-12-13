@@ -1,0 +1,71 @@
+{
+  "updated_at": "2026-12-13T02:15:08Z",
+  "date": "2026-12-12",
+  "games": [
+    {
+      "matchup": "MIN @ PHO",
+      "away": "MIN",
+      "home": "PHO",
+      "time_et": "9:00p",
+      "model_prob": 0.309,
+      "market_prob": 0.468,
+      "model_edge": -15.9,
+      "model_margin": -5.8,
+      "market_spread": 1.5,
+      "pick": "MIN",
+      "why_model_disagrees": "The model is skeptical of Phoenix due to Minnesota's superior 3.8 rating, meaning the market likely knows something the model doesn't regarding rest, late injuries, or matchups."
+    },
+    {
+      "matchup": "ATL @ POR",
+      "away": "ATL",
+      "home": "POR",
+      "time_et": "10:00p",
+      "model_prob": 0.631,
+      "market_prob": 0.518,
+      "model_edge": 11.3,
+      "model_margin": 3.9,
+      "market_spread": -1.5,
+      "pick": "POR",
+      "why_model_disagrees": "Portland holds a superior 3.1 rating over Atlanta, but the market's tighter line suggests it likely knows something the model doesn't about rest or backcourt matchups."
+    },
+    {
+      "matchup": "DEN @ UTA",
+      "away": "DEN",
+      "home": "UTA",
+      "time_et": "9:30p",
+      "model_prob": 0.443,
+      "market_prob": 0.331,
+      "model_edge": 11.2,
+      "model_margin": -1.6,
+      "market_spread": 5.5,
+      "pick": "DEN",
+      "why_model_disagrees": "Although the model projects a close contest at a -1.6 margin, the market likely knows something the model doesn't concerning rest, matchups, or late injury developments."
+    },
+    {
+      "matchup": "CHO @ WAS",
+      "away": "CHO",
+      "home": "WAS",
+      "time_et": "7:00p",
+      "model_prob": 0.593,
+      "market_prob": 0.482,
+      "model_edge": 11.1,
+      "model_margin": 2.7,
+      "market_spread": 1.5,
+      "pick": "WAS",
+      "why_model_disagrees": "The model projects a +2.7 margin for Washington, but the market likely knows something the model doesn't regarding rest, late injuries, or specific player matchups."
+    },
+    {
+      "matchup": "ORL @ PHI",
+      "away": "ORL",
+      "home": "PHI",
+      "time_et": "7:30p",
+      "model_prob": 0.631,
+      "market_prob": 0.543,
+      "model_edge": 8.8,
+      "model_margin": 3.9,
+      "market_spread": -2.5,
+      "pick": "PHI",
+      "why_model_disagrees": "Philadelphia's higher 0.5 rating drives the model's confidence, but the market likely knows something the model doesn't regarding rest, matchups, or late injury news."
+    }
+  ]
+}
