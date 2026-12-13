@@ -47,6 +47,22 @@ the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. P
 6. **Say what you did.** Pull request description: what changed, which pages or files, how you tested
    it (see "Testing a change"). If you change a rule or the layout, update this file in the same pull request.
 
+### Handing a task to Gemini
+
+`.github/workflows/gemini-handoff.yml` lets Claude (or Sreekar) hand Gemini a task through GitHub:
+
+1. Open an issue whose title or body mentions `@gemini-cli` and says the task: what to change, which files,
+   what done looks like. Keep it to one small task. A later comment with `@gemini-cli` on the issue, or on
+   Gemini's pull request, sends Gemini back to the same branch with that comment as the new request.
+2. Only `sreekeyyunni` can trigger it (Claude works as that account). Anyone else's issue or comment is ignored,
+   so strangers can't spend the free quota on this public repo.
+3. Gemini (Gemini CLI via `google-github-actions/run-gemini-cli`, key `GEMINI_API_KEY2`, `gemini-3.8-flash`,
+   then `gemini-3.6-flash` if that run fails) reads this file as its rulebook. It has file tools only:
+   no shell, no git, no GitHub token, so it can't run tests or the pipeline.
+4. The workflow commits to `gemini/issue-N`, refuses to push anything that looks like an API key, opens a pull
+   request into `main` and comments the link on the issue. It never pushes to `main`.
+5. Claude reviews and tests the pull request (see "Testing a change") before it merges, like any other AI's.
+
 ## Layout
 
 | Path | What it is |

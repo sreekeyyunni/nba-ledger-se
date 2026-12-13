@@ -1,0 +1,193 @@
+# Hand a task to Gemini: open an issue (or comment on one) that mentions @gemini-cli.
+# Gemini edits files on branch gemini/issue-N and this job opens a pull request into main.
+# A comment mentioning @gemini-cli on that pull request sends Gemini back to the same branch.
+# Only sreekeyyunni can trigger it (the repo is public; this keeps strangers off the free quota).
+# Gemini gets file tools only (no shell, no GitHub token); this workflow does all the git work.
+# See AGENTS.md "Handing a task to Gemini".
+name: Gemini handoff
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+concurrency:
+  group: gemini-handoff-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  gemini:
+    if: >-
+      github.event.sender.login == 'sreekeyyunni' &&
+      (
+        (github.event_name == 'issues' &&
+         (contains(github.event.issue.body, '@gemini-cli') || contains(github.event.issue.title, '@gemini-cli'))) ||
+        (github.event_name == 'issue_comment' &&
+         github.event.comment.user.login == 'sreekeyyunni' &&
+         contains(github.event.comment.body, '@gemini-cli'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - name: Pick the branch
+        id: branch
+        env:
+          PR_URL: ${{ github.event.issue.pull_request.url }}
+        run: |
+          if [ -n "$PR_URL" ]; then
+            ref=$(gh api "repos/$REPO/pulls/$NUMBER" --jq .head.ref)
+            case "$ref" in
+              gemini/*) ;;
+              *) echo "PR #$NUMBER is not a Gemini branch ($ref); ignoring."; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            esac
+            issue=$(echo "$ref" | sed -n 's#^gemini/issue-\([0-9]*\)$#\1#p')
+          else
+            ref="gemini/issue-$NUMBER"
+            issue="$NUMBER"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "issue=$issue" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --heads "https://github.com/$REPO.git" "$ref" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Say it started
+        if: steps.branch.outputs.skip != 'true'
+        run: |
+          gh api "repos/$REPO/issues/$NUMBER/comments" -f body="Gemini is on it ([run](${{ github.server_url }}/$REPO/actions/runs/${{ github.run_id }})). It will push to \`${{ steps.branch.outputs.ref }}\` and open or update a pull request." >/dev/null
+
+      - uses: actions/checkout@v5
+        if: steps.branch.outputs.skip != 'true'
+        with:
+          ref: ${{ steps.branch.outputs.exists == 'true' && steps.branch.outputs.ref || 'main' }}
+          persist-credentials: false   # Gemini never sees a GitHub token
+
+      - name: Write the task file
+        if: steps.branch.outputs.skip != 'true'
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+          COMMENT: ${{ github.event.comment.body }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/gemini"
+          {
+            echo "You are Gemini working in the repo $REPO (The Second Apron, a static NBA site)."
+            echo "AGENTS.md is your rulebook: read it first and follow it, including the owner table."
+            echo "Do the task below by editing files in this checkout. You have file tools only:"
+            echo "no shell, no git, no GitHub access. A workflow commits your edits to branch"
+            echo "${{ steps.branch.outputs.ref }} and opens a pull request that Claude reviews before merge."
+            echo "Keep the change small and about this one task. Never write keys, tokens or secrets into files."
+            echo "When done, reply with a short summary: what you changed, which files, and anything left to check."
+            echo
+            echo "## Task: $TITLE"
+            echo
+            echo "$BODY"
+            if [ -n "$COMMENT" ]; then
+              echo
+              echo "## Latest request (comment)"
+              echo
+              echo "$COMMENT"
+            fi
+          } > "$RUNNER_TEMP/gemini/task.md"
+          {
+            echo 'prompt<<GEMINI_TASK_EOF'
+            cat "$RUNNER_TEMP/gemini/task.md"
+            echo 'GEMINI_TASK_EOF'
+          } >> "$GITHUB_OUTPUT"
+        id: task
+
+      - name: Run Gemini (gemini-3.8-flash)
+        id: gemini
+        if: steps.branch.outputs.skip != 'true'
+        continue-on-error: true
+        uses: google-github-actions/run-gemini-cli@e061df3d60a224aed843cdac838189d1f6bff576 # v0.1.9
+        env:
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY2 }}
+          gemini_model: gemini-3.8-flash
+          workflow_name: gemini-handoff
+          prompt: ${{ steps.task.outputs.prompt }}
+          settings: |-
+            {
+              "model": { "maxSessionTurns": 60 },
+              "context": { "fileName": ["AGENTS.md"] },
+              "privacy": { "usageStatisticsEnabled": false },
+              "tools": { "core": ["list_directory", "read_file", "write_file", "glob", "grep_search", "replace"] }
+            }
+
+      - name: Undo any partial edits from the failed run
+        if: steps.branch.outputs.skip != 'true' && steps.gemini.outcome == 'failure'
+        run: git reset -q --hard && git clean -fdq -e .gemini -e gemini-artifacts
+
+      - name: Run Gemini again on the fallback model (gemini-3.6-flash)
+        id: gemini_fallback
+        if: steps.branch.outputs.skip != 'true' && steps.gemini.outcome == 'failure'
+        uses: google-github-actions/run-gemini-cli@e061df3d60a224aed843cdac838189d1f6bff576 # v0.1.9
+        env:
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY2 }}
+          gemini_model: gemini-3.6-flash
+          workflow_name: gemini-handoff
+          prompt: ${{ steps.task.outputs.prompt }}
+          settings: |-
+            {
+              "model": { "maxSessionTurns": 60 },
+              "context": { "fileName": ["AGENTS.md"] },
+              "privacy": { "usageStatisticsEnabled": false },
+              "tools": { "core": ["list_directory", "read_file", "write_file", "glob", "grep_search", "replace"] }
+            }
+
+      - name: Commit, push and open the pull request
+        if: steps.branch.outputs.skip != 'true'
+        env:
+          KEY: ${{ secrets.GEMINI_API_KEY2 }}
+          SUMMARY: ${{ steps.gemini_fallback.outputs.summary || steps.gemini.outputs.summary }}
+          TITLE: ${{ github.event.issue.title }}
+          REF: ${{ steps.branch.outputs.ref }}
+          ISSUE: ${{ steps.branch.outputs.issue }}
+        run: |
+          # Leave out the action's scratch files.
+          git add -A -- . ':!.gemini' ':!gemini-artifacts' ':!.geminiignore'
+          if git diff --cached --quiet; then
+            gh api "repos/$REPO/issues/$NUMBER/comments" -f body="Gemini finished without changing any files.
+
+          $SUMMARY" >/dev/null
+            exit 0
+          fi
+          # Secret guard: never commit the key or anything shaped like a Google API key.
+          if { [ -n "$KEY" ] && git diff --cached | grep -qF "$KEY"; } || git diff --cached | grep -qE 'AIza[0-9A-Za-z_-]{30,}'; then
+            echo "::error::The change contains an API key. Nothing was pushed."
+            gh api "repos/$REPO/issues/$NUMBER/comments" -f body="Gemini's change contained something that looks like an API key, so nothing was pushed." >/dev/null
+            exit 1
+          fi
+          git config user.name "gemini-cli[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Gemini: ${TITLE}" -m "Task: #${ISSUE:-$NUMBER}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/$REPO.git" "HEAD:refs/heads/$REF"
+          pr=$(gh api "repos/$REPO/pulls?head=${REPO%%/*}:$REF&state=open" --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then
+            body="Gemini's work on #${ISSUE:-$NUMBER} (opened by the Gemini handoff workflow). Claude reviews before merge.
+
+          ## Gemini's summary
+
+          $SUMMARY"
+            if pr=$(gh api "repos/$REPO/pulls" -f title="Gemini: ${TITLE}" -f head="$REF" -f base=main -f body="$body" --jq .number); then
+              msg="Gemini opened pull request #$pr."
+            else
+              msg="Gemini pushed \`$REF\` but could not open the pull request (repo setting: Actions > General > Allow GitHub Actions to create pull requests). Open it from the branch."
+              pr=""
+            fi
+          else
+            msg="Gemini pushed new commits to pull request #$pr."
+          fi
+          gh api "repos/$REPO/issues/$NUMBER/comments" -f body="$msg
+
+          $SUMMARY" >/dev/null
