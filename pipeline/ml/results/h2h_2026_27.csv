@@ -1,29 +1,29 @@
 model,games,n,accuracy,log_loss,brier,log_loss_vs_formula,share_of_resamples_better_than_formula
-Current formula,all,260,0.6885,0.5937,0.2015,0.0000,0.0000
-Current formula,live,224,0.6920,0.6011,0.2045,0.0000,0.0000
-Linear regression on margin,all,260,0.6769,0.5962,0.2046,0.0025,0.3920
-Linear regression on margin,live,224,0.6920,0.5979,0.2051,-0.0032,0.6084
-Logistic regression,all,260,0.6846,0.5955,0.2044,0.0018,0.4238
-Logistic regression,live,224,0.6964,0.5971,0.2049,-0.0040,0.6308
-Random forest,all,260,0.6885,0.5970,0.2050,0.0033,0.3504
-Random forest,live,224,0.6964,0.6004,0.2064,-0.0007,0.5170
-Extra trees,all,260,0.6923,0.6015,0.2061,0.0077,0.1596
-Extra trees,live,224,0.7009,0.6041,0.2070,0.0030,0.3694
-Gradient boosting,all,260,0.6885,0.5955,0.2041,0.0017,0.4154
-Gradient boosting,live,224,0.6964,0.5992,0.2057,-0.0019,0.5696
-Hist. gradient boosting (LightGBM-style),all,260,0.6885,0.5930,0.2034,-0.0007,0.5158
-Hist. gradient boosting (LightGBM-style),live,224,0.6920,0.5980,0.2056,-0.0031,0.5988
-Neural network,all,260,0.6692,0.5967,0.2040,0.0030,0.3688
-Neural network,live,224,0.6696,0.6000,0.2054,-0.0011,0.5462
-k-nearest neighbors,all,260,0.6769,0.6075,0.2093,0.0138,0.0980
-k-nearest neighbors,live,224,0.6741,0.6082,0.2096,0.0071,0.2768
-Home team always,all,260,0.5154,0.6971,0.2520,0.1034,0.0000
-Home team always,live,224,0.5179,0.6965,0.2517,0.0954,0.0010
-Elo (hand-tuned),all,260,0.6692,0.6233,0.2149,0.0296,0.0546
-Elo (hand-tuned),live,224,0.6830,0.6219,0.2131,0.0208,0.1500
-Formula replay (no injuries),all,260,0.6769,0.5992,0.2049,0.0055,0.1880
-Formula replay (no injuries),live,224,0.6786,0.6048,0.2072,0.0037,0.3060
-Average of LR + boosting,all,260,0.6923,0.5934,0.2036,-0.0003,0.4960
-Average of LR + boosting,live,224,0.7009,0.5967,0.2050,-0.0044,0.6546
-Formula + best ML blend,all,260,0.6846,0.5916,0.2017,-0.0021,0.6492
-Formula + best ML blend,live,224,0.6964,0.5959,0.2035,-0.0052,0.8072
+Current formula,all,364,0.6511,0.6186,0.2136,0.0000,0.0000
+Current formula,live,328,0.6494,0.6264,0.2170,0.0000,0.0000
+Linear regression on margin,all,364,0.6401,0.6249,0.2177,0.0063,0.2144
+Linear regression on margin,live,328,0.6463,0.6290,0.2194,0.0026,0.3792
+Logistic regression,all,364,0.6374,0.6279,0.2190,0.0093,0.1190
+Logistic regression,live,328,0.6433,0.6324,0.2208,0.0061,0.2436
+Random forest,all,364,0.6456,0.6311,0.2202,0.0125,0.0464
+Random forest,live,328,0.6463,0.6372,0.2229,0.0108,0.0964
+Extra trees,all,364,0.6538,0.6295,0.2191,0.0109,0.0534
+Extra trees,live,328,0.6555,0.6343,0.2211,0.0079,0.1338
+Gradient boosting,all,364,0.6511,0.6266,0.2184,0.0080,0.1564
+Gradient boosting,live,328,0.6524,0.6327,0.2211,0.0063,0.2226
+Hist. gradient boosting (LightGBM-style),all,364,0.6456,0.6262,0.2184,0.0076,0.1790
+Hist. gradient boosting (LightGBM-style),live,328,0.6463,0.6336,0.2216,0.0072,0.2116
+Neural network,all,364,0.6319,0.6223,0.2160,0.0036,0.3022
+Neural network,live,328,0.6280,0.6272,0.2182,0.0009,0.4568
+k-nearest neighbors,all,364,0.6374,0.6326,0.2212,0.0140,0.0498
+k-nearest neighbors,live,328,0.6311,0.6357,0.2226,0.0093,0.1602
+Home team always,all,364,0.5055,0.6996,0.2532,0.0810,0.0002
+Home team always,live,328,0.5061,0.6995,0.2531,0.0731,0.0008
+Elo (hand-tuned),all,364,0.6374,0.6640,0.2320,0.0454,0.0022
+Elo (hand-tuned),live,328,0.6433,0.6675,0.2327,0.0411,0.0066
+Formula replay (no injuries),all,364,0.6401,0.6312,0.2195,0.0126,0.0118
+Formula replay (no injuries),live,328,0.6402,0.6383,0.2226,0.0119,0.0262
+Average of LR + boosting,all,364,0.6456,0.6263,0.2184,0.0077,0.1718
+Average of LR + boosting,live,328,0.6494,0.6322,0.2210,0.0058,0.2506
+Formula + best ML blend,all,364,0.6429,0.6188,0.2145,0.0002,0.4742
+Formula + best ML blend,live,328,0.6463,0.6246,0.2170,-0.0018,0.6498

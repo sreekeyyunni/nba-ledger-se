@@ -23,39 +23,39 @@ Lower log loss and Brier are better. Accuracy = share of winners picked.
 
 | Model | Games | Accuracy | Log loss | Brier | Beats formula in resamples |
 |---|---|---|---|---|---|
-| Formula + best ML blend | 260 | 68.5% | 0.5916 | 0.2017 | 65% |
-| Hist. gradient boosting (LightGBM-style) | 260 | 68.8% | 0.5930 | 0.2034 | 52% |
-| Average of LR + boosting | 260 | 69.2% | 0.5934 | 0.2036 | 50% |
-| Current formula | 260 | 68.8% | 0.5937 | 0.2015 | 0% |
-| Gradient boosting | 260 | 68.8% | 0.5955 | 0.2041 | 42% |
-| Logistic regression | 260 | 68.5% | 0.5955 | 0.2044 | 42% |
-| Linear regression on margin | 260 | 67.7% | 0.5962 | 0.2046 | 39% |
-| Neural network | 260 | 66.9% | 0.5967 | 0.2040 | 37% |
-| Random forest | 260 | 68.8% | 0.5970 | 0.2050 | 35% |
-| Formula replay (no injuries) | 260 | 67.7% | 0.5992 | 0.2049 | 19% |
-| Extra trees | 260 | 69.2% | 0.6015 | 0.2061 | 16% |
-| k-nearest neighbors | 260 | 67.7% | 0.6075 | 0.2093 | 10% |
-| Elo (hand-tuned) | 260 | 66.9% | 0.6233 | 0.2149 | 5% |
-| Home team always | 260 | 51.5% | 0.6971 | 0.2520 | 0% |
+| Current formula | 364 | 65.1% | 0.6186 | 0.2136 | 0% |
+| Formula + best ML blend | 364 | 64.3% | 0.6188 | 0.2145 | 47% |
+| Neural network | 364 | 63.2% | 0.6223 | 0.2160 | 30% |
+| Linear regression on margin | 364 | 64.0% | 0.6249 | 0.2177 | 21% |
+| Hist. gradient boosting (LightGBM-style) | 364 | 64.6% | 0.6262 | 0.2184 | 18% |
+| Average of LR + boosting | 364 | 64.6% | 0.6263 | 0.2184 | 17% |
+| Gradient boosting | 364 | 65.1% | 0.6266 | 0.2184 | 16% |
+| Logistic regression | 364 | 63.7% | 0.6279 | 0.2190 | 12% |
+| Extra trees | 364 | 65.4% | 0.6295 | 0.2191 | 5% |
+| Random forest | 364 | 64.6% | 0.6311 | 0.2202 | 5% |
+| Formula replay (no injuries) | 364 | 64.0% | 0.6312 | 0.2195 | 1% |
+| k-nearest neighbors | 364 | 63.7% | 0.6326 | 0.2212 | 5% |
+| Elo (hand-tuned) | 364 | 63.7% | 0.6640 | 0.2320 | 0% |
+| Home team always | 364 | 50.5% | 0.6996 | 0.2532 | 0% |
 
 Live picks only (made before tip-off with injury news):
 
 | Model | Games | Accuracy | Log loss | Brier |
 |---|---|---|---|---|
-| Formula + best ML blend | 224 | 69.6% | 0.5959 | 0.2035 |
-| Average of LR + boosting | 224 | 70.1% | 0.5967 | 0.2050 |
-| Logistic regression | 224 | 69.6% | 0.5971 | 0.2049 |
-| Linear regression on margin | 224 | 69.2% | 0.5979 | 0.2051 |
-| Hist. gradient boosting (LightGBM-style) | 224 | 69.2% | 0.5980 | 0.2056 |
-| Gradient boosting | 224 | 69.6% | 0.5992 | 0.2057 |
-| Neural network | 224 | 67.0% | 0.6000 | 0.2054 |
-| Random forest | 224 | 69.6% | 0.6004 | 0.2064 |
-| Current formula | 224 | 69.2% | 0.6011 | 0.2045 |
-| Extra trees | 224 | 70.1% | 0.6041 | 0.2070 |
-| Formula replay (no injuries) | 224 | 67.9% | 0.6048 | 0.2072 |
-| k-nearest neighbors | 224 | 67.4% | 0.6082 | 0.2096 |
-| Elo (hand-tuned) | 224 | 68.3% | 0.6219 | 0.2131 |
-| Home team always | 224 | 51.8% | 0.6965 | 0.2517 |
+| Formula + best ML blend | 328 | 64.6% | 0.6246 | 0.2170 |
+| Current formula | 328 | 64.9% | 0.6264 | 0.2170 |
+| Neural network | 328 | 62.8% | 0.6272 | 0.2182 |
+| Linear regression on margin | 328 | 64.6% | 0.6290 | 0.2194 |
+| Average of LR + boosting | 328 | 64.9% | 0.6322 | 0.2210 |
+| Logistic regression | 328 | 64.3% | 0.6324 | 0.2208 |
+| Gradient boosting | 328 | 65.2% | 0.6327 | 0.2211 |
+| Hist. gradient boosting (LightGBM-style) | 328 | 64.6% | 0.6336 | 0.2216 |
+| Extra trees | 328 | 65.5% | 0.6343 | 0.2211 |
+| k-nearest neighbors | 328 | 63.1% | 0.6357 | 0.2226 |
+| Random forest | 328 | 64.6% | 0.6372 | 0.2229 |
+| Formula replay (no injuries) | 328 | 64.0% | 0.6383 | 0.2226 |
+| Elo (hand-tuned) | 328 | 64.3% | 0.6675 | 0.2327 |
+| Home team always | 328 | 50.6% | 0.6995 | 0.2531 |
 
 Best ML model on past seasons: Linear regression on margin.
 
