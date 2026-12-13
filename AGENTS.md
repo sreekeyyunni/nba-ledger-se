@@ -23,8 +23,9 @@ the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. P
 
 1. **Branch and pull request, always.** Each AI works on its own branch (name it after the tool and
    the task, e.g. `gemini/fix-recap-copy`) and opens a pull request into `main`. No AI pushes to `main`.
-   `main` is protected by a ruleset that requires a pull request; only GitHub Actions (the data jobs)
-   and the repo admin can bypass it. Sreekar, or one reviewer he picks, merges.
+   The "Protect main" ruleset blocks deleting or force-pushing `main` (only the repo admin can bypass).
+   It does not force pull requests, because GitHub Actions can't be exempted on a personal repo and the
+   data jobs push to `main`; the pull-request rule is on trust. Sreekar, or one reviewer he picks, merges.
 2. **One owner per area.** Stay in your lane unless Sreekar asks otherwise:
 
    | Area | Owner |
