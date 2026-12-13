@@ -1,6 +1,6 @@
 {
-  "name": "NBA Asset Tracker",
-  "short_name": "NBA Ledger",
+  "name": "The Second Apron",
+  "short_name": "Second Apron",
   "description": "Every NBA team as a balance sheet: contracts, trades, cap math, season odds and daily picks.",
   "start_url": "home.html",
   "scope": "./",

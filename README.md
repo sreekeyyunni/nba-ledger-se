@@ -1,4 +1,4 @@
-# NBA Asset Tracker
+# The Second Apron
 
 Sreekar's NBA project, live at **https://sreekeyyunni.github.io/nba-ledger-se/**.
 
@@ -14,7 +14,7 @@ Plain static files served by GitHub Pages from `main`, no build step:
 - `data/*.csv` read by the pages at load time
 - `logos/*.png` team logos
 
-This repo is the source of truth. The Contract Ledger app in Claude is republished from it.
+This repo is the source of truth. The Ledger app in Claude is republished from it.
 Contributing (people or AI tools): read [AGENTS.md](AGENTS.md) first.
 
 ## Claude-only features

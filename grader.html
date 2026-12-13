@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#16212D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="NBA Ledger"><!--/pwa--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#16212D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Second Apron"><!--/pwa--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <script src="nav.js" data-page="grader"></script>
 <script src="fit.js"></script>
 <script src="sim.js"></script>
@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one column report. Paste box, then the deal as read, then a report card per team. Same ink as the Contract Ledger. */
+/* Layout: one column report. Paste box, then the deal as read, then a report card per team. Same ink as the Second Apron. */
 :root{
   --bg:#F4F6F8; --surface:#FFFFFF; --ink:#16212D; --muted:#5B6878; --line:#DCE2E9;
   --accent:#C2410C; --good:#15803D; --bad:#B91C1C; --warn:#B45309; --tint:rgba(22,33,45,.04);
@@ -110,9 +110,9 @@ select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);bo
 
 <div class="wrap">
   <header>
-    <p class="eyebrow">NBA Asset Tracker · Transaction grader</p>
+    <p class="eyebrow">The Second Apron · Transaction grader</p>
     <h1>Grade every move</h1>
-    <p class="lede">Every NBA trade, signing, extension and waiver this season, graded on contract value and play-style fit as it comes in from NBA.com's transaction feed. Below the feed, paste a real trade or a rumor, the way a reporter tweets it or your group chat writes it. The grader reads who goes where, scores each side on the same contract trade values as the <a href="index.html#players">Contract Ledger</a>, checks the CBA salary-matching rules, and writes a verdict you can share.</p>
+    <p class="lede">Every NBA trade, signing, extension and waiver this season, graded on contract value and play-style fit as it comes in from NBA.com's transaction feed. Below the feed, paste a real trade or a rumor, the way a reporter tweets it or your group chat writes it. The grader reads who goes where, scores each side on the same contract trade values as the <a href="index.html#players">Second Apron</a>, checks the CBA salary-matching rules, and writes a verdict you can share.</p>
   </header>
 
   <section class="card" aria-labelledby="feedhead">
@@ -159,7 +159,7 @@ select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);bo
 
   <section class="method">
     <div class="scale" aria-label="Grade scale"><span><b>A+</b>+$40M</span><span><b>A</b>+$25M</span><span><b>A−</b>+$15M</span><span><b>B+</b>+$8M</span><span><b>B</b>+$3M</span><span><b>B−</b>even</span><span><b>C+</b>−$3M</span><span><b>C</b>−$8M</span><span><b>C−</b>−$15M</span><span><b>D</b>−$25M</span><span><b>F</b>−$40M</span></div>
-    <p><b>How a grade is set.</b> Each team's grade is the trade value it takes in minus the trade value it sends out. A player's trade value is the Contract Ledger's number: every remaining contract year, projected Win Shares with an aging curve times a price per Win Share that grows 7% a year, minus his salary, with later years discounted 8% a year. A cheap, productive contract is worth a lot; an overpaid one is worth less than nothing, so dumping it counts as a gain. Play-style fit then moves the grade: each point of fit (−10 to +10, from NBA.com play-type and tracking data) counts like $1.5M of trade value, so a deal that fills a team's holes grades better than one that doubles up on what it already has. Playoff odds, title odds and projected wins come from the <a href="sim.html">Season sim</a>, which plays out the rest of the season 2,000 times with and without the deal (for a trade that already happened, "before" puts the players back). They show what the deal does to this season, not the grade.</p>
+    <p><b>How a grade is set.</b> Each team's grade is the trade value it takes in minus the trade value it sends out. A player's trade value is the Second Apron's number: every remaining contract year, projected Win Shares with an aging curve times a price per Win Share that grows 7% a year, minus his salary, with later years discounted 8% a year. A cheap, productive contract is worth a lot; an overpaid one is worth less than nothing, so dumping it counts as a gain. Play-style fit then moves the grade: each point of fit (−10 to +10, from NBA.com play-type and tracking data) counts like $1.5M of trade value, so a deal that fills a team's holes grades better than one that doubles up on what it already has. Playoff odds, title odds and projected wins come from the <a href="sim.html">Season sim</a>, which plays out the rest of the season 2,000 times with and without the deal (for a trade that already happened, "before" puts the players back). They show what the deal does to this season, not the grade.</p>
     <p><b>What it can't see.</b> Grades measure contract value, not talent alone. A star on a max deal is worth about what he's paid here, so trading him for good-value role players can grade as a win for the team getting the role players. Draft picks use the Ledger's pick values (2027-2033, with each team's finish simulated and existing protections and swaps priced in). A pick the Ledger doesn't list, a new swap, or a protection the deal adds gets a rough adjustment, and the deal table marks it as an estimate. Players missing from the tracker (two-way and minimum deals, recent signings) count as $0 until you type their salary.</p>
     <p><b>Salary rules.</b> 2023 CBA Article VII 6(j) and 2(e), with the 2026-27 cap at $164.96M, tax $200.43M, aprons $209.02M and $221.69M. Payroll is Spotrac total cash, so teams right at an apron can differ from the official number. Not checked: cash, existing trade exceptions, sign-and-trades, and the re-trade waiting periods.</p>
   </section>
@@ -454,7 +454,7 @@ async function drawCard(G,headline,vt){
   try{await document.fonts.load('700 40px "Barlow Condensed"');await document.fonts.load('500 20px "IBM Plex Mono"')}catch(e){}
   const T=G.teams.slice(0,4);const logos=await Promise.all(T.map(t=>loadImg(`logos/${t.team}.png`)));if(tok!==drawToken)return;
   x.fillStyle=C.bg;x.fillRect(0,0,W,H);
-  x.fillStyle=C.accent;x.font='500 22px "IBM Plex Mono",monospace';x.textBaseline="alphabetic";x.fillText("NBA ASSET TRACKER · TRADE GRADE",60,78);
+  x.fillStyle=C.accent;x.font='500 22px "IBM Plex Mono",monospace';x.textBaseline="alphabetic";x.fillText("THE SECOND APRON · TRADE GRADE",60,78);
   x.fillStyle=C.ink;x.font='700 64px "Barlow Condensed","Arial Narrow",sans-serif';x.fillText(headline.toUpperCase(),60,146);
   const n=T.length,gap=24,cw=(W-120-gap*(n-1))/n,top=196,ch=370;
   T.forEach((t,i)=>{const cx=60+i*(cw+gap);

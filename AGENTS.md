@@ -1,7 +1,7 @@
 # Working in this repo (for any AI tool or person)
 
-This repo is the source of truth for the NBA Asset Tracker. The public site is GitHub Pages from
-`main`. The Contract Ledger app in Claude is republished from this repo with `scripts/to_ledger.sh`.
+This repo is the source of truth for The Second Apron (formerly NBA Asset Tracker). The public site is GitHub Pages from
+`main`. The Ledger app in Claude (the Second Apron artifact) is republished from this repo with `scripts/to_ledger.sh`.
 
 ## Rules
 

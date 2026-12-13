@@ -3,7 +3,7 @@ import glob, os, re
 TAGS = ('<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">'
         '<link rel="icon" href="icon-192.png"><meta name="theme-color" content="#16212D"><meta name="apple-mobile-web-app-capable" content="yes">'
         '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">'
-        '<meta name="apple-mobile-web-app-title" content="NBA Ledger"><!--/pwa-->')
+        '<meta name="apple-mobile-web-app-title" content="Second Apron"><!--/pwa-->')
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 for p in glob.glob(os.path.join(root, "*.html")):
     s = open(p, encoding="utf-8").read()

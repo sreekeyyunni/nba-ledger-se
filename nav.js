@@ -55,7 +55,7 @@
   function draw(){
     var cur=current(),t=team();
     var sec=SECTIONS.filter(function(s){return s[1].some(function(p){return p[2]===cur})})[0];
-    nav.innerHTML='<a class="brand" href="home.html">NBA <span>Asset</span> Tracker</a><div class="links">'+SECTIONS.map(function(s){return '<a href="'+s[1][0][0]+'"'+(s===sec?' aria-current="page"':"")+">"+s[0]+"</a>"}).join("")+"</div>"+
+    nav.innerHTML='<a class="brand" href="home.html">The Second <span>Apron</span></a><div class="links">'+SECTIONS.map(function(s){return '<a href="'+s[1][0][0]+'"'+(s===sec?' aria-current="page"':"")+">"+s[0]+"</a>"}).join("")+"</div>"+
       (sec&&sec[1].length>1?'<div class="tabs">'+sec[1].map(function(p){return '<a href="'+p[0]+'"'+(p[2]===cur?' aria-current="page"':"")+">"+p[1]+"</a>"}).join("")+"</div>":"");
     var on=nav.querySelector(".tabs [aria-current]"),ls=nav.querySelector(".tabs");if(on&&ls&&ls.scrollWidth>ls.clientWidth)ls.scrollLeft=Math.max(0,on.offsetLeft-ls.offsetLeft-24);
   }

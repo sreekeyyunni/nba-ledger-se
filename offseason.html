@@ -1,10 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#060E24"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="NBA Ledger"><!--/pwa--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#060E24"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Second Apron"><!--/pwa--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <script src="nav.js" data-page="offseason"></script>
 <title>Offseason Mode</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: same ledger system as Contract Ledger. Team strip, sticky cap summary, four tabs (cap sheet, free agents, extensions, mock draft). */
+/* Layout: same ledger system as Second Apron. Team strip, sticky cap summary, four tabs (cap sheet, free agents, extensions, mock draft). */
 :root{
   --bg:#F2F4F9; --surface:#FFFFFF; --ink:#0B1B33; --muted:#4F5D78; --line:#D8DEEA;
   --accent:#D6177A; --good:#15803D; --bad:#B91C1C; --warn:#B45309; --goodtint:rgba(21,128,61,.07); --dim:#C3CCD6;
@@ -113,9 +113,9 @@ footer a{color:var(--muted)}
 
 <div class="wrap">
   <header>
-    <p class="eyebrow">NBA Asset Tracker · Summer 2027 planner · as of Oct 25, 2026</p>
+    <p class="eyebrow">The Second Apron · Summer 2027 planner · as of Oct 25, 2026</p>
     <h1>Offseason Mode</h1>
-    <p class="lede">Pick your team and run its summer: how much cap space it really has, which free agents are worth chasing, who to extend, and who it takes in the draft. Every price comes from the Contract Ledger's numbers: a player's healthy production at the league minimum plus $6.20M per Win Share above replacement, aged a year and grown 7% with the cap.</p>
+    <p class="lede">Pick your team and run its summer: how much cap space it really has, which free agents are worth chasing, who to extend, and who it takes in the draft. Every price comes from the Second Apron's numbers: a player's healthy production at the league minimum plus $6.20M per Win Share above replacement, aged a year and grown 7% with the cap.</p>
   </header>
 
   <section class="panel" id="pickerPanel" aria-label="Pick your team">
@@ -143,7 +143,7 @@ footer a{color:var(--muted)}
   <footer>
     <p><b>Cap figures for 2027-28.</b> Cap $176.0M is the league's September 2026 projection; the tax line and aprons are scaled from 2026-27 by the same ratios (tax $213.8M, first apron $223.0M, second apron $236.5M). Exceptions are scaled from the 2025-26 amounts: non-taxpayer MLE $16.1M, taxpayer MLE $6.5M, room exception $10.0M.</p>
     <p><b>Cap holds</b> are approximations of the CBA rules: 150% of last salary for players earning above about $13.5M, 190% below that, 250% for rookie-scale players, at least $2.4M, never above the player's max. First-round picks hold their slot's rookie scale (scaled from 2025 to 2027). Under 12 players, each empty spot is charged a rookie minimum ($1.36M). Dead money for 2027-28 comes from Spotrac's league cash table (Phoenix and Milwaukee carry the most). Two-way contracts are not counted.</p>
-    <p><b>Prices.</b> Fair price = healthy production value (Contract Ledger "If healthy" lens), then per year +7% for cap growth and an age curve (+8% through 23, +3% at 24-26, flat at 27-29, −5% at 30-31, −10% at 32-33, −16% after). Max salaries use age as a stand-in for years of service: 25% of the cap under 27, 30% at 27-29, 35% from 30. Extension surplus discounts later years 8% a year.</p>
+    <p><b>Prices.</b> Fair price = healthy production value (Second Apron "If healthy" lens), then per year +7% for cap growth and an age curve (+8% through 23, +3% at 24-26, flat at 27-29, −5% at 30-31, −10% at 32-33, −16% after). Max salaries use age as a stand-in for years of service: 25% of the cap under 27, 30% at 27-29, 35% from 30. Extension surplus discounts later years 8% a year.</p>
     <p><b>Draft.</b> Order and protections come from the tracker's 2027 pick map (projected standings, swaps and protections resolved by slot). The lottery button uses the real 2019 odds (14% each for the three worst teams). Prospects: Tankathon 2027 big board top 60, October 2026. Sources: Basketball Reference, Spotrac, <a href="https://www.nbcsports.com/nba/news/nba-informs-teams-of-slight-increase-in-salary-cap-projection-for-2027-28-season-to-176-million" target="_blank" rel="noopener">NBC Sports (cap projection)</a>, <a href="https://www.tankathon.com/big-board" target="_blank" rel="noopener">Tankathon</a>.</p>
   </footer>
 </div>
