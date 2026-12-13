@@ -79,6 +79,17 @@ th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color
 .src{margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:4px}
 .src a{color:var(--ink)}
 .src .k{font:12px var(--mono);color:var(--muted);margin-right:6px}
+/* Postgame film & presser intel (Gemini, data/video_intel.json) */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.vcard{border:1px solid var(--line);border-left:3px solid var(--team);border-radius:8px;padding:12px 14px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
+.vcard.me{box-shadow:0 0 0 1px var(--team)}
+.vcard h3{margin:0;font-size:15px;line-height:1.3}.vcard h3 a{color:var(--ink);text-decoration:none}.vcard h3 a:hover{color:var(--team)}
+.vcard .vt{display:flex;align-items:center;gap:6px;font:12px var(--mono);color:var(--muted)}
+.vcard .lab{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 0}
+.vcard ul{margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:2px}
+.vcard p{margin:0;font-size:13.5px}
+.sig{font:700 11px var(--body);text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;margin-left:auto}
+.sig.positive{background:rgba(62,224,143,.14);color:var(--good,#3EE08F)}.sig.negative{background:rgba(255,107,107,.14);color:var(--bad,#FF6B6B)}.sig.neutral{background:rgba(255,255,255,.08);color:var(--muted)}
 </style></head><body>
 <script src="nav.js" data-page="sentiment"></script>
 <main class="wrap">
@@ -112,6 +123,13 @@ th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color
     <div class="scale" aria-hidden="true"><div></div><div><span>−100</span><span>0</span><span>+100</span></div><div></div></div>
     <div class="rows" id="players"></div>
     <details><summary>Show as a table</summary><div class="tablewrap"><table id="ptable"></table></div></details>
+  </section>
+
+  <section class="card" id="film" aria-live="polite">
+    <div class="head">
+      <div><h2>Postgame film &amp; presser intel</h2><p class="sub" id="filmsub">Gemini watches the newest postgame pressers and highlights from the NBA's YouTube channel and pulls out injury news, rotation changes and the mood in the room.</p></div>
+    </div>
+    <div class="vgrid" id="vids"><p class="empty">Loading…</p></div>
   </section>
 
   <section class="card">
@@ -198,6 +216,29 @@ addEventListener("scroll",()=>{tip.hidden=true},{passive:true});
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{sortKey=b.dataset.sort;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawTeams()});
 document.getElementById("pteam").onchange=e=>{e.target.dataset.touched=1;drawPlayers()};
 addEventListener("storage",e=>{if(e.key==="myTeam"){drawMine();drawTeams()}});
+
+// Postgame film & presser intel: written by pipeline/video_scout.py on the twice-daily data run
+(async()=>{
+  const el=document.getElementById("vids");
+  try{
+    const d=await fetch("data/video_intel.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()});
+    const items=(d.items||[]).slice(0,8);if(!items.length)throw 0;
+    let me="";try{me=localStorage.getItem("myTeam")||""}catch(e){}
+    items.sort((a,b)=>((b.teams||[]).includes(me))-((a.teams||[]).includes(me)));
+    const list=(lab,xs)=>xs&&xs.length?`<p class="lab">${lab}</p><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+    el.innerHTML=items.map(v=>{const safe=/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/.test(v.url||"")?v.url:"";
+      const when=v.published?new Date(v.published).toLocaleDateString("en-US",{month:"short",day:"numeric"}):"";
+      const sig=["positive","neutral","negative"].includes(v.sentiment_signal)?v.sentiment_signal:"neutral";
+      return `<article class="vcard${(v.teams||[]).includes(me)?" me":""}">
+        <div class="vt">${(v.teams||[]).map(t=>badge(t,20)).join("")}<span>${esc((v.teams||[]).join(" · "))}${when?" · "+esc(when):""}</span><span class="sig ${sig}">${sig}</span></div>
+        <h3>${safe?`<a href="${esc(safe)}" target="_blank" rel="noopener">${esc(v.title)} ↗</a>`:esc(v.title)}</h3>
+        ${v.sentiment_note?`<p>${esc(v.sentiment_note)}</p>`:""}
+        ${list("Injuries",v.injury_notes)}${list("Rotation",v.rotation_shifts)}
+        ${!(v.injury_notes||[]).length&&!(v.rotation_shifts||[]).length?`<p class="sub">No injury or rotation news in this clip.</p>`:""}
+      </article>`}).join("");
+    if(d.updated_at)document.getElementById("filmsub").insertAdjacentHTML("beforeend",` <span class="num">Updated ${esc(new Date(d.updated_at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}.</span> AI-generated from the video: check the clip before quoting it.`);
+  }catch(e){el.innerHTML=`<p class="empty">No film breakdowns yet. Check back after the next data run (about 4:30pm and 2am ET).</p>`}
+})();
 
 (async()=>{
   try{

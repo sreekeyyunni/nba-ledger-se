@@ -9,7 +9,7 @@ This repo is the source of truth for the NBA Asset Tracker. The public site is G
    (only the nightly GitHub Action and the integrator do that).
 2. Never edit, reorder or rewrite `pipeline/outputs/predictions_log.csv`. It is the locked record of picks.
 3. `nav.js` is the only menu. Pages sit in five sections with tabs (Home, My team, League, Front office, Games); add a page as a tab in `SECTIONS` in `nav.js`; do not build a second menu.
-4. No secrets in the repo. Keys live in GitHub secrets (`BALLDONTLIE_API_KEY`, `ODDS_API_KEY`) or on the Mac in `.env`.
+4. No secrets in the repo. Keys live in GitHub secrets (`BALLDONTLIE_API_KEY`, `ODDS_API_KEY`, `GEMINI_API_KEY`) or on the Mac in `.env`. The public AI GM chat reaches Gemini only through Sreekar's Cloudflare Worker (`https://nba-gm-proxy.sreekar-e.workers.dev`, POST `{userPrompt, teamContext}` returns `{reply}`); never put a Gemini key in a page.
 5. Data: polite API requests only, no scraping or crawling. Contracts are pulled weekly (one Basketball Reference page, Mondays).
 6. Keep it static: plain HTML/JS/CSV, no build step, no frameworks, no new runtime dependencies.
 7. Keep CSV columns stable. Pages read columns by name; if you add one, add it at the end.
@@ -26,6 +26,10 @@ This repo is the source of truth for the NBA Asset Tracker. The public site is G
 | `outlook.html` | Multi-year outlook: contract value by season per team from `trade_values.csv` sv_y1..4, payroll from `cap_sheet.csv`, firsts from `draft_picks.csv` |
 | `recap.html` | "Why they're winning": every team's last two weeks from `data/recap.csv`; also feeds the Home hero (your team, risers, fallers) |
 | `tough.html`, `tough.js` | Tough spots (most screwed teams, contract squeezes, stuck players); `tough.js` scoring is shared with the Home card |
+| `pipeline/briefing.py`, `data/daily_recap.json` | Daily Front-Office Briefing on Home: Gemini writes `{headline, bullets[3], updated_at}` from movers, predictions, transactions and trade values. Not the same as `recap.py` (template "Why they're winning" cards) |
+| `pipeline/video_scout.py`, `data/video_intel.json` | Postgame Film & Presser Intel on Sentiment: Gemini watches up to 2 new public NBA YouTube clips a run (teams on the `odds.csv` slate), keeps the last 12 |
+| `pipeline/gemini_call.py` | Shared Gemini helper: `GEMINI_MODEL` or the first of gemini-3.8-flash, 3.6-flash, 2.5-flash that answers (2.5 Flash was retired Dec 1, 2026). No key means both scripts skip and keep the old files |
+| `desk.html` public mode | Without the Claude app the AI GM chat posts to the Worker above, with a text snapshot of the team (roster, cap, picks, league table, page-checked legal trades); the trade finder stays below it |
 | `nav.js` | Shared top bar, section menu with tabs, and team picker (`localStorage.myTeam`) |
 | `sim.js`, `simui.js`, `fit.js` | Season simulator, its UI helpers, play-style fit |
 | `data/` | Everything the pages read at load time |
@@ -65,6 +69,8 @@ Mondays 9am ET (`pipeline/stats.py`, `contracts.py`, `contract_value.py`, `trade
 | `sim_data.json` | teams and players for the season sim | Actions |
 | `transactions.csv` | id, date, type, team, player, description, source, years, total_m | Actions |
 | `recap.csv` | Team, headline, verdict, line1..line3, schedule, l2_w, l2_l, l2_margin, opp_rating, season_w, season_l, trend, updated ("Why they're winning" cards from `pipeline/recap.py`: schedule, box scores in `pipeline/data/game_lines.csv`, injuries, team power; no network) | Actions, Mon/Wed/Fri 2am ET run |
+| `daily_recap.json` | headline, bullets (3), updated_at | Actions (`pipeline/briefing.py`, Gemini, each run; only when `GEMINI_API_KEY` is set) |
+| `video_intel.json` | updated_at, items: title, url, teams, published, injury_notes, rotation_shifts, sentiment_signal, sentiment_note | Actions (`pipeline/video_scout.py`, Gemini, max 2 clips a run) |
 | `movers.csv`, `snapshots/` | kind, key, team, value, prev_value, rank, prev_rank, since | Weekly (`scripts/movers.py`) |
 
 Weekly alerts for the followed teams (`pipeline/follow.json`) are posted as a GitHub issue each Monday.

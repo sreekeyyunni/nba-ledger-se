@@ -88,6 +88,11 @@ h2{font:700 14px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.0
 .sh3{font:700 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 10px}
 .tagn{font-size:11px;color:#FF7EB6;font-weight:600;margin-left:4px}
 .sub{color:var(--muted);font-size:13.5px}
+.brief{border-left:3px solid #FF2E88}.brief h3{margin:0 0 10px;font:700 clamp(20px,3.4vw,26px)/1.15 'Barlow Condensed','Arial Narrow',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.brief ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:b}
+.brief li{counter-increment:b;display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:14.5px;line-height:1.5}
+.brief li::before{content:counter(b);font:700 18px 'Barlow Condensed','Arial Narrow',sans-serif;color:#FF2E88}
+.brief .ft{margin:12px 0 0;font-size:12px;color:var(--muted)}
 footer{margin-top:28px;color:var(--muted);font-size:12.5px}
 .how{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .how li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--muted)}
@@ -111,6 +116,9 @@ footer{margin-top:28px;color:var(--muted);font-size:12.5px}
 <h2 id="tnH">Tonight</h2>
 <div class="games" id="tonight"><p class="sub">Loading…</p></div>
 <a class="more" href="predict.html">All picks and our record →</a>
+
+<h2>Daily Front-Office Briefing</h2>
+<div class="panel brief" id="brief" aria-live="polite"><p class="sub">Loading today's briefing…</p></div>
 
 <div id="mvWrap" hidden><h2>Who's hot, who's sliding</h2>
 <div class="screw"><div><h3>Hot</h3><ol id="mvUp"></ol></div><div><h3>Sliding</h3><ol id="mvDn"></ol></div></div>
@@ -138,7 +146,7 @@ footer{margin-top:28px;color:var(--muted);font-size:12.5px}
 <div><h3>Players who could get squeezed</h3><ol id="scP"><li><span>Loading…</span></li></ol></div></div>
 <a class="more" href="tough.html">See all tough spots →</a>
 
-<div class="note" style="margin-top:28px">The AI GM chat, "Read it with Claude" and shared leaderboards need the Claude app. Everything else works in any browser.</div>
+<div class="note" style="margin-top:28px">The AI GM chat works in any browser (answered by Gemini on the public site). "Read it with Claude" and shared leaderboards need the Claude app.</div>
 <footer>Recaps Monday, Wednesday and Friday; picks and trade values twice a day. Contracts from public sources; not affiliated with the NBA.</footer>
 </main>
 <script src="sim.js"></script>
@@ -160,6 +168,13 @@ toughData().then(function(D){if(!D)throw 0;
  var seen={},ps=D.dispute.slice(0,2).concat(D.good.slice(0,2)).filter(function(x){if(seen[x.p.Player])return false;return seen[x.p.Player]=1}).slice(0,3);
  document.getElementById("scP").innerHTML=ps.map(function(x){return li("index.html#player/"+encodeURIComponent(x.p.Player),x.p.Team,x.p.Player,(D.dispute.indexOf(x)>=0?"Up for a new deal: ":"Stuck: ")+x.why)}).join("")||'<li><span>Nobody fits right now.</span></li>';
 }).catch(function(){document.getElementById("scT").innerHTML=document.getElementById("scP").innerHTML='<li><span>Couldn\'t load this week\'s data.</span></li>'});
+// Daily Front-Office Briefing: three podcast-style takes written by Gemini from our own numbers (pipeline/briefing.py)
+get("data/daily_recap.json",1).then(function(d){var b=(d&&d.bullets||[]).filter(Boolean);if(!d.headline||!b.length)throw 0;
+ var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+ var t=d.updated_at?new Date(d.updated_at):null,ok=t&&!isNaN(t);
+ document.getElementById("brief").innerHTML='<h3>'+e(d.headline)+'</h3><ol>'+b.map(function(x){return '<li><span>'+e(x)+'</span></li>'}).join("")+'</ol>'+
+  '<p class="ft">'+(ok?"Updated "+e(t.toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))+". ":"")+'Written by Gemini from the site\'s contract, trade value and pick numbers. AI-generated: double-check before you quote it.</p>'
+}).catch(function(){document.getElementById("brief").innerHTML='<p class="sub">Today\'s briefing isn\'t out yet. It lands with the next data run (about 4:30pm and 2am ET). Meanwhile, <a class="more" style="margin:0" href="recap.html">read why every team is winning or losing →</a></p>'});
 // Who's hot, who's sliding: trade value movers this week plus media sentiment
 var esc0=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 Promise.all([get("data/live_values.csv").then(csv).catch(function(){return[]}),get("data/sentiment_players.csv").then(csv).catch(function(){return[]})]).then(function(d){

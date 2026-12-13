@@ -148,7 +148,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           <button class="btn" id="send" type="submit">Ask</button>
           <button class="btn ghost" id="stop" type="button" hidden>Stop</button>
         </form>
-        <p class="note" id="noAI" hidden>Chatting needs the Claude app, but the same trade engine runs right here. Pick a goal and it finds the best legal trades.</p>
+        <p class="note" id="noAI" hidden>Or skip the chat: the same trade engine runs right here. Pick a goal and it finds the best legal trades.</p>
         <form class="finder" id="finder" hidden>
           <h3>Find me a trade</h3>
           <label>Goal<select id="fGoal"><option value="balanced">Balanced: both sides gain</option><option value="win_now">Win now: help this season</option><option value="long_term">Long term: add value over the contract</option><option value="dump_salary">Dump salary: cut payroll</option></select></label>
@@ -404,7 +404,7 @@ function md(s){
 }
 function bubble(role,text){
   const d=document.createElement("div");d.className="msg "+role;
-  d.innerHTML=role==="ai"?`<div class="who-ai">Claude · GM</div><div class="body"></div><div class="loaded"></div><div class="work" hidden></div>`:`<div class="body"></div>`;
+  d.innerHTML=role==="ai"?`<div class="who-ai">${publicMode?"Gemini":"Claude"} · GM</div><div class="body"></div><div class="loaded"></div><div class="work" hidden></div>`:`<div class="body"></div>`;
   if(text!=null){role==="ai"?d.querySelector(".body").innerHTML=md(text):d.querySelector(".body").textContent=text}
   $("#log").appendChild(d);$("#log").scrollTop=$("#log").scrollHeight;return d;
 }
@@ -501,7 +501,7 @@ let sample=null,canTools=false,ctl=null;
 const errCopy={not_granted:"Claude isn't allowed on this page for you. You can still use the trade board.",sampling_disabled:"Claude isn't available on this account.",rate_limited:"That's a lot of questions at once. Give it a minute and ask again.",session_expired:"Sign in to Claude again, then ask.",refused:"Claude declined that one. Try asking another way.",prompt_too_large:"That conversation got too long. Reload the page to start fresh.",empty_completion:"Claude came back empty. Try rephrasing."};
 async function ask(q){
   q=String(q||"").trim();if(!q||st.busy)return;
-  if(!sample){$("#noAI").hidden=false;return}
+  if(!sample)return askProxy(q);
   st.busy=true;$("#q").value="";$("#send").disabled=true;$("#stop").hidden=false;$("#starters").hidden=true;
   bubble("me",q);const b=bubble("ai"),body=b.querySelector(".body"),work=b.querySelector(".work");
   body.innerHTML=`<p class="sub">Thinking…</p>`;work.hidden=true;
@@ -523,7 +523,57 @@ async function ask(q){
     if(e&&(e.code==="not_granted"||e.code==="sampling_disabled"))disableAI();
   }finally{work.hidden=true;st.busy=false;$("#send").disabled=false;$("#stop").hidden=true;$("#log").scrollTop=$("#log").scrollHeight}
 }
-function disableAI(){sample=null;$("#askForm").hidden=true;$("#starters").hidden=true;$("#noAI").hidden=false;$("#finder").hidden=false;drawFinder();$("#chatSub").textContent="Claude unavailable"}
+// Public site (no Claude app): the chat goes to Gemini through Sreekar's Cloudflare Worker, which holds the key.
+// The page sends the question plus a text snapshot of the team's numbers; the Worker answers {reply}.
+let publicMode=false;
+function disableAI(){sample=null;publicMode=true;document.querySelectorAll(".who-ai").forEach(x=>x.textContent="Gemini · GM");$("#askForm").hidden=false;$("#starters").hidden=false;$("#noAI").hidden=false;$("#finder").hidden=false;drawFinder();
+  $("#chatSub").textContent="Answers by Gemini · free, no sign-in";
+  $("#lede").textContent="Ask anything about your team in plain English. The AI GM reads every contract's surplus and trade value, your cap position and draft picks, and a short list of trades our engine already checked against the CBA's salary-matching rules."}
+const PROXY="https://nba-gm-proxy.sreekar-e.workers.dev";
+const proxyCands={};
+function legalIdeas(t){
+  if(proxyCands[t])return proxyCands[t];
+  let out="none found";
+  try{const r=searchTrades({team:t,goal:"balanced",max_players_per_side:2});
+    const seen=new Set(),pick=r.candidates.filter(c=>!seen.has(c.partner)&&seen.add(c.partner));
+    if(pick.length)out=pick.slice(0,5).map(c=>`with ${c.partner}: send ${c.team_sends.join(" + ")} for ${c.team_gets.join(" + ")} | trade value ${sgn(c.team_trade_value_change_m)} | this season ${sgn(c.team_this_season_change_m)} | salary ${c.team_salary_saved_m>=0?"saves":"adds"} ${money(Math.abs(c.team_salary_saved_m))}${c.sweetener_partner_would_want_m>0.5?` | partner would want ~${money(c.sweetener_partner_would_want_m)} more`:""}`).join("\n")}catch(e){}
+  return proxyCands[t]=out;
+}
+function proxyContext(){
+  const t=st.team;
+  return rules().replace(/\nHow to work:[\s\S]*?\n\n/,`
+How to work:
+- You cannot run tools on this page. Only propose trades from the "Pre-checked legal trades" list below, or say plainly that a trade is unchecked and the fan should test it in the Trade machine (index.html#trade).
+- Think like a real front office: the partner has to want it.
+- Answer conversationally, in short paragraphs and bullets with **bold** names, under 220 words. Lead with the recommendation. Use player names and $M figures from the data. Be candid that this is a model, not insider info.
+- Only discuss players in the data; if a name isn't found, say so.
+
+`)+`
+
+Pre-checked legal trades for the ${tname(t)} (balanced goal, salary rules verified by the page):
+${legalIdeas(t)}`;
+}
+async function askProxy(q){
+  st.busy=true;$("#q").value="";$("#send").disabled=true;$("#stop").hidden=false;$("#starters").hidden=true;
+  bubble("me",q);const b=bubble("ai"),body=b.querySelector(".body");
+  body.innerHTML=`<p class="sub">Thinking… (usually 5-15 seconds)</p>`;
+  const prior=st.turns.slice(-6).map(x=>`${x.role==="user"?"Fan":"You"}: ${x.content}`).join("\n\n");
+  const userPrompt=prior?`Earlier in this conversation:\n${prior}\n\nNew question: ${q}`:q;
+  ctl=new AbortController();const timer=setTimeout(()=>ctl.abort("timeout"),60000);
+  try{
+    const r=await fetch(PROXY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userPrompt,teamContext:proxyContext()}),signal:ctl.signal});
+    if(r.status===429){const wait=parseInt(r.headers.get("Retry-After")||"",10);
+      throw Object.assign(new Error("rate"),{ui:`The AI GM is getting a lot of questions right now. ${wait>0?`Try again in about ${wait<120?wait+" seconds":Math.round(wait/60)+" minutes"}.`:"Give it a minute and ask again."} The trade finder below still works.`})}
+    let data=null;try{data=await r.json()}catch(e){}
+    if(!r.ok||!data||typeof data.reply!=="string"||!data.reply.trim())
+      throw Object.assign(new Error("bad"),{ui:(data&&typeof data.error==="string"?esc(data.error.slice(0,160))+". ":"")+"The AI GM couldn't answer that one. Try again in a moment, or use the trade finder below."});
+    body.innerHTML=md(data.reply);
+    st.turns.push({role:"user",content:q},{role:"assistant",content:data.reply});
+  }catch(e){
+    const stopped=ctl.signal.aborted&&ctl.signal.reason!=="timeout";
+    body.innerHTML=`<p class="sub">${stopped?"Stopped.":e.ui||(ctl.signal.reason==="timeout"?"That took too long. Ask again, maybe a shorter question.":"Couldn't reach the AI GM. Check your connection and try again, or use the trade finder below.")}</p>`;
+  }finally{clearTimeout(timer);st.busy=false;$("#send").disabled=false;$("#stop").hidden=true;$("#log").scrollTop=$("#log").scrollHeight}
+}
 $("#askForm").addEventListener("submit",e=>{e.preventDefault();ask($("#q").value)});
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask($("#q").value)}});
 $("#q").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(160,e.target.scrollHeight)+"px"});
