@@ -1,0 +1,40 @@
+# TEMPORARY: checks which public play-style sources GitHub runners can reach. Deleted before merge.
+name: Probe play-style sources
+on:
+  push:
+    branches: [claude/project-thread-bjnyyj]
+    paths: [".github/workflows/probe-styles.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Reachability (one request each)
+        continue-on-error: true
+        run: |
+          probe() { echo "== $1"; curl -s -o /tmp/out -w "%{http_code} %{time_total}s %{size_download}B\n" --max-time 30 "$1" || echo "curl failed $?"; head -c 400 /tmp/out; echo; }
+          probe "https://stats.nba.com/stats/synergyplaytypes?LeagueID=00&PerMode=Totals&PlayType=Isolation&PlayerOrTeam=T&SeasonType=Regular%20Season&SeasonYear=2026-27&TypeGrouping=offensive"
+          probe "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
+          probe "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
+          probe "https://api.pbpstats.com/get-totals/nba?Season=2026-27&SeasonType=Regular%2BSeason&Type=Team"
+          probe "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+          probe "https://www.basketball-reference.com/leagues/NBA_2027_play-by-play.html"
+      - name: One game's play-by-play from cdn.nba.com
+        continue-on-error: true
+        run: |
+          curl -s --max-time 30 https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json -o sched.json
+          GID=$(python3 -c "
+          import json;d=json.load(open('sched.json'))
+          g=[g for day in d['leagueSchedule']['gameDates'] for g in day['games'] if g['gameStatus']==3]
+          print(g[-1]['gameId'])")
+          echo "game $GID"
+          curl -s --max-time 30 -o pbp.json -w "%{http_code} %{size_download}B\n" "https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_$GID.json"
+          python3 -c "
+          import json,collections;a=json.load(open('pbp.json'))['game']['actions']
+          print(len(a),'actions');print(json.dumps([x for x in a if x.get('isFieldGoal')][:2],indent=0)[:2500])
+          c=collections.Counter((x['actionType'],x.get('subType'),tuple(sorted(x.get('qualifiers',[])))) for x in a if x.get('isFieldGoal'))
+          [print(k,v) for k,v in c.most_common(40)]
+          print(collections.Counter(x.get('area') for x in a if x.get('isFieldGoal')))
+          print(collections.Counter(d for x in a if x.get('isFieldGoal') for d in x.get('descriptor','').split()).most_common(30) if any('descriptor' in x for x in a) else 'no descriptor')"
