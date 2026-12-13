@@ -1,6 +1,6 @@
 # The Second Apron
 
-Sreekar's NBA project, live at **https://sreekeyyunni.github.io/nba-ledger-se/**.
+An NBA project, live at **https://sreekeyyunni.github.io/nba-ledger-se/**.
 
 Every NBA team as a balance sheet: contract surplus value, trade machine, Be the GM, trade grader,
 offseason planner, nightly game predictions, weekly media sentiment, and a daily Guess the Player.

@@ -113,7 +113,7 @@ jobs:
             sleep $((i * 5))
           done
           exit 1
-      - name: Post the alerts as an issue (GitHub notifies Sreekar)
+      - name: Post the alerts as an issue (GitHub notifies the repo owner)
         if: github.event_name != 'pull_request'
         working-directory: .
         env:

@@ -535,7 +535,7 @@ async function ask(q){
     if(e&&(e.code==="not_granted"||e.code==="sampling_disabled"))disableAI();
   }finally{work.hidden=true;st.busy=false;$("#send").disabled=false;$("#stop").hidden=true;$("#log").scrollTop=$("#log").scrollHeight}
 }
-// Public site (no Claude app): the chat goes to Gemini through Sreekar's Cloudflare Worker, which holds the key.
+// Public site (no Claude app): the chat goes to Gemini through the project's Cloudflare Worker, which holds the key.
 // The page sends the question plus a text snapshot of the team's numbers; the Worker answers {reply}.
 let publicMode=false;
 function disableAI(){sample=null;publicMode=true;document.querySelectorAll(".who-ai").forEach(x=>x.textContent="Gemini · GM");$("#askForm").hidden=false;$("#starters").hidden=false;$("#noAI").hidden=false;$("#finder").hidden=false;drawFinder();

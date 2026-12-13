@@ -10,7 +10,7 @@ This repo is the source of truth for The Second Apron (formerly NBA Asset Tracke
    See "Working with multiple AI models" below.
 2. Never edit, reorder or rewrite `pipeline/outputs/predictions_log.csv`. It is the locked record of picks.
 3. `nav.js` is the only menu. Pages sit in six sections with tabs (Home and About, This week, My team, League, Front office, Games); add a page as a tab in `SECTIONS` in `nav.js`; do not build a second menu. Pages load it as `nav.js?v=YYYYMMDD`: bump that date in every page when you change `nav.js`, so browsers do not keep the old copy.
-4. No secrets in the repo. Keys live in GitHub secrets (`BALLDONTLIE_API_KEY`, `ODDS_API_KEY`, `GEMINI_API_KEY2`) or on the Mac in `.env`. The public AI GM chat reaches Gemini only through Sreekar's Cloudflare Worker (`https://nba-gm-proxy.sreekar-e.workers.dev`, POST `{userPrompt, teamContext, history}` returns `{reply}`; history is the chat session's last 6 turns `[{role: user|model, text}]`, 800 characters each; an optional top-level `tradeReceipt` (from the page's CBA validator: `{asOf, legal, verdict, sides:[{team, sends, receives, salaryOut, salaryIn, payrollBefore, payrollAfter, statusBefore, statusAfter, tier, salaryWorks, ruleText, hardCap, stepien, valueDelta, thisSeasonDelta}]}`, $M) is passed to Gemini as already-verified cap math, so it grades only fit, timeline and asset strategy; likewise an optional `capAudit` (gm.html 5-year sandbox: seasons, firstRoundPicks, assumptions) is treated as verified and graded for title-window vs. apron/repeater lockouts); never put a Gemini key in a page. The Worker's code is in `worker/` (`worker.js`, `wrangler.toml`: 10 questions a minute per IP via the Rate Limiting binding) and `.github/workflows/deploy-worker.yml` deploys it on pushes to `worker/**` with repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then smoke-tests it. The Worker's `GEMINI_API_KEY` is an encrypted Cloudflare secret that each deploy copies from the repo secret `GEMINI_API_KEY2` (rotated Dec 13, 2026; to rotate again, update that secret and rerun the deploy). Never keep the key as a plain-text Worker variable: wrangler prints those in public deploy logs. Edit the Worker here, not in the Cloudflare dashboard, or the next deploy overwrites it.
+4. No secrets in the repo. Keys live in GitHub secrets (`BALLDONTLIE_API_KEY`, `ODDS_API_KEY`, `GEMINI_API_KEY2`) or on the Mac in `.env`. The public AI GM chat reaches Gemini only through the project's Cloudflare Worker (`https://nba-gm-proxy.sreekar-e.workers.dev`, POST `{userPrompt, teamContext, history}` returns `{reply}`; history is the chat session's last 6 turns `[{role: user|model, text}]`, 800 characters each; an optional top-level `tradeReceipt` (from the page's CBA validator: `{asOf, legal, verdict, sides:[{team, sends, receives, salaryOut, salaryIn, payrollBefore, payrollAfter, statusBefore, statusAfter, tier, salaryWorks, ruleText, hardCap, stepien, valueDelta, thisSeasonDelta}]}`, $M) is passed to Gemini as already-verified cap math, so it grades only fit, timeline and asset strategy; likewise an optional `capAudit` (gm.html 5-year sandbox: seasons, firstRoundPicks, assumptions) is treated as verified and graded for title-window vs. apron/repeater lockouts); never put a Gemini key in a page. The Worker's code is in `worker/` (`worker.js`, `wrangler.toml`: 10 questions a minute per IP via the Rate Limiting binding) and `.github/workflows/deploy-worker.yml` deploys it on pushes to `worker/**` with repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then smoke-tests it. The Worker's `GEMINI_API_KEY` is an encrypted Cloudflare secret that each deploy copies from the repo secret `GEMINI_API_KEY2` (rotated Dec 13, 2026; to rotate again, update that secret and rerun the deploy). Never keep the key as a plain-text Worker variable: wrangler prints those in public deploy logs. Edit the Worker here, not in the Cloudflare dashboard, or the next deploy overwrites it.
 5. Data: polite API requests only, no scraping or crawling. Contracts are pulled weekly (one Basketball Reference page, Mondays).
 6. Keep it static: plain HTML/JS/CSV, no build step, no frameworks, no new runtime dependencies.
 7. Keep CSV columns stable. Pages read columns by name; if you add one, add it at the end.
@@ -25,8 +25,8 @@ the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. P
    the task, e.g. `gemini/fix-recap-copy`) and opens a pull request into `main`. No AI pushes to `main`.
    The "Protect main" ruleset blocks deleting or force-pushing `main` (only the repo admin can bypass).
    It does not force pull requests, because GitHub Actions can't be exempted on a personal repo and the
-   data jobs push to `main`; the pull-request rule is on trust. Sreekar, or one reviewer he picks, merges.
-2. **One owner per area.** Stay in your lane unless Sreekar asks otherwise:
+   data jobs push to `main`; the pull-request rule is on trust. The repo owner, or one reviewer they pick, merges.
+2. **One owner per area.** Stay in your lane unless the owner asks otherwise:
 
    | Area | Owner |
    |---|---|
@@ -41,15 +41,15 @@ the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. P
 4. **Data commits land on `main` all day.** The nightly and weekly jobs commit `data/` and
    `pipeline/data/` straight to `main`. Don't hand-edit files those jobs write (see the data table);
    change the script that writes them instead, or your edit is overwritten on the next run.
-5. **The Mac clone is pull-only.** `~/nba-ledger-se-sync` on Sreekar's Mac pulls `main` every 15 minutes
-   (launchd `com.sreekar.nba-site-sync`). Don't edit files there: local edits pause the sync.
+5. **The Mac clone is pull-only.** `~/nba-ledger-se-sync` on the owner's Mac pulls `main` every 15 minutes
+   (a launchd job, `nba-site-sync`). Don't edit files there: local edits pause the sync.
    The Mac's only push is the Monday play-style files (`push_styles.sh`).
 6. **Say what you did.** Pull request description: what changed, which pages or files, how you tested
    it (see "Testing a change"). If you change a rule or the layout, update this file in the same pull request.
 
 ### Handing a task to Gemini
 
-`.github/workflows/gemini-handoff.yml` lets Claude (or Sreekar) hand Gemini a task through GitHub:
+`.github/workflows/gemini-handoff.yml` lets Claude (or the owner) hand Gemini a task through GitHub:
 
 1. Open an issue whose title or body mentions `@gemini-cli` and says the task: what to change, which files,
    what done looks like. Keep it to one small task. A later comment with `@gemini-cli` on the issue, or on
@@ -93,7 +93,7 @@ the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. P
 
 ## Data files and who writes them
 
-Writers: **Mac** = Sreekar's Mac (`refresh.py`, Mondays; now only needed for play styles),
+Writers: **Mac** = the owner's Mac (`refresh.py`, Mondays; now only needed for play styles),
 **Actions** = `pipeline/` twice daily (about 4:30pm and 2am ET), **Weekly** = `weekly-data.yml` on GitHub,
 Mondays 9am ET (`pipeline/stats.py`, `contracts.py`, `contract_value.py`, `trade_value.py`, `draft_picks.py`, `adjust.py`,
 `alerts.py`, cap sheet, movers), **Claude** = the integrator. The Mac is a backup, and the only source of play styles.
