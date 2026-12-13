@@ -22,7 +22,8 @@
   var page=(document.currentScript&&document.currentScript.dataset.page)||"";
   var css=".appnav{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:#05080F;color:#fff;border-bottom:1px solid #2A3350;font:500 13px 'IBM Plex Sans',system-ui,-apple-system,sans-serif;line-height:1.3;position:relative;z-index:40}"+
     ".appnav a{text-decoration:none}"+".appnav .brand span{color:#FF2E88}"+
-    ".appnav .brand{font:700 16px 'Barlow Condensed','Arial Narrow',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;white-space:nowrap}"+
+    ".appnav .brand{font:800 21px/1 'Barlow Condensed','Arial Narrow',system-ui,sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}"+
+    ".appnav .brand::before{content:\"\";width:10px;height:18px;background:#FF2E88;transform:skewX(-12deg)}"+
     ".appnav .links{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;min-width:0;flex:1 1 auto;scrollbar-width:none}"+
     ".appnav .links::-webkit-scrollbar{display:none}"+
     ".appnav .links a{color:#B9C4E4;padding:5px 9px;border-radius:5px;white-space:nowrap}"+
