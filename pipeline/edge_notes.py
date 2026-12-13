@@ -96,8 +96,10 @@ SCHEMA = {
 SYSTEM = """You are a sharp NBA betting-market analyst explaining where a simple power-rating model disagrees
 with the Vegas line. For each game write ONE sentence (under 35 words) on the most likely reason, using only
 the facts given: team ratings and form, injuries the model counted, the spread, and film notes. Cite one exact
-number. If the facts don't explain it, say the market likely knows something the model doesn't (late
-injury news, rest, matchup). No markdown, no betting advice."""
+number. Point to a concrete driver: the rating gap, the model's margin vs. the spread, an injury the model
+counted (or a film note it may be missing), or a star listed out whose value the model may under- or over-weight.
+Use the generic "market likely knows something the model doesn't" explanation for at most ONE game, and vary
+your wording across games. No markdown, no betting advice."""
 
 
 def main():
