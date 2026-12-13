@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#060E24"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="NBA Ledger"><!--/pwa--><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NBA Asset Tracker (new look)</title>
+<meta name="description" content="Every NBA team as a balance sheet: contracts, trades, cap math, season odds and daily picks.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Mockup: editorial sports page (story-led, serif headlines, hairline rules) crossed with terminal-style data (mono numbers, dense tables, ticker). */
+:root{--bg:#0B1020;--paper:#F4F1EA;--ink:#F4F1EA;--muted:#9AA3B5;--rule:#2A3350;--rule2:#3A4466;--accent:#FF2E88;--amber:#FFB020;--good:#3EE08F;--bad:#FF5C5C;
+--serif:'Fraunces',Georgia,serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'IBM Plex Sans',system-ui,sans-serif}
+html:root[data-theme]{--bg:#0B1020;--ink:#F4F1EA;--muted:#9AA3B5;--accent:#FF2E88}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:inherit}
+.appnav{background:#05080F!important;border-bottom:1px solid var(--rule)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.appnav .links a[aria-current=page]{background:transparent!important;color:#fff!important;box-shadow:inset 0 -2px 0 var(--accent);border-radius:0!important}
+main{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
+/* terminal ticker */
+.ticker{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;background:#05080F;border-bottom:1px solid var(--rule);font:500 12px var(--mono);white-space:nowrap}
+.ticker::-webkit-scrollbar{display:none}
+.ticker>span{padding:7px 16px;border-right:1px solid var(--rule);color:var(--paper)}
+.ticker strong{color:var(--amber);font-weight:600;margin-right:6px}.ticker a{text-decoration:none}.ticker a:hover{color:var(--accent)}.ticker img{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0 10px;border-bottom:3px solid var(--paper)}
+.mast h1{margin:0;font:800 clamp(34px,6vw,64px)/.9 var(--cond);text-transform:uppercase;letter-spacing:-.01em}
+.mast h1 span{color:var(--accent)}
+.mast .date{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;text-align:right}
+.kick{font:700 13px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--paper);margin:34px 0 0;padding-top:8px}
+.sec h2{margin:0;font:800 22px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.sec a{font:600 13px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.more{font:600 13px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+/* lead */
+.lead{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--rule)}
+.lead>div{padding:22px 0}.lead>div+div{padding-left:24px;margin-left:24px;border-left:1px solid var(--rule)}
+.brief h3{font:800 clamp(28px,4.4vw,48px)/1.02 var(--serif);letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+.brief ol{margin:0;padding:0;list-style:none;counter-reset:b;display:flex;flex-direction:column;gap:12px}
+.brief li{counter-increment:b;display:grid;grid-template-columns:34px 1fr;font-size:16px;line-height:1.55;color:#D9D5CC}
+.brief li::before{content:counter(b,decimal-leading-zero);font:600 13px var(--mono);color:var(--accent);padding-top:3px}
+.brief .ft,.byline{font:500 11.5px var(--mono);color:var(--muted);margin:14px 0 0;text-transform:uppercase;letter-spacing:.04em}
+.sub,.sch1{color:var(--muted);font-size:13.5px;margin:0}
+/* your team rail */
+#myCard .dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font:700 13px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.tsel{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tsel select{font:600 13px var(--sans);color:var(--paper);background:transparent;border:1px solid var(--rule2);border-radius:0;padding:5px 8px}
+.tsel select option{background:#0B1020}
+#myCard.tpick{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.mt1{display:flex;align-items:center;gap:10px;margin-bottom:8px}.mt1 img{width:44px;height:44px}.mt1 b{font:800 30px/1 var(--cond);text-transform:uppercase}.mt1 b small{font:500 14px var(--mono);color:var(--muted);margin-left:6px}
+.chip{margin-left:auto;font:700 12px var(--cond);letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border:1px solid currentColor}
+.c-up{color:var(--good)}.c-down{color:var(--bad)}.c-even{color:var(--muted)}.c-turning{color:var(--amber)}
+.vd{font:600 19px/1.3 var(--serif);margin:0 0 8px}.why1{margin:0 0 8px;color:#D9D5CC;font-size:14.5px}
+/* the board: dense terminal table */
+.board{margin-top:4px}
+.bh{display:none}
+.bhead,.brow{display:grid;grid-template-columns:30px minmax(150px,1.1fr) 120px 64px minmax(0,2.4fr) minmax(150px,1.1fr);gap:12px;align-items:center;counter-increment:r}
+#bRows{counter-reset:r}
+.bhead{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:10px 0 6px;border-bottom:1px solid var(--rule2)}
+.bhead::before{content:"#"}
+.brow{padding:10px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:14px}
+.brow::before{content:counter(r,decimal-leading-zero);font:600 13px var(--mono);color:var(--muted)}
+.brow:hover{background:rgba(244,241,234,.03)}.brow:hover .bt span:last-child{color:var(--accent)}
+.brow.me{box-shadow:inset 3px 0 0 var(--accent);background:rgba(255,46,136,.06)}
+.bt{display:flex;align-items:center;gap:8px;font:700 18px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em;min-width:0}.bt img{width:24px;height:24px}
+.ar{font:700 13px var(--mono);width:12px}.ar.up{color:var(--good)}.ar.down{color:var(--bad)}.ar.turning{color:var(--amber)}.ar.even{color:var(--muted)}
+.b2{font:500 14px var(--mono);white-space:nowrap}.b2 small{display:block;font-size:12px}.b2 small.ml{display:none}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.bw{color:#D9D5CC;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bn{font:500 12px/1.4 var(--mono);color:var(--muted)}.bn b{color:var(--paper)}.bn .vs{color:var(--amber)}
+.bstamp{font:500 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 0}
+/* tonight: scoreboard strip */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border-left:1px solid var(--rule);margin-top:12px}
+.gm{display:block;padding:10px 14px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);border-top:1px solid var(--rule);text-decoration:none;font:500 13px var(--mono)}
+.gm:hover{background:rgba(244,241,234,.03)}.gm .tm{display:flex;align-items:center;gap:6px;font-weight:600}.gm .tm img{width:18px;height:18px}.gm small{color:var(--muted)}
+.gm .pk{margin-top:6px;color:var(--accent);font-weight:600}
+/* debate: a bold color block */
+.play{margin-top:12px}
+#wsn{background:var(--accent);color:#0B1020;padding:22px 24px}
+#wsn .dh{display:flex;justify-content:space-between;font:800 14px var(--cond);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.tbox{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin-bottom:16px}
+.side small{display:block;font:700 13px var(--cond);letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:4px}.side small img{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.side p{margin:0;font:800 clamp(20px,3vw,30px)/1.1 var(--serif)}.side p span{display:block;font:500 12.5px var(--mono);margin:2px 0 8px;opacity:.85}
+.swap{font:800 30px var(--cond)}
+.poll{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.poll button{cursor:pointer;font:800 15px var(--cond);letter-spacing:.08em;text-transform:uppercase;padding:10px 6px;background:#0B1020;color:var(--paper);border:0}
+.poll button:hover,.poll button.on{background:#fff;color:#0B1020}.poll button:focus-visible{outline:3px solid #0B1020;outline-offset:2px}
+.verdict{margin:12px 0 0;font:500 14px var(--sans)}
+/* index */
+.chips{columns:3 180px;column-gap:24px;margin-top:12px}
+.chips a{display:block;break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--rule);font:700 18px var(--cond);text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+.chips a::after{content:" →";color:var(--accent)}.chips a:hover{color:var(--accent)}
+footer{margin-top:30px;font:500 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+a:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:860px){.lead{grid-template-columns:1fr}.lead>div+div{padding-left:0;margin-left:0;border-left:0;border-top:1px solid var(--rule)}}
+@media (max-width:700px){.bhead{display:none}.brow{grid-template-columns:26px minmax(0,1fr) auto;grid-template-areas:"n t l" "n w w" "n x s";gap:4px 10px}.brow::before{grid-area:n;align-self:start;padding-top:2px}
+.bt{grid-area:t}.b2.l2{grid-area:l;text-align:right}.b2.l2 small{display:inline;margin-left:4px}.b2.se{grid-area:s;text-align:right;align-self:end}.b2 small.ml{display:inline}.bw{grid-area:w;font-size:13px}.bn{grid-area:x}
+.tbox{grid-template-columns:1fr;gap:10px}.swap{display:none}.poll button{font-size:13px}}
+</style></head><body>
+<script src="nav.js" data-page="landing"></script>
+<div class="ticker"><span><strong>PICKS RECORD:</strong> <a href="predict.html" id="rec">…</a> <span id="recs" hidden></span></span><span><strong>TITLE FAVORITE:</strong> <a href="sim.html" id="ttl">…</a></span><span><strong>LATEST MOVE:</strong> <a href="grader.html" id="trx">…</a></span></div>
+<main>
+<header class="mast"><h1>NBA <span>Asset</span> Tracker</h1><div class="date" id="today"></div></header>
+<section class="lead">
+<div><p class="kick">The briefing</p><div class="brief" id="brief" aria-live="polite"><p class="sub">Loading today's briefing…</p></div></div>
+<div><div id="myCard"></div></div>
+</section>
+<div class="sec"><h2>Who's winning this week</h2><a href="recap.html">All 30 teams →</a></div>
+<p class="sub" style="margin-top:6px">The 5 hottest and 5 coldest teams over the last two weeks, and why.</p>
+<div class="board" id="board"><div class="bh"></div>
+<div class="bhead" aria-hidden="true"><span>Team</span><span>Last 2 wks</span><span>Season</span><span>Why</span><span>Next game</span></div>
+<div id="bRows"><p class="sch1">Loading…</p></div><p class="bstamp" id="bStamp"></p></div>
+<div class="sec"><h2 id="tnH">Tonight</h2><a href="predict.html">All picks & record →</a></div>
+<div class="games" id="tonight"><p class="sub">Loading…</p></div>
+<div class="sec"><h2>Who says no?</h2><span></span></div>
+<div class="play"><div id="wsn"><div class="dh"><span>Today's trade</span><span id="wsnDate"></span></div>
+<div class="tbox"><div class="side"><small id="wsnA">Contender receives</small><p id="wsnAp">Loading…</p></div><div class="swap">⇄</div><div class="side"><small id="wsnB">Rebuilder receives</small><p id="wsnBp"></p></div></div>
+<div class="poll"><button data-v="a" id="vA">Contender says no</button><button data-v="fair">Fair deal</button><button data-v="b" id="vB">Rebuilder says no</button></div>
+<p class="verdict" id="wsnV" hidden></p></div></div>
+<div class="sec"><h2>The rest of the Ledger</h2><span></span></div>
+<div class="chips"><a href="recap.html">All 30 teams</a><a href="sentiment.html">Who's hot in the news</a><a href="index.html#players">Trade values</a><a href="index.html#teams">Front office rankings</a><a href="tough.html">Tough spots</a><a href="gm.html">Be the GM</a><a href="guess.html">Guess the player</a><a href="predict.html">Picks vs. Vegas</a><a href="outlook.html">Multi-year outlook</a></div>
+<footer>Recaps Mon, Wed, Fri · Picks and trade values twice a day · Contracts from public sources · Not affiliated with the NBA</footer>
+</main>
+<script src="sim.js"></script>
+<script>
+function csv(t){var r=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);r.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}var h=r.shift();return r.filter(function(x){return x.length>1}).map(function(x){var o={};h.forEach(function(k,j){o[k]=x[j]});return o})}
+function get(u,j){return fetch(u).then(function(r){if(!r.ok)throw 0;return j?r.json():r.text()})}
+get("data/predictions.csv").then(function(t){var r=csv(t).filter(function(x){return x.mode==="live"&&x.status==="final"});
+ var w=r.filter(function(x){return x.correct==="1"}).length;document.getElementById("rec").textContent=r.length?w+"-"+(r.length-w):"Soon";
+ if(r.length)document.getElementById("recs").textContent=Math.round(100*w/r.length)+"% since Oct 25"}).catch(function(){document.getElementById("rec").textContent="–"});
+get("data/sim_data.json",1).then(function(d){var o=SeasonSim.run(d,{sims:1500}).teams,k=Object.keys(o).sort(function(a,b){return o[b].title-o[a].title})[0];
+ document.getElementById("ttl").innerHTML='<img src="logos/'+k+'.png" alt="">'+k+" "+Math.round(o[k].title*100)+"%"}).catch(function(){document.getElementById("ttl").textContent="–"});
+get("data/transactions.csv").then(function(t){var r=csv(t);if(!r.length)throw 0;var x=r[r.length-1],k=Object.keys(x);
+ var s=(r.sort(function(a,b){return (b.date||"")>(a.date||"")?1:-1})[0]);document.getElementById("trx").textContent=(s.summary||s.description||s.player||s[k[1]]||"").slice(0,60)}).catch(function(){document.getElementById("trx").textContent="–"});
+// Daily Front-Office Briefing: three podcast-style takes written by Gemini from our own numbers (pipeline/briefing.py)
+get("data/daily_recap.json",1).then(function(d){var b=(d&&d.bullets||[]).filter(Boolean);if(!d.headline||!b.length)throw 0;
+ var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+ var t=d.updated_at?new Date(d.updated_at):null,ok=t&&!isNaN(t);
+ document.getElementById("brief").innerHTML='<h3>'+e(d.headline)+'</h3><ol>'+b.map(function(x){return '<li><span>'+e(x)+'</span></li>'}).join("")+'</ol>'+
+  '<p class="ft">'+(ok?"Updated "+e(t.toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))+". ":"")+'Written by Gemini from the site\'s contract, trade value and pick numbers. AI-generated: double-check before you quote it.</p>'
+}).catch(function(){document.getElementById("brief").innerHTML='<p class="sub">Today\'s briefing isn\'t out yet. It lands with the next data run (about 4:30pm and 2am ET). Meanwhile, <a class="more" style="margin:0" href="recap.html">read why every team is winning or losing →</a></p>'});
+var esc0=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+// All-30 board: trend, last two weeks, season, the one-line why, and next game with our pick (and Vegas when saved)
+var BF="all",NEXT={};
+function drawBoard(){if(!REC)return;var my=myTeam0();
+ var by=function(t,d){return REC.filter(function(r){return r.trend===t}).sort(function(a,b){return d*(b.l2_margin-a.l2_margin)}).slice(0,5)};
+ var L=by("up",1).concat(by("down",-1));if(my&&!L.some(function(r){return r.Team===my})){var mr=REC.filter(function(r){return r.Team===my})[0];if(mr)L.unshift(mr)}else L.sort(function(a,b){return a.Team===my?-1:b.Team===my?1:0});
+ var AR={up:"▲",down:"▼",turning:"↻",even:"–"};
+ document.getElementById("bRows").innerHTML=L.map(function(r){var m=parseFloat(r.l2_margin),n=NEXT[r.Team],why=(r.verdict||r.line1||"").replace(/^Why they're (winning|losing): /,"").replace(/^./,function(c){return c.toUpperCase()});
+  var nx=n?((n.home===r.Team?"vs ":"at ")+'<b>'+(n.home===r.Team?n.away:n.home)+'</b> · '+(n.d===TODAY0?"tonight":n.day)+'<br>Pick '+n.pick+" "+n.p+'%'+(n.v?' · <span class="vs">Vegas '+n.v+'</span>':"")):(function(){var m=/Next: ([^.]*)/.exec(r.schedule||"");return m?"Off tonight<br>Next: "+esc0(m[1].split(",")[0]):"Off tonight"})();
+  return '<a class="brow'+(r.Team===my?" me":"")+'" href="recap.html#'+r.Team+'"><span class="bt"><span class="ar '+(r.trend||"even")+'" title="'+(LB0[r.trend]||"Steady")+'">'+(AR[r.trend]||"–")+'</span><img src="logos/'+r.Team+'.png" alt=""><span>'+NM0[r.Team]+'</span></span>'+
+   '<span class="b2 l2">'+esc0(r.l2_w+"-"+r.l2_l)+(isNaN(m)?"":' <small class="'+(m>0?"pos":m<0?"neg":"")+'">'+(m>0?"+":"")+m.toFixed(1)+'/g</small>')+'</span><span class="b2 se">'+esc0(r.season_w+"-"+r.season_l)+'<small class="ml"> season</small></span><span class="bw">'+esc0(why)+'</span><span class="bn">'+nx+'</span></a>'}).join("")||'<p class="sch1">No teams fit that filter this time.</p>';
+ var u=REC.map(function(r){return r.updated}).sort().pop();if(u){var d=new Date(u.replace(" ","T"));document.getElementById("bStamp").textContent="Updated "+(isNaN(d)?u:d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}))+" · 5 hottest and 5 coldest over the last two weeks · tap a team for its recap"}}
+var TODAY0=new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"});
+// Recap: your team this week, plus the biggest risers and fallers
+var NM0={ATL:"Hawks",BOS:"Celtics",BRK:"Nets",CHO:"Hornets",CHI:"Bulls",CLE:"Cavaliers",DAL:"Mavericks",DEN:"Nuggets",DET:"Pistons",GSW:"Warriors",HOU:"Rockets",IND:"Pacers",LAC:"Clippers",LAL:"Lakers",MEM:"Grizzlies",MIA:"Heat",MIL:"Bucks",MIN:"Timberwolves",NOP:"Pelicans",NYK:"Knicks",OKC:"Thunder",ORL:"Magic",PHI:"76ers",PHO:"Suns",POR:"Trail Blazers",SAC:"Kings",SAS:"Spurs",TOR:"Raptors",UTA:"Jazz",WAS:"Wizards"};
+var LB0={up:"Rising",down:"Sliding",even:"Steady",turning:"Turning"},REC=null,myT0=null;
+function myTeam0(){try{return localStorage.getItem("myTeam")||""}catch(e){return""}}
+function sel0(t){return '<label class="tsel"><span>'+(t?"Change team":"Pick your team")+'</span><select aria-label="Your team"><option value="">'+(t?"No team":"Choose…")+'</option>'+Object.keys(NM0).sort(function(a,b){return NM0[a].localeCompare(NM0[b])}).map(function(k){return '<option value="'+k+'"'+(k===t?" selected":"")+'>'+NM0[k]+'</option>'}).join("")+'</select></label>'}
+function drawMine(force){var t=myTeam0(),el=document.getElementById("myCard");if(!force&&t===myT0&&el.innerHTML)return;myT0=t;
+ if(!t){el.className="tpick";el.innerHTML=sel0("")+'<span class="sch1">Optional: see your team\'s week first. It also becomes the team on My team.</span>';return}
+ el.className="";
+ var r=REC&&REC.filter(function(x){return x.Team===t})[0],head='<div class="dh"><span>⭐ Your team this week</span>'+sel0(t)+'</div>';
+ if(!r){el.innerHTML=head+'<div class="mt1"><img src="logos/'+t+'.png" alt=""><b>'+NM0[t]+'</b></div><p class="sch1">'+(REC?"No recap for this team yet.":"The first recap lands with the next data run (Monday, Wednesday or Friday).")+'</p>';return}
+ el.innerHTML=head+'<div class="mt1"><img src="logos/'+t+'.png" alt=""><b>'+NM0[t]+' <small class="b2">'+esc0(r.season_w+"-"+r.season_l)+'</small></b><span class="chip c-'+(r.trend||"even")+'">'+(LB0[r.trend]||"Steady")+'</span></div>'+
+  '<p class="vd">'+esc0(r.verdict)+'</p>'+(r.line1?'<p class="why1">'+esc0(r.line1)+'</p>':"")+(r.schedule?'<p class="sch1">'+esc0(r.schedule)+'</p>':"")+'<a class="more" href="recap.html#'+t+'">Full recap →</a> <a class="more" href="index.html#home" style="margin-left:12px">My team →</a>'}
+document.getElementById("myCard").addEventListener("change",function(e){if(!e.target.matches("select"))return;var v=e.target.value;
+ try{v?localStorage.setItem("myTeam",v):localStorage.removeItem("myTeam")}catch(_){}drawMine(1);drawBoard()});
+get("data/recap.csv").then(csv).then(function(r){if(!r.length)throw 0;REC=r;
+ drawBoard();
+ drawMine()}).catch(function(){document.getElementById("bRows").innerHTML='<p class="sch1">The first recap lands with the next data run.</p>';drawMine()});
+setInterval(function(){var t=myTeam0();if(t!==myT0){drawMine();drawBoard()}},1000);
+// Tonight: today's games with our pick (or the next game day)
+get("data/predictions.csv").then(csv).then(function(r){var today=new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"});
+ var up=r.filter(function(x){return x.mode==="live"&&x.date>=today}),d=up.map(function(x){return x.date}).sort()[0];if(!d)throw 0;
+ up.filter(function(x){return x.status!=="final"}).sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(x){var hp=+x.home_prob,p=Math.round(100*(x.pick===x.home?hp:1-hp)),ms=x.market_spread,v="";
+  if(ms!==undefined&&ms!==""){ms=+ms;v=Math.abs(ms)<.5?"pick'em":(ms<0?x.home:x.away)+" −"+Math.abs(ms).toFixed(1)}
+  var o={home:x.home,away:x.away,d:x.date,day:new Date(x.date+"T12:00").toLocaleDateString("en-US",{weekday:"short"}),pick:x.pick,p:p,v:v};[x.home,x.away].forEach(function(t){if(!NEXT[t])NEXT[t]=o})});
+ drawBoard();
+ var g=up.filter(function(x){return x.date===d}),el=document.getElementById("tonight");
+ if(d!==today)document.getElementById("tnH").textContent="Next games · "+new Date(d+"T12:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+ el.innerHTML=g.slice(0,4).map(function(x){var hp=+x.home_prob,p=x.pick===x.home?hp:1-hp,fin=x.status==="final";
+  return '<a class="gm" href="predict.html"><div class="tm"><img src="logos/'+x.away+'.png" alt="">'+x.away+' <small>at</small> <img src="logos/'+x.home+'.png" alt="">'+x.home+' <small style="margin-left:auto">'+(fin?esc0(x.away_pts+"-"+x.home_pts):esc0(x.time_et))+'</small></div><div class="pk">Pick: '+x.pick+' · '+Math.round(p*100)+'%'+(fin?(x.correct==="1"?" ✓":" ✗"):"")+'</div></a>'}).join("")+(g.length>4?'<a class="gm" href="predict.html"><b>+'+(g.length-4)+' more games →</b></a>':"")}).catch(function(){document.getElementById("tonight").innerHTML='<p class="sub">No games on the schedule right now.</p>'});
+// ---- Ticker title favorite text is set by the sim block above; trim its image size via CSS ----
+Promise.all(["trade_values","team_power","team_summary","live_values","draft_picks"].map(function(n){return get("data/"+n+".csv").then(csv).catch(function(){return[]})})).then(function(d){
+ var tv=d[0],pw=d[1],ts=d[2],lv=d[3],pk=d[4],N=function(x){var v=parseFloat(x);return isNaN(v)?0:v};
+ var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+ var m=function(v){return(v<0?"−":"+")+"$"+Math.abs(v).toFixed(0)+"M"};
+ var NM={ATL:"Atlanta",BOS:"Boston",BRK:"Brooklyn",CHO:"Charlotte",CHI:"Chicago",CLE:"Cleveland",DAL:"Dallas",DEN:"Denver",DET:"Detroit",GSW:"Golden State",HOU:"Houston",IND:"Indiana",LAC:"LA Clippers",LAL:"LA Lakers",MEM:"Memphis",MIA:"Miami",MIL:"Milwaukee",MIN:"Minnesota",NOP:"New Orleans",NYK:"New York",OKC:"Oklahoma City",ORL:"Orlando",PHI:"Philadelphia",PHO:"Phoenix",POR:"Portland",SAC:"Sacramento",SAS:"San Antonio",TOR:"Toronto",UTA:"Utah",WAS:"Washington"};
+ var lg=function(t){return '<img src="logos/'+t+'.png" alt="" width="18" height="18" style="flex:none">'};
+ var L={};lv.forEach(function(r){L[r.Player+"|"+r.Team]=N(r.week_m)});
+ var P=tv.filter(function(r){return !/small/.test(r.flag||"")}).map(function(r){return{n:r.Player,t:r.Team,age:N(r.Age),sal:N(r.salary_2026_27_m),v:N(r.trade_value_m)+(L[r.Player+"|"+r.Team]||0),w:L[r.Player+"|"+r.Team]||0}});
+ // Trade value top 5
+ var top=P.slice().sort(function(a,b){return b.v-a.v}).slice(0,5);
+ if(document.getElementById("tvTop"))document.getElementById("tvTop").innerHTML=top.map(function(p,i){return '<li><a href="index.html#player/'+encodeURIComponent(p.n)+'"><span class="n">#'+(i+1)+'</span>'+lg(p.t)+'<span class="nm">'+esc(p.n)+'</span></a><span class="r tv">'+m(p.v)+(p.w?' <small style="color:var(--'+(p.w>0?"good":"bad")+')">'+(p.w>0?"▲":"▼")+'</small>':"")+'</span></li>'}).join("");
+ // Front office index: net surplus (minus dead money) plus picks, graded by rank
+ var G=["A+","A+","A","A","A-","A-","B+","B+","B","B","B","B-","B-","C+","C+","C","C","C","C-","C-","D+","D+","D","D","D","D-","D-","F","F","F"];
+ var fo=ts.map(function(r){return{t:r.Team,s:N(r.net_m)+N(r.pick_value_m),best:r.best_contract}}).sort(function(a,b){return b.s-a.s});
+ if(document.getElementById("foTop"))document.getElementById("foTop").innerHTML=fo.slice(0,5).map(function(x,i){return '<li><a href="index.html#teams"><span class="n">#'+(i+1)+'</span>'+lg(x.t)+'<span class="nm" title="Best contract: '+esc(x.best||"")+'">'+NM[x.t]+'</span></a><span class="r gr">'+G[i]+'</span></li>'}).join("");
+ // Cap corner: real notes that link to the deep pages
+ var worst=P.slice().sort(function(a,b){return a.v-b.v})[0],own={};pk.forEach(function(r){if(r.round==="1"&&!/SWAP/.test(r.pick_id))own[r.owner]=(own[r.owner]||0)+1});
+ var hoard=Object.keys(own).sort(function(a,b){return own[b]-own[a]})[0],last=fo[fo.length-1];
+ if(document.getElementById("capNotes"))document.getElementById("capNotes").innerHTML=(worst?'<a class="note-b" href="index.html#player/'+encodeURIComponent(worst.n)+'"><b>Worst contract in the league</b><span>'+esc(worst.n)+' ('+worst.t+'): trade value '+m(worst.v)+' over the rest of his deal.</span></a>':"")+
+  (hoard?'<a class="note-b" href="outlook.html"><b>Pick hoarder</b><span>'+NM[hoard]+' own '+own[hoard]+' first-round picks through 2033, the most in the league.</span></a>':"")+
+  '<a class="note-b" href="tough.html"><b>Rock bottom</b><span>'+NM[last.t]+' rank 30th in the front office index. See who else is in a tough spot.</span></a>';
+ // Who Says No: one trade a day, the same for everyone. A contender gets a rebuilder's best deal for salary-matched players.
+ var day=new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"}),seed=0;for(var i=0;i<day.length;i++)seed=(seed*31+day.charCodeAt(i))>>>0;
+ var rnd=function(){seed=(seed+0x6D2B79F5)>>>0;var t=seed;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};
+ var pct=function(r){var g=N(r.wins)+N(r.losses);return g?N(r.wins)/g:.5},byPct=pw.slice().sort(function(a,b){return pct(b)-pct(a)}).map(function(r){return r.team});
+ var con=byPct.slice(0,8),reb=byPct.slice(-10),deal=null;
+ for(var k=0;k<40&&!deal;k++){var C=con[Math.floor(rnd()*con.length)],R=reb[Math.floor(rnd()*reb.length)];if(C===R)continue;
+  var stars=P.filter(function(p){return p.t===R&&p.sal>=20&&p.v>5}).sort(function(a,b){return b.v-a.v});if(!stars.length)continue;
+  var s=stars[Math.floor(rnd()*Math.min(2,stars.length))],cp=P.filter(function(p){return p.t===C}).sort(function(a,b){return b.v-a.v}).slice(1),best=null;
+  for(var a=0;a<cp.length;a++)for(var b=a;b<cp.length;b++){var pkg=a===b?[cp[a]]:[cp[a],cp[b]],sal=pkg.reduce(function(q,p){return q+p.sal},0);
+   if(sal<s.sal*0.8||sal>s.sal*1.25+0.1)continue;var val=pkg.reduce(function(q,p){return q+p.v},0),young=pkg.some(function(p){return p.age<=25})?0:15,sc=Math.abs(val-s.v)+young;
+   if(!best||sc<best.sc)best={pkg:pkg,val:val,sc:sc}}
+  if(best)deal={C:C,R:R,s:s,pkg:best.pkg,val:best.val}}
+ var box=document.getElementById("wsn");if(!deal){box.hidden=true;return}
+ var who=function(p){return esc(p.n)+'<span>'+(p.age?"age "+p.age.toFixed(0)+", ":"")+"$"+p.sal.toFixed(1)+"M · value "+m(p.v)+'</span>'};
+ document.getElementById("wsnDate").textContent=new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"});
+ document.getElementById("wsnA").innerHTML=lg(deal.C)+NM[deal.C]+" receive";document.getElementById("wsnAp").innerHTML=who(deal.s);
+ document.getElementById("wsnB").innerHTML=lg(deal.R)+NM[deal.R]+" receive";document.getElementById("wsnBp").innerHTML=deal.pkg.map(who).join("<br>");
+ document.getElementById("vA").textContent=NM[deal.C]+" says no";document.getElementById("vB").textContent=NM[deal.R]+" says no";
+ var dv=deal.s.v-deal.val,model=dv>15?"b":dv<-15?"a":"fair",lbl={a:NM[deal.C]+" says no",b:NM[deal.R]+" says no",fair:"Fair deal"};
+ var show=function(v){box.querySelectorAll(".poll button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});var el=document.getElementById("wsnV");el.hidden=false;
+  el.innerHTML="The Ledger says: <b>"+lbl[model]+"</b>. "+(model==="fair"?"The two sides are within $15M of trade value.":(model==="b"?NM[deal.R]+" give up "+m(Math.abs(dv)).slice(1)+" more value than they get back.":NM[deal.C]+" give up "+m(Math.abs(dv)).slice(1)+" more value than they get back."))+(v===model?" You agree.":"")};
+ var key="wsn-"+day,mine=null;try{mine=localStorage.getItem(key)}catch(e){}if(mine)show(mine);
+ box.querySelector(".poll").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;try{localStorage.setItem(key,b.dataset.v)}catch(_){}show(b.dataset.v)});
+});
+document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})+" · Daily edition";
+</script></body></html>
