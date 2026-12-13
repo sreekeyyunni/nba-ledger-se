@@ -88,7 +88,7 @@ a:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offse
 .tbox{grid-template-columns:1fr;gap:10px}.swap{display:none}.poll button{font-size:13px}.brief li{font-size:16px}}
 </style></head><body>
 <script src="nav.js?v=20261213b" data-page="landing"></script>
-<div class="ticker"><span><strong>PICKS RECORD:</strong> <a href="predict.html" id="rec">…</a> <span id="recs" hidden></span></span><span><strong>TITLE FAVORITE:</strong> <a href="sim.html" id="ttl">…</a></span><span><strong>LATEST MOVE:</strong> <a href="grader.html" id="trx">…</a></span></div>
+<div class="ticker"><span><strong>PICKS RECORD:</strong> <a href="predict.html" id="rec">…</a> <span id="recs" hidden></span></span><span><strong>TITLE FAVORITE:</strong> <a href="sim.html" id="ttl">…</a></span><span><strong>LATEST MOVE:</strong> <a href="grader.html" id="trx">…</a></span><span id="injAlert" hidden><strong>INJURY ALERT:</strong> <a href="predict.html" id="injA"></a></span></div>
 <main>
 <header class="mast"><h1>The Second <span>Apron</span></h1><div class="date" id="today"></div></header>
 <section class="lead">
@@ -218,4 +218,12 @@ Promise.all(["trade_values","team_power","team_summary","live_values","draft_pic
  box.querySelector(".poll").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;try{localStorage.setItem(key,b.dataset.v)}catch(_){}show(b.dataset.v)});
 });
 document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})+" · Daily edition";
-</script></body></html>
+</script><script>
+// Pre-tip injury watch (pipeline/injury_watch.py, hourly 4-10pm ET): shown in the ticker only when a game-day flag is active
+fetch("data/injury_alerts.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ var t=new Date(),day=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+ var hi=(d.alerts||[]).filter(function(x){return x.level==="high"});if(!d.active||!hi.length||d.date!==day)return;
+ var x=hi[0];document.getElementById("injA").textContent=x.matchup+": "+(x.note||(x.new_out||[]).join(", ")+" · line moves "+Math.abs(x.spread_shift)+" pts")+(hi.length>1?" (+"+(hi.length-1)+" more)":"");
+ document.getElementById("injAlert").hidden=false}).catch(function(){});
+</script>
+</body></html>

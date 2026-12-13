@@ -95,12 +95,19 @@ details ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
   <section class="card">
     <div class="days" id="days" role="group" aria-label="Pick a night"></div>
     <p class="sub" id="nightnote"></p>
+    <p class="sub" id="injAlert" hidden></p>
     <div class="games" id="games"></div>
   </section>
   <section class="card" id="edgeCard" hidden>
     <h2>Where we disagree with Vegas</h2>
     <p class="sub" id="edgeSub">The five games where our model and the betting line are furthest apart, and the likeliest reason why.</p>
     <div class="edges" id="edges"></div>
+  </section>
+  <section class="card" id="auditCard" hidden>
+    <h2>Model accountability</h2>
+    <p class="sub" id="auditSub">How our win chances hold up against results and the closing line. Brier score: lower is better (0.25 is a coin flip).</p>
+    <div class="tablewrap"><table id="auditT"></table></div>
+    <ul id="auditDx"></ul>
   </section>
   <section class="card">
     <h2>Power ratings</h2>
@@ -231,6 +238,40 @@ Promise.all(["predictions","team_power"].map(n=>fetch(`data/${n}.csv`).then(r=>{
     const t=d.updated_at?new Date(d.updated_at):null;
     document.getElementById("edgeSub").insertAdjacentText("beforeend",` Games on ${d.date?new Date(d.date+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}):"the next slate"}.${t&&!isNaN(t)?" Notes written by Gemini "+t.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+"; AI-generated, not betting advice.":""}`);
     document.getElementById("edgeCard").hidden=false;
+  }).catch(()=>{});
+})();
+</script>
+<script>
+// Model accountability: data/model_audit.json from pipeline/clv_audit.py (nightly); hidden until it exists
+(function(){
+  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  fetch("data/model_audit.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    const W=d.windows||{},cols=[["season","Season"],["last_14_days","Last 14 days"]].filter(c=>W[c[0]]&&W[c[0]].games);if(!cols.length)return;
+    const f=(v,k)=>v==null?"–":k==="pct"?Math.round(v*100)+"%":String(v);
+    const rowsA=[["Games","games"],["Picks record","record"],["Brier, us",w=>f(w.brier_model)],["Brier, closing line",w=>w.brier_market==null?"–":`${w.brier_market} (us ${w.brier_model_same_games} on the same ${w.brier_market_games})`],
+      ["Against the closing spread",w=>w.ats?`${w.ats.w}-${w.ats.l}${w.ats.p?"-"+w.ats.p:""}`:"–"],
+      ["Closing line value",w=>w.clv&&w.clv.n?`${w.clv.avg_pts>0?"+":""}${w.clv.avg_pts} pts a pick, beat the close ${f(w.clv.beat_close_share,"pct")} (${w.clv.n} picks)`:"Not enough pregame lines yet"]];
+    const cell=(w,g)=>typeof g==="function"?g(w):f(w[g]);
+    document.getElementById("auditT").innerHTML=`<thead><tr><th></th>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>`+
+      rowsA.map(([l,g])=>`<tr><td>${esc(l)}</td>${cols.map(c=>`<td>${esc(cell(W[c[0]],g))}</td>`).join("")}</tr>`).join("")+
+      (d.calibration||[]).map(b=>`<tr><td>Picks at ${esc(b.bucket)}</td><td colspan="${cols.length}">won ${f(b.actual,"pct")} of ${esc(b.games)} (we said ${f(b.predicted,"pct")})</td></tr>`).join("")+"</tbody>";
+    const dx=(d.diagnosis||[]).filter(Boolean);
+    document.getElementById("auditDx").innerHTML=dx.map(x=>`<li class="sub">${esc(x)}</li>`).join("");
+    if(dx.length)document.getElementById("auditDx").insertAdjacentHTML("beforebegin",`<p class="sub"><b>Calibration &amp; bias diagnosis</b> (written by Gemini from the numbers above; AI-generated)</p>`);
+    document.getElementById("auditCard").hidden=false;
+  }).catch(()=>{});
+})();
+</script>
+<script>
+// Pre-tip injury watch: news since the picks locked that moves a spread (pipeline/injury_watch.py, hourly 4-10pm ET)
+(function(){
+  const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  fetch("data/injury_alerts.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    const t=new Date(),day=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
+    const al=(d.alerts||[]);if(d.date!==day||!al.length)return;
+    const el=document.getElementById("injAlert");
+    el.innerHTML=`<b>Injury watch since the picks locked:</b> `+al.map(x=>`${x.level==="high"?"🚨":"⚠️"} <b>${esc(x.matchup)}</b> ${esc(x.note||((x.new_out||[]).join(", ")+"; line moves "+Math.abs(x.spread_shift)+" pts"))}`).join(" · ");
+    el.hidden=false;
   }).catch(()=>{});
 })();
 </script>

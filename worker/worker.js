@@ -1,10 +1,11 @@
 // nba-gm-proxy: the public AI GM chat's bridge to Gemini (the key never reaches the browser).
-// POST {userPrompt, teamContext, history = []} -> {reply}. history is [{role: "user"|"model", text}], last 6 kept, 800 chars each. 429 when a visitor asks more than 10 times a minute
+// POST {userPrompt, teamContext, history = [], tradeReceipt?} -> {reply}. history is [{role: "user"|"model", text}], last 6 kept, 800 chars each. 429 when a visitor asks more than 10 times a minute
 // or Gemini's quota is hit. Deployed from the repo; see wrangler.toml.
 
 const ALLOWED_ORIGINS = ["https://sreekeyyunni.github.io"];
 const MODELS = ["gemini-3.8-flash", "gemini-3.6-flash"];
 const MAX_PROMPT = 4000;
+const MAX_RECEIPT = 16000;   // a 3-move mock deadline is ~3-5 KB
 const MAX_TURNS = 6, MAX_TURN_CHARS = 800;   // keeps multi-turn token use bounded
 const MAX_CONTEXT = 40000;    // roster, cap, picks, league table, pre-checked trades (~12 KB today)
 
@@ -47,9 +48,9 @@ export default {
 
     if (!env.GEMINI_API_KEY) return json({ reply: "The AI GM isn't set up yet." }, 503, headers);
 
-    let userPrompt, teamContext, history;
+    let userPrompt, teamContext, history, tradeReceipt;
     try {
-      ({ userPrompt, teamContext, history = [] } = await request.json());
+      ({ userPrompt, teamContext, history = [], tradeReceipt } = await request.json());
     } catch {
       return json({ reply: "Invalid request." }, 400, headers);
     }
@@ -57,6 +58,14 @@ export default {
       return json({ reply: "Invalid prompt." }, 400, headers);
     }
     const contextText = (typeof teamContext === "string" ? teamContext : JSON.stringify(teamContext || {})).slice(0, MAX_CONTEXT);
+
+    // A trade receipt from the page's CBA validator (gm.html Trade lab, Trade machine): the salary
+    // matching, apron tiers and value deltas are already computed there, so Gemini only grades basketball.
+    const receiptText = tradeReceipt && typeof tradeReceipt === "object"
+      ? `\n\nVERIFIED TRADE RECEIPT (cap math already checked by the page's CBA validator; amounts in $M):\n${JSON.stringify(tradeReceipt).slice(0, MAX_RECEIPT)}\n` +
+        "Do not redo or second-guess the salary matching, apron tiers or payroll arithmetic in this receipt; take its " +
+        "legal/tier/payroll figures as given. Grade only basketball fit, timeline alignment and asset strategy, and quote its numbers exactly."
+      : "";
 
     // Earlier turns of this trade session, oldest first. Gemini needs user/model to alternate,
     // starting with user, so drop anything malformed and merge repeats.
@@ -74,7 +83,7 @@ export default {
 
     const payload = {
       // teamContext goes in the system instruction so every turn stays grounded in it
-      system_instruction: { parts: [{ text: `${SYSTEM}\n\nteamContext:\n${contextText}` }] },
+      system_instruction: { parts: [{ text: `${SYSTEM}\n\nteamContext:\n${contextText}${receiptText}` }] },
       contents: [...turns, { role: "user", parts: [{ text: userPrompt }] }],
       // Newer Flash models think before answering and that counts against maxOutputTokens,
       // so leave plenty of room; the 200-word answer itself is ~300 tokens.
