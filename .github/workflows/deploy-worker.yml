@@ -1,0 +1,42 @@
+# Deploys the AI GM chat's Cloudflare Worker (worker/) and checks it answers.
+# Needs repo secrets CLOUDFLARE_API_TOKEN (Edit Cloudflare Workers template) and CLOUDFLARE_ACCOUNT_ID.
+# The Worker's own GEMINI_API_KEY secret lives in Cloudflare and survives deploys.
+name: Deploy AI GM worker
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", ".github/workflows/deploy-worker.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: deploy-worker
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      URL: https://nba-gm-proxy.sreekar-e.workers.dev
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Deploy with Wrangler (skipped until the Cloudflare secrets are added)
+        working-directory: worker
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set; testing the live Worker without deploying."
+            exit 0
+          fi
+          npx -y wrangler@4 deploy
+      - name: Smoke test (CORS preflight, then one real question)
+        run: |
+          sleep 5
+          curl -s -o /dev/null -w "preflight %{http_code}\n" -X OPTIONS "$URL" -H "Origin: https://sreekeyyunni.github.io"
+          code=$(curl -s -o reply.json -w "%{http_code}" -X POST "$URL" \
+            -H "Content-Type: application/json" -H "Origin: https://sreekeyyunni.github.io" \
+            -d '{"userPrompt":"In two sentences: should we keep or trade our best player?","teamContext":"Team: Washington Wizards. Payroll $150.0M, cap $164.96M. Best player: Alex Sarr, $10.9M this season, trade value +$60.0M."}')
+          echo "POST $code"; head -c 800 reply.json; echo
+          [ "$code" = "200" ]

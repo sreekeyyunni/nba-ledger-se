@@ -557,7 +557,9 @@ async function askProxy(q){
   st.busy=true;$("#q").value="";$("#send").disabled=true;$("#stop").hidden=false;$("#starters").hidden=true;
   bubble("me",q);const b=bubble("ai"),body=b.querySelector(".body");
   body.innerHTML=`<p class="sub">Thinking… (usually 5-15 seconds)</p>`;
-  const prior=st.turns.slice(-6).map(x=>`${x.role==="user"?"Fan":"You"}: ${x.content}`).join("\n\n");
+  // The Worker takes up to 4,000 characters: keep the newest earlier turns that fit
+  q=q.slice(0,1500);let prior="";
+  for(const x of st.turns.slice(-6).reverse()){const t=`${x.role==="user"?"Fan":"You"}: ${x.content}`;if(prior.length+t.length>2200)break;prior=t+(prior?"\n\n"+prior:"")}
   const userPrompt=prior?`Earlier in this conversation:\n${prior}\n\nNew question: ${q}`:q;
   ctl=new AbortController();const timer=setTimeout(()=>ctl.abort("timeout"),60000);
   try{
@@ -566,7 +568,7 @@ async function askProxy(q){
       throw Object.assign(new Error("rate"),{ui:`The AI GM is getting a lot of questions right now. ${wait>0?`Try again in about ${wait<120?wait+" seconds":Math.round(wait/60)+" minutes"}.`:"Give it a minute and ask again."} The trade finder below still works.`})}
     let data=null;try{data=await r.json()}catch(e){}
     if(!r.ok||!data||typeof data.reply!=="string"||!data.reply.trim())
-      throw Object.assign(new Error("bad"),{ui:(data&&typeof data.error==="string"?esc(data.error.slice(0,160))+". ":"")+"The AI GM couldn't answer that one. Try again in a moment, or use the trade finder below."});
+      throw Object.assign(new Error("bad"),{ui:(!r.ok&&data&&typeof data.reply==="string"&&data.reply.trim()?esc(data.reply.slice(0,160))+" ":"")+"The trade finder below still works."});
     body.innerHTML=md(data.reply);
     st.turns.push({role:"user",content:q},{role:"assistant",content:data.reply});
   }catch(e){

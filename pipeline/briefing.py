@@ -103,7 +103,8 @@ SCHEMA = {
 
 SYSTEM = """You host a sharp NBA front-office podcast segment called the Daily Front-Office Briefing.
 Write for busy fans who didn't watch. Use ONLY the data given: every number you cite (contract $M,
-trade value $M, change $M, win probability %, scores) must appear in it exactly. Never invent
+trade value $M, change $M, win probability %, scores) must appear in it exactly. Always write money
+with a dollar sign and M, e.g. "+$17.7M to $37.17M of trade value", never a bare number. Never invent
 players, trades or stats. Each bullet is 1-2 sentences, under 45 words, opinionated like a cap
 analyst, and cites at least one exact number. Cover three different stories: e.g. a value mover,
 a transaction and its contract, and tonight's most interesting pick. Use plain text, no markdown."""

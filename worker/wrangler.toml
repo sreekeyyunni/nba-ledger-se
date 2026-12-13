@@ -1,0 +1,16 @@
+# Cloudflare Worker behind the public AI GM chat (desk.html). Deployed by
+# .github/workflows/deploy-worker.yml on every push to worker/**.
+# The Gemini key is a Worker secret (GEMINI_API_KEY), set once in Cloudflare; deploys keep it.
+name = "nba-gm-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# 10 questions a minute per visitor IP (Workers Rate Limiting binding; period must be 10 or 60)
+[[ratelimits]]
+name = "GM_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
