@@ -24,7 +24,7 @@ This repo is the source of truth for the NBA Asset Tracker. The public site is G
 | `gm.html`, `desk.html`, `grader.html`, `offseason.html`, `styles.html`, `sim.html`, `series.html`, `capsheet.html`, `predict.html`, `sentiment.html`, `guess.html` | Be the GM, AI GM, Transactions, Offseason, Play styles, Season sim, Starting 5, Cap sheet, Predictions, Sentiment, Guess the player |
 | `pipeline/live.py`, `data/live_values.csv` | Trade values that move with each night's games (ESPN box scores, game score vs. the player's own three-week norm, $0.25M a point, capped at $10M); `index.html` adds `week_m` to trade values, Home shows movers |
 | `outlook.html` | Multi-year outlook: contract value by season per team from `trade_values.csv` sv_y1..4, payroll from `cap_sheet.csv`, firsts from `draft_picks.csv` |
-| `recap.html` | "Why they're winning": every team's last two weeks from `data/recap.csv`; also feeds the Home hero (your team, risers, fallers) |
+| `recap.html` | "Who's winning": every team's last two weeks from `data/recap.csv`; also feeds the Home hero (your team, risers, fallers) |
 | `tough.html`, `tough.js` | Tough spots (most screwed teams, contract squeezes, stuck players); `tough.js` scoring is shared with the Home card |
 | `pipeline/briefing.py`, `data/daily_recap.json` | Daily Front-Office Briefing on Home: Gemini writes `{headline, bullets[3], updated_at}` from movers, predictions, transactions and trade values. Not the same as `recap.py` (template "Why they're winning" cards) |
 | `pipeline/video_scout.py`, `data/video_intel.json` | Postgame Film & Presser Intel on Sentiment: Gemini watches up to 2 new public NBA YouTube clips a run (teams on the `odds.csv` slate), keeps the last 12 |
