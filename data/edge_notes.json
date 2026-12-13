@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T02:15:08Z",
+  "updated_at": "2026-12-13T02:22:16Z",
   "date": "2026-12-12",
   "games": [
     {
@@ -13,7 +13,7 @@
       "model_margin": -5.8,
       "market_spread": 1.5,
       "pick": "MIN",
-      "why_model_disagrees": "The model is skeptical of Phoenix due to Minnesota's superior 3.8 rating, meaning the market likely knows something the model doesn't regarding rest, late injuries, or matchups."
+      "why_model_disagrees": "The model heavily discounts Anthony Edwards's absence at only 0.4 points, whereas the betting market expects Minnesota's offense to take a steeper hit."
     },
     {
       "matchup": "ATL @ POR",
@@ -26,7 +26,7 @@
       "model_margin": 3.9,
       "market_spread": -1.5,
       "pick": "POR",
-      "why_model_disagrees": "Portland holds a superior 3.1 rating over Atlanta, but the market's tighter line suggests it likely knows something the model doesn't about rest or backcourt matchups."
+      "why_model_disagrees": "Oddsmakers penalize Portland's backcourt injuries much more aggressively than the model's conservative 0.7-point deduction for Damian Lillard."
     },
     {
       "matchup": "DEN @ UTA",
@@ -39,7 +39,7 @@
       "model_margin": -1.6,
       "market_spread": 5.5,
       "pick": "DEN",
-      "why_model_disagrees": "Although the model projects a close contest at a -1.6 margin, the market likely knows something the model doesn't concerning rest, matchups, or late injury developments."
+      "why_model_disagrees": "The market assigns significant weight to Denver's baseline edge, posting a 5.5-point spread that far outpaces the model's tighter expectation."
     },
     {
       "matchup": "CHO @ WAS",
@@ -52,7 +52,7 @@
       "model_margin": 2.7,
       "market_spread": 1.5,
       "pick": "WAS",
-      "why_model_disagrees": "The model projects a +2.7 margin for Washington, but the market likely knows something the model doesn't regarding rest, late injuries, or specific player matchups."
+      "why_model_disagrees": "The model awards Washington an optimistic 2.7-point margin despite the market shading toward Charlotte as road favorites."
     },
     {
       "matchup": "ORL @ PHI",
@@ -65,7 +65,7 @@
       "model_margin": 3.9,
       "market_spread": -2.5,
       "pick": "PHI",
-      "why_model_disagrees": "Philadelphia's higher 0.5 rating drives the model's confidence, but the market likely knows something the model doesn't regarding rest, matchups, or late injury news."
+      "why_model_disagrees": "The model's generous 3.9-point margin for Philadelphia likely overrates the host given that Jaylen Brown remains sidelined."
     }
   ]
 }
