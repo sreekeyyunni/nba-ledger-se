@@ -61,7 +61,7 @@ the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. P
 | `pipeline/video_scout.py`, `data/video_intel.json` | Postgame Film & Presser Intel on Sentiment: Gemini watches up to 2 new public NBA YouTube clips a run (teams on the `odds.csv` slate), keeps the last 12 |
 | `pipeline/gemini_call.py` | Shared Gemini helper: `GEMINI_MODEL` or the first of gemini-3.8-flash, 3.6-flash, 2.5-flash that answers (2.5 Flash was retired Dec 1, 2026). No key means both scripts skip and keep the old files |
 | `desk.html` public mode | Without the Claude app the AI GM chat posts to the Worker above, with a text snapshot of the team (roster, cap, picks, league table, page-checked legal trades); the trade finder stays below it |
-| `nav.js` | Shared top bar, section menu with tabs, and theme; the team is picked on Home and My team (`localStorage.myTeam`) |
+| `nav.js` | Shared top bar, section menu with tabs, and the theme: day/night modes (`localStorage.mode`, toggle in the bar), Inter everywhere, and team colors from `localStorage.myTeam` via `window.teamAccent()` (call it after changing the team). The team is picked on Home and My team. Use the CSS tokens (`--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--accent`, `--good`, `--bad`, `--warn`), not fixed colors, so both modes and team colors work |
 | `sim.js`, `simui.js`, `fit.js` | Season simulator, its UI helpers, play-style fit |
 | `data/` | Everything the pages read at load time |
 | `logos/` | Team logos, `<TEAM>.png` |

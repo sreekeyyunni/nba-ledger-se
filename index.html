@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><script>if(!location.hash)location.replace("home.html")</script><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#16212D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Second Apron"><!--/pwa--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<script src="nav.js?v=20261213" data-page="ledger"></script>
+<script src="nav.js?v=20261213b" data-page="ledger"></script>
 <script src="fit.js"></script>
 <script src="sim.js"></script>
 <script src="simui.js"></script>
@@ -520,8 +520,8 @@ const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerr
 async function verdictImage(){
   const t=lastTrade,W=1200,H=630,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
   const ink="#EAF0FF",muted="#9AA8CC",good="#3EE08F",bad="#FF6B6B";
-  g.fillStyle="#0A1430";g.fillRect(0,0,W,H);g.fillStyle="#FF2E88";g.fillRect(0,0,W,10);
-  g.fillStyle="#FF2E88";g.font="600 22px 'IBM Plex Mono',monospace";g.fillText("THE SECOND APRON · TRADE VERDICT",60,62);
+  g.fillStyle="#0A1430";g.fillRect(0,0,W,H);g.fillStyle="#C8102E";g.fillRect(0,0,W,10);
+  g.fillStyle="#6E9BFF";g.font="600 22px 'IBM Plex Mono',monospace";g.fillText("THE SECOND APRON · TRADE VERDICT",60,62);
   const wrap=(txt,x,y,w,lh,max)=>{const lines=[];let line="";for(const wd of txt.split(" ")){const tst=line?line+" "+wd:wd;if(g.measureText(tst).width>w&&line){lines.push(line);line=wd}else line=tst}lines.push(line);
     if(lines.length>max){lines.length=max;lines[max-1]+=" …"}lines.forEach((l,i)=>g.fillText(l,x,y+i*lh))};
   for(const [i,s] of [[0,t.sa],[1,t.sb]]){const x=60+i*560,img=await loadImg(`logos/${s.team}.png`);
