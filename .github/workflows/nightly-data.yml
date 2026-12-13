@@ -65,7 +65,7 @@ jobs:
       - name: Gemini daily briefing and postgame video scout (skip cleanly without GEMINI_API_KEY)
         continue-on-error: true   # a Gemini outage or quota hit keeps yesterday's files
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY2 }}
         run: |
           # use tonight's fresh picks, lines and moves (the next step copies them again)
           cp outputs/predictions.csv ../data/ || true

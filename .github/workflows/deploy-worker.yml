@@ -17,7 +17,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}   # secret or variable; wrangler finds it from the token if empty
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # copied into the Worker as an encrypted secret on each deploy
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY2 }}   # copied into the Worker as an encrypted secret on each deploy
       URL: https://nba-gm-proxy.sreekar-e.workers.dev
     steps:
       - uses: actions/checkout@v5
