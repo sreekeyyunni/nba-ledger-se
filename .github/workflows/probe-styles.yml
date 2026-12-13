@@ -14,17 +14,18 @@ jobs:
       - name: Reachability (one request each)
         continue-on-error: true
         run: |
-          probe() { echo "== $1"; curl -s -o /tmp/out -w "%{http_code} %{time_total}s %{size_download}B\n" --max-time 30 "$1" || echo "curl failed $?"; head -c 400 /tmp/out; echo; }
-          probe "https://stats.nba.com/stats/synergyplaytypes?LeagueID=00&PerMode=Totals&PlayType=Isolation&PlayerOrTeam=T&SeasonType=Regular%20Season&SeasonYear=2026-27&TypeGrouping=offensive"
+          set +e
+          probe() { rm -f /tmp/out; echo "== $1"; curl -s -o /tmp/out -w "%{http_code} %{time_total}s %{size_download}B\n" --max-time 30 "$1" || echo "curl failed $?"; head -c 400 /tmp/out 2>/dev/null; echo; }
           probe "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
           probe "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
           probe "https://api.pbpstats.com/get-totals/nba?Season=2026-27&SeasonType=Regular%2BSeason&Type=Team"
           probe "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
           probe "https://www.basketball-reference.com/leagues/NBA_2027_play-by-play.html"
+          probe "https://www.basketball-reference.com/leagues/NBA_2027_shooting.html"
       - name: One game's play-by-play from cdn.nba.com
         continue-on-error: true
         run: |
-          curl -s --max-time 30 https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json -o sched.json
+          curl -s --max-time 30 https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json -w "sched %{http_code}\n" -o sched.json; head -c 300 sched.json; echo
           GID=$(python3 -c "
           import json;d=json.load(open('sched.json'))
           g=[g for day in d['leagueSchedule']['gameDates'] for g in day['games'] if g['gameStatus']==3]
