@@ -114,6 +114,9 @@ def check_workflows(problems, lines):
             last = json.loads(http(base + "&status=completed")[1])["workflow_runs"]
             ok = json.loads(http(base + "&status=success")[1])["workflow_runs"]
         except Exception as e:
+            if getattr(e, "code", None) == 404 and os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+                lines.append(f"| `{wf}` | not on main yet (added by this pull request) | - |")
+                continue
             problems.append(f"Workflow `{wf}`: couldn't read its runs ({e})")
             continue
         if last and last[0]["conclusion"] != "success":
