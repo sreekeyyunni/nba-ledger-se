@@ -1,30 +1,52 @@
 # The Second Apron
 
-An NBA project, live at **https://sreekeyyunni.github.io/nba-ledger-se/**.
+An NBA project, live at **https://sreekeyyunni.github.io/nba-ledger-se/** (formerly NBA Asset Tracker).
 
-Every NBA team as a balance sheet: contract surplus value, trade machine, Be the GM, trade grader,
-offseason planner, nightly game predictions, weekly media sentiment, and a daily Guess the Player.
+Every NBA team as a balance sheet: contract surplus value, cap sheets and a multi-year outlook, a trade machine
+and trade grader, Be the GM, an AI GM, offseason planning, nightly game predictions checked against Vegas,
+a season sim, play styles, media sentiment, film notes and a daily Guess the Player.
 
 ## How it's built
 
-Plain static files served by GitHub Pages from `main`, no build step:
+Plain static files served by GitHub Pages from `main`, no build step, no frameworks:
 
-- `index.html` (My team, Players, Teams, Trade machine), `gm.html`, `desk.html`, `grader.html`,
-  `offseason.html`, `predict.html`, `sentiment.html`, `guess.html`, and the shared top bar `nav.js`
-- `data/*.csv` read by the pages at load time
+- One page per tool (`home.html`, `index.html`, `gm.html`, `predict.html` and the rest; the full list is in
+  the status block below), all sharing one menu and theme in `nav.js`
+- `data/*.csv` and `data/*.json`, read by the pages at load time
+- `pipeline/` (Python) writes the data on GitHub Actions; `scripts/` holds the helpers
+- `worker/` is a Cloudflare Worker that lets the public AI GM and Ledger query reach Gemini without a key in any page
 - `logos/*.png` team logos
 
-This repo is the source of truth. The Ledger app in Claude is republished from it.
-Contributing (people or AI tools): read [AGENTS.md](AGENTS.md) first.
+This repo is the source of truth. The Ledger app in Claude is republished from it with `scripts/to_ledger.sh`.
+**Contributing (people or AI tools): read [AGENTS.md](AGENTS.md) first.** It has the rules, the owner of each
+area, every data file and who writes it.
+
+## Automation (no Mac needed)
+
+| Job | When | What it does |
+|---|---|---|
+| Nightly data | ~4:30pm and ~2am ET | Locks tonight's picks, grades last night's, betting lines, live trade values, transactions, Gemini briefing and edge notes |
+| Injury watch | Hourly, evenings | Re-rates injuries against locked picks and flags big spread moves |
+| Weekly data | Mondays 9am ET | Stats, play styles, contracts, contract and trade values, draft picks, cap sheets, movers, team alerts |
+| Weekly digest | Sundays | Newsletter draft and an X thread |
+| Film room | Sundays | Gemini tags key plays from official highlight clips |
+| Health check | Daily and after each data job | Opens one issue if a file is stale, a job fails or the site or Worker is down |
+| README status | After each data job | Rewrites the status block at the bottom of this file |
+
+- `pipeline/outputs/predictions_log.csv` is the locked-picks record. Never edit or rewrite it.
+- Play styles come from ESPN play-by-play in the Monday job, so nothing depends on the Mac any more.
+- Keys live only in GitHub secrets and the Worker (see rule 4 in [AGENTS.md](AGENTS.md)).
+- Run any job now: Actions tab, pick the job, "Run workflow".
 
 ## Claude-only features
 
-A few features need the Claude app and are hidden or show a note here:
+A few features need the Claude app and are hidden or show a note on the public site:
 
-- **AI GM**: the chat that asks Claude. The trade board and manual tools still work.
 - **Trade grader**: "Read it with Claude" and "Save image".
 - **Trade machine**: the shared trade board and image downloads.
 - **Be the GM**: the shared leaderboard (runs are still saved in your browser).
+
+The AI GM chat works on the public site too, through the Worker.
 
 ## Updating the app
 
@@ -32,16 +54,31 @@ A few features need the Claude app and are hidden or show a note here:
 2. After it merges, Pages redeploys in about a minute.
 3. Claude republishes the Ledger from `main`: `scripts/to_ledger.sh <folder>` builds its files.
 
-## Nightly data (no Mac needed)
+Small tasks can be handed to Gemini by opening an issue that mentions `@gemini-cli`. See
+[Handing a task to Gemini](AGENTS.md#handing-a-task-to-gemini).
 
-`.github/workflows/nightly-data.yml` runs twice a day (about 4:30pm and 2am ET) on GitHub's servers.
-It runs `pipeline/predict.py` (ESPN scores and injuries), `pipeline/sim_data.py` and
-`pipeline/transactions.py` (NBA.com and ESPN), copies the results into `data/` and pushes to `main`.
+<!-- status:start -->
 
-- `pipeline/outputs/predictions_log.csv` is the locked-picks record. Never edit or rewrite it.
-- The Monday job (`weekly-data.yml`) refreshes player stats from Basketball Reference and play styles
-  from ESPN play-by-play, so nothing depends on the Mac any more.
-- The balldontlie key (score backup if ESPN fails) is the repo secret `BALLDONTLIE_API_KEY`.
-- Run it now: Actions tab, "Nightly data", "Run workflow".
+## Live status
 
-Small tasks can be handed to Gemini by opening an issue that mentions `@gemini-cli`. See the [Handing a task to Gemini](AGENTS.md#handing-a-task-to-gemini) section of `AGENTS.md`.
+_Written automatically by `scripts/readme_status.py` after each data run. Don't edit inside this block._
+
+**Model record (live picks this season):** 218-116, 65.3% correct.
+
+**Pages (18):** [About](about.html) · [Cap Sheet](capsheet.html) · [AI GM Desk](desk.html) · [Be the GM](gm.html) · [Transaction Grader](grader.html) · [Guess the Player](guess.html) · [Home](home.html) · [Live games](live.html) · [Offseason Mode](offseason.html) · [Multi-year Outlook](outlook.html) · [Game Predictions](predict.html) · [Ledger Query](query.html) · [Who's Winning](recap.html) · [Sentiment Pulse](sentiment.html) · [Starting Five Series](series.html) · [Season Sim](sim.html) · [Play Styles](styles.html) · [Tough Spots](tough.html)
+
+| Data | Updates | Last changed |
+|---|---|---|
+| Predictions | twice daily | Dec 14, 4:50AM ET |
+| Live trade values | twice daily | Dec 14, 4:50AM ET |
+| Betting lines | twice daily | Dec 14, 4:50AM ET |
+| Transactions | twice daily | Dec 14, 4:50AM ET |
+| Daily briefing (Gemini) | twice daily | Dec 14, 4:50AM ET |
+| Injury alerts | hourly, evenings | Dec 14, 7:12AM ET |
+| Contract and trade values | Mondays, adjusted nightly | Dec 14, 4:50AM ET |
+| Player stats | Mondays | Dec 14, 11:38AM ET |
+| Weekly digest | Sundays | Dec 13, 11:44PM ET |
+| Film room (Gemini) | Sundays | Dec 14, 8:26AM ET |
+| Play styles | Mondays | Dec 14, 10:45AM ET |
+
+<!-- status:end -->
