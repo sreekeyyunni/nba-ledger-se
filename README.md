@@ -75,10 +75,10 @@ _Written automatically by `scripts/readme_status.py` after each data run. Don't 
 | Transactions | twice daily | Dec 14, 4:50AM ET |
 | Daily briefing (Gemini) | twice daily | Dec 14, 4:50AM ET |
 | Injury alerts | hourly, evenings | Dec 14, 7:12AM ET |
-| Contract and trade values | Mondays, adjusted nightly | Dec 14, 4:50AM ET |
-| Player stats | Mondays | Dec 14, 11:38AM ET |
+| Contract and trade values | Mondays, adjusted nightly | Dec 14, 11:39AM ET |
+| Player stats | Mondays | Dec 14, 11:39AM ET |
 | Weekly digest | Sundays | Dec 13, 11:44PM ET |
 | Film room (Gemini) | Sundays | Dec 14, 8:26AM ET |
-| Play styles | Mondays | Dec 14, 10:45AM ET |
+| Play styles | Mondays | Dec 14, 11:39AM ET |
 
 <!-- status:end -->
