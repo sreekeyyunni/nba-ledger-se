@@ -1,0 +1,51 @@
+# Decisions
+
+One dated line per decision, newest first, with the pull request or commit when there is one. Add a line in the
+same pull request whenever the owner decides something (see AGENTS.md). Earlier entries were rebuilt from the git
+history on Dec 14, 2026, so they record what changed more than the full reasoning.
+
+## December 2026
+
+- 2026-12-14: Keep the project model-agnostic: one rulebook (AGENTS.md) for every AI, a "Lead AI" role instead of
+  naming Claude, project memory in `docs/`, pointer files for Claude, Gemini, Copilot and Cursor. Claude stays the
+  Lead AI for now; this is insurance, not a switch.
+- 2026-12-14: Media sentiment moves from a Monday hand step to `pipeline/sentiment.py` (Gemini with Google Search
+  reads the coverage; the script does the scoring, same formulas as the hand-made weeks).
+- 2026-12-14: README gets a status block rewritten by GitHub Actions after every data run (#40).
+- 2026-12-14: Play styles come from ESPN play-by-play on GitHub, calibrated on the last NBA.com pull; the Mac is
+  no longer needed (#36).
+- 2026-12-14: Film room: Gemini tags key plays from official highlight clips on Sundays (#35).
+- 2026-12-13: Live games page with scores, play by play and win probability (#34).
+- 2026-12-13: Daily health check that opens a GitHub issue (and email) when data goes stale or a job fails (#32).
+- 2026-12-13: Remove the owner's first name from repo text for privacy (#30).
+- 2026-12-13: Hand small tasks to Gemini through GitHub issues that mention `@gemini-cli`; Gemini works on its own
+  branch and opens a pull request, never pushes to `main` (#28).
+- 2026-12-13: "Protect main" ruleset: no force pushes or deletion of `main`; pull requests are on trust because the
+  data jobs push to `main` (#26).
+- 2026-12-13: Rename the site to The Second Apron; new look with day/night modes and team colors.
+- 2026-12-13: Gemini powers the public AI GM, the daily briefing and postgame film intel; the key lives only in
+  GitHub secrets and an encrypted Cloudflare Worker secret, never in a page. Worker code lives in the repo and
+  deploys from it.
+- 2026-12-12: Ledger query: plain-English questions become a checked JSON plan run in the browser (#23).
+- 2026-12-12: Be the GM 5-year cap and pick sandbox with CBA checks (#22).
+- 2026-12-12: Predictions blend the betting line with the formula; model accountability (CLV, Brier) and an hourly
+  injury watch (#19, #21).
+- 2026-12-12: One rulebook for all AI tools: CLAUDE.md and GEMINI.md only point to AGENTS.md (#20).
+
+## November 2026
+
+- 2026-11-22: Home redesign from the owner's own mockup.
+- 2026-11-13: Trade values move with each night's games (`pipeline/live.py`).
+- 2026-11-01: The Monday refresh, including weekly contracts, moves to GitHub Actions (#3, #5).
+
+## October 2026
+
+- 2026-10-28: The GitHub repo is the source of truth; the Claude Ledger app is republished from it.
+- 2026-10-28: Nightly predictions, season sim and transactions run on GitHub Actions instead of the Mac.
+- 2026-10-28: All-NBA teams pulled automatically for star credit in contract values.
+- 2026-10-26: Stack: plain static HTML/JS/CSV with no build step and no frameworks; Python for data (React/Vite
+  and Next.js were discussed in October and not used).
+- 2026-10-25: Publish the NBA Asset Tracker as a static site (#1). Data from polite API requests and one
+  Basketball Reference contracts page a week; no scraping.
+- 2026-10: Start with contract value (production priced against salary), then the draft pick map, then team
+  balance sheets; Guess the Player and a prediction model after.

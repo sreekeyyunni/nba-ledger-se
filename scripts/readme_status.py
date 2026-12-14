@@ -34,6 +34,7 @@ FEEDS = [
     ("Player stats", "pipeline/data/advanced_2026_27.csv", "Mondays"),
     ("Weekly digest", "data/weekly_digest.md", "Sundays"),
     ("Film room (Gemini)", "data/film_room.json", "Sundays"),
+    ("Media sentiment (Gemini)", "data/sentiment_teams.csv", "Mondays"),
     ("Play styles", "data/player_styles.csv", "Mondays"),
 ]
 

@@ -8,7 +8,7 @@ on:
   schedule:
     - cron: "40 13 * * *"   # daily, 8:40am EST / 9:40am EDT, after the 2am ET nightly run
   workflow_run:             # and right after each data job finishes
-    workflows: ["Nightly data", "Weekly data", "Weekly digest", "Film room"]
+    workflows: ["Nightly data", "Weekly data", "Weekly digest", "Film room", "Sentiment"]
     types: [completed]
   workflow_dispatch:
   pull_request:
