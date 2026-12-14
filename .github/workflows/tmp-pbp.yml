@@ -1,0 +1,20 @@
+# TEMPORARY: saves this week's ESPN play-by-play on this branch for the Dec 14 check. Deleted before merge.
+name: Play-by-play top-up (temporary)
+on:
+  push:
+    branches: [claude/project-thread-bjnyyj]
+    paths: [".github/workflows/tmp-pbp.yml"]
+permissions:
+  contents: write
+jobs:
+  pbp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 pbp.py
+        working-directory: pipeline
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/data/pbp && git commit -qm "Play-by-play top-up" && git push origin HEAD:claude/project-thread-bjnyyj
