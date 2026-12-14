@@ -17,9 +17,12 @@ Plain static files served by GitHub Pages from `main`, no build step, no framewo
 - `worker/` is a Cloudflare Worker that lets the public AI GM and Ledger query reach Gemini without a key in any page
 - `logos/*.png` team logos
 
-This repo is the source of truth. The Ledger app in Claude is republished from it with `scripts/to_ledger.sh`.
-**Contributing (people or AI tools): read [AGENTS.md](AGENTS.md) first.** It has the rules, the owner of each
-area, every data file and who writes it.
+This repo is the source of truth. The Ledger app in Claude is an optional extra, republished from it with
+`scripts/to_ledger.sh`.
+
+**Contributing (people or any AI tool): read [AGENTS.md](AGENTS.md) first,** then [docs/ROADMAP.md](docs/ROADMAP.md)
+and [docs/DECISIONS.md](docs/DECISIONS.md). Together they hold the rules, the owner of each area, every data file,
+what's next and why things are the way they are, so any AI model can pick up the project where the last one left off.
 
 ## Automation (no Mac needed)
 
@@ -30,6 +33,7 @@ area, every data file and who writes it.
 | Weekly data | Mondays 9am ET | Stats, play styles, contracts, contract and trade values, draft picks, cap sheets, movers, team alerts |
 | Weekly digest | Sundays | Newsletter draft and an X thread |
 | Film room | Sundays | Gemini tags key plays from official highlight clips |
+| Sentiment | Mondays | Gemini reads the week's coverage; the script scores every team and the top players |
 | Health check | Daily and after each data job | Opens one issue if a file is stale, a job fails or the site or Worker is down |
 | README status | After each data job | Rewrites the status block at the bottom of this file |
 
@@ -38,9 +42,9 @@ area, every data file and who writes it.
 - Keys live only in GitHub secrets and the Worker (see rule 4 in [AGENTS.md](AGENTS.md)).
 - Run any job now: Actions tab, pick the job, "Run workflow".
 
-## Claude-only features
+## Extras in the Claude app
 
-A few features need the Claude app and are hidden or show a note on the public site:
+The public site is the product. A few extras exist only in the Claude app version and are hidden or show a note here:
 
 - **Trade grader**: "Read it with Claude" and "Save image".
 - **Trade machine**: the shared trade board and image downloads.
@@ -79,6 +83,7 @@ _Written automatically by `scripts/readme_status.py` after each data run. Don't 
 | Player stats | Mondays | Dec 14, 11:39AM ET |
 | Weekly digest | Sundays | Dec 13, 11:44PM ET |
 | Film room (Gemini) | Sundays | Dec 14, 8:26AM ET |
+| Media sentiment (Gemini) | Mondays | Dec 7, 3:45PM ET |
 | Play styles | Mondays | Dec 14, 11:39AM ET |
 
 <!-- status:end -->

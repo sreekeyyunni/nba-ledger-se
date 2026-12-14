@@ -5,7 +5,7 @@
 name: README status
 on:
   workflow_run:             # right after each data job finishes
-    workflows: ["Nightly data", "Weekly data", "Weekly digest", "Film room", "Injury watch"]
+    workflows: ["Nightly data", "Weekly data", "Weekly digest", "Film room", "Injury watch", "Sentiment"]
     types: [completed]
   push:                     # and when pages or this script change
     branches: [main]

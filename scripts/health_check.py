@@ -43,6 +43,8 @@ FRESH = {
     # Sunday digest
     "data/weekly_digest.md": (8 * DAY, "Sunday digest"),
     "data/film_room.json": (8 * DAY, "Sunday film room, Gemini"),
+    # Monday sentiment (Gemini with search); one missed Monday is fine
+    "data/sentiment_teams.csv": (15 * DAY, "Monday sentiment, Gemini"),
     # Monday weekly refresh (these change every week; the rest may not)
     "data/movers.csv": (9 * DAY, "Monday weekly"),
     "pipeline/data/advanced_2026_27.csv": (9 * DAY, "Monday weekly"),
@@ -59,7 +61,7 @@ MIN_ROWS = {"data/team_power.csv": 30, "data/team_summary.csv": 30, "data/team_c
 # Scheduled workflows: file -> max hours since the last successful run on main (scheduled or manual).
 WORKFLOWS = {"nightly-data.yml": 30, "injury-watch.yml": 30,
              "weekly-data.yml": 8 * 24, "weekly-digest.yml": 8 * 24,
-             "film-room.yml": 8 * 24}
+             "film-room.yml": 8 * 24, "sentiment.yml": 8 * 24}
 
 SITE = "https://sreekeyyunni.github.io/nba-ledger-se/"
 WORKER = "https://nba-gm-proxy.sreekar-e.workers.dev"
