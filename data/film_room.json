@@ -1,4 +1,224 @@
 {
-  "updated_at": "2026-12-13T19:50:00Z",
-  "plays": []
+  "updated_at": "2026-12-14T13:26:17Z",
+  "plays": [
+    {
+      "team": "SAC",
+      "game": "Pelicans at Kings, Dec 13",
+      "play_type": "transition",
+      "result": "made 3",
+      "players_involved": [
+        "Zach LaVine"
+      ],
+      "why_it_worked_or_failed": "LaVine spots up in early transition and pulls up with confidence before the defense can set.",
+      "video_url": "https://www.youtube.com/watch?v=clonUcfDs_Y",
+      "video_title": "PELICANS at KINGS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T04:58:43+00:00",
+      "tagged_at": "2026-12-14T13:21:48Z"
+    },
+    {
+      "team": "SAC",
+      "game": "Pelicans at Kings, Dec 13",
+      "play_type": "P&R",
+      "result": "made layup",
+      "players_involved": [
+        "Domantas Sabonis",
+        "Darius Acuff Jr."
+      ],
+      "why_it_worked_or_failed": "Acuff engages the drop defender and feeds Sabonis with a crisp pocket pass for the finish.",
+      "video_url": "https://www.youtube.com/watch?v=clonUcfDs_Y",
+      "video_title": "PELICANS at KINGS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T04:58:43+00:00",
+      "tagged_at": "2026-12-14T13:21:48Z"
+    },
+    {
+      "team": "NOP",
+      "game": "Pelicans at Kings, Dec 13",
+      "play_type": "transition",
+      "result": "and-one",
+      "players_involved": [
+        "Zion Williamson"
+      ],
+      "why_it_worked_or_failed": "Williamson blocks a shot and charges coast-to-coast like a freight train to muscle through contact.",
+      "video_url": "https://www.youtube.com/watch?v=clonUcfDs_Y",
+      "video_title": "PELICANS at KINGS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T04:58:43+00:00",
+      "tagged_at": "2026-12-14T13:21:48Z"
+    },
+    {
+      "team": "SAC",
+      "game": "Pelicans at Kings, Dec 13",
+      "play_type": "transition",
+      "result": "layup",
+      "players_involved": [
+        "Darius Acuff Jr.",
+        "Zach LaVine"
+      ],
+      "why_it_worked_or_failed": "LaVine secures the defensive rebound and throws a pinpoint full-court hit-ahead pass to a streaking Acuff.",
+      "video_url": "https://www.youtube.com/watch?v=clonUcfDs_Y",
+      "video_title": "PELICANS at KINGS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T04:58:43+00:00",
+      "tagged_at": "2026-12-14T13:21:48Z"
+    },
+    {
+      "team": "NOP",
+      "game": "Pelicans at Kings, Dec 13",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Michael Porter Jr.",
+        "Jalen Green",
+        "Zion Williamson"
+      ],
+      "why_it_worked_or_failed": "Crisp ball movement out of Zion's paint collapse generates an open perimeter look that Porter knocks down.",
+      "video_url": "https://www.youtube.com/watch?v=clonUcfDs_Y",
+      "video_title": "PELICANS at KINGS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T04:58:43+00:00",
+      "tagged_at": "2026-12-14T13:21:48Z"
+    },
+    {
+      "team": "SAS",
+      "game": "Clippers at Spurs, Dec 13",
+      "play_type": "transition",
+      "result": "dunk",
+      "players_involved": [
+        "Harrison Barnes",
+        "Victor Wembanyama"
+      ],
+      "why_it_worked_or_failed": "Wembanyama secured the loose ball in transition and delivered an accurate alley-oop to Barnes for a two-handed slam.",
+      "video_url": "https://www.youtube.com/watch?v=W76rmrlQb4w",
+      "video_title": "CLIPPERS at SPURS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T03:05:54+00:00",
+      "tagged_at": "2026-12-14T13:24:08Z"
+    },
+    {
+      "team": "SAS",
+      "game": "Clippers at Spurs, Dec 13",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Ja'Kobi Gillespie"
+      ],
+      "why_it_worked_or_failed": "Gillespie caught the pass in rhythm and capitalized on open floor space to drill a deep logo triple.",
+      "video_url": "https://www.youtube.com/watch?v=W76rmrlQb4w",
+      "video_title": "CLIPPERS at SPURS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T03:05:54+00:00",
+      "tagged_at": "2026-12-14T13:24:08Z"
+    },
+    {
+      "team": "SAS",
+      "game": "Clippers at Spurs, Dec 13",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Devin Vassell",
+        "Victor Wembanyama"
+      ],
+      "why_it_worked_or_failed": "Wembanyama attracted multiple defenders in the lane and kicked out to Vassell for a contested game-tying three-pointer.",
+      "video_url": "https://www.youtube.com/watch?v=W76rmrlQb4w",
+      "video_title": "CLIPPERS at SPURS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T03:05:54+00:00",
+      "tagged_at": "2026-12-14T13:24:08Z"
+    },
+    {
+      "team": "LAC",
+      "game": "Clippers at Spurs, Dec 13",
+      "play_type": "iso",
+      "result": "made jumper",
+      "players_involved": [
+        "Brandon Ingram",
+        "Ja'Kobi Gillespie"
+      ],
+      "why_it_worked_or_failed": "Ingram isolated on the wing and used his high release point to knock down a game-tying fadeaway jumper.",
+      "video_url": "https://www.youtube.com/watch?v=W76rmrlQb4w",
+      "video_title": "CLIPPERS at SPURS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T03:05:54+00:00",
+      "tagged_at": "2026-12-14T13:24:08Z"
+    },
+    {
+      "team": "SAS",
+      "game": "Clippers at Spurs, Dec 13",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Carter Bryant",
+        "Victor Wembanyama"
+      ],
+      "why_it_worked_or_failed": "Wembanyama collapsed the defense on his drive and located Bryant open in the corner for a clutch overtime three.",
+      "video_url": "https://www.youtube.com/watch?v=W76rmrlQb4w",
+      "video_title": "CLIPPERS at SPURS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T03:05:54+00:00",
+      "tagged_at": "2026-12-14T13:24:08Z"
+    },
+    {
+      "team": "HOU",
+      "game": "Rockets at Bulls, Dec 13",
+      "play_type": "putback",
+      "result": "dunk",
+      "players_involved": [
+        "Amen Thompson"
+      ],
+      "why_it_worked_or_failed": "Thompson tracked his own missed layup and overpowered the defense for a two-handed putback slam.",
+      "video_url": "https://www.youtube.com/watch?v=9yarXauGyx8",
+      "video_title": "ROCKETS at BULLS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T01:42:48+00:00",
+      "tagged_at": "2026-12-14T13:26:17Z"
+    },
+    {
+      "team": "HOU",
+      "game": "Rockets at Bulls, Dec 13",
+      "play_type": "transition",
+      "result": "dunk",
+      "players_involved": [
+        "Tari Eason"
+      ],
+      "why_it_worked_or_failed": "Houston capitalized on a turnover to beat Chicago's retreating defense for an uncontested breakaway dunk.",
+      "video_url": "https://www.youtube.com/watch?v=9yarXauGyx8",
+      "video_title": "ROCKETS at BULLS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T01:42:48+00:00",
+      "tagged_at": "2026-12-14T13:26:17Z"
+    },
+    {
+      "team": "CHI",
+      "game": "Rockets at Bulls, Dec 13",
+      "play_type": "iso",
+      "result": "and-one",
+      "players_involved": [
+        "Tre Jones"
+      ],
+      "why_it_worked_or_failed": "Jones used a behind-the-back dribble to navigate through traffic and absorbed rim contact to finish.",
+      "video_url": "https://www.youtube.com/watch?v=9yarXauGyx8",
+      "video_title": "ROCKETS at BULLS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T01:42:48+00:00",
+      "tagged_at": "2026-12-14T13:26:17Z"
+    },
+    {
+      "team": "CHI",
+      "game": "Rockets at Bulls, Dec 13",
+      "play_type": "transition",
+      "result": "made layup",
+      "players_involved": [
+        "Tre Jones"
+      ],
+      "why_it_worked_or_failed": "Jones stripped the ball defensively and sprinted ahead of all transition defenders for an easy finish.",
+      "video_url": "https://www.youtube.com/watch?v=9yarXauGyx8",
+      "video_title": "ROCKETS at BULLS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T01:42:48+00:00",
+      "tagged_at": "2026-12-14T13:26:17Z"
+    },
+    {
+      "team": "CHI",
+      "game": "Rockets at Bulls, Dec 13",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Isaac Okoro",
+        "Josh Giddey"
+      ],
+      "why_it_worked_or_failed": "Giddey collapsed the interior defense off the drive and found Okoro wide open for the corner dagger.",
+      "video_url": "https://www.youtube.com/watch?v=9yarXauGyx8",
+      "video_title": "ROCKETS at BULLS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T01:42:48+00:00",
+      "tagged_at": "2026-12-14T13:26:17Z"
+    }
+  ]
 }
