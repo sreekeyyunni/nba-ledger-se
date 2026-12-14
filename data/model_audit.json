@@ -1,61 +1,61 @@
 {
-  "updated_at": "2026-12-13T22:38:26Z",
+  "updated_at": "2026-12-14T09:47:44Z",
   "windows": {
     "season": {
-      "games": 329,
-      "record": "214-115",
-      "brier_model": 0.2166,
-      "brier_market": 0.2046,
-      "brier_market_games": 328,
-      "brier_model_same_games": 0.217,
+      "games": 334,
+      "record": "218-116",
+      "brier_model": 0.2172,
+      "brier_market": 0.2048,
+      "brier_market_games": 334,
+      "brier_model_same_games": 0.2172,
       "ats": {
-        "w": 175,
-        "l": 149,
+        "w": 178,
+        "l": 151,
         "p": 0
       },
       "clv": {
-        "n": 8,
-        "avg_pts": -8.71,
-        "beat_close_share": 0.25
+        "n": 14,
+        "avg_pts": -4.44,
+        "beat_close_share": 0.357
       }
     },
     "last_14_days": {
-      "games": 79,
-      "record": "43-36",
-      "brier_model": 0.2521,
-      "brier_market": 0.2165,
-      "brier_market_games": 78,
-      "brier_model_same_games": 0.2545,
+      "games": 74,
+      "record": "43-31",
+      "brier_model": 0.2524,
+      "brier_market": 0.2145,
+      "brier_market_games": 74,
+      "brier_model_same_games": 0.2524,
       "ats": {
-        "w": 38,
-        "l": 39,
+        "w": 35,
+        "l": 38,
         "p": 0
       },
       "clv": {
-        "n": 8,
-        "avg_pts": -8.71,
-        "beat_close_share": 0.25
+        "n": 14,
+        "avg_pts": -4.44,
+        "beat_close_share": 0.357
       }
     }
   },
   "calibration": [
     {
       "bucket": "50-60%",
-      "games": 97,
-      "predicted": 0.553,
-      "actual": 0.526
+      "games": 98,
+      "predicted": 0.552,
+      "actual": 0.531
     },
     {
       "bucket": "60-70%",
-      "games": 93,
-      "predicted": 0.645,
-      "actual": 0.613
+      "games": 96,
+      "predicted": 0.644,
+      "actual": 0.625
     },
     {
       "bucket": "70-80%",
-      "games": 78,
-      "predicted": 0.747,
-      "actual": 0.705
+      "games": 79,
+      "predicted": 0.748,
+      "actual": 0.696
     },
     {
       "bucket": "80-100%",

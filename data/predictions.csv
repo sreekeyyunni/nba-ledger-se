@@ -365,9 +365,20 @@ date,time_et,away,home,away_pts,home_pts,ot,home_prob,home_margin,pick,status,co
 2026-12-12,8:30p,NYK,MIA,98,104,,0.548,1.4,MIA,final,1,live,2.3,1.0,,,,,,0.551,-2.5
 2026-12-12,9:00p,MIN,PHO,131,119,,0.309,-5.8,MIN,final,1,live,6.0,-1.3,,,,,,0.468,1.5
 2026-12-12,9:30p,DEN,UTA,137,123,,0.443,-1.6,DEN,final,1,live,-0.1,-4.1,,,,,,0.331,5.5
-2026-12-13,3:00p,BOS,BRK,115,105,,0.264,-7.3,BOS,final,1,live,4.0,-4.9,,"Neemias Queta (out, 1.0 pts); Payton Pritchard (out, 0.6 pts)",,,,0.274,8.0
-2026-12-13,3:30p,TOR,OKC,,,,0.618,3.5,OKC,live,,live,-0.7,-1.9,,"Kawhi Leonard (out, 1.3 pts)","Chet Holmgren (out, 1.4 pts); Isaiah Hartenstein (out, 0.8 pts); Jalen Williams (out, 0.4 pts)",93-94 8:29 - 4th,,0.623,-4.5
-2026-12-13,5:00p,DET,IND,,,,0.504,0.1,IND,live,,live,0.3,-2.8,,"Jalen Duren (out, 2.0 pts); Cade Cunningham (out, 1.2 pts); Paul Reed (out, 1.0 pts)","Tyrese Haliburton (out, 1.3 pts); Quenton Jackson (out, 0.6 pts)",24-23 End of 1st,,0.511,-1.0
-2026-12-13,6:00p,HOU,CHI,,,,0.204,-9.5,HOU,upcoming,,live,7.2,-4.4,,,"Norman Powell (out, 0.3 pts)",,,0.214,10.5
-2026-12-13,7:00p,LAC,SAS,,,,0.670,5.0,SAS,upcoming,,live,-5.0,3.7,,"Jordan Miller (out, 0.6 pts)","Victor Wembanyama (questionable, 1.8 pts)",,,0.675,-6.5
-2026-12-13,9:00p,NOP,SAC,,,,0.394,-3.1,NOP,upcoming,,live,-4.8,-9.6,,,,,,0.404,3.5
+2026-12-13,3:00p,BOS,BRK,115,105,,0.264,-7.3,BOS,final,1,live,6.5,-4.9,,,,,,0.274,8.0
+2026-12-13,3:30p,TOR,OKC,110,116,,0.618,3.5,OKC,final,1,live,0.9,2.1,,,,,,0.623,-4.5
+2026-12-13,5:00p,DET,IND,108,122,,0.504,0.1,IND,final,1,live,5.1,-2.0,,,,,,0.511,-1.0
+2026-12-13,6:00p,HOU,CHI,107,115,,0.204,-9.5,HOU,final,0,live,7.2,-4.2,,,,,,0.214,10.5
+2026-12-13,7:00p,LAC,SAS,106,111,OT,0.670,5.0,SAS,final,1,live,-4.4,7.8,,,,,,0.675,-6.5
+2026-12-13,9:00p,NOP,SAC,122,110,,0.394,-3.1,NOP,final,1,live,-4.8,-9.9,,,,,,0.404,3.5
+2026-12-14,10:00p,NOP,LAL,,,,0.692,5.8,LAL,upcoming,,live,-4.5,2.2,NOP on a back-to-back,,"Luka Dončić (out, 2.2 pts)",,0.819,0.696,-6.5
+2026-12-14,7:00p,TOR,CHO,,,,0.471,-0.8,TOR,upcoming,,live,0.7,-5.6,TOR on a back-to-back,,"Kon Knueppel (out, 0.5 pts)",,0.415,0.479,1.5
+2026-12-14,7:00p,BRK,DET,,,,0.732,7.1,DET,upcoming,,live,-5.0,-0.3,BRK on a back-to-back | DET on a back-to-back,,"Jalen Duren (out, 2.0 pts); Cade Cunningham (out, 1.2 pts); Paul Reed (out, 1.0 pts)",,0.727,0.734,-8.5
+2026-12-14,7:00p,PHI,ORL,,,,0.437,-1.8,PHI,upcoming,,live,-0.7,-0.9,,"Jaylen Brown (out, 0.5 pts)","Franz Wagner (out, 0.6 pts)",,0.573,0.447,2.5
+2026-12-14,7:30p,WAS,BOS,,,,0.776,8.7,BOS,upcoming,,live,-5.0,4.0,BOS on a back-to-back,"Justin Champagnie (out, 0.8 pts)","Neemias Queta (out, 1.0 pts); Payton Pritchard (out, 0.6 pts)",,0.802,0.777,-10.5
+2026-12-14,8:00p,MIA,CHI,,,,0.272,-7.0,MIA,upcoming,,live,0.9,-3.9,CHI on a back-to-back,"Pelle Larsson (questionable, 0.3 pts)","Norman Powell (out, 0.3 pts)",,0.363,0.283,7.8
+2026-12-14,8:00p,MIL,DAL,,,,0.697,5.9,DAL,upcoming,,live,-7.0,-0.0,,,"Kyrie Irving (questionable, 0.8 pts)",,0.790,0.701,-7.5
+2026-12-14,8:00p,GSW,MEM,,,,0.477,-0.7,GSW,upcoming,,live,-1.5,4.1,,"Jimmy Butler (out, 1.8 pts); Kristaps Porziņģis (out, 0.5 pts)","Ty Jerome (out, 0.3 pts)",,0.754,0.489,1.0
+2026-12-14,8:30p,NYK,HOU,,,,0.608,3.2,HOU,upcoming,,live,1.3,6.7,HOU on a back-to-back,"Jalen Brunson (questionable, 1.1 pts)",,,0.706,0.615,-4.5
+2026-12-14,9:00p,ATL,PHO,,,,0.551,1.5,PHO,upcoming,,live,0.0,-3.3,,"Jalen Johnson (out, 0.6 pts)","Mark Williams (out, 0.9 pts)",,0.463,0.557,-2.5
+2026-12-14,9:00p,MIN,UTA,,,,0.350,-4.4,MIN,upcoming,,live,5.2,-4.8,,"Anthony Edwards (out, 0.4 pts)","Jaren Jackson Jr. (out, 0.4 pts)",,0.251,0.359,5.0
