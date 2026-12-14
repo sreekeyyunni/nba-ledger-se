@@ -32,7 +32,7 @@ ATL,2027-28,Guaranteed,Nickeil Alexander-Walker,15.162
 ATL,2027-28,Guaranteed,Onyeka Okongwu,16.88
 ATL,2027-28,Guaranteed,Dyson Daniels,25.0
 ATL,2027-28,Guaranteed,Jalen Johnson,30.0
-ATL,2027-28,Draft pick,"2027 1st (MIL, ~#7)",7.157
+ATL,2027-28,Draft pick,"2027 1st (MIL, ~#6)",7.84
 ATL,2028-29,Guaranteed,Henri Veesaar,2.694
 ATL,2028-29,Team option,Asa Newell,6.043
 ATL,2028-29,Team option,Zuby Ejiofor,3.798
@@ -87,7 +87,6 @@ BOS,2028-29,Guaranteed,Neemias Queta,13.5
 BOS,2028-29,Player option,Derrick White,34.844
 BOS,2028-29,Guaranteed,Jayson Tatum,67.117
 BOS,2028-29,Draft pick,"2028 1st (LAC, ~#11)",5.691
-BOS,2028-29,Draft pick,"2028 1st (BOS, ~#22)",3.449
 BOS,2028-29,Draft pick,"2028 1st (BOS, ~#22)",3.449
 BRK,2026-27,Guaranteed,Josh Minott,4.5
 BRK,2026-27,Team option,Noah Clowney,5.414
@@ -276,7 +275,7 @@ CLE,2028-29,Guaranteed,Peyton Watson,22.512
 CLE,2028-29,Guaranteed,Jarrett Allen,32.48
 CLE,2028-29,Guaranteed,Evan Mobley,57.529
 CLE,2028-29,Guaranteed,Donovan Mitchell,65.785
-CLE,2028-29,Draft pick,"2028 1st (CLE, ~#19)",3.875
+CLE,2028-29,Draft pick,"2028 1st (CLE, ~#18)",4.027
 DAL,2026-27,Team option,Olivier-Maxence Prosper,3.5
 DAL,2026-27,Guaranteed,Moussa Cissé,2.185
 DAL,2026-27,Guaranteed,Tarik Biberovic,3.0
@@ -442,7 +441,7 @@ GSW,2027-28,Guaranteed,Brandin Podziemski,18.966
 GSW,2027-28,Guaranteed,Stephen Curry,55.7
 GSW,2027-28,Cap hold,Georges Niang,4.654
 GSW,2027-28,Cap hold,Brandon Williams,4.654
-GSW,2027-28,Draft pick,"2027 1st (GSW, ~#17)",3.925
+GSW,2027-28,Draft pick,"2027 1st (GSW, ~#18)",3.764
 GSW,2028-29,Team option,Will Richard,2.736
 GSW,2028-29,Cap hold,De'Anthony Melton,10.927
 GSW,2028-29,Player option,Gui Santos,5.37
@@ -495,7 +494,7 @@ HOU,2028-29,Guaranteed,Tari Eason,16.3
 HOU,2028-29,Guaranteed,Alperen Şengün,39.037
 HOU,2028-29,Guaranteed,Jabari Smith Jr.,23.643
 HOU,2028-29,Guaranteed,Amen Thompson,38.731
-HOU,2028-29,Draft pick,"2028 1st (HOU, ~#22)",3.449
+HOU,2028-29,Draft pick,"2028 1st (HOU, ~#21)",3.591
 IND,2026-27,Guaranteed,Johnny Furphy,2.296
 IND,2026-27,Guaranteed,Larry Nance Jr.,2.449
 IND,2026-27,Team option,Ben Sheppard,5.032
@@ -522,7 +521,7 @@ IND,2027-28,Guaranteed,Aaron Nesmith,19.418
 IND,2027-28,Guaranteed,Pascal Siakam,52.299
 IND,2027-28,Guaranteed,Tyrese Haliburton,52.299
 IND,2027-28,Guaranteed,Jay Huff,3.005
-IND,2027-28,Draft pick,"2027 1st (IND, ~#7)",7.157
+IND,2027-28,Draft pick,"2027 1st (IND, ~#8)",6.56
 IND,2028-29,Cap hold,Johnny Furphy,4.725
 IND,2028-29,Cap hold,Kelly Oubre Jr.,16.055
 IND,2028-29,Team option,T.J. McConnell,11.8
@@ -533,7 +532,7 @@ IND,2028-29,Guaranteed,Aaron Nesmith,20.971
 IND,2028-29,Cap hold,Pascal Siakam,65.912
 IND,2028-29,Guaranteed,Tyrese Haliburton,55.673
 IND,2028-29,Cap hold,Jay Huff,5.71
-IND,2028-29,Draft pick,"2028 1st (IND, ~#10)",5.995
+IND,2028-29,Draft pick,"2028 1st (IND, ~#11)",5.691
 LAC,2026-27,Guaranteed,Johni Broome,2.151
 LAC,2026-27,Guaranteed,Baba Miller,1.706
 LAC,2026-27,Guaranteed,Jordan Miller,5.3
@@ -569,7 +568,7 @@ LAC,2027-28,Player option,Brandon Ingram,41.905
 LAC,2027-28,Guaranteed,Darius Garland,44.887
 LAC,2027-28,Cap hold,Nicolas Batum,11.175
 LAC,2027-28,Cap hold,Kris Dunn,10.801
-LAC,2027-28,Draft pick,"2027 1st (OKC, ~#26)",2.853
+LAC,2027-28,Draft pick,"2027 1st (OKC, ~#27)",2.797
 LAC,2028-29,Guaranteed,Baba Miller,2.694
 LAC,2028-29,Team option,Jordan Miller,5.0
 LAC,2028-29,Guaranteed,Kobe Sanders,2.884
@@ -667,7 +666,7 @@ MEM,2027-28,Player option,Jerami Grant,36.414
 MEM,2027-28,Guaranteed,Scotty Pippen Jr.,2.789
 MEM,2027-28,Team option,Jaylen Wells,2.487
 MEM,2027-28,Dead money,Waived / stretched salary,3.7
-MEM,2027-28,Draft pick,"2027 1st (UTA, ~#6)",7.84
+MEM,2027-28,Draft pick,"2027 1st (UTA, ~#5)",8.617
 MEM,2027-28,Draft pick,"2027 1st (MEM, ~#15)",4.342
 MEM,2027-28,Draft pick,"2027 1st (LAL, ~#21)",3.356
 MEM,2028-29,Team option,Cam Spencer,2.831
@@ -769,8 +768,8 @@ MIL,2028-29,Team option,Brayden Burries,7.059
 MIL,2028-29,Guaranteed,A.J. Green,11.652
 MIL,2028-29,Player option,Myles Turner,29.116
 MIL,2028-29,Guaranteed,Gary Trent Jr.,16.4
-MIL,2028-29,Draft pick,"2028 1st (MIL, ~#10)",5.995
-MIL,2028-29,Draft pick,"2028 1st (MIL, ~#10)",5.995
+MIL,2028-29,Draft pick,"2028 1st (MIL, ~#9)",6.451
+MIL,2028-29,Draft pick,"2028 1st (MIL, ~#9)",6.451
 MIN,2026-27,Guaranteed,Trey Lyles,2.449
 MIN,2026-27,Guaranteed,Bones Hyland,2.846
 MIN,2026-27,Team option,Cody Williams,6.016
@@ -861,7 +860,7 @@ NOP,2028-29,Guaranteed,Herbert Jones,22.527
 NOP,2028-29,Guaranteed,Saddiq Bey,18.5
 NOP,2028-29,Guaranteed,Trey Murphy III,31.0
 NOP,2028-29,Cap hold,Zion Williamson,65.912
-NOP,2028-29,Draft pick,"2028 1st (NOP, ~#10)",5.995
+NOP,2028-29,Draft pick,"2028 1st (NOP, ~#9)",6.451
 NYK,2026-27,Guaranteed,Tyler Kolek,2.296
 NYK,2026-27,Guaranteed,Jordan Clarkson,2.449
 NYK,2026-27,Guaranteed,Andre Drummond,2.449
@@ -932,8 +931,8 @@ OKC,2027-28,Guaranteed,Shai Gilgeous-Alexander,61.005
 OKC,2027-28,Guaranteed,Chet Holmgren,44.82
 OKC,2027-28,Guaranteed,Jalen Williams,44.82
 OKC,2027-28,Team option,Ajay Mitchell,2.85
-OKC,2027-28,Draft pick,"2027 1st (LAC, ~#9)",6.029
-OKC,2027-28,Draft pick,"2027 1st (DEN, ~#25)",2.92
+OKC,2027-28,Draft pick,"2027 1st (LAC, ~#8)",6.56
+OKC,2027-28,Draft pick,"2027 1st (DEN, ~#24)",2.996
 OKC,2027-28,Draft pick,"2027 1st (SAS, ~#26)",2.853
 OKC,2028-29,Team option,Nique Clifford,5.979
 OKC,2028-29,Cap hold,Jaylin Williams,14.772
@@ -1020,7 +1019,7 @@ PHI,2027-28,Guaranteed,Tyrese Maxey,43.582
 PHI,2027-28,Guaranteed,Jaylen Brown,61.015
 PHI,2027-28,Cap hold,Jabari Walker,4.911
 PHI,2027-28,Team option,Adem Bona,2.487
-PHI,2027-28,Draft pick,"2027 1st (PHI, ~#19)",3.621
+PHI,2027-28,Draft pick,"2027 1st (PHI, ~#18)",3.764
 PHI,2028-29,Cap hold,Justin Edwards,4.972
 PHI,2028-29,Cap hold,LeBron James,7.734
 PHI,2028-29,Cap hold,Anfernee Simons,11.97
@@ -1115,7 +1114,7 @@ POR,2027-28,Guaranteed,Shaedon Sharpe,21.696
 POR,2027-28,Team option,Vít Krejčí,3.005
 POR,2027-28,Cap hold,Sidy Cissoko,4.746
 POR,2027-28,Dead money,Waived / stretched salary,0.268
-POR,2027-28,Draft pick,"2027 1st (POR, ~#16)",4.124
+POR,2027-28,Draft pick,"2027 1st (POR, ~#15)",4.342
 POR,2028-29,Guaranteed,Didi Louzada,0.268
 POR,2028-29,Team option,Yang Hansen,7.463
 POR,2028-29,Guaranteed,Damian Lillard,22.517
@@ -1127,10 +1126,10 @@ POR,2028-29,Guaranteed,Toumani Camara,20.973
 POR,2028-29,Cap hold,Ja Morant,65.912
 POR,2028-29,Guaranteed,Shaedon Sharpe,23.304
 POR,2028-29,Cap hold,Vít Krejčí,5.71
-POR,2028-29,Draft pick,"2028 1st (MIL, ~#10)",5.995
+POR,2028-29,Draft pick,"2028 1st (MIL, ~#9)",6.451
 POR,2028-29,Draft pick,"2028 1st (ORL, ~#15)",4.646
-POR,2028-29,Draft pick,"2028 1st (POR, ~#16)",4.412
-SAC,2026-27,Guaranteed,Mason Plumlee,2.14
+POR,2028-29,Draft pick,"2028 1st (POR, ~#15)",4.646
+SAC,2026-27,Guaranteed,Mason Plumlee,0.646
 SAC,2026-27,Guaranteed,Maxime Raynaud,2.151
 SAC,2026-27,Guaranteed,Emanuel Sharp,1.358
 SAC,2026-27,Guaranteed,Daeqwon Plowden,2.449
@@ -1145,7 +1144,7 @@ SAC,2026-27,Guaranteed,Keegan Murray,24.138
 SAC,2026-27,Guaranteed,Ben Simmons,2.449
 SAC,2026-27,Guaranteed,Gabe Vincent,1.971
 SAC,2026-27,Dead money,Waived / stretched salary,3.4
-SAC,2027-28,Cap hold,Mason Plumlee,4.065
+SAC,2027-28,Cap hold,Mason Plumlee,2.4
 SAC,2027-28,Team option,Maxime Raynaud,2.526
 SAC,2027-28,Guaranteed,Emanuel Sharp,2.294
 SAC,2027-28,Guaranteed,Daeqwon Plowden,2.664
@@ -1211,7 +1210,6 @@ SAS,2028-29,Guaranteed,Julian Champagnie,16.111
 SAS,2028-29,Guaranteed,Devin Vassell,27.0
 SAS,2028-29,Guaranteed,Victor Wembanyama,46.98
 SAS,2028-29,Guaranteed,De'Aaron Fox,57.768
-SAS,2028-29,Draft pick,"2028 1st (BOS, ~#22)",3.449
 SAS,2028-29,Draft pick,"2028 1st (SAS, ~#22)",3.449
 TOR,2026-27,Guaranteed,Jaden Bradley,1.358
 TOR,2026-27,Guaranteed,Alijah Martin,2.185
