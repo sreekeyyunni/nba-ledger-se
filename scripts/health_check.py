@@ -42,6 +42,7 @@ FRESH = {
     "data/injury_alerts.json": (30 * HOUR, "hourly injury watch"),
     # Sunday digest
     "data/weekly_digest.md": (8 * DAY, "Sunday digest"),
+    "data/film_room.json": (8 * DAY, "Sunday film room, Gemini"),
     # Monday weekly refresh (these change every week; the rest may not)
     "data/movers.csv": (9 * DAY, "Monday weekly"),
     "pipeline/data/advanced_2026_27.csv": (9 * DAY, "Monday weekly"),
@@ -57,7 +58,8 @@ MIN_ROWS = {"data/team_power.csv": 30, "data/team_summary.csv": 30, "data/team_c
 
 # Scheduled workflows: file -> max hours since the last successful run on main (scheduled or manual).
 WORKFLOWS = {"nightly-data.yml": 30, "injury-watch.yml": 30,
-             "weekly-data.yml": 8 * 24, "weekly-digest.yml": 8 * 24}
+             "weekly-data.yml": 8 * 24, "weekly-digest.yml": 8 * 24,
+             "film-room.yml": 8 * 24}
 
 SITE = "https://sreekeyyunni.github.io/nba-ledger-se/"
 WORKER = "https://nba-gm-proxy.sreekar-e.workers.dev"
@@ -112,6 +114,9 @@ def check_workflows(problems, lines):
             last = json.loads(http(base + "&status=completed")[1])["workflow_runs"]
             ok = json.loads(http(base + "&status=success")[1])["workflow_runs"]
         except Exception as e:
+            if getattr(e, "code", None) == 404 and os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+                lines.append(f"| `{wf}` | not on main yet (added by this pull request) | - |")
+                continue
             problems.append(f"Workflow `{wf}`: couldn't read its runs ({e})")
             continue
         if last and last[0]["conclusion"] != "success":
@@ -145,6 +150,26 @@ def check_site_and_worker(problems):
         problems.append(f"AI GM Worker: request failed ({e})")
 
 
+ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+
+
+def check_espn_live(problems):
+    """live.html reads ESPN's public scoreboard and game summaries straight from the browser,
+    so the feed must answer and keep allowing other sites (CORS)."""
+    try:
+        req = urllib.request.Request(ESPN_SCOREBOARD, headers={
+            "Origin": "https://sreekeyyunni.github.io", "User-Agent": "second-apron-health-check"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            cors = r.headers.get("Access-Control-Allow-Origin", "")
+            body = json.loads(r.read().decode())
+        if "events" not in body:
+            problems.append("Live games: ESPN scoreboard answered without an `events` list")
+        if cors not in ("*", "https://sreekeyyunni.github.io"):
+            problems.append(f"Live games: ESPN scoreboard no longer allows the site (CORS header {cors!r}), so live.html can't load")
+    except Exception as e:
+        problems.append(f"Live games: ESPN scoreboard didn't answer ({e})")
+
+
 def main():
     network = "--no-network" not in sys.argv
     problems, wf_lines = [], []
@@ -168,6 +193,7 @@ def main():
     if network:
         check_workflows(problems, wf_lines)
         check_site_and_worker(problems)
+        check_espn_live(problems)
 
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     out = [f"Checked {stamp}.", ""]

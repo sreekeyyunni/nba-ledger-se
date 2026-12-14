@@ -1,6 +1,75 @@
 {
-  "updated_at": "2026-12-13T09:18:30Z",
+  "updated_at": "2026-12-14T09:47:11Z",
   "items": [
+    {
+      "title": "Spurs complete 24-point comeback win vs. Clippers behind Wembanyama and Gillespie",
+      "url": "https://www.youtube.com/watch?v=C3XuYsJ6DnY",
+      "teams": [
+        "LAC",
+        "SAS"
+      ],
+      "video_title": "EXTENDED: CLIPPERS at SPURS | FULL GAME HIGHLIGHTS | December 13, 2026",
+      "published": "2026-12-14T05:00:28+00:00",
+      "injury_notes": [
+        "Tobias Harris returned from injury to make his Spurs debut and score his first points.",
+        "Reporters noted Spurs guards, including De'Aaron Fox, remain sidelined with injuries."
+      ],
+      "rotation_shifts": [
+        "Two-way rookie guard Ja'Kobi Gillespie played heavy crunch-time minutes in the fourth quarter and overtime.",
+        "Tobias Harris entered the rotation for his first playing time of the season with San Antonio."
+      ],
+      "sentiment_signal": "positive",
+      "sentiment_note": "Victor Wembanyama called the 24-point overtime comeback 'one of the most fun games' of his career as the team celebrated a resilient win.",
+      "analyzed_at": "2026-12-14T09:47:11Z"
+    },
+    {
+      "title": "Pelicans Postgame: Teammates Crash Debut Interview",
+      "url": "https://www.youtube.com/watch?v=MVsP9cdO7os",
+      "teams": [
+        "NOP"
+      ],
+      "video_title": "Pelicans teammates crash MPJ’s post game interview 😂",
+      "published": "2026-12-14T04:49:18+00:00",
+      "injury_notes": [],
+      "rotation_shifts": [
+        "Player made his Pelicans debut, scoring a franchise debut-record 28 points."
+      ],
+      "sentiment_signal": "positive",
+      "sentiment_note": "The mood is joyful and energetic as teammates enthusiastically crash the postgame interview while the player calls his debut performance 'easy'.",
+      "analyzed_at": "2026-12-14T09:45:45Z"
+    },
+    {
+      "title": "Jordan Poole Scores First Bucket in Brooklyn",
+      "url": "https://www.youtube.com/watch?v=3fA9DHdfqYY",
+      "teams": [
+        "BRK"
+      ],
+      "video_title": "Jordan Poole Gets The Shooter’s Bounce For His First Nets Bucket",
+      "published": "2026-12-13T20:40:28+00:00",
+      "injury_notes": [],
+      "rotation_shifts": [
+        "Jordan Poole is active and playing for the Brooklyn Nets, scoring his first bucket with the team."
+      ],
+      "sentiment_signal": "positive",
+      "sentiment_note": "The Nets bench celebrates enthusiastically as Jordan Poole hits a three-pointer to extend their lead.",
+      "analyzed_at": "2026-12-13T22:37:06Z"
+    },
+    {
+      "title": "Trey Murphy makes Brooklyn Nets debut and scores first basket",
+      "url": "https://www.youtube.com/watch?v=i2R90YlGVb4",
+      "teams": [
+        "BRK"
+      ],
+      "video_title": "Trey Murphy III Debuts in Brooklyn in Style, Then Gets His First Bucket",
+      "published": "2026-12-13T20:27:59+00:00",
+      "injury_notes": [],
+      "rotation_shifts": [
+        "Trey Murphy makes his debut for the Brooklyn Nets, playing in the starting unit early in the first quarter."
+      ],
+      "sentiment_signal": "positive",
+      "sentiment_note": "The mood is positive as Trey Murphy scores his first bucket as a member of the Brooklyn Nets.",
+      "analyzed_at": "2026-12-13T22:37:31Z"
+    },
     {
       "title": "Hawks vs. Trail Blazers Highlights & Postgame",
       "url": "https://www.youtube.com/watch?v=YDaCXB3vdIU",
