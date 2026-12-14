@@ -5,8 +5,8 @@ Reads the key from GEMINI_API_KEY (a GitHub secret). With no key, has_key() is F
 callers exit cleanly without touching their output files, so the site keeps the last good copy.
 
 Model: GEMINI_MODEL if set, otherwise the first of MODELS that answers. gemini-2.5-flash was
-shut down on the Gemini API on Dec 1, 2026 (ai.google.dev/gemini-api/docs/deprecations), so the
-list starts with the current Flash models and keeps 2.5 Flash only as a last try.
+shut down on the Gemini API on Dec 1, 2026 (it now returns 404 and names gemini-3.5-flash-lite as
+the replacement), so the last try is 3.5 Flash-Lite, which has its own quota when the Flash models hit theirs.
 """
 import json
 import os
@@ -14,7 +14,7 @@ import sys
 import time
 
 MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "").strip()] if m] or [
-    "gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"]
+    "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
 
 
 def has_key():
@@ -50,7 +50,7 @@ def generate_json(contents, schema, system=None, models=None):
             except errors.ClientError as e:   # 4xx: 404 retired model, 429 quota, 400 bad input
                 last = e
                 code = getattr(e, "code", None)
-                print(f"Gemini {model}: {code} {str(e)[:200]}", file=sys.stderr)
+                print(f"Gemini {model}: {code} {str(e)[:600]}", file=sys.stderr)
                 if code == 429 and attempt == 0:
                     time.sleep(20)
                     continue
@@ -94,7 +94,7 @@ def search_text(contents, system=None, models=None):
             except errors.ClientError as e:
                 last = e
                 code = getattr(e, "code", None)
-                print(f"Gemini {model}: {code} {str(e)[:200]}", file=sys.stderr)
+                print(f"Gemini {model}: {code} {str(e)[:600]}", file=sys.stderr)
                 if code == 429 and attempt == 0:
                     time.sleep(20)
                     continue
