@@ -1,4 +1,4 @@
-# TEMPORARY: saves this week's ESPN play-by-play on this branch for the Dec 14 check. Deleted before merge.
+# TEMPORARY (run 2): saves this week's ESPN play-by-play on this branch for the Dec 14 check. Deleted before merge.
 name: Play-by-play top-up (temporary)
 on:
   push:
