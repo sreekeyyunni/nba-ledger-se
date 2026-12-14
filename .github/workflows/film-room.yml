@@ -1,17 +1,28 @@
-# Sunday Film room (pipeline/film_room.py, Gemini): tags key plays from up to 10 new official
-# NBA highlight clips a run into data/film_room.json, shown on recap.html. Skips cleanly without the key.
+# Film room (pipeline/film_room.py, Gemini): every team gets 1-2 tagged highlight clips a week.
+# The NBA feed lists only its latest 15 videos, so cheap scans (no Gemini) every two hours queue new
+# highlight clips (queue kept in the Actions cache), and one daily run tags up to 6 of them,
+# teams with no clip this week first, into data/film_room.json (shown on recap.html).
 name: Film room
 on:
   schedule:
-    - cron: "0 15 * * 0"   # Sundays 15:00 UTC, an hour after the weekly digest
+    - cron: "15 1,3,5,7,9,11,13,21,23 * * *"   # scan the feed only
+    - cron: "30 15 * * *"                       # daily tagging run, after the overnight highlights
   workflow_dispatch:
+    inputs:
+      scan_only:
+        description: "Only scan the feed (no Gemini calls)"
+        type: boolean
+        default: false
 permissions:
   contents: write
+  actions: write
 concurrency: film-room
 jobs:
   film:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    env:
+      SCAN_ONLY: ${{ github.event.schedule == '15 1,3,5,7,9,11,13,21,23 * * *' || inputs.scan_only == true }}
     defaults:
       run:
         working-directory: pipeline
@@ -22,12 +33,39 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: pipeline/requirements.txt
-      - run: pip install google-genai==3.9.0
+      - name: Restore the clip queue
+        uses: actions/cache/restore@v4
+        with:
+          path: pipeline/data/film_queue.json
+          key: film-queue-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: film-queue-
+      - name: Scan the feed for new highlight clips
+        if: env.SCAN_ONLY == 'true'
+        run: python film_room.py ../data --scan-only
+      - if: env.SCAN_ONLY != 'true'
+        run: pip install google-genai==3.9.0
       - name: Tag highlight plays (skips cleanly without the key)
+        if: env.SCAN_ONLY != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY2 }}
         run: python film_room.py ../data
+      - name: Save the clip queue
+        if: always() && hashFiles('pipeline/data/film_queue.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: pipeline/data/film_queue.json
+          key: film-queue-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Drop old queue caches
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/caches?key=film-queue-&sort=created_at&direction=desc&per_page=100" \
+            --jq '.actions_caches[3:][].id' | while read -r id; do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/caches/$id" >/dev/null || true
+          done
       - name: Commit and push
+        if: env.SCAN_ONLY != 'true'
         run: |
           cd ..
           [ -f data/film_room.json ] || { echo "No film room file yet"; exit 0; }
