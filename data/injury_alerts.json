@@ -1,6 +1,19 @@
 {
-  "updated_at": "2026-12-14T09:17:26Z",
+  "updated_at": "2026-12-14T12:12:20Z",
   "date": "2026-12-14",
   "active": false,
-  "alerts": []
+  "alerts": [
+    {
+      "matchup": "WAS @ BOS",
+      "away": "WAS",
+      "home": "BOS",
+      "time_et": "7:30p",
+      "level": "watch",
+      "spread_shift": -1.5,
+      "team_hurt": "BOS",
+      "new_out": [],
+      "pick": "BOS",
+      "note": "BOS is hurt and injury statuses changed, shifting the spread 1.5 points toward WAS."
+    }
+  ]
 }
