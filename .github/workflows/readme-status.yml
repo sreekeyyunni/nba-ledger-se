@@ -1,0 +1,46 @@
+# Keeps the "Live status" block in README.md current: pages on the site, the model's record on
+# live picks and when each data feed last changed (scripts/readme_status.py).
+# Only the text between the status markers is rewritten; the rest of the README changes by pull request.
+# Pushes made with GITHUB_TOKEN don't start other workflows, so this can't loop.
+name: README status
+on:
+  workflow_run:             # right after each data job finishes
+    workflows: ["Nightly data", "Weekly data", "Weekly digest", "Film room", "Injury watch"]
+    types: [completed]
+  push:                     # and when pages or this script change
+    branches: [main]
+    paths: ["*.html", "scripts/readme_status.py", ".github/workflows/readme-status.yml"]
+  workflow_dispatch:
+  pull_request:
+    paths: ["scripts/readme_status.py", ".github/workflows/readme-status.yml"]
+permissions:
+  contents: write
+concurrency: readme-status
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
+          fetch-depth: 0       # "last changed" dates come from git history
+          filter: blob:none
+      - name: Rewrite the status block
+        run: python3 scripts/readme_status.py
+      - name: Show the block (pull request test run; nothing is pushed)
+        if: github.event_name == 'pull_request'
+        run: sed -n '/status:start/,/status:end/p' README.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Push to main
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then echo "README already current"; exit 0; fi
+          git commit -m "README: status after $(date -u '+%b %-d %H:%M') UTC run"
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
