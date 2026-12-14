@@ -46,10 +46,10 @@ FRESH = {
     # Monday weekly refresh (these change every week; the rest may not)
     "data/movers.csv": (9 * DAY, "Monday weekly"),
     "pipeline/data/advanced_2026_27.csv": (9 * DAY, "Monday weekly"),
-    # Pushed by the Mac on Mondays; one missed Monday is fine, two is worth a look
-    "data/player_styles.csv": (16 * DAY, "Mac, Mondays"),
-    "data/team_styles.csv": (16 * DAY, "Mac, Mondays"),
-    "data/team_styles_league.csv": (16 * DAY, "Mac, Mondays"),
+    "data/player_styles.csv": (9 * DAY, "Monday weekly (ESPN play-by-play)"),
+    "data/team_styles.csv": (9 * DAY, "Monday weekly (ESPN play-by-play)"),
+    "data/team_styles_league.csv": (9 * DAY, "Monday weekly (ESPN play-by-play)"),
+    "pipeline/data/pbp/2026-27/index.csv": (9 * DAY, "Monday weekly (ESPN play-by-play)"),
 }
 
 # Minimum data rows for files that have one row per team.

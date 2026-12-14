@@ -39,8 +39,8 @@ It runs `pipeline/predict.py` (ESPN scores and injuries), `pipeline/sim_data.py`
 `pipeline/transactions.py` (NBA.com and ESPN), copies the results into `data/` and pushes to `main`.
 
 - `pipeline/outputs/predictions_log.csv` is the locked-picks record. Never edit or rewrite it.
-- Player stats (`pipeline/data/advanced_2026_27.csv`) come from nba_api, which blocks GitHub's servers,
-  so they still update from the Mac's weekly refresh.
+- The Monday job (`weekly-data.yml`) refreshes player stats from Basketball Reference and play styles
+  from ESPN play-by-play, so nothing depends on the Mac any more.
 - The balldontlie key (score backup if ESPN fails) is the repo secret `BALLDONTLIE_API_KEY`.
 - Run it now: Actions tab, "Nightly data", "Run workflow".
 
