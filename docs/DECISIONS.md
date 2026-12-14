@@ -6,6 +6,8 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-14: Gemini's last-resort model is gemini-3.5-flash-lite (2.5 Flash is retired and returns 404); its
+  separate quota keeps Gemini features running when the Flash models hit their daily limit.
 - 2026-12-14: Keep the project model-agnostic: one rulebook (AGENTS.md) for every AI, a "Lead AI" role instead of
   naming Claude, project memory in `docs/`, pointer files for Claude, Gemini, Copilot and Cursor. Claude stays the
   Lead AI for now; this is insurance, not a switch.
