@@ -150,6 +150,26 @@ def check_site_and_worker(problems):
         problems.append(f"AI GM Worker: request failed ({e})")
 
 
+ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+
+
+def check_espn_live(problems):
+    """live.html reads ESPN's public scoreboard and game summaries straight from the browser,
+    so the feed must answer and keep allowing other sites (CORS)."""
+    try:
+        req = urllib.request.Request(ESPN_SCOREBOARD, headers={
+            "Origin": "https://sreekeyyunni.github.io", "User-Agent": "second-apron-health-check"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            cors = r.headers.get("Access-Control-Allow-Origin", "")
+            body = json.loads(r.read().decode())
+        if "events" not in body:
+            problems.append("Live games: ESPN scoreboard answered without an `events` list")
+        if cors not in ("*", "https://sreekeyyunni.github.io"):
+            problems.append(f"Live games: ESPN scoreboard no longer allows the site (CORS header {cors!r}), so live.html can't load")
+    except Exception as e:
+        problems.append(f"Live games: ESPN scoreboard didn't answer ({e})")
+
+
 def main():
     network = "--no-network" not in sys.argv
     problems, wf_lines = [], []
@@ -173,6 +193,7 @@ def main():
     if network:
         check_workflows(problems, wf_lines)
         check_site_and_worker(problems)
+        check_espn_live(problems)
 
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     out = [f"Checked {stamp}.", ""]

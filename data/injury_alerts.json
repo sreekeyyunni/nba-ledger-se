@@ -1,31 +1,19 @@
 {
-  "updated_at": "2026-12-13T16:59:17Z",
-  "date": "2026-12-13",
+  "updated_at": "2026-12-14T12:12:20Z",
+  "date": "2026-12-14",
   "active": false,
   "alerts": [
     {
-      "matchup": "LAC @ SAS",
-      "away": "LAC",
-      "home": "SAS",
-      "time_et": "7:00p",
+      "matchup": "WAS @ BOS",
+      "away": "WAS",
+      "home": "BOS",
+      "time_et": "7:30p",
       "level": "watch",
-      "spread_shift": -2.2,
-      "team_hurt": "SAS",
+      "spread_shift": -1.5,
+      "team_hurt": "BOS",
       "new_out": [],
-      "pick": "SAS",
-      "note": "SAS is hurt and injury statuses changed, shifting the spread 2.2 points toward LAC, which impacts our pick SAS."
-    },
-    {
-      "matchup": "DET @ IND",
-      "away": "DET",
-      "home": "IND",
-      "time_et": "5:00p",
-      "level": "watch",
-      "spread_shift": 1.8,
-      "team_hurt": "DET",
-      "new_out": [],
-      "pick": "IND",
-      "note": "DET is hurt with injury statuses changed, moving the spread 1.8 points toward IND, affecting our pick IND."
+      "pick": "BOS",
+      "note": "BOS is hurt and injury statuses changed, shifting the spread 1.5 points toward WAS."
     }
   ]
 }
