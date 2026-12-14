@@ -1,33 +1,35 @@
 week,Player,Team,score,label,mentions,note,sources,change
-2026-12-07,Victor Wembanyama,SAS,100,Rolling,1,Dominating night in and night out,CP,0
-2026-12-07,Giannis Antetokounmpo,MIA,100,Rolling,1,"29.4, 13.0 and 4.6 on 64% since Nov 8",CP,25
-2026-12-07,Franz Wagner,ORL,100,Rolling,1,"28.5, 7.6 and 7.1 in a 9-3 stretch",CP,25
-2026-12-07,Alperen Sengun,HOU,75,Rolling,1,Building an MVP resume,CP,0
-2026-12-07,Luka Doncic,LAL,75,Rolling,1,Leads the league at 35.9 a night,CP,
-2026-12-07,Payton Pritchard,BOS,75,Rolling,1,'The best sixth man in the NBA',CP,
-2026-12-07,Pascal Siakam,IND,75,Rolling,1,31 a night on 65% over two games,CP,
-2026-12-07,Matas Buzelis,CHI,75,Rolling,1,20.7 a night in a four-game win streak,CP,
-2026-12-07,Anthony Davis,WAS,50,Rolling,2,Praised Caporn after the MSG win; trade talk around him,CP DAZN,50
-2026-12-07,AJ Dybantsa,WAS,50,Rolling,2,15 and 5 in ten straight games; buying into Caporn's defense,CP DAZN,75
-2026-12-07,Walker Kessler,LAL,50,Rolling,1,Making a difference on both ends,CP,
-2026-12-07,Jonathan Kuminga,MIN,50,Rolling,1,Led Minnesota in scoring twice in three games,CP,
-2026-12-07,Derrick White,BOS,50,Rolling,1,Found his shot again,CP,125
-2026-12-07,Ausar Thompson,DET,50,Rolling,1,Coming into his own,CP,
-2026-12-07,Tyrese Haliburton,IND,50,Rolling,1,Back from injury,CP,100
-2026-12-07,Adam Caporn,WAS,50,Rolling,1,"Interim coach; won at MSG, 'holds guys accountable'",DAZN,
-2026-12-07,Darryn Peterson,UTA,50,Rolling,1,Young core clicking,CP,
-2026-12-07,Cooper Flagg,DAL,25,Warm,1,Still a rising superstar on a losing streak,CP,-75
-2026-12-07,Stephen Curry,GSW,25,Warm,1,Expected back after nine games out,CP,50
-2026-12-07,Shai Gilgeous-Alexander,OKC,25,Warm,1,Praised on a sub-.500 team,CP,25
-2026-12-07,Dejounte Murray,PHO,25,Warm,1,"Acquired, debuts Thursday",CP,
-2026-12-07,Darius Acuff Jr.,SAC,25,Warm,1,The one thing Sacramento is building around,CP,-25
-2026-12-07,Trae Young,WAS,0,Mixed,1,Caporn building around him and Davis,CP,50
-2026-12-07,Tyler Herro,MIL,0,Mixed,1,The only steady offense,CP,
-2026-12-07,LeBron James,PHI,-25,Cooling,1,Knocked out of the Cup by Atlanta,CP,
-2026-12-07,LaMelo Ball,MIN,-25,Cooling,1,Ankle injury,CP,
-2026-12-07,Jalen Green,NOP,-25,Cooling,1,Traded; couldn't be the lead facilitator next to Booker,CP,
-2026-12-07,Cam Boozer,MEM,-50,Gloomy,1,Out since Nov 19 (ankle),CP,0
-2026-12-07,Jalen Duren,DET,-75,Gloomy,1,Ankle injury during hamstring rehab,CP,
-2026-12-07,Kawhi Leonard,TOR,-75,Gloomy,1,Still out,CP,
-2026-12-07,Brian Keefe,WAS,-100,Gloomy,1,Fired after an 8-15 start,DAZN,-25
-2026-12-07,Doug Christie,SAC,-100,Gloomy,1,Coach; fired,CP,
+2026-12-14,Jayson Tatum,BOS,100,Rolling,1,Credited with the NBA Cup win,CP,
+2026-12-14,Cam Spencer,MEM,100,Rolling,1,"Breakout: 19.0 a night in December, 50% from three",CP,
+2026-12-14,Scottie Barnes,TOR,100,Rolling,1,"54 points vs Charlotte, tying the franchise record",CP,
+2026-12-14,Darius Acuff Jr.,SAC,100,Rolling,1,"20+ in seven straight, 36 vs New Orleans",CP,75
+2026-12-14,Joe Mazzulla,BOS,75,Rolling,1,Praised after the Cup title,CP,
+2026-12-14,Giannis Antetokounmpo,MIA,75,Rolling,1,Heat 13-2 in their last 15,CP,-25
+2026-12-14,Daniss Jenkins,DET,75,Rolling,1,22.3 a night over four games,CP,
+2026-12-14,Cooper Flagg,DAL,75,Rolling,1,Led Dallas in scoring seven straight,CP,50
+2026-12-14,Stephen Curry,GSW,75,Rolling,1,Three straight wins since his return,CP,50
+2026-12-14,Keyonte George,UTA,75,Rolling,1,Game-winner over the Lakers,CP,
+2026-12-14,Victor Wembanyama,SAS,50,Rolling,1,Bumps and bruises after the Cup final loss,CP,-50
+2026-12-14,Brandin Podziemski,GSW,50,Rolling,1,47 points over two games,CP,
+2026-12-14,Aday Mara,OKC,50,Rolling,1,"Rookie, 10+ in 11 straight",CP,
+2026-12-14,Tyrese Haliburton,IND,50,Rolling,1,Back; wins over Miami and Detroit,CP,0
+2026-12-14,Shai Gilgeous-Alexander,OKC,25,Warm,1,Carrying a .500 team,CP,0
+2026-12-14,AJ Dybantsa,WAS,25,Warm,1,Rookie on a 9-16 team,CP,-25
+2026-12-14,Trae Young,WAS,0,Mixed,1,Little coverage this week,CP,0
+2026-12-14,Adam Caporn,WAS,0,Mixed,1,Interim coach; losses since the MSG win,CP,-50
+2026-12-14,Luka Doncic,LAL,-25,Cooling,1,Right calf bruise; missed the Utah loss,CP,-100
+2026-12-14,Jalen Brunson,NYK,-25,Cooling,1,One of only two steady scorers in a 1-6 stretch,CP,
+2026-12-14,Anthony Davis,WAS,-25,Cooling,1,Reportedly expected to request a trade,CP,-75
+2026-12-14,Kon Knueppel,CHO,-25,Cooling,1,"Hurt, back in one to two weeks",CP,
+2026-12-14,LaMelo Ball,MIN,-50,Gloomy,1,Missed seven straight (ankle),CP,-25
+2026-12-14,Jaylen Brown,PHI,-50,Gloomy,1,Out with a hamstring issue,CP,
+2026-12-14,Tyrese Maxey,PHI,-50,Gloomy,1,Under 40% shooting in a rough patch,CP,
+2026-12-14,Jalen Johnson,ATL,-50,Gloomy,1,Left ankle sprain,CP,
+2026-12-14,Franz Wagner,ORL,-50,Gloomy,1,"Ankle, out at least a week",CP,-150
+2026-12-14,Devin Booker,PHO,-50,Gloomy,1,"24.5 a night, lowest since 2016-17; 32.9% from three",CP,
+2026-12-14,De'Aaron Fox,SAS,-75,Gloomy,1,"Out several weeks, hamstring",CP,
+2026-12-14,Cade Cunningham,DET,-75,Gloomy,1,"Knee tendinopathy, out two-plus weeks",CP,
+2026-12-14,Paolo Banchero,ORL,-75,Gloomy,1,"High ankle sprain, no return date",CP,
+2026-12-14,Damian Lillard,POR,-75,Gloomy,1,"Out since Nov 25 (calf), no updates",CP,
+2026-12-14,James Harden,CLE,-75,Gloomy,1,His trade called a major mistake,CP,
+2026-12-14,Myles Turner,MIL,-75,Gloomy,1,"Salary seen as a problem, no trade interest",CP,
