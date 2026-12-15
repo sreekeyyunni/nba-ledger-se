@@ -7,7 +7,7 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 ## December 2026
 
 - 2026-12-15: The owner upgraded balldontlie to the NBA ALL-STAR tier ($9.99 a month). Used for licensed box scores
-  and a daily injury log (`pipeline/bdl_games.py`), and as the injury backup before Basketball Reference. It does not
+  and a daily injury log (`pipeline/bdl_games.py`); `predict.py` adds its injured players that ESPN misses. It does not
   cover advanced stats (WS, VORP, BPM), contracts or standings, so those stay on Basketball Reference for now; the
   GOAT tier ($39.99) would add contracts and advanced box stats, not WS/VORP.
 - 2026-12-15: Gemini billing is on (prepaid credits); the owner's ceiling is $5-10 a month. Budget about $8 with

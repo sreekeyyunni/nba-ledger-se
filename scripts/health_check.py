@@ -190,6 +190,8 @@ def main():
                                  if os.path.isfile(p) and p.endswith((".csv", ".json", ".md"))})
     file_lines = []
     for path in files:
+        if path.startswith("pipeline/data/bdl/") and not os.path.exists(path):
+            continue   # written from the first nightly run after the balldontlie key was added; stale is still caught
         bad = check_file(path)
         ts = last_commit(path)
         age = NOW - ts if ts else None
