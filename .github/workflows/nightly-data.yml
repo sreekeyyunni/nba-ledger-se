@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 20
     env:
       TZ: America/New_York   # "tonight" means tonight in the US, like on the Mac
-      BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}   # ALL-STAR tier: box scores, injuries; backup scores if ESPN fails
+      BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE2 }}   # ALL-STAR tier: box scores, injuries; backup scores if ESPN fails
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # The Odds API free tier: one 2-credit call a day for tonight's lines
     defaults:
       run:

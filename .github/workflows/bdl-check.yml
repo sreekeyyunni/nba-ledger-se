@@ -1,4 +1,4 @@
-# Checks the balldontlie key (secret BALLDONTLIE_API_KEY) and the box-score pull, without committing anything.
+# Checks the balldontlie key (repo secret BALLDONTLIE2, passed to scripts as BALLDONTLIE_API_KEY) and the box-score pull, without committing anything.
 # Prints only HTTP status codes and row counts, never the key.
 name: balldontlie check
 on:
@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+      BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE2 }}
     defaults:
       run:
         working-directory: pipeline

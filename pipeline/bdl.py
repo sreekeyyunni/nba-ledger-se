@@ -103,7 +103,7 @@ def check():
     api_key = key()
     gh = os.environ.get("GITHUB_ACTIONS") == "true"
     if not api_key:
-        msg = "BALLDONTLIE_API_KEY is not set (add it under Settings > Secrets and variables > Actions)"
+        msg = "BALLDONTLIE_API_KEY is not set (repo secret BALLDONTLIE2, Settings > Secrets and variables > Actions)"
         print(f"::error::{msg}" if gh else msg)
         return 1
     results = []
