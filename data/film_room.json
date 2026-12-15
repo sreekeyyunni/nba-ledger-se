@@ -1,6 +1,141 @@
 {
-  "updated_at": "2026-12-14T13:26:17Z",
+  "updated_at": "2026-12-15T03:04:19Z",
   "plays": [
+    {
+      "team": "TOR",
+      "game": "Raptors at Hornets, Dec 14",
+      "play_type": "iso",
+      "result": "made layup",
+      "players_involved": [
+        "Scottie Barnes",
+        "Brandon Miller"
+      ],
+      "why_it_worked_or_failed": "Barnes used his size and strength advantage to back Miller down directly to the rim for a contested layup.",
+      "video_url": "https://www.youtube.com/watch?v=8xT629voTIs",
+      "video_title": "RAPTORS at HORNETS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T02:45:56+00:00",
+      "tagged_at": "2026-12-15T03:03:47Z"
+    },
+    {
+      "team": "CHO",
+      "game": "Raptors at Hornets, Dec 14",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Grayson Allen",
+        "Brandon Miller"
+      ],
+      "why_it_worked_or_failed": "Miller penetrated into the paint to collapse the help defense before firing a skip pass to an open Allen.",
+      "video_url": "https://www.youtube.com/watch?v=8xT629voTIs",
+      "video_title": "RAPTORS at HORNETS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T02:45:56+00:00",
+      "tagged_at": "2026-12-15T03:03:47Z"
+    },
+    {
+      "team": "CHO",
+      "game": "Raptors at Hornets, Dec 14",
+      "play_type": "transition",
+      "result": "dunk",
+      "players_involved": [
+        "Naz Reid",
+        "Brandon Miller",
+        "Ryan Kalkbrenner"
+      ],
+      "why_it_worked_or_failed": "A defensive block by Kalkbrenner sparked a fast break, allowing Miller to lob to a sprinting Reid.",
+      "video_url": "https://www.youtube.com/watch?v=8xT629voTIs",
+      "video_title": "RAPTORS at HORNETS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T02:45:56+00:00",
+      "tagged_at": "2026-12-15T03:03:47Z"
+    },
+    {
+      "team": "TOR",
+      "game": "Raptors at Hornets, Dec 14",
+      "play_type": "post",
+      "result": "made hook",
+      "players_involved": [
+        "Scottie Barnes",
+        "Brandon Miller"
+      ],
+      "why_it_worked_or_failed": "Barnes posted up methodically from the left block and converted a soft-touch hook shot over the defender.",
+      "video_url": "https://www.youtube.com/watch?v=8xT629voTIs",
+      "video_title": "RAPTORS at HORNETS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T02:45:56+00:00",
+      "tagged_at": "2026-12-15T03:03:47Z"
+    },
+    {
+      "team": "CHO",
+      "game": "Raptors at Hornets, Dec 14",
+      "play_type": "iso",
+      "result": "and-one",
+      "players_involved": [
+        "Coby White"
+      ],
+      "why_it_worked_or_failed": "White attacked the lane off the dribble with explosive speed, finishing through interior contact for a three-point play.",
+      "video_url": "https://www.youtube.com/watch?v=8xT629voTIs",
+      "video_title": "RAPTORS at HORNETS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T02:45:56+00:00",
+      "tagged_at": "2026-12-15T03:03:47Z"
+    },
+    {
+      "team": "ORL",
+      "game": "76ers at Magic, Dec 14",
+      "play_type": "P&R",
+      "result": "dunk",
+      "players_involved": [
+        "Goga Bitadze",
+        "Jalen Suggs"
+      ],
+      "why_it_worked_or_failed": "Suggs navigated off a high ball screen and lobbed a pass to Bitadze for an uncontested two-handed dunk.",
+      "video_url": "https://www.youtube.com/watch?v=FiPwHVAIS8Y",
+      "video_title": "76ERS at MAGIC | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T02:43:15+00:00",
+      "tagged_at": "2026-12-15T03:04:19Z"
+    },
+    {
+      "team": "PHI",
+      "game": "76ers at Magic, Dec 14",
+      "play_type": "iso",
+      "result": "and-one",
+      "players_involved": [
+        "LeBron James",
+        "Nikola Vucevic"
+      ],
+      "why_it_worked_or_failed": "James exploited the perimeter mismatch against the big man, drilling a contested three-pointer while drawing the foul.",
+      "video_url": "https://www.youtube.com/watch?v=FiPwHVAIS8Y",
+      "video_title": "76ERS at MAGIC | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T02:43:15+00:00",
+      "tagged_at": "2026-12-15T03:04:19Z"
+    },
+    {
+      "team": "ORL",
+      "game": "76ers at Magic, Dec 14",
+      "play_type": "transition",
+      "result": "dunk",
+      "players_involved": [
+        "Jalen Suggs",
+        "Desmond Bane"
+      ],
+      "why_it_worked_or_failed": "Bane pushed the tempo after a turnover and dished ahead to a cutting Suggs for an easy transition slam.",
+      "video_url": "https://www.youtube.com/watch?v=FiPwHVAIS8Y",
+      "video_title": "76ERS at MAGIC | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T02:43:15+00:00",
+      "tagged_at": "2026-12-15T03:04:19Z"
+    },
+    {
+      "team": "PHI",
+      "game": "76ers at Magic, Dec 14",
+      "play_type": "post",
+      "result": "and-one",
+      "players_involved": [
+        "Joel Embiid",
+        "Goga Bitadze"
+      ],
+      "why_it_worked_or_failed": "Embiid caught the ball down low and overpowered defenders to finish through heavy contact at the rim.",
+      "video_url": "https://www.youtube.com/watch?v=FiPwHVAIS8Y",
+      "video_title": "76ERS at MAGIC | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T02:43:15+00:00",
+      "tagged_at": "2026-12-15T03:04:19Z"
+    },
     {
       "team": "SAC",
       "game": "Pelicans at Kings, Dec 13",
