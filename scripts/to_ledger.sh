@@ -2,18 +2,18 @@
 # Build the Contract Ledger artifact's files from this repo (the repo is the source of truth).
 # Usage: scripts/to_ledger.sh <out folder>
 # Writes: <out>/contract-ledger.html (the artifact's main page, from index.html) plus the
-# other pages, scripts, data/*.csv, data/*.json and logos/*.png, with site-only tweaks undone.
+# other pages, scripts, data/*.csv, data/*.json and badges/*.svg, with site-only tweaks undone.
 set -euo pipefail
 out="${1:?usage: scripts/to_ledger.sh <out folder>}"
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 LEDGER_URL="https://claude.ai/artifact/N3ebKmu62fS6TdqjXyLyNX"
-mkdir -p "$out/data" "$out/logos"
+mkdir -p "$out/data" "$out/badges"
 
 for f in "$repo"/*.html "$repo"/*.js; do cp "$f" "$out/"; done
 rm -f "$out/index.html"
 cp "$repo"/data/*.csv "$out/data/"
 cp "$repo"/data/*.json "$out/data/" 2>/dev/null || true
-cp "$repo"/logos/*.png "$out/logos/"
+cp "$repo"/badges/*.svg "$out/badges/"
 
 python3 - "$repo" "$out" "$LEDGER_URL" <<'PY'
 import re, sys, pathlib

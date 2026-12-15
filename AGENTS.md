@@ -103,7 +103,7 @@ reviews other AIs' pull requests, and keeps the project's memory in the repo, no
 | `nav.js` | Shared top bar, section menu with tabs, and the theme: day/night modes (`localStorage.mode`, toggle in the bar), Inter everywhere, and team colors from `localStorage.myTeam` via `window.teamAccent()` (call it after changing the team). The team is picked on Home and My team. Use the CSS tokens (`--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--accent`, `--good`, `--bad`, `--warn`), not fixed colors, so both modes and team colors work |
 | `sim.js`, `simui.js`, `fit.js` | Season simulator, its UI helpers, play-style fit |
 | `data/` | Everything the pages read at load time |
-| `logos/` | Team logos, `<TEAM>.png` |
+| `badges/` | Team-color code badges, `<TEAM>.svg`, written by `scripts/make_badges.py` from the team colors in `nav.js`. No official NBA or team logos anywhere on the site (trademark); use `badges/<TEAM>.svg` wherever a team mark is needed |
 | `docs/` | `ROADMAP.md` (goals, now, next) and `DECISIONS.md` (dated decisions, newest first); the Lead AI keeps both current |
 | `pipeline/` | Python run by GitHub Actions (`.github/workflows/nightly-data.yml` twice daily, `weekly-data.yml` Mondays) |
 | `scripts/` | `to_ledger.sh` (repo to Claude app), `sync.sh` (old reverse direction), `pwa.py`, `movers.py`, `build_cap_sheet.py` |

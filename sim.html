@@ -72,7 +72,7 @@ table.o tbody tr:hover td{background:var(--soft)}
 .note{font-size:13px;color:var(--muted);max-width:80ch}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 </style></head><body>
-<script src="nav.js?v=20261213e" data-page="sim"></script>
+<script src="nav.js?v=20261215e" data-page="sim"></script>
 <script src="sim.js"></script>
 <main class="wrap">
   <header><p class="eyebrow">Season simulator</p><h1>Season sim</h1>
@@ -88,7 +88,7 @@ table.o tbody tr:hover td{background:var(--soft)}
 const TEAM_NAMES={ATL:"Atlanta Hawks",BOS:"Boston Celtics",BRK:"Brooklyn Nets",CHO:"Charlotte Hornets",CHI:"Chicago Bulls",CLE:"Cleveland Cavaliers",DAL:"Dallas Mavericks",DEN:"Denver Nuggets",DET:"Detroit Pistons",GSW:"Golden State Warriors",HOU:"Houston Rockets",IND:"Indiana Pacers",LAC:"LA Clippers",LAL:"Los Angeles Lakers",MEM:"Memphis Grizzlies",MIA:"Miami Heat",MIL:"Milwaukee Bucks",MIN:"Minnesota Timberwolves",NOP:"New Orleans Pelicans",NYK:"New York Knicks",OKC:"Oklahoma City Thunder",ORL:"Orlando Magic",PHI:"Philadelphia 76ers",PHO:"Phoenix Suns",POR:"Portland Trail Blazers",SAC:"Sacramento Kings",SAS:"San Antonio Spurs",TOR:"Toronto Raptors",UTA:"Utah Jazz",WAS:"Washington Wizards"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const badge=(a,s)=>`<img class="badge" src="logos/${a}.png" alt="" width="${s}" height="${s}" onerror="this.style.visibility='hidden'">`;
+const badge=(a,s)=>`<img class="badge" src="badges/${a}.svg" alt="" width="${s}" height="${s}" onerror="this.style.visibility='hidden'">`;
 const myTeam=()=>{try{return(window.appNav&&appNav.team())||localStorage.getItem("myTeam")}catch(e){return null}};
 const pct=x=>x>=0.995?">99%":x>0&&x<0.005?"<1%":Math.round(x*100)+"%";
 // cell shade by probability, team color at full strength

@@ -34,7 +34,7 @@ tbody tr.me{box-shadow:inset 3px 0 0 var(--accent)}#league tbody tr{cursor:point
 .note{color:var(--muted);font-size:12.5px;max-width:760px}
 @media (max-width:560px){.yrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<script src="nav.js?v=20261213e" data-page="outlook"></script>
+<script src="nav.js?v=20261215e" data-page="outlook"></script>
 <main>
 <h1>Multi-year outlook</h1>
 <p class="lede">Where every team's books are headed over the next four seasons: the value of the contracts already signed, the payroll, and the first-round picks on hand.</p>
@@ -77,7 +77,7 @@ function shape(x){var a=x.v[0],b=x.v[2];
 function drawTeam(){var x=T[cur],mx=Math.max.apply(null,Object.keys(T).map(function(t){return Math.max.apply(null,T[t].v.map(Math.abs))}));
   var core=x.ps.slice().sort(function(a,b){var s=function(p){return p.sv.reduce(function(q,v){return q+(v||0)},0)};return s(b)-s(a)});
   var rows=core.slice(0,6).concat(core.length>8?core.slice(-2):[]);
-  $("#team").innerHTML='<div class="head"><img src="logos/'+cur+'.png" alt=""><b>'+NAMES[cur]+'</b><select id="pick" aria-label="Team">'+Object.keys(NAMES).sort(function(a,b){return NAMES[a].localeCompare(NAMES[b])}).map(function(t){return'<option value="'+t+'"'+(t===cur?" selected":"")+">"+NAMES[t]+"</option>"}).join("")+'</select></div>'+
+  $("#team").innerHTML='<div class="head"><img src="badges/'+cur+'.svg" alt=""><b>'+NAMES[cur]+'</b><select id="pick" aria-label="Team">'+Object.keys(NAMES).sort(function(a,b){return NAMES[a].localeCompare(NAMES[b])}).map(function(t){return'<option value="'+t+'"'+(t===cur?" selected":"")+">"+NAMES[t]+"</option>"}).join("")+'</select></div>'+
    '<p class="sub">'+shape(x)+'</p><div class="yrs">'+SEAS.map(function(s,i){var c=x.cap[s],v=x.v[i];
     return'<div class="yr"><span class="s">'+s+'</span><div class="v '+cl(v)+'">'+m(v)+'</div><div class="bar"><i style="width:'+Math.min(100,Math.abs(v)/mx*100)+'%;background:var(--'+(v<0?"bad":"good")+')"></i></div><small>'+x.n[i]+' players signed</small><small>'+(c?"Payroll $"+N(c.payroll).toFixed(0)+"M, "+c.status:"Payroll not projected")+'</small><small>'+x.firsts[i]+" first"+(x.firsts[i]===1?"":"s")+" in "+(2027+i)+'</small></div>'}).join("")+'</div>'+
    '<h2>Who the value comes from</h2><div class="wrap"><table><thead><tr><th>Player</th><th>Age</th>'+SEAS.map(function(s){return"<th>"+s+"</th>"}).join("")+'</tr></thead><tbody>'+rows.map(function(p){return'<tr><td><a href="index.html#player/'+encodeURIComponent(p.name)+'">'+esc(p.name)+'</a></td><td class="n">'+(p.age||"–")+'</td>'+p.sv.map(function(v){return v==null?'<td class="n">–</td>':'<td class="n '+cl(v)+'">'+m(v)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div><p class="sub" style="margin:8px 0 0">Top six by four-year value'+(core.length>8?", plus the two worst deals":"")+'. A dash means his contract has ended by then.</p>';
@@ -86,7 +86,7 @@ function drawLeague(){var cols=[["t","Team"],["0",SEAS[0]],["1",SEAS[1]],["2",SE
   var val=function(x,k){return k==="t"?NAMES[x.t]:k==="pk"||k==="tot"?x[k]:x.v[+k]};
   var rows=Object.keys(T).map(function(t){return T[t]}).sort(function(a,b){var A=val(a,sort.k),B=val(b,sort.k);return(typeof A==="string"?A.localeCompare(B):A-B)*sort.d});
   $("#league").innerHTML='<thead><tr><th>#</th>'+cols.map(function(c){return'<th><button data-k="'+c[0]+'">'+c[1]+(sort.k===c[0]?(sort.d<0?" ↓":" ↑"):"")+'</button></th>'}).join("")+'</tr></thead><tbody>'+rows.map(function(x,i){
-    return'<tr data-t="'+x.t+'"'+(x.t===cur?' class="me"':"")+'><td class="n">'+(i+1)+'</td><td style="text-align:left"><img src="logos/'+x.t+'.png" alt="">'+NAMES[x.t]+'</td>'+x.v.map(function(v){return'<td class="n '+cl(v)+'">'+m(v)+'</td>'}).join("")+'<td class="n">$'+x.pk.toFixed(0)+'M</td><td class="n '+cl(x.tot)+'"><b>'+m(x.tot)+'</b></td></tr>'}).join("")+'</tbody>'}
+    return'<tr data-t="'+x.t+'"'+(x.t===cur?' class="me"':"")+'><td class="n">'+(i+1)+'</td><td style="text-align:left"><img src="badges/'+x.t+'.svg" alt="">'+NAMES[x.t]+'</td>'+x.v.map(function(v){return'<td class="n '+cl(v)+'">'+m(v)+'</td>'}).join("")+'<td class="n">$'+x.pk.toFixed(0)+'M</td><td class="n '+cl(x.tot)+'"><b>'+m(x.tot)+'</b></td></tr>'}).join("")+'</tbody>'}
 $("#league").addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(b){var k=b.dataset.k;sort=sort.k===k?{k:k,d:-sort.d}:{k:k,d:k==="t"?1:-1};drawLeague();return}
   var r=e.target.closest("tr[data-t]");if(r){cur=r.dataset.t;drawTeam();drawLeague();$("#team").scrollIntoView({behavior:"smooth",block:"start"})}});
 })();
