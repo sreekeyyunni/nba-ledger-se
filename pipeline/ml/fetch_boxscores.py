@@ -120,11 +120,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutes", type=float, default=150, help="stop and save after this long")
     ap.add_argument("--first-season", type=int, default=FIRST_SEASON)
+    ap.add_argument("--season", type=int, help="only this season")
     args = ap.parse_args()
     start = time.time()
     today = datetime.now(ET).date()
     games = [g for g in load_games() if g["season"] >= args.first_season and g["home_pts"] not in ("", None)
-             and date.fromisoformat(g["date"]) < today]
+             and date.fromisoformat(g["date"]) < today and (args.season is None or g["season"] == args.season)]
     by_season = defaultdict(list)
     for g in games:
         by_season[g["season"]].append(g)
@@ -170,6 +171,11 @@ def main():
                     continue
                 rows += new
                 added += 1
+                if added == 1:
+                    print(f"  first game {d} {k}: {len(new)} players, {sum(r['dnp'] for r in new)} did not play",
+                          flush=True)
+            if not added and missing >= 30:
+                sys.exit(f"season {season}: the first {missing} games all failed; check ESPN's format")
             n_dates += 1
             if n_dates % 25 == 0:          # checkpoint, so a cancelled run keeps its work
                 write_season(path, rows)
