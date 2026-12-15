@@ -28,6 +28,7 @@ FEEDS = [
     ("Live trade values", "data/live_values.csv", "twice daily"),
     ("Betting lines", "data/odds.csv", "twice daily"),
     ("Transactions", "data/transactions.csv", "twice daily"),
+    ("Trade rumors", "data/rumors.json", "every two hours"),
     ("Daily briefing (Gemini)", "data/daily_recap.json", "twice daily"),
     ("Injury alerts", "data/injury_alerts.json", "hourly, evenings"),
     ("Contract and trade values", "data/trade_values.csv", "Mondays, adjusted nightly"),
