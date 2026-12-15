@@ -32,6 +32,7 @@ FEEDS = [
     ("Injury alerts", "data/injury_alerts.json", "hourly, evenings"),
     ("Contract and trade values", "data/trade_values.csv", "Mondays, adjusted nightly"),
     ("Player stats", "pipeline/data/advanced_2026_27.csv", "Mondays"),
+    ("Box scores (balldontlie)", "pipeline/data/bdl/player_games_2026.csv", "twice daily"),
     ("Weekly digest", "data/weekly_digest.md", "Sundays"),
     ("Film room (Gemini)", "data/film_room.json", "Sundays"),
     ("Media sentiment (Gemini)", "data/sentiment_teams.csv", "Mondays"),

@@ -1,0 +1,32 @@
+# Checks the balldontlie key (secret BALLDONTLIE_API_KEY) and the box-score pull, without committing anything.
+# Prints only HTTP status codes and row counts, never the key.
+name: balldontlie check
+on:
+  pull_request:
+    paths: ["pipeline/bdl*.py", ".github/workflows/bdl-check.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Which endpoints the key opens
+        run: python bdl.py check
+      - name: Box scores and injury log (dry run, not committed)
+        run: |
+          python bdl_games.py
+          for f in data/bdl/*.csv; do
+            echo "::notice title=$(basename "$f")::$(($(wc -l < "$f") - 1)) rows"
+          done
+          head -3 data/bdl/team_games_2026.csv

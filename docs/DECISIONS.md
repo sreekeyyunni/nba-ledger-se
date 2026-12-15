@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-15: The owner upgraded balldontlie to the NBA ALL-STAR tier ($9.99 a month). Used for licensed box scores
+  and a daily injury log (`pipeline/bdl_games.py`), and as the injury backup before Basketball Reference. It does not
+  cover advanced stats (WS, VORP, BPM), contracts or standings, so those stay on Basketball Reference for now; the
+  GOAT tier ($39.99) would add contracts and advanced box stats, not WS/VORP.
 - 2026-12-15: No official NBA or team logos on the site (trademark risk before promoting it). Every team mark is a
   team-color code badge (`badges/<TEAM>.svg`, from `scripts/make_badges.py`); the `logos/` PNGs are deleted.
 - 2026-12-14: Keep the project model-agnostic: one rulebook (AGENTS.md) for every AI, a "Lead AI" role instead of

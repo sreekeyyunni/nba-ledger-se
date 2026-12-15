@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 20
     env:
       TZ: America/New_York   # "tonight" means tonight in the US, like on the Mac
-      BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}   # backup for final scores if ESPN fails
+      BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}   # ALL-STAR tier: box scores, injuries; backup scores if ESPN fails
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # The Odds API free tier: one 2-credit call a day for tonight's lines
     defaults:
       run:
@@ -40,6 +40,11 @@ jobs:
           # ESPN sometimes times out; try up to 3 times, a minute apart
           for i in 1 2 3; do python predict.py && exit 0; echo "predict.py failed (try $i)"; sleep 60; done
           exit 1
+      - name: balldontlie box scores and injury log (licensed; pipeline/data/bdl, skips cleanly without the key)
+        continue-on-error: true   # keep the last files if balldontlie is down
+        run: |
+          python bdl.py check || true   # one line: which endpoints the key opens (never the key)
+          python bdl_games.py
       - name: Season sim data
         run: python sim_data.py
       - name: All-NBA teams for star credit (one Basketball Reference request, only when a new season is out)

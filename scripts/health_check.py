@@ -44,6 +44,9 @@ FRESH = {
     "data/weekly_digest.md": (8 * DAY, "Sunday digest"),
     # Daily film room tagging (a quiet day with no new clips leaves the file as is)
     "data/film_room.json": (3 * DAY, "daily film room, Gemini"),
+    # balldontlie (paid ALL-STAR tier) box scores and injury log, nightly; missing = the key secret is missing or bad
+    "pipeline/data/bdl/injuries_log.csv": (2 * DAY, "nightly, balldontlie"),
+    "pipeline/data/bdl/player_games_2026.csv": (3 * DAY, "nightly, balldontlie"),
     # Monday sentiment (Gemini with search); one missed Monday is fine
     "data/sentiment_teams.csv": (15 * DAY, "Monday sentiment, Gemini"),
     # Monday weekly refresh (these change every week; the rest may not)
