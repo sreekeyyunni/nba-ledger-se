@@ -6,6 +6,8 @@
 // Object counts every Gemini call site-wide, per route, per UTC day and month. Past the cap the Worker answers
 // 503 {reply|error, limit: "day"|"month"} without calling Gemini. Chat uses Flash with low thinking; /query uses Flash-Lite.
 
+// Site origins the browser may call from. The Cloudflare-hosted site's origins (custom domain, workers.dev while
+// testing) come from SITE_ORIGINS in wrangler.toml [vars], comma-separated, so the move off GitHub Pages is config only.
 const ALLOWED_ORIGINS = ["https://sreekeyyunni.github.io"];
 const MODELS = ["gemini-3.8-flash", "gemini-3.6-flash"];
 const LITE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
@@ -24,10 +26,12 @@ const SYSTEM =
   "and keep answers under 200 words. In a multi-turn negotiation, build on the earlier turns (counter-offers, " +
   "players already discussed) but never use facts that aren't in teamContext. Plain text with **bold** names and simple - bullets.";
 
-function cors(request) {
+function cors(request, env = {}) {
   const origin = request.headers.get("Origin") || "";
+  const extra = String(env.SITE_ORIGINS || "").split(",").map(o => o.trim()).filter(Boolean);
+  const allowed = [...extra, ...ALLOWED_ORIGINS];
   return {
-    "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
+    "Access-Control-Allow-Origin": allowed.includes(origin) ? origin : allowed[0],
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Expose-Headers": "Retry-After",
@@ -185,7 +189,7 @@ function overMessage(over) {
 
 export default {
   async fetch(request, env) {
-    const headers = cors(request);
+    const headers = cors(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (request.method !== "POST") return json({ reply: "Method not allowed" }, 405, headers);
 

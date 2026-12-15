@@ -8,7 +8,7 @@ on:
   schedule:
     - cron: "40 13 * * *"   # daily, 8:40am EST / 9:40am EDT, after the 2am ET nightly run
   workflow_run:             # and right after each data job finishes
-    workflows: ["Nightly data", "Weekly data", "Weekly digest", "Film room", "Sentiment"]
+    workflows: ["Nightly data", "Weekly data", "Weekly digest", "Sentiment"]   # Film room's 9 daily feed scans are left to the daily run
     types: [completed]
   workflow_dispatch:
   pull_request:
@@ -20,7 +20,7 @@ permissions:
 concurrency: health-check
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim   # 1-CPU runner: a third of the minute cost once the repo is private (15-minute job cap)
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5

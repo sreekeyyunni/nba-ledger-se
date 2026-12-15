@@ -12,7 +12,7 @@ permissions:
 concurrency: injury-watch
 jobs:
   watch:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim   # 1-CPU runner: a third of the minute cost once the repo is private (15-minute job cap)
     timeout-minutes: 10
     defaults:
       run:
