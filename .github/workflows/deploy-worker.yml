@@ -44,6 +44,8 @@ jobs:
             -H "Content-Type: application/json" -H "Origin: https://sreekeyyunni.github.io" \
             -d '{"userPrompt":"In two sentences: should we keep or trade our best player?","teamContext":"Team: Washington Wizards. Payroll $150.0M, cap $164.96M. Best player: Alex Sarr, $10.9M this season, trade value +$60.0M."}')
           echo "POST $code"; head -c 800 reply.json; echo
+          # 503 with "limit" means the Gemini spend guard's daily/monthly cap is reached: the Worker is fine
+          if [ "$code" = "503" ] && grep -q '"limit"' reply.json; then echo "Spend cap reached; skipping the rest of the smoke test"; exit 0; fi
           [ "$code" = "200" ] || exit 1
           # a 200 with an empty or stock reply still means the chat is broken
           python3 -c "import json,sys; r=json.load(open('reply.json')).get('reply',''); sys.exit(0 if len(r)>60 and not r.startswith('No ') else 'Reply looks empty: '+r)"
