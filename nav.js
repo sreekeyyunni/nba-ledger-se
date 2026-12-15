@@ -3,7 +3,7 @@
   // Six sections, each with its own tab row; [href, label, page key]
   var SECTIONS=[["Home",[["home.html","Home","landing"],["about.html","About","about"]]],
     ["This week",[["recap.html","Who's winning","recap"],["predict.html","Tonight's picks","predict"],["live.html","Live","live"],["sentiment.html","Sentiment","sentiment"],["grader.html","Transactions","grader"]]],
-    ["My team",[["index.html#home","Roster & value","home"],["capsheet.html","Cap sheet","capsheet"],["styles.html","Play styles","styles"]]],
+    ["My team",[["index.html#home","Roster & value","home"],["capsheet.html","Cap sheet","capsheet"],["styles.html","Play styles","styles"],["stylelab.html","Style lab","stylelab"]]],
     ["League",[["index.html#players","Players","players"],["index.html#teams","Teams & standings","teams"],["outlook.html","Outlook","outlook"],["tough.html","Tough spots","tough"],["query.html","Ledger query","query"]]],
     ["Front office",[["index.html#trade","Trade machine","trade"],["warroom.html","Deadline war room","warroom"],["gm.html","Be the GM","gm"],["desk.html","AI GM","desk"],["offseason.html","Offseason","offseason"]]],
     ["Games",[["sim.html","Season sim","sim"],["series.html","Starting 5","series"],["guess.html","Guess the player","guess"]]]];

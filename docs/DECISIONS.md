@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-15: Style lab (My team tab, `stylelab.html`): a team's play-style fingerprint next to this season's winners,
+  a "winning formula" (how each style role lines up with net rating), and what-ifs (coach's dials, one-for-one swaps)
+  that move projected wins, a front-office rank and style-adjusted trade value. Owner's idea; approved after the mockup.
+  In the browser on existing files (fit.js), no new data job. Effects are damped and capped since they come from one season.
 - 2026-12-15: Go public as a product before Christmas (owner's ask; doesn't need to be complete). Launch target Mon Dec 21,
   push around the Christmas Day games. Pre-launch fixes: backup times for the nightly data job (GitHub dropped the 2am ET
   run on Dec 15), link-preview tags and share card on every page, robots.txt and sitemap, a styled 404, and no vendor or
