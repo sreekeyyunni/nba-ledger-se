@@ -9,6 +9,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 - 2026-12-15: The site should look good and install like an app on iPhone, including the folding iPhone Duo (owner's ask).
   Home-screen app with the black top bar running under the status bar, new "/SA" icon and launch screens, phone layouts
   checked from 320px to the open Duo. No caching service worker, so data never goes stale.
+- 2026-12-15: Deadline war room (Front office tab): rumor feed from free public news feeds (ESPN news API, RealGM and
+  CBS Sports RSS; headline, link and snippet only, no article text), graded on the spot with the same CBA
+  salary math as the Trade lab, plus salary-filler suggestions. Gemini Flash-Lite tags rumors at most 3 times a day.
+  Owner picked it from the upgrade list (with push alerts, explain-a-game and a public track record).
 - 2026-12-15: Phone alerts for your team (big trade-value swings, injury news that moves a game, disagreements with
   Vegas). Owner's rule: strictly optional, off by default, easy to turn off. Free only: Web Push with VAPID keys made
   and kept by the Worker (no new secrets), phones stored in a Durable Object with only the push address, team, kinds
