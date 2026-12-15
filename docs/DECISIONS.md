@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-15: Go public as a product before Christmas (owner's ask; doesn't need to be complete). Launch target Mon Dec 21,
+  push around the Christmas Day games. Pre-launch fixes: backup times for the nightly data job (GitHub dropped the 2am ET
+  run on Dec 15), link-preview tags and share card on every page, robots.txt and sitemap, a styled 404, and no vendor or
+  backend names in visitor-facing copy ("AI-written" instead of the model's name). Own domain on Cloudflare is the owner's step.
 - 2026-12-15: The site should look good and install like an app on iPhone, including the folding iPhone Duo (owner's ask).
   Home-screen app with the black top bar running under the status bar, new "/SA" icon and launch screens, phone layouts
   checked from 320px to the open Duo. No caching service worker, so data never goes stale.

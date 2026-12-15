@@ -22,6 +22,8 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
 
 ## Now
 
+- Public launch before Christmas (target Mon Dec 21): pre-launch fixes in the launch PR; owner buys the domain and sets up
+  the `second-apron` Worker (docs/CLOUDFLARE_HOSTING.md), then the cutover PR. After launch: Cloudflare Web Analytics.
 - Opt-in phone alerts for your team are built (My team card). Check that real phones receive them after the first
   Worker deploy, iPhone from the Home Screen app included.
 - Merge or close open pull requests: #39 (film room daily) and #2 (old landing page from October, likely stale).
