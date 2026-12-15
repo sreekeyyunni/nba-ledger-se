@@ -29,12 +29,13 @@ Video: about 70 tokens per frame plus 32 per second of audio (1 fps by default).
 | Injury watch (`injury_watch.py`) | only when a game is flagged, at most 7 runs a day | Flash-Lite | $0.10-0.40 |
 | Weekly digest (`weekly_digest.py`) | Sundays, 1 call | Flash | $0.15 |
 | Film room (`film_room.py`) | up to 6 clips a day (every team 1-2 a week), first 5 min each | Flash-Lite | $2.50 |
+| Game stories (`game_story.py`) | after each nightly run + once after Film room; 8 games a call, at most 3 calls a run (usually 1-2 a day) | Flash-Lite, low thinking | $0.50 |
 | Sentiment (`sentiment.py`) | Mondays, 1 search call + 1 JSON call | Flash | $0.30 (search free) |
 | Health check + Worker deploy smoke tests | 1 short chat question a day | Flash | $0.15 |
-| **Scheduled jobs total** | | | **about $4.80-5.10** |
+| **Scheduled jobs total** | | | **about $5.30-5.60** |
 | AI GM chat (Worker `/`) | at most 25 a day and 200 a month, site-wide | Flash, low thinking | $0-2.20 (about 1 cent a question) |
 | Ledger query (Worker `/query`) | at most 25 a day and 200 a month, site-wide | Flash-Lite | $0-0.40 |
-| **Total** | | | **about $5.50 normally, $7.70 if the Worker hits its monthly caps** |
+| **Total** | | | **about $6.00 normally, $8.20 if the Worker hits its monthly caps** |
 | Gemini handoff (`gemini-handoff.yml`) | only when the owner tags `@gemini-cli`; 25 turns, no rerun | Flash | about $0.50-2 per task, on top |
 
 ## Guards in the code

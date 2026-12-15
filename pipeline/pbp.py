@@ -6,7 +6,8 @@ once (ESPN's public game summary, the same one live.py uses) and saved as
 pipeline/data/pbp/2026-27/<event>.json.gz: the box score plus the plays that matter
 for play styles (shots, free throws, rebounds, turnovers, fouls), with the court
 spot of each shot. Games already saved are never asked for again, so a Monday run
-reads only last week's games (about 50 requests, one every 1.5 seconds).
+reads only last week's games (about 50 requests, one every 1.5 seconds). game_story.py saves
+last night's games here the same way each night, so most are already in place by Monday.
 
 NBA.com's own play-type and tracking data (stats.nba.com, cdn.nba.com) is blocked
 from GitHub's runners, which is why the play styles are derived from this instead.
