@@ -1,20 +1,27 @@
 """
-Film room: python film_room.py [data dir]
+Film room: python film_room.py [data dir] [--scan-only]
 
-Reads the NBA's official YouTube feed (one RSS request, same feed as video_scout.py), keeps only
+Reads the NBA's official YouTube feed (one RSS request, same feed as video_scout.py), keeps
 highlight clips that name at least one team, and has Gemini watch each one straight from its
 YouTube URL and tag the key plays it actually sees: play type, result, players, and why it
 worked or failed.
 
+The feed only lists the channel's latest 15 videos, so the workflow scans it every two hours
+overnight (--scan-only: no Gemini, just the feed) and keeps the clips it finds in a queue,
+pipeline/data/film_queue.json (kept in the Actions cache, not committed). Once a day the full
+run tags up to MAX_VIDEOS clips from the queue, picking clips for teams with no tagged clip in the
+last 7 days first, then teams with one, so every team gets 1 or 2 clips a week. Clips whose teams
+all have 2 already are left alone to save quota.
+
 Writes data/film_room.json: {"updated_at", "plays": [{team, game, play_type, result,
        players_involved, why_it_worked_or_failed, video_url, video_title, published, tagged_at}]},
-newest first, plays from the last 21 days, at most 400. Shown per team on recap.html.
+newest first, plays from the last KEEP_DAYS days, at most KEEP_PLAYS. Shown per team on recap.html.
 
-Free-tier guardrails: clips already in the file are never sent again, at most 10 clips a run,
-and a quota error (429) stops the run instead of spending the fallback model too.
-Needs GEMINI_API_KEY. Without it (or if the feed or Gemini fails) it exits 0 and leaves the file
-(a first run with no plays writes an empty one, so the page and the health check have a file).
-Runs Sundays from .github/workflows/film-room.yml.
+Free-tier guardrails: a clip is sent at most once, at most MAX_VIDEOS clips a day, and a quota
+error (429) stops the run instead of spending the fallback model too.
+Needs GEMINI_API_KEY to tag. Without it (or if the feed or Gemini fails) it exits 0 and leaves the
+file (a first run with no plays writes an empty one, so the page and the health check have a file).
+Runs from .github/workflows/film-room.yml.
 """
 import json
 import sys
@@ -24,9 +31,13 @@ from pathlib import Path
 import gemini_call
 from video_scout import HIGHLIGHT, feed, teams_in, video_part
 
-DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "../data")
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+SCAN_ONLY = "--scan-only" in sys.argv
+DATA = Path(ARGS[0] if ARGS else "../data")
 OUT = DATA / "film_room.json"
-MAX_VIDEOS, KEEP_DAYS, KEEP_PLAYS = 10, 21, 400
+QUEUE = Path(__file__).resolve().parent / "data" / "film_queue.json"
+MAX_VIDEOS, KEEP_DAYS, KEEP_PLAYS = 6, 14, 600
+WEEK_DAYS, TARGET = 7, 2      # each team wants TARGET tagged clips in the last WEEK_DAYS days
 MODELS = ["gemini-3.8-flash", "gemini-3.6-flash"]
 PLAY_TYPES = ["P&R", "transition", "iso", "spot-up", "post", "putback"]
 
@@ -36,7 +47,7 @@ SCHEMA = {
         "game": {"type": "string", "description": "The matchup and date as shown, e.g. 'Lakers at Celtics, Dec 12'."},
         "plays": {
             "type": "array",
-            "description": "3 to 8 key plays actually shown in the clip.",
+            "description": "3 to 8 key plays actually shown in the clip, at least 2 for each team when the clip shows them.",
             "items": {
                 "type": "object",
                 "properties": {
@@ -55,7 +66,7 @@ SCHEMA = {
 }
 
 PROMPT = """You are an NBA film-room analyst. Watch this official highlight clip ({title}) and tag
-3 to 8 key plays. For each: which team ran it ({teams}), the play type (P&R = pick-and-roll,
+3 to 8 key plays, at least 2 for each team ({teams}) when the clip shows them. For each: which team ran it ({teams}), the play type (P&R = pick-and-roll,
 transition, iso, spot-up, post, putback), the result, the players involved, and in one sentence why it
 worked or failed (screen angle, help defense, mismatch, pace...). Report only what is shown in the
 video. Do not guess names you can't see or hear. Return JSON."""
@@ -85,31 +96,97 @@ def clean(raw, v, now):
     return out[:8]
 
 
+def now_iso():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def ago(days):
+    return (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
+
+
+def load_queue():
+    try:
+        q = json.loads(QUEUE.read_text(encoding="utf-8"))
+        return q.get("clips", []), dict(q.get("done", {}))
+    except (FileNotFoundError, ValueError, TypeError):
+        return [], {}
+
+
+def save_queue(clips, done):
+    """done: clip URL -> day it was sent to Gemini (kept two weeks so the feed can't re-queue it)."""
+    cutoff = ago(14)
+    done = {u: d for u, d in done.items() if u and d >= cutoff}
+    QUEUE.parent.mkdir(parents=True, exist_ok=True)
+    QUEUE.write_text(json.dumps({"updated_at": now_iso(), "clips": clips, "done": done}, indent=1) + "\n",
+                     encoding="utf-8")
+
+
+def scan(clips, done):
+    """Add new highlight clips from the feed to the queue; drop clips older than a week."""
+    try:
+        vids = feed()
+    except Exception as e:
+        print(f"YouTube feed failed ({e}); using the queue as is")
+        vids = []
+    have = {c["url"] for c in clips}
+    added = 0
+    for v in vids:
+        if v["url"] in have or v["url"] in done or not HIGHLIGHT.search(v["title"]):
+            continue
+        ts = teams_in(v["title"])
+        if ts:
+            clips.append({**v, "teams": ts})
+            added += 1
+    cutoff = ago(WEEK_DAYS)
+    clips = [c for c in clips if (c.get("published") or "")[:10] >= cutoff]
+    print(f"{len(vids)} videos in the feed, {added} new highlight clip(s) queued, {len(clips)} waiting")
+    return clips
+
+
+def coverage(plays):
+    """Team -> number of distinct clips tagged for it in the last week."""
+    cutoff, n = ago(WEEK_DAYS), {}
+    for t, url in {(p["team"], p.get("video_url")) for p in plays if (p.get("published") or "")[:10] >= cutoff}:
+        n[t] = n.get(t, 0) + 1
+    return n
+
+
+def choose(clips, cov, k):
+    """Greedy: each pick is the clip that helps the most under-covered teams, newest first on ties."""
+    cov, left, out = dict(cov), list(clips), []
+    while left and len(out) < k:
+        def gain(c):
+            return (sum(1 for t in c["teams"] if cov.get(t, 0) == 0),
+                    sum(1 for t in c["teams"] if cov.get(t, 0) < TARGET), c.get("published", ""))
+        best = max(left, key=gain)
+        if gain(best)[1] == 0:
+            break           # every team in the remaining clips already has TARGET clips this week
+        out.append(best)
+        left.remove(best)
+        for t in best["teams"]:
+            cov[t] = cov.get(t, 0) + 1
+    return out
+
+
 def main():
-    if not gemini_call.has_key():
-        print("No GEMINI_API_KEY; skipping the film room (site keeps the last file).")
-        return
     try:
         old = json.loads(OUT.read_text(encoding="utf-8")).get("plays", [])
     except (FileNotFoundError, ValueError):
         old = []
-    seen = {p.get("video_url") for p in old}
-    try:
-        vids = feed()
-    except Exception as e:
-        print(f"Film room skipped: YouTube feed failed ({e})")
+    clips, done = load_queue()
+    for p in old:
+        done.setdefault(p.get("video_url"), (p.get("tagged_at") or now_iso())[:10])
+    clips = scan([c for c in clips if c["url"] not in done], done)
+    if SCAN_ONLY or not gemini_call.has_key():
+        if not SCAN_ONLY:
+            print("No GEMINI_API_KEY; queued clips only (site keeps the last file).")
+        save_queue(clips, done)
         return
 
-    picks = []
-    for v in vids:
-        if v["url"] in seen or not HIGHLIGHT.search(v["title"]):
-            continue
-        ts = teams_in(v["title"])
-        if ts:
-            picks.append({**v, "teams": ts})
-    picks.sort(key=lambda v: v["published"], reverse=True)
-    picks = picks[:MAX_VIDEOS]
-    print(f"{len(vids)} videos in the feed, tagging {len(picks)} new highlight clip(s)")
+    cov = coverage(old)
+    picks = choose(clips, cov, MAX_VIDEOS)
+    print(f"Teams with a clip this week: {len(cov)}/30; tagging {len(picks)} clip(s): "
+          + "; ".join("/".join(v["teams"]) for v in picks))
 
     from google.genai import types
     new = []
@@ -122,24 +199,28 @@ def main():
         except Exception as e:
             print(f"Skipped {v['url']}: {str(e)[:200]}")
             if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-                print("Gemini quota hit; stopping this run.")
+                print("Gemini quota hit; stopping this run (the clip stays queued).")
                 break
+            done[v["url"]] = now_iso()[:10]    # unwatchable clip: don't spend quota on it again
             continue
-        plays = clean(raw, v, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        done[v["url"]] = now_iso()[:10]
+        plays = clean(raw, v, now_iso())
         print(f"{v['title']}: {len(plays)} play(s)")
         new += plays
+    save_queue([c for c in clips if c["url"] not in done], done)
     if not new:
         print("No new film room plays.")
         if not OUT.exists():   # first run: start the file so the page and health check have one
-            OUT.write_text(json.dumps({"updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                                       "plays": []}, indent=2) + "\n", encoding="utf-8")
+            OUT.write_text(json.dumps({"updated_at": now_iso(), "plays": []}, indent=2) + "\n", encoding="utf-8")
         return
-    cutoff = (datetime.now(timezone.utc) - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
+    cutoff = ago(KEEP_DAYS)
     plays = [p for p in new + old if (p.get("published") or "")[:10] >= cutoff]
     plays.sort(key=lambda p: p.get("published", ""), reverse=True)
-    OUT.write_text(json.dumps({"updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                               "plays": plays[:KEEP_PLAYS]}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Wrote {OUT}: {len(new)} new play(s), {min(len(plays), KEEP_PLAYS)} kept")
+    OUT.write_text(json.dumps({"updated_at": now_iso(), "plays": plays[:KEEP_PLAYS]}, indent=2, ensure_ascii=False) + "\n",
+                   encoding="utf-8")
+    after = coverage(plays)
+    print(f"Wrote {OUT}: {len(new)} new play(s), {min(len(plays), KEEP_PLAYS)} kept; "
+          f"teams with a clip this week: {len(after)}/30")
 
 
 if __name__ == "__main__":
