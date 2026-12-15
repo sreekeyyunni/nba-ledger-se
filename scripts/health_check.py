@@ -41,10 +41,14 @@ FRESH = {
     "data/recap.csv": (4 * DAY, "Mon/Wed/Fri recap"),
     # Hourly 21:00-03:00 UTC
     "data/injury_alerts.json": (30 * HOUR, "hourly injury watch"),
+    # Injury history for the ML dataset, hourly on game days, committed only when the list changes
+    "pipeline/data/injury_history.csv": (3 * DAY, "injury log, on change"),
     # Sunday digest
     "data/weekly_digest.md": (8 * DAY, "Sunday digest"),
     # Daily film room tagging (a quiet day with no new clips leaves the file as is)
     "data/film_room.json": (3 * DAY, "daily film room, Gemini"),
+    # Trade rumors every two hours; commits only with new trade headlines
+    "data/rumors.json": (3 * DAY, "trade rumors, every two hours"),
     # Monday sentiment (Gemini with search); one missed Monday is fine
     "data/sentiment_teams.csv": (15 * DAY, "Monday sentiment, Gemini"),
     # Monday weekly refresh (these change every week; the rest may not)
@@ -61,9 +65,10 @@ MIN_ROWS = {"data/team_power.csv": 30, "data/team_summary.csv": 30, "data/team_c
             "data/trade_values.csv": 300, "data/contract_value.csv": 300}
 
 # Scheduled workflows: file -> max hours since the last successful run on main (scheduled or manual).
-WORKFLOWS = {"nightly-data.yml": 30, "injury-watch.yml": 30,
+WORKFLOWS = {"nightly-data.yml": 30, "injury-watch.yml": 30, "injury-log.yml": 30,
              "weekly-data.yml": 8 * 24, "weekly-digest.yml": 8 * 24,
-             "film-room.yml": 30, "sentiment.yml": 8 * 24}
+             "film-room.yml": 30, "sentiment.yml": 8 * 24,
+             "rumors.yml": 8}
 
 SITE = "https://sreekeyyunni.github.io/nba-ledger-se/"
 WORKER = "https://nba-gm-proxy.sreekar-e.workers.dev"
@@ -122,6 +127,9 @@ def check_workflows(problems, lines):
                 lines.append(f"| `{wf}` | not on main yet (added by this pull request) | - |")
                 continue
             problems.append(f"Workflow `{wf}`: couldn't read its runs ({e})")
+            continue
+        if not last and os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+            lines.append(f"| `{wf}` | not on main yet (added by this pull request) | - |")
             continue
         if last and last[0]["conclusion"] != "success":
             problems.append(f"Workflow `{wf}`: last run on main ended `{last[0]['conclusion']}` "
