@@ -27,6 +27,19 @@ class_name = "GeminiBudget"
 tag = "v1"
 new_sqlite_classes = ["GeminiBudget"]
 
+# Opt-in phone alerts (push.js): VAPID keys and the phones that turned alerts on.
+[[durable_objects.bindings]]
+name = "PUSH_HUB"
+class_name = "PushHub"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["PushHub"]
+
+# Send new alerts from data/push_alerts.json every 10 minutes (Workers free plan allows cron triggers).
+[triggers]
+crons = ["*/10 * * * *"]
+
 # Keep Cloudflare's request logs on (they were on in the dashboard)
 [observability]
 enabled = true
