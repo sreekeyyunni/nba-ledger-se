@@ -1,18 +1,47 @@
 # Keeps the Predictions, Season sim and Transactions pages fresh without the Mac.
 # Runs the predictor (pipeline/predict.py), the season sim data and the transactions
 # feed, then commits the new files to main so GitHub Pages redeploys.
-# GitHub's schedule is in UTC and often starts 5-30 minutes late.
+# GitHub's schedule is in UTC and is unreliable: runs start hours late or are dropped (Dec 15, 2026: the
+# 07:00 run never started and the 21:30 run started at 03:10, mid-game). So each slot has backup times on
+# odd minutes (top-of-hour cron is the most likely to be dropped), and the check job skips a scheduled run
+# once that slot already has a successful run.
 name: Nightly data
 on:
   schedule:
-    - cron: "30 21 * * *"   # 5:30pm EDT / 4:30pm EST: lock tonight's picks with fresh injuries
-    - cron: "0 7 * * *"     # 3am EDT / 2am EST: grade last night's games
+    - cron: "41 21 * * *"   # 4:41pm EST: lock tonight's picks with fresh injuries
+    - cron: "47 23 * * *"   # backup for the evening slot
+    - cron: "13 7 * * *"    # 2:13am EST: grade last night's games
+    - cron: "23 9 * * *"    # backup for the morning slot
+    - cron: "37 11 * * *"   # second backup for the morning slot
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 concurrency: nightly-data
 jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.slot.outputs.skip }}
+    steps:
+      - id: slot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          h=$(date -u +%-H)
+          # Morning slot 06:30-21:00 UTC; evening slot 21:00 until 06:30 the next morning
+          if [ "$h" -ge 7 ] && [ "$h" -lt 21 ]; then since=$(date -u +%Y-%m-%dT06:30:00Z)
+          elif [ "$h" -ge 21 ]; then since=$(date -u +%Y-%m-%dT21:00:00Z)
+          else since=$(date -u -d yesterday +%Y-%m-%dT21:00:00Z); fi
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/nightly-data.yml/runs?status=success&created=>=$since&per_page=5" --jq '.total_count')
+          echo "Successful runs since $since: $n"
+          if [ "${n:-0}" -gt 0 ]; then echo "This slot already ran; skipping."; echo "skip=true" >> "$GITHUB_OUTPUT"
+          else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
   update:
+    needs: check
+    if: needs.check.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

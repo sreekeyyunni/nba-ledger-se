@@ -187,6 +187,30 @@ def check_espn_live(problems):
         problems.append(f"Live games: ESPN scoreboard didn't answer ({e})")
 
 
+def check_ungraded(problems):
+    """Recent games still not final after the morning run mean the grading run never happened."""
+    from datetime import timedelta
+    try:
+        from zoneinfo import ZoneInfo
+        now = datetime.now(ZoneInfo("America/New_York"))
+    except Exception:
+        now = datetime.now(timezone.utc) - timedelta(hours=5)
+    today = now.date()
+    # last night's games are graded by the morning run (backups until about 6:40am ET)
+    cutoff = (today if now.hour >= 7 else today - timedelta(days=1)).isoformat()
+    floor = (today - timedelta(days=4)).isoformat()   # older leftovers are postponed games, not a missed run
+    try:
+        with open("data/predictions.csv", newline="", encoding="utf-8") as f:
+            stuck = [r for r in csv.DictReader(f)
+                     if r.get("mode") == "live" and floor <= r.get("date", "") < cutoff and r.get("status") != "final"]
+    except OSError:
+        return
+    if stuck:
+        days = sorted({r["date"] for r in stuck})
+        problems.append(f"Ungraded games: {len(stuck)} picks from {', '.join(days)} are still not final "
+                        "(the morning Nightly data run didn't happen; run it by hand)")
+
+
 def main():
     network = "--no-network" not in sys.argv
     problems, wf_lines = [], []
@@ -207,6 +231,7 @@ def main():
         file_lines.append(f"| `{path}` | {sched} | {age_text(age) if age is not None else '?'} | "
                           f"{'⚠️' if bad or (limit and age and age > limit) else 'ok'} |")
 
+    check_ungraded(problems)
     if network:
         check_workflows(problems, wf_lines)
         check_site_and_worker(problems)

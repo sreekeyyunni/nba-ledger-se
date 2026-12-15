@@ -117,6 +117,7 @@ reviews other AIs' pull requests, and keeps the project's memory in the repo, no
 | `docs/` | `ROADMAP.md` (goals, now, next) and `DECISIONS.md` (dated decisions, newest first); the Lead AI keeps both current |
 | `pipeline/` | Python run by GitHub Actions (`.github/workflows/nightly-data.yml` twice daily, `weekly-data.yml` Mondays) |
 | `scripts/` | `to_ledger.sh` (repo to Claude app), `sync.sh` (old reverse direction), `pwa.py`, `make_icons.py`, `movers.py`, `build_cap_sheet.py` |
+| `scripts/seo.py`, `og.png`, `robots.txt`, `sitemap.xml` | Search and link-preview tags: `seo.py` writes each page's `<title>` and a `<!--seo-->` block (description, Open Graph, X card, canonical) from its `PAGES` list, plus `robots.txt` and `sitemap.xml`. Don't hand-edit the block; when you add a page, add it to `PAGES` and rerun. `og.png` is the 1200x630 share card (`scripts/make_og.py`). `SITE` holds the public URL and changes at the Cloudflare cutover |
 | `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`, `splash/` | Home-screen app: install on iPhone with Share > Add to Home Screen. No service worker for caching (data must stay fresh) |
 
 ## Data files and who writes them

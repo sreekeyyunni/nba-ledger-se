@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sreekeyyunni.github.io/nba-ledger-se/sitemap.xml
