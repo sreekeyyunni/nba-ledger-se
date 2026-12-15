@@ -1,4 +1,4 @@
-# Trade deadline war room feed (pipeline/rumors.py): trade headlines from ESPN, RealGM, HoopsHype and CBS
+# Trade deadline war room feed (pipeline/rumors.py): trade headlines from ESPN, RealGM and CBS
 # Sports, one request each, every two hours. Gemini Flash-Lite tags new items at most 3 times a UTC day
 # (GEMINI_RUMOR_CALLS_PER_DAY). Commits data/rumors.json only when there are new items.
 # On a pull request that changes the script it runs without the Gemini key and commits nothing (a feed test).

@@ -3,7 +3,8 @@ Trade deadline war room feed: python rumors.py ../data   (writes ../data/rumors.
 
 Reads trade news headlines from free, public feeds, one polite request each per run:
   - ESPN's NBA news API (JSON)
-  - RealGM Wiretap RSS, HoopsHype rumors RSS, CBS Sports NBA RSS
+  - RealGM Wiretap RSS and CBS Sports NBA RSS
+(HoopsHype's feed answers bots with 402, so it isn't used.)
 Only the headline, link, time and a short snippet are kept; the page links out to the story.
 
 Each trade item is tagged with the teams and players it names (players matched by full name
@@ -44,7 +45,6 @@ UA = {"User-Agent": "SecondApronBot/1.0 (+https://sreekeyyunni.github.io/nba-led
 SOURCES = [
     ("ESPN", "json", "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit=50"),
     ("RealGM", "rss", "https://basketball.realgm.com/rss/wiretap/0/0.xml"),
-    ("HoopsHype", "rss", "https://hoopshype.com/rumors/feed/"),
     ("CBS Sports", "rss", "https://www.cbssports.com/rss/headlines/nba/"),
 ]
 
@@ -71,8 +71,9 @@ AGREED = re.compile(r"\b(agreed?|agree to|agrees to|traded|acquired|acquires|fin
                     r"official(ly)?|sends?|landed|lands)\b", re.I)
 TALKS = re.compile(r"\b(talks|talking|discuss\w*|negotiat\w*|engaged|close to|nearing|finalists?|"
                    r"front-?runners?|offers?|offered|exploring|in the mix)\b", re.I)
-NOT_TRADE = re.compile(r"\b(fined|suspended|injur\w*|out for|ruled out|questionable|probable|"
-                       r"betting|odds|picks? against the spread|fantasy|prediction)\b", re.I)
+NOT_TRADE = re.compile(r"\b(fined|suspended|injur\w*|out for|ruled out|questionable|probable|return(s|ing)?|"
+                       r"betting|odds|picks? against the spread|fantasy|prediction|coach\w*|TV deal|broadcast\w*|"
+                       r"expansion|relocat\w*|stadium|arena|governors|winners and losers|power rankings)\b", re.I)
 
 
 def norm(s):
@@ -139,14 +140,15 @@ def tag(item, players):
     for key, (name, team) in players.items():
         if len(key) > 5 and f" {key} " in flat and name not in [p["name"] for p in found]:
             found.append({"name": name, "team": team})
-    teams = [code for code, rx in TEAM_RE if rx.search(text)]
+    hits = [(m.start(), code) for code, rx in TEAM_RE for m in [rx.search(text)] if m]
+    teams = [code for _, code in sorted(hits)]   # in the order the story names them
     for p in found:
         if p["team"] not in teams:
             teams.append(p["team"])
     if not teams:
         return None
     t = item["title"]
-    kind = "agreed" if AGREED.search(text) and not re.search(r"\b(could|would|might|may|should|if)\b", t, re.I) \
+    kind = "agreed" if AGREED.search(t) and not re.search(r"\b(could|would|might|may|should|if)\b", t, re.I) \
         else "talks" if TALKS.search(text) else "rumor"
     deal = None
     if len(teams) == 2 and found:

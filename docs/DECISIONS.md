@@ -6,8 +6,8 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
-- 2026-12-15: Deadline war room (Front office tab): rumor feed from free public news feeds (ESPN news API, RealGM,
-  HoopsHype and CBS Sports RSS; headline, link and snippet only, no article text), graded on the spot with the same CBA
+- 2026-12-15: Deadline war room (Front office tab): rumor feed from free public news feeds (ESPN news API, RealGM and
+  CBS Sports RSS; headline, link and snippet only, no article text), graded on the spot with the same CBA
   salary math as the Trade lab, plus salary-filler suggestions. Gemini Flash-Lite tags rumors at most 3 times a day.
   Owner picked it from the upgrade list (with push alerts, explain-a-game and a public track record).
 - 2026-12-15: Trade values and team value ranks move during games, in the browser (`livevalue.js` on `live.html` and
