@@ -15,7 +15,10 @@ This repo is the source of truth for The Second Apron (formerly NBA Asset Tracke
 5. Data: polite API requests only, no scraping or crawling. Contracts are pulled weekly (one Basketball Reference page, Mondays).
 6. Keep it static: plain HTML/JS/CSV, no build step, no frameworks, no new runtime dependencies.
 7. Keep CSV columns stable. Pages read columns by name; if you add one, add it at the end.
-8. Don't hand-edit the `<!--pwa-->` blocks; `scripts/pwa.py` writes them.
+8. Don't hand-edit the `<!--pwa-->` blocks; `scripts/pwa.py` writes them (manifest, icons, black-translucent iPhone status bar,
+   launch screens in `splash/`). `scripts/make_icons.py` draws the icons and launch screens. Pages run under the iPhone
+   status bar and notch, so anything sticky or fixed at the top uses `top:env(safe-area-inset-top,0px)`, and phone layouts
+   must work from 320px up to the open iPhone Duo (626px, 890px landscape).
 
 ## Working with multiple AI models
 
@@ -108,7 +111,8 @@ reviews other AIs' pull requests, and keeps the project's memory in the repo, no
 | `badges/` | Team-color code badges, `<TEAM>.svg`, written by `scripts/make_badges.py` from the team colors in `nav.js`. No official NBA or team logos anywhere on the site (trademark); use `badges/<TEAM>.svg` wherever a team mark is needed |
 | `docs/` | `ROADMAP.md` (goals, now, next) and `DECISIONS.md` (dated decisions, newest first); the Lead AI keeps both current |
 | `pipeline/` | Python run by GitHub Actions (`.github/workflows/nightly-data.yml` twice daily, `weekly-data.yml` Mondays) |
-| `scripts/` | `to_ledger.sh` (repo to Claude app), `sync.sh` (old reverse direction), `pwa.py`, `movers.py`, `build_cap_sheet.py` |
+| `scripts/` | `to_ledger.sh` (repo to Claude app), `sync.sh` (old reverse direction), `pwa.py`, `make_icons.py`, `movers.py`, `build_cap_sheet.py` |
+| `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`, `splash/` | Home-screen app: install on iPhone with Share > Add to Home Screen. No service worker for caching (data must stay fresh) |
 
 ## Data files and who writes them
 
@@ -158,4 +162,4 @@ so it is safe to rerun. Change the rules there, not in the pages.
 ## Testing a change
 
 `python3 -m http.server 8000` from the repo root, then open http://localhost:8000/home.html.
-Check a phone width (about 390px) and dark mode. Pages must still work when a data file fails to load.
+Check phone widths (320px, about 390px, and the iPhone Duo at 466px folded and 626px open) and dark mode. Pages must still work when a data file fails to load.

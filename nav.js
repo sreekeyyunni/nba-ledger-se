@@ -45,7 +45,7 @@
     st.setProperty("--me","rgba("+rgb(acc).join(",")+","+(dark?.14:.08)+")")};
   window.teamAccent();
   var page=(document.currentScript&&document.currentScript.dataset.page)||"";
-  var css=".appnav{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:#0A0B0E;color:#fff;border-bottom:5px solid transparent;border-image:linear-gradient(90deg,var(--t1,#1D428A) 0 72%,var(--t2,#C8102E) 72%) 1;font:500 13px Inter,system-ui,-apple-system,sans-serif;line-height:1.3;position:relative;z-index:40}"+
+  var css=".appnav{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:max(8px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:#0A0B0E;color:#fff;border-bottom:5px solid transparent;border-image:linear-gradient(90deg,var(--t1,#1D428A) 0 72%,var(--t2,#C8102E) 72%) 1;font:500 13px Inter,system-ui,-apple-system,sans-serif;line-height:1.3;position:relative;z-index:40}"+
     ".appnav a{text-decoration:none}"+".appnav .brand span{color:#fff}"+
     ".appnav .brand{font:900 19px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}"+
     ".appnav .brand::before{content:\"\";width:10px;height:18px;background:var(--slashbar,#C8102E);transform:skewX(-12deg)}"+
@@ -67,7 +67,17 @@
     ".appnav .tabs a:hover{color:#fff}.appnav .tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 0 0 1px var(--t2,#3E7BFA)}"+
     ".mode{margin-left:auto;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#fff;background:#1A1E26;border:1px solid #333A46;border-radius:999px;padding:5px 12px;white-space:nowrap}"+
     ".mode:hover{border-color:#3E7BFA}.mode:focus-visible{outline:2px solid #3E7BFA;outline-offset:2px}"+
-    "@media (max-width:640px){.mode{order:2}.appnav .links{order:3;flex-basis:100%}.appnav .mt{margin-left:auto}.appnav .mt select{max-width:150px}}";
+    "@media (max-width:640px){.mode{order:2}.appnav .links{order:3;flex-basis:100%}.appnav .mt{margin-left:auto}.appnav .mt select{max-width:150px}}"+
+    // iPhone: all six sections fit on one row, rows that still scroll fade at the edge, tap targets at least 36px tall
+    "@media (max-width:640px){.appnav .links{justify-content:space-between;margin:0 -4px;gap:0}.appnav .links a{padding:9px 4px}.appnav .tabs a{padding:7px 10px}.mode{padding:7px 12px}}"+
+    "@media (max-width:400px){.appnav .links a{font-size:12.5px}.appnav .brand{font-size:17px}}@media (max-width:380px){.appnav .links a{font-size:12px}}"+
+    ".appnav .fade{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}"+
+    ".appnav .back{color:#fff;background:none;border:0;font:600 22px/1 Inter,system-ui,sans-serif;padding:2px 8px 4px 0;cursor:pointer}"+
+    // Status bar strip for the installed app (black-translucent status bar): stays black over the page when scrolling
+    ".sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#0A0B0E;z-index:60;pointer-events:none}"+
+    // Phones: no zoom-in when tapping a field (iOS zooms under 16px), no font inflation in landscape, quiet tap flash
+    "html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,button,summary,label,select{-webkit-tap-highlight-color:rgba(110,155,255,.18)}"+
+    "@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}";
   var st=document.createElement("style");st.textContent=theme+css;document.head.appendChild(st);
   var nav=document.createElement("nav");nav.className="appnav";nav.setAttribute("aria-label","App pages");
   function current(){if(page!=="ledger")return page;var h=(location.hash||"#home").slice(1).split("/")[0];return h==="player"?"players":h||"home"}
@@ -83,14 +93,22 @@
   function draw(){
     var cur=current(),t=team();
     var sec=SECTIONS.filter(function(s){return s[1].some(function(p){return p[2]===cur})})[0];
-    nav.innerHTML='<a class="brand" href="home.html">The Second <span>Apron</span></a><div class="links">'+SECTIONS.map(function(s){return '<a href="'+s[1][0][0]+'"'+(s===sec?' aria-current="page"':"")+">"+s[0]+"</a>"}).join("")+"</div>"+
+    nav.innerHTML=(app&&history.length>1&&page!=="landing"?'<button class="back" type="button" aria-label="Back">\u2039</button>':"")+'<a class="brand" href="home.html">The Second <span>Apron</span></a><div class="links">'+SECTIONS.map(function(s){return '<a href="'+s[1][0][0]+'"'+(s===sec?' aria-current="page"':"")+">"+s[0]+"</a>"}).join("")+"</div>"+
       (sec&&sec[1].length>1?'<div class="tabs">'+sec[1].map(function(p){return '<a href="'+p[0]+'"'+(p[2]===cur?' aria-current="page"':"")+">"+p[1]+"</a>"}).join("")+"</div>":"")+'<button class="mode" type="button"></button>';
     var mb=nav.querySelector(".mode");mb.textContent=R.dataset.mode==="dark"?"\u2600 Day":"\u263E Night";mb.setAttribute("aria-label","Switch to "+(R.dataset.mode==="dark"?"day":"night")+" mode");
     mb.onclick=function(){var m=R.dataset.mode==="dark"?"light":"dark";R.dataset.mode=m;R.dataset.theme=m;try{localStorage.setItem("mode",m)}catch(e){}window.teamAccent();draw();window.dispatchEvent(new Event("modechange"))};
+    var bk=nav.querySelector(".back");if(bk)bk.onclick=function(){history.back()};
+    [].forEach.call(nav.querySelectorAll(".links,.tabs"),function(r){var f=function(){r.classList.toggle("fade",r.scrollWidth-r.clientWidth-r.scrollLeft>4)};r.onscroll=f;setTimeout(f,0)});
     var on=nav.querySelector(".tabs [aria-current]"),ls=nav.querySelector(".tabs");if(on&&ls&&ls.scrollWidth>ls.clientWidth)ls.scrollLeft=Math.max(0,on.offsetLeft-ls.offsetLeft-24);
   }
-  document.body.insertBefore(nav,document.body.firstChild);draw();
+  // Installed on the home screen (no browser back button): show a back arrow in the bar
+  var app=false;try{app=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){}
+  if(app)R.classList.add("app");
+  function mount(){var sb=document.createElement("div");sb.className="sbar";document.body.insertBefore(nav,document.body.firstChild);document.body.appendChild(sb);draw()}
+  // Some pages load nav.js in <head>, before <body> exists
+  if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount);
   window.addEventListener("hashchange",draw);
+  window.addEventListener("resize",function(){[].forEach.call(nav.querySelectorAll(".links,.tabs"),function(r){r.onscroll&&r.onscroll()})});
   window.addEventListener("storage",function(e){if(e.key==="myTeam"){window.teamAccent();draw()}});
   window.appNav={refresh:draw,team:team,setTeam:function(t){try{t?localStorage.setItem("myTeam",t):localStorage.removeItem("myTeam")}catch(e){}window.teamAccent();draw()}};
 })();
