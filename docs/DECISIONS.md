@@ -6,6 +6,8 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-15: No official NBA or team logos on the site (trademark risk before promoting it). Every team mark is a
+  team-color code badge (`badges/<TEAM>.svg`, from `scripts/make_badges.py`); the `logos/` PNGs are deleted.
 - 2026-12-14: Keep the project model-agnostic: one rulebook (AGENTS.md) for every AI, a "Lead AI" role instead of
   naming Claude, project memory in `docs/`, pointer files for Claude, Gemini, Copilot and Cursor. Claude stays the
   Lead AI for now; this is insurance, not a switch.

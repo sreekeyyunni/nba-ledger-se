@@ -88,7 +88,7 @@ a:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offse
 .bt{grid-area:t}.b2.l2{grid-area:l;text-align:right}.b2.l2 small{display:inline;margin-left:4px}.b2.se{grid-area:s;text-align:right;align-self:end}.b2 small.ml{display:inline}.bw{grid-area:w;font-size:14.5px}.bn{grid-area:x}
 .tbox{grid-template-columns:1fr;gap:10px}.swap{display:none}.poll button{font-size:13px}.brief li{font-size:16px}}
 </style></head><body>
-<script src="nav.js?v=20261213e" data-page="landing"></script>
+<script src="nav.js?v=20261215e" data-page="landing"></script>
 <div class="ticker"><span><strong>PICKS RECORD:</strong> <a href="predict.html" id="rec">…</a> <span id="recs" hidden></span></span><span><strong>TITLE FAVORITE:</strong> <a href="sim.html" id="ttl">…</a></span><span><strong>LATEST MOVE:</strong> <a href="grader.html" id="trx">…</a></span><span id="injAlert" hidden><strong>INJURY ALERT:</strong> <a href="predict.html" id="injA"></a></span></div>
 <main>
 <header class="mast"><h1>The Second <span>Apron</span></h1><div class="date" id="today"></div></header>
@@ -120,7 +120,7 @@ get("data/predictions.csv").then(function(t){var r=csv(t).filter(function(x){ret
  var w=r.filter(function(x){return x.correct==="1"}).length;document.getElementById("rec").textContent=r.length?w+"-"+(r.length-w):"Soon";
  if(r.length)document.getElementById("recs").textContent=Math.round(100*w/r.length)+"% since Oct 25"}).catch(function(){document.getElementById("rec").textContent="–"});
 get("data/sim_data.json",1).then(function(d){var o=SeasonSim.run(d,{sims:1500}).teams,k=Object.keys(o).sort(function(a,b){return o[b].title-o[a].title})[0];
- document.getElementById("ttl").innerHTML='<img src="logos/'+k+'.png" alt="">'+k+" "+Math.round(o[k].title*100)+"%"}).catch(function(){document.getElementById("ttl").textContent="–"});
+ document.getElementById("ttl").innerHTML='<img src="badges/'+k+'.svg" alt="">'+k+" "+Math.round(o[k].title*100)+"%"}).catch(function(){document.getElementById("ttl").textContent="–"});
 get("data/transactions.csv").then(function(t){var r=csv(t);if(!r.length)throw 0;var x=r[r.length-1],k=Object.keys(x);
  var s=(r.sort(function(a,b){return (b.date||"")>(a.date||"")?1:-1})[0]);document.getElementById("trx").textContent=(s.summary||s.description||s.player||s[k[1]]||"").slice(0,60)}).catch(function(){document.getElementById("trx").textContent="–"});
 // Daily Front-Office Briefing: three podcast-style takes written by Gemini from our own numbers (pipeline/briefing.py)
@@ -139,7 +139,7 @@ function drawBoard(){if(!REC)return;var my=myTeam0();
  var AR={up:"▲",down:"▼",turning:"↻",even:"–"};
  document.getElementById("bRows").innerHTML=L.map(function(r){var m=parseFloat(r.l2_margin),n=NEXT[r.Team],why=(r.verdict||r.line1||"").replace(/^Why they're (winning|losing): /,"").replace(/^./,function(c){return c.toUpperCase()});
   var nx=n?((n.home===r.Team?"vs ":"at ")+'<b>'+(n.home===r.Team?n.away:n.home)+'</b> · '+(n.d===TODAY0?"tonight":n.day)+'<br>Pick '+n.pick+" "+n.p+'%'+(n.v?' · <span class="vs">Vegas '+n.v+'</span>':"")):(function(){var m=/Next: ([^.]*)/.exec(r.schedule||"");return m?"Off tonight<br>Next: "+esc0(m[1].split(",")[0]):"Off tonight"})();
-  return '<a class="brow'+(r.Team===my?" me":"")+'" href="recap.html#'+r.Team+'"><span class="bt"><span class="ar '+(r.trend||"even")+'" title="'+(LB0[r.trend]||"Steady")+'">'+(AR[r.trend]||"–")+'</span><img src="logos/'+r.Team+'.png" alt=""><span>'+NM0[r.Team]+'</span></span>'+
+  return '<a class="brow'+(r.Team===my?" me":"")+'" href="recap.html#'+r.Team+'"><span class="bt"><span class="ar '+(r.trend||"even")+'" title="'+(LB0[r.trend]||"Steady")+'">'+(AR[r.trend]||"–")+'</span><img src="badges/'+r.Team+'.svg" alt=""><span>'+NM0[r.Team]+'</span></span>'+
    '<span class="b2 l2">'+esc0(r.l2_w+"-"+r.l2_l)+(isNaN(m)?"":' <small class="'+(m>0?"pos":m<0?"neg":"")+'">'+(m>0?"+":"")+m.toFixed(1)+'/g</small>')+'</span><span class="b2 se">'+esc0(r.season_w+"-"+r.season_l)+'<small class="ml"> season</small></span><span class="bw">'+esc0(why)+'</span><span class="bn">'+nx+'</span></a>'}).join("")||'<p class="sch1">No teams fit that filter this time.</p>';
  var u=REC.map(function(r){return r.updated}).sort().pop();if(u){var d=new Date(u.replace(" ","T"));document.getElementById("bStamp").textContent="Updated "+(isNaN(d)?u:d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}))+" · 5 hottest and 5 coldest over the last two weeks · tap a team for its recap"}}
 var TODAY0=new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"});
@@ -152,8 +152,8 @@ function drawMine(force){var t=myTeam0(),el=document.getElementById("myCard");if
  if(!t){el.className="tpick";el.innerHTML=sel0("")+'<span class="sch1">Optional: see your team\'s week first. It also becomes the team on My team.</span>';return}
  el.className="";
  var r=REC&&REC.filter(function(x){return x.Team===t})[0],head='<div class="dh"><span>⭐ Your team this week</span>'+sel0(t)+'</div>';
- if(!r){el.innerHTML=head+'<div class="mt1"><img src="logos/'+t+'.png" alt=""><b>'+NM0[t]+'</b></div><p class="sch1">'+(REC?"No recap for this team yet.":"The first recap lands with the next data run (Monday, Wednesday or Friday).")+'</p>';return}
- el.innerHTML=head+'<div class="mt1"><img src="logos/'+t+'.png" alt=""><b>'+NM0[t]+' <small class="b2">'+esc0(r.season_w+"-"+r.season_l)+'</small></b><span class="chip c-'+(r.trend||"even")+'">'+(LB0[r.trend]||"Steady")+'</span></div>'+
+ if(!r){el.innerHTML=head+'<div class="mt1"><img src="badges/'+t+'.svg" alt=""><b>'+NM0[t]+'</b></div><p class="sch1">'+(REC?"No recap for this team yet.":"The first recap lands with the next data run (Monday, Wednesday or Friday).")+'</p>';return}
+ el.innerHTML=head+'<div class="mt1"><img src="badges/'+t+'.svg" alt=""><b>'+NM0[t]+' <small class="b2">'+esc0(r.season_w+"-"+r.season_l)+'</small></b><span class="chip c-'+(r.trend||"even")+'">'+(LB0[r.trend]||"Steady")+'</span></div>'+
   '<p class="vd">'+esc0(r.verdict)+'</p>'+(r.line1?'<p class="why1">'+esc0(r.line1)+'</p>':"")+(r.schedule?'<p class="sch1">'+esc0(r.schedule)+'</p>':"")+'<a class="more" href="recap.html#'+t+'">Full recap →</a> <a class="more" href="index.html#home" style="margin-left:12px">My team →</a>'}
 document.getElementById("myCard").addEventListener("change",function(e){if(!e.target.matches("select"))return;var v=e.target.value;
  try{v?localStorage.setItem("myTeam",v):localStorage.removeItem("myTeam")}catch(_){}teamAccent();drawMine(1);drawBoard()});
@@ -171,14 +171,14 @@ get("data/predictions.csv").then(csv).then(function(r){var today=new Date().toLo
  var g=up.filter(function(x){return x.date===d}),el=document.getElementById("tonight");
  if(d!==today)document.getElementById("tnH").textContent="Next games · "+new Date(d+"T12:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
  el.innerHTML=g.slice(0,4).map(function(x){var hp=+x.home_prob,p=x.pick===x.home?hp:1-hp,fin=x.status==="final";
-  return '<a class="gm" href="predict.html"><div class="tm"><img src="logos/'+x.away+'.png" alt="">'+x.away+' <small>at</small> <img src="logos/'+x.home+'.png" alt="">'+x.home+' <small style="margin-left:auto">'+(fin?esc0(x.away_pts+"-"+x.home_pts):esc0(x.time_et))+'</small></div><div class="pk">Pick: '+x.pick+' · '+Math.round(p*100)+'%'+(fin?(x.correct==="1"?" ✓":" ✗"):"")+'</div></a>'}).join("")+(g.length>4?'<a class="gm" href="predict.html"><b>+'+(g.length-4)+' more games →</b></a>':"")}).catch(function(){document.getElementById("tonight").innerHTML='<p class="sub">No games on the schedule right now.</p>'});
+  return '<a class="gm" href="predict.html"><div class="tm"><img src="badges/'+x.away+'.svg" alt="">'+x.away+' <small>at</small> <img src="badges/'+x.home+'.svg" alt="">'+x.home+' <small style="margin-left:auto">'+(fin?esc0(x.away_pts+"-"+x.home_pts):esc0(x.time_et))+'</small></div><div class="pk">Pick: '+x.pick+' · '+Math.round(p*100)+'%'+(fin?(x.correct==="1"?" ✓":" ✗"):"")+'</div></a>'}).join("")+(g.length>4?'<a class="gm" href="predict.html"><b>+'+(g.length-4)+' more games →</b></a>':"")}).catch(function(){document.getElementById("tonight").innerHTML='<p class="sub">No games on the schedule right now.</p>'});
 // ---- Ticker title favorite text is set by the sim block above; trim its image size via CSS ----
 Promise.all(["trade_values","team_power","team_summary","live_values","draft_picks"].map(function(n){return get("data/"+n+".csv").then(csv).catch(function(){return[]})})).then(function(d){
  var tv=d[0],pw=d[1],ts=d[2],lv=d[3],pk=d[4],N=function(x){var v=parseFloat(x);return isNaN(v)?0:v};
  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
  var m=function(v){return(v<0?"−":"+")+"$"+Math.abs(v).toFixed(0)+"M"};
  var NM={ATL:"Atlanta",BOS:"Boston",BRK:"Brooklyn",CHO:"Charlotte",CHI:"Chicago",CLE:"Cleveland",DAL:"Dallas",DEN:"Denver",DET:"Detroit",GSW:"Golden State",HOU:"Houston",IND:"Indiana",LAC:"LA Clippers",LAL:"LA Lakers",MEM:"Memphis",MIA:"Miami",MIL:"Milwaukee",MIN:"Minnesota",NOP:"New Orleans",NYK:"New York",OKC:"Oklahoma City",ORL:"Orlando",PHI:"Philadelphia",PHO:"Phoenix",POR:"Portland",SAC:"Sacramento",SAS:"San Antonio",TOR:"Toronto",UTA:"Utah",WAS:"Washington"};
- var lg=function(t){return '<img src="logos/'+t+'.png" alt="" width="18" height="18" style="flex:none">'};
+ var lg=function(t){return '<img src="badges/'+t+'.svg" alt="" width="18" height="18" style="flex:none">'};
  var L={};lv.forEach(function(r){L[r.Player+"|"+r.Team]=N(r.week_m)});
  var P=tv.filter(function(r){return !/small/.test(r.flag||"")}).map(function(r){return{n:r.Player,t:r.Team,age:N(r.Age),sal:N(r.salary_2026_27_m),v:N(r.trade_value_m)+(L[r.Player+"|"+r.Team]||0),w:L[r.Player+"|"+r.Team]||0}});
  // Trade value top 5

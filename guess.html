@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#16212D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Second Apron"><!--/pwa--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<script src="nav.js?v=20261213e" data-page="guess"></script>
+<script src="nav.js?v=20261215e" data-page="guess"></script>
 <title>Guess the Player</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -194,7 +194,7 @@ function clues(p){
   return[
     {k:"Position and last season",v:`<b>${esc(POSN[p.pos]||"Player")}</b> · <span class="mono">${fmt(p.g)}</span> games, <span class="mono">${fmt(p.mp)}</span> minutes, <span class="mono">${fmt(p.ws,1)}</span> Win Shares, <span class="mono">${fmt(p.vorp,1)}</span> VORP`},
     {k:"Conference, age and contract",v:`${t[2]==="E"?"Eastern":"Western"} Conference · Age <span class="mono">${fmt(p.age)}</span> · ${p.rookie?"still on his rookie-scale deal":"veteran contract"} · <span class="mono">${fmt(p.yrs)}</span> ${p.yrs===1?"season":"seasons"} left`},
-    {k:"Team",v:`<img class="logo" src="logos/${p.team}.png" alt="" onerror="this.remove()">${esc(t[0])} · ${moved?"changed teams since last season":"same team as last season"}`},
+    {k:"Team",v:`<img class="logo" src="badges/${p.team}.svg" alt="" onerror="this.remove()">${esc(t[0])} · ${moved?"changed teams since last season":"same team as last season"}`},
     {k:"The paycheck",v:`<span class="mono">${money(p.sal)}</span> in 2026-27, <span class="mono">${money(p.total)}</span> left in total`},
     {k:"Ledger verdict",v:`This season's surplus value <span class="mono">${sgn(p.sur)}</span> · trade value ranks <span class="mono">${p.rank?ord(p.rank):"–"}</span> of ${ALL.length}`},
     {k:"Initials",v:`<span class="mono">${esc(init)}</span>`}
@@ -300,7 +300,7 @@ function resultCard(a){
   const t=TEAM[a.team],won=game.status==="won",pts=points(game);
   return`<section class="result" style="--tc:${t[1]}" aria-live="polite">
     <p class="eyebrow">${won?`Got it · ${pts} ${pts===1?"point":"points"}`:"Not this time"}</p>
-    <div class="who"><img class="logo" src="logos/${a.team}.png" alt="" onerror="this.remove()"><div><h2>${esc(a.name)}</h2><p class="muted">${esc(t[0])} · age ${fmt(a.age)}</p></div></div>
+    <div class="who"><img class="logo" src="badges/${a.team}.svg" alt="" onerror="this.remove()"><div><h2>${esc(a.name)}</h2><p class="muted">${esc(t[0])} · age ${fmt(a.age)}</p></div></div>
     <div class="facts">
       <div><b>${money(a.sal)}</b><span>2026-27 salary</span></div>
       <div><b>${sgn(a.sur)}</b><span>Surplus this season</span></div>
