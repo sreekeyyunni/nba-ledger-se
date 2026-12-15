@@ -8,6 +8,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 - 2026-12-15: Trade values and team value ranks move during games, in the browser (`livevalue.js` on `live.html` and
   the Ledger), on top of the overnight numbers, which stay the official base. Owner asked for it from the idea list.
+- 2026-12-15: The owner upgraded balldontlie to the NBA ALL-STAR tier ($9.99 a month). Used for licensed box scores
+  and a daily injury log (`pipeline/bdl_games.py`); `predict.py` adds its injured players that ESPN misses. It does not
+  cover advanced stats (WS, VORP, BPM), contracts or standings, so those stay on Basketball Reference for now; the
+  GOAT tier ($39.99) would add contracts and advanced box stats, not WS/VORP.
 - 2026-12-15: Gemini billing is on (prepaid credits); the owner's ceiling is $5-10 a month. Budget about $8 with
   per-job caps, Flash-Lite for simple jobs, low thinking, and a site-wide daily/monthly cap on the public Worker.
   Free-tier fallbacks that doubled spend (handoff rerun, 2.5 Flash) are gone. See docs/GEMINI_BUDGET.md.

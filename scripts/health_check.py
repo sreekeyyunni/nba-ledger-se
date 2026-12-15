@@ -45,6 +45,9 @@ FRESH = {
     "data/weekly_digest.md": (8 * DAY, "Sunday digest"),
     # Daily film room tagging (a quiet day with no new clips leaves the file as is)
     "data/film_room.json": (3 * DAY, "daily film room, Gemini"),
+    # balldontlie (paid ALL-STAR tier) box scores and injury log, nightly; missing = the key secret is missing or bad
+    "pipeline/data/bdl/injuries_log.csv": (2 * DAY, "nightly, balldontlie"),
+    "pipeline/data/bdl/player_games_2026.csv": (3 * DAY, "nightly, balldontlie"),
     # Monday sentiment (Gemini with search); one missed Monday is fine
     "data/sentiment_teams.csv": (15 * DAY, "Monday sentiment, Gemini"),
     # Monday weekly refresh (these change every week; the rest may not)
@@ -187,6 +190,8 @@ def main():
                                  if os.path.isfile(p) and p.endswith((".csv", ".json", ".md"))})
     file_lines = []
     for path in files:
+        if path.startswith("pipeline/data/bdl/") and not os.path.exists(path):
+            continue   # written from the first nightly run after the balldontlie key was added; stale is still caught
         bad = check_file(path)
         ts = last_commit(path)
         age = NOW - ts if ts else None
