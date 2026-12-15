@@ -10,6 +10,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
   pick carries a confidence tier (Toss-up, Lean, Confident, Strong) with that tier's season hit rate, and a Track
   record card shows live picks by tier and week by week next to the Vegas favorites in the same games. Live picks
   only; the calibration rows moved out of Model accountability into it. Owner picked it from the upgrade list.
+- 2026-12-15: Phone alerts for your team (big trade-value swings, injury news that moves a game, disagreements with
+  Vegas). Owner's rule: strictly optional, off by default, easy to turn off. Free only: Web Push with VAPID keys made
+  and kept by the Worker (no new secrets), phones stored in a Durable Object with only the push address, team, kinds
+  and time zone; at most 3 a day, none 10pm-8am local. iPhone needs the site on the Home Screen.
 - 2026-12-15: Trade values and team value ranks move during games, in the browser (`livevalue.js` on `live.html` and
   the Ledger), on top of the overnight numbers, which stay the official base. Owner asked for it from the idea list.
 - 2026-12-15: Gemini billing is on (prepaid credits); the owner's ceiling is $5-10 a month. Budget about $8 with

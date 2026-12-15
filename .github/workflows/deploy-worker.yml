@@ -55,3 +55,5 @@ jobs:
             -d '{"query":"Top 10 teams by 2nd-apron exposure"}')
           echo "QUERY $code"; head -c 600 plan.json; echo
           [ "$code" = "200" ] && python3 -c "import json; p=json.load(open('plan.json'))['plan']; assert p['dataset'] in ('team_cap','trade_values','predictions')"
+          # Phone alerts: the VAPID public key must come back (made once, kept in the PushHub Durable Object)
+          curl -sf "$URL/push/key" -H "Origin: https://sreekeyyunni.github.io" | python3 -c "import json,sys; k=json.load(sys.stdin)['publicKey']; assert len(k) > 80; print('push key ok')"
