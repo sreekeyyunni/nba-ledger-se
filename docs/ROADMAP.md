@@ -26,8 +26,10 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
   Worker deploy, iPhone from the Home Screen app included.
 - Merge or close open pull requests: #39 (film room daily) and #2 (old landing page from October, likely stale).
 - Confirm the new Monday sentiment job's first run looks as good as the hand-made weeks.
-- Predictor retest on the richer ML dataset (who was missing, closing lines, rest, form):
-  `pipeline/ml/results/retest_summary.md`. Live picks change only if a model clearly beats the line.
+- Deadline war room (`warroom.html`) is live for the Feb 11, 2027 deadline; watch the rumor feed's tagging quality
+  in its first weeks. Later: move the Trade lab in `gm.html` onto the shared `tradecheck.js`.
+- Predictor retest on the richer ML dataset done Dec 15 (`pipeline/ml/results/retest_summary.md`): the line stays
+  best, so live picks are unchanged. Rerun once `pipeline/data/injury_history.csv` has a few months of pregame lists.
 
 ## Next (proposed, not decided)
 

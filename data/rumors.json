@@ -1,0 +1,589 @@
+{
+ "updated_at": "2026-12-15T13:14:00+00:00",
+ "deadline": "2027-02-11T20:00:00Z",
+ "sources": [
+  {
+   "name": "ESPN",
+   "ok": true,
+   "items": 0
+  },
+  {
+   "name": "RealGM",
+   "ok": true,
+   "items": 8
+  },
+  {
+   "name": "CBS Sports",
+   "ok": true,
+   "items": 8
+  }
+ ],
+ "gemini_calls": {
+  "2026-12-15": 1
+ },
+ "items": [
+  {
+   "title": "Pacers Make Jarace Walker, Ben Sheppard Available In Trade Talks",
+   "url": "https://basketball.realgm.com/wiretap/288843/Pacers-Make-Jarace-Walker-Ben-Sheppard-Available-In-Trade-Talks",
+   "published": "2026-12-15T06:39:37+00:00",
+   "snippet": "The Indiana Pacers are entertaining offers for Jarace Walker and Ben Sheppard, sources told Marc Stein of The Stein Line. The Pacers are also looking to package the two players to get a veteran wing in return. Walker is averaging 5.4 points and 4.5 rebounds on the season, with…",
+   "source": "RealGM",
+   "id": "f6e8f5a4855b",
+   "kind": "rumor",
+   "teams": [
+    "IND"
+   ],
+   "players": [
+    {
+     "name": "Ben Sheppard",
+     "team": "IND"
+    },
+    {
+     "name": "Jarace Walker",
+     "team": "IND"
+    }
+   ],
+   "deal": null,
+   "summary": "The Pacers have made Jarace Walker and Ben Sheppard available in trade talks.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "Nuggets Expected To Be Activate Ahead Of Trade Deadline; Kings Interested In Aaron Gordon",
+   "url": "https://basketball.realgm.com/wiretap/288842/Nuggets-Expected-To-Be-Activate-Ahead-Of-Trade-Deadline;-Kings-Interested-In-Aaron-Gordon",
+   "published": "2026-12-15T06:28:19+00:00",
+   "snippet": "The Denver Nuggets are expected to make at least one deal before February's trade deadline, sources told Marc Stein of The Stein Line. The Nuggets are currently the only team in the second apron. Aaron Gordon is reportedly drawing interest from the Kings, according to Stein. Cam…",
+   "source": "RealGM",
+   "id": "c295c8cfddd0",
+   "kind": "rumor",
+   "teams": [
+    "DEN",
+    "SAC"
+   ],
+   "players": [
+    {
+     "name": "Aaron Gordon",
+     "team": "DEN"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "DEN",
+     "SAC"
+    ],
+    "moves": [
+     {
+      "player": "Aaron Gordon",
+      "from": "DEN",
+      "to": "SAC"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "The Kings are interested in acquiring Aaron Gordon from the Nuggets.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "Trey Murphy III Expected To Continue To Draw Trade Interest",
+   "url": "https://basketball.realgm.com/wiretap/288841/Trey-Murphy-III-Expected-To-Continue-To-Draw-Trade-Interest",
+   "published": "2026-12-15T06:22:46+00:00",
+   "snippet": "Team around the league are expected to continue pursuing Trey Murphy III despite his recent trade to the Brooklyn Nets, according to Marc Stein of The Stein Line. The Warriors, Pacers, and Pistons have shown interest in Murphy in recent years. Murphy and Jordan Poole, who was…",
+   "source": "RealGM",
+   "id": "234fe1f2d50b",
+   "kind": "rumor",
+   "teams": [
+    "BRK",
+    "GSW",
+    "IND",
+    "DET",
+    "NOP"
+   ],
+   "players": [
+    {
+     "name": "Trey Murphy III",
+     "team": "NOP"
+    },
+    {
+     "name": "Jordan Poole",
+     "team": "NOP"
+    }
+   ],
+   "deal": null,
+   "summary": "Trey Murphy III continues to draw trade interest from teams around the league.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "Sixers Emerge As Team To Watch For Anthony Davis Trade",
+   "url": "https://basketball.realgm.com/wiretap/288840/Sixers-Emerge-As-Team-To-Watch-For-Anthony-Davis-Trade",
+   "published": "2026-12-15T06:08:51+00:00",
+   "snippet": "The Philadelphia 76ers have emerged as a \"team to watch\" to potentially make a trade for Anthony Davis, sources told Marc Stein of The Stein Line. The Sixers can offer Joel Embiid as a salary match for Davis' contract, though Embiid's deal runs an extra year due to a player…",
+   "source": "RealGM",
+   "id": "abb915f187d8",
+   "kind": "rumor",
+   "teams": [
+    "PHI",
+    "WAS"
+   ],
+   "players": [
+    {
+     "name": "Anthony Davis",
+     "team": "WAS"
+    },
+    {
+     "name": "Joel Embiid",
+     "team": "PHI"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "PHI",
+     "WAS"
+    ],
+    "moves": [
+     {
+      "player": "Anthony Davis",
+      "from": "WAS",
+      "to": "PHI"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "The Philadelphia 76ers have emerged as a team to watch for a potential trade involving Anthony Davis.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "Celtics Among Teams Interested In Anthony Davis Ahead Of Trade Deadline",
+   "url": "https://basketball.realgm.com/wiretap/288837/Celtics-Among-Teams-Interested-In-Anthony-Davis-Ahead-Of-Trade-Deadline",
+   "published": "2026-12-14T20:04:01+00:00",
+   "snippet": "The Boston Celtics are among five teams viewed as most interested in Washington Wizards star Anthony Davis, who is expected to be traded before the Feb. 11 deadline. The Golden State Warriors, Toronto Raptors, Atlanta Hawks and Portland Trail Blazers have been previously linked…",
+   "source": "RealGM",
+   "id": "db17f8c19e0a",
+   "kind": "rumor",
+   "teams": [
+    "BOS",
+    "WAS",
+    "GSW",
+    "TOR",
+    "ATL",
+    "POR"
+   ],
+   "players": [
+    {
+     "name": "Anthony Davis",
+     "team": "WAS"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "BOS",
+     "WAS"
+    ],
+    "moves": [
+     {
+      "player": "Anthony Davis",
+      "from": "WAS",
+      "to": "BOS"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "The Celtics are among several teams interested in trading for Anthony Davis.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "NBA rumors: Celtics, Warriors among five Anthony Davis suitors; could Knicks trade Karl-Anthony Towns?",
+   "url": "https://www.cbssports.com/nba/news/nba-rumors-celtics-warriors-anthony-davis-knicks-trade-karl-anthony-towns/",
+   "published": "2026-12-14T19:40:10+00:00",
+   "snippet": "The answer to the latter is probably not, but KAT's free agency looms heavy",
+   "source": "CBS Sports",
+   "id": "159862578995",
+   "kind": "rumor",
+   "teams": [
+    "BOS",
+    "GSW",
+    "NYK",
+    "WAS"
+   ],
+   "players": [
+    {
+     "name": "Karl-Anthony Towns",
+     "team": "NYK"
+    },
+    {
+     "name": "Anthony Davis",
+     "team": "WAS"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "BOS",
+     "WAS"
+    ],
+    "moves": [
+     {
+      "player": "Anthony Davis",
+      "from": "WAS",
+      "to": "BOS"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "Multiple teams including the Celtics and Warriors are suitors for Anthony Davis.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "Knicks Targeting Big Man Ahead Of Trade Deadline",
+   "url": "https://basketball.realgm.com/wiretap/288832/Knicks-Targeting-Big-Man-Ahead-Of-Trade-Deadline",
+   "published": "2026-12-14T15:51:46+00:00",
+   "snippet": "The New York Knicks are seeking a big man on the trade market, multiple league sources tell The Athletic. The defending NBA champions are 13-12 with the Feb. 11 trade deadline approaching. New York would also acquire a bigger, ballhandling wing or guard if the price makes sense.…",
+   "source": "RealGM",
+   "id": "6a70cfc97614",
+   "kind": "rumor",
+   "teams": [
+    "NYK"
+   ],
+   "players": [],
+   "deal": null,
+   "summary": "The New York Knicks are targeting a big man on the trade market.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "Knicks' Miles McBride Out With Sports Hernia, Trade Appears More Likely Than Extension",
+   "url": "https://basketball.realgm.com/wiretap/288829/Knicks-Miles-McBride-Out-With-Sports-Hernia-Trade-Appears-More-Likely-Than-Extension",
+   "published": "2026-12-14T13:51:05+00:00",
+   "snippet": "New York Knicks guard Miles McBride is suffering through another frustrating, injury-plagued season. McBride is again out of the lineup due to a sports hernia. This is the second season in a row that injury has sidelined McBride. Last season, the veteran guard was out for two…",
+   "source": "RealGM",
+   "id": "bb175844e8a2",
+   "kind": "rumor",
+   "teams": [
+    "NYK"
+   ],
+   "players": [
+    {
+     "name": "Miles McBride",
+     "team": "NYK"
+    }
+   ],
+   "deal": null,
+   "summary": "Injured guard Miles McBride faces a growing likelihood of being traded by the Knicks.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "NBA rumors: What's next for Pelicans after Trey Murphy III-Michael Porter Jr. trade, plus Nets eyeing a star?",
+   "url": "https://www.cbssports.com/nba/news/nba-rumors-pelicans-zion-williamson-nets-cavaliers/",
+   "published": "2026-12-13T14:37:02+00:00",
+   "snippet": "The Nets and Pelicans pulled off the biggest trade of the season on Thursday, but neither should be done yet",
+   "source": "CBS Sports",
+   "id": "50f4293a072e",
+   "kind": "agreed",
+   "teams": [
+    "NOP",
+    "BRK"
+   ],
+   "players": [
+    {
+     "name": "Trey Murphy III",
+     "team": "NOP"
+    },
+    {
+     "name": "Michael Porter Jr.",
+     "team": "BRK"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "NOP",
+     "BRK"
+    ],
+    "moves": [
+     {
+      "player": "Trey Murphy III",
+      "from": "NOP",
+      "to": "BRK"
+     },
+     {
+      "player": "Michael Porter Jr.",
+      "from": "BRK",
+      "to": "NOP"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "The Nets and Pelicans completed a trade involving Trey Murphy III and Michael Porter Jr.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "Day'Ron Sharpe Drawing Trade Interest For Nets",
+   "url": "https://basketball.realgm.com/wiretap/288796/DayRon-Sharpe-Drawing-Trade-Interest-For-Nets",
+   "published": "2026-12-12T22:24:28+00:00",
+   "snippet": "The Brooklyn Nets are still searching through options for their roster in the wake of completing a trade with the New Orleans Pelicans. The Nets have considered a swap of Julius Randle for Domantas Sabonis, but those talks are not considered to be active at the moment. On the…",
+   "source": "RealGM",
+   "id": "c171901c7484",
+   "kind": "talks",
+   "teams": [
+    "BRK",
+    "NOP",
+    "SAC"
+   ],
+   "players": [
+    {
+     "name": "Day'Ron Sharpe",
+     "team": "BRK"
+    },
+    {
+     "name": "Julius Randle",
+     "team": "BRK"
+    },
+    {
+     "name": "Domantas Sabonis",
+     "team": "SAC"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "BRK",
+     "SAC"
+    ],
+    "moves": [
+     {
+      "player": "Julius Randle",
+      "from": "BRK",
+      "to": "SAC"
+     },
+     {
+      "player": "Domantas Sabonis",
+      "from": "SAC",
+      "to": "BRK"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "The Nets considered a trade involving Julius Randle and Domantas Sabonis.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "If the Pelicans have a plan, it should start with flipping Michael Porter Jr. and trading Zion Williamson",
+   "url": "https://www.cbssports.com/nba/news/pelicans-michael-porter-jr-trade-zion-williamson-joe-dumars/",
+   "published": "2026-12-12T16:07:15+00:00",
+   "snippet": "Chances are, Joe Dumars will do the exact opposite",
+   "source": "CBS Sports",
+   "id": "d59261b9ccb4",
+   "kind": "rumor",
+   "teams": [
+    "NOP",
+    "BRK"
+   ],
+   "players": [
+    {
+     "name": "Zion Williamson",
+     "team": "NOP"
+    },
+    {
+     "name": "Michael Porter Jr.",
+     "team": "BRK"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "NOP",
+     "BRK"
+    ],
+    "moves": [
+     {
+      "player": "Michael Porter Jr.",
+      "from": "BRK",
+      "to": "NOP"
+     },
+     {
+      "player": "Zion Williamson",
+      "from": "NOP",
+      "to": "BRK"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "Discussion suggests the Pelicans should consider trading Michael Porter Jr. and Zion Williamson.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up",
+   "url": "https://www.cbssports.com/nba/news/nba-trade-rumors-anthony-davis-zion-williamson-evan-mobley-julius-randle/",
+   "published": "2026-12-11T16:39:25+00:00",
+   "snippet": "After the Trey Murphy-for-Michael Porter Jr. trade late Thursday night, who could be moved next?",
+   "source": "CBS Sports",
+   "id": "f6075c924c81",
+   "kind": "rumor",
+   "teams": [
+    "NOP",
+    "BRK",
+    "CLE",
+    "WAS"
+   ],
+   "players": [
+    {
+     "name": "Trey Murphy III",
+     "team": "NOP"
+    },
+    {
+     "name": "Zion Williamson",
+     "team": "NOP"
+    },
+    {
+     "name": "Michael Porter Jr.",
+     "team": "BRK"
+    },
+    {
+     "name": "Evan Mobley",
+     "team": "CLE"
+    },
+    {
+     "name": "Anthony Davis",
+     "team": "WAS"
+    }
+   ],
+   "deal": null,
+   "summary": "Trade rumors swirl around players like Anthony Davis, Zion Williamson, and Evan Mobley.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "Trey Murphy III-for-Michael Porter Jr. trade grades: Why Nets won the exchange of sweet shooting wings",
+   "url": "https://www.cbssports.com/nba/news/trey-murphy-iii-michael-porter-jr-trade-grades-nets-pelicans/",
+   "published": "2026-12-11T15:16:37+00:00",
+   "snippet": "The Nets flipped picks they didn't want anyway, while the Pelicans' long-term plan remains a mystery to everyone involved",
+   "source": "CBS Sports",
+   "id": "2e1dadf82b64",
+   "kind": "agreed",
+   "teams": [
+    "BRK",
+    "NOP"
+   ],
+   "players": [
+    {
+     "name": "Trey Murphy III",
+     "team": "NOP"
+    },
+    {
+     "name": "Michael Porter Jr.",
+     "team": "BRK"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "BRK",
+     "NOP"
+    ],
+    "moves": [
+     {
+      "player": "Trey Murphy III",
+      "from": "NOP",
+      "to": "BRK"
+     },
+     {
+      "player": "Michael Porter Jr.",
+      "from": "BRK",
+      "to": "NOP"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "Analysis evaluates the trade between the Nets and Pelicans involving Trey Murphy III and Michael Porter Jr.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "NBA trade rumors: Could Pacers take calls for Pascal Siakam? Plus more Anthony Davis, Domantas Sabonis chatter",
+   "url": "https://www.cbssports.com/nba/news/nba-trade-rumors-pacers-pascal-siakam-plus-anthony-davis-domantas-sabonis/",
+   "published": "2026-12-10T17:06:49+00:00",
+   "snippet": "If the Pacers don't turn things around by the deadline, they could shake up the trade market as sellers",
+   "source": "CBS Sports",
+   "id": "c5cdd0435742",
+   "kind": "rumor",
+   "teams": [
+    "IND",
+    "SAC",
+    "WAS"
+   ],
+   "players": [
+    {
+     "name": "Domantas Sabonis",
+     "team": "SAC"
+    },
+    {
+     "name": "Anthony Davis",
+     "team": "WAS"
+    },
+    {
+     "name": "Pascal Siakam",
+     "team": "IND"
+    }
+   ],
+   "deal": null,
+   "summary": "The Pacers could take calls for Pascal Siakam if their season struggles continue.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "Naz Reid seemingly denies report that he requested trade just months into Charlotte Hornets tenure",
+   "url": "https://www.cbssports.com/nba/news/naz-reid-trade-rumors-charlotte-hornets-denies-request/",
+   "published": "2026-12-10T15:13:05+00:00",
+   "snippet": "The Hornets are just 5-16 in a disappointing season, but they're only three games out of the Play-In Tournament",
+   "source": "CBS Sports",
+   "id": "9ddea99a05c8",
+   "kind": "rumor",
+   "teams": [
+    "CHO"
+   ],
+   "players": [
+    {
+     "name": "Naz Reid",
+     "team": "CHO"
+    }
+   ],
+   "deal": null,
+   "summary": "Naz Reid seemingly denied reports that he requested a trade from the Hornets.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  },
+  {
+   "title": "Pelicans landing spots: Best fits as New Orleans reportedly takes calls on Trey Murphy, Jordan Poole, more",
+   "url": "https://www.cbssports.com/nba/news/pelicans-landing-spots-trey-murphy-herbert-jones-jordan-poole-bennedict-mathurin-trade-deadline/",
+   "published": "2026-12-09T18:54:38+00:00",
+   "snippet": "Plus, the Pelicans aren't having trade conversations about Zion Williamson, but at some point, they're going to have to make a decision",
+   "source": "CBS Sports",
+   "id": "4f38a51b272e",
+   "kind": "rumor",
+   "teams": [
+    "NOP"
+   ],
+   "players": [
+    {
+     "name": "Trey Murphy III",
+     "team": "NOP"
+    },
+    {
+     "name": "Zion Williamson",
+     "team": "NOP"
+    },
+    {
+     "name": "Jordan Poole",
+     "team": "NOP"
+    }
+   ],
+   "deal": null,
+   "summary": "The Pelicans are taking trade calls on players like Trey Murphy and Jordan Poole.",
+   "by": "gemini",
+   "seen_at": "2026-12-15T13:14:00+00:00"
+  }
+ ]
+}
