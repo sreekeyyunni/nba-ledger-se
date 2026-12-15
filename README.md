@@ -69,7 +69,7 @@ _Written automatically by `scripts/readme_status.py` after each data run. Don't 
 
 **Model record (live picks this season):** 219-119, 64.8% correct.
 
-**Pages (19):** [About](about.html) · [Cap Sheet](capsheet.html) · [AI GM Desk](desk.html) · [Be the GM](gm.html) · [Transaction Grader](grader.html) · [Guess the Player](guess.html) · [Home](home.html) · [Live games](live.html) · [Offseason Mode](offseason.html) · [Multi-year Outlook](outlook.html) · [Game Predictions](predict.html) · [Ledger Query](query.html) · [Who's Winning](recap.html) · [Sentiment Pulse](sentiment.html) · [Starting Five Series](series.html) · [Season Sim](sim.html) · [Play Styles](styles.html) · [Tough Spots](tough.html) · [Deadline war room](warroom.html)
+**Pages (20):** [Page not found](404.html) · [About](about.html) · [Cap Sheet](capsheet.html) · [AI GM Desk](desk.html) · [Be the GM](gm.html) · [Transaction Grader](grader.html) · [Guess the Player](guess.html) · [Home](home.html) · [Live games](live.html) · [Offseason Mode](offseason.html) · [Multi-year Outlook](outlook.html) · [Game Predictions](predict.html) · [Ledger Query](query.html) · [Who's Winning](recap.html) · [Sentiment Pulse](sentiment.html) · [Starting Five Series](series.html) · [Season Sim](sim.html) · [Play Styles](styles.html) · [Tough Spots](tough.html) · [Deadline war room](warroom.html)
 
 | Data | Updates | Last changed |
 |---|---|---|
