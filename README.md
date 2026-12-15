@@ -69,7 +69,7 @@ _Written automatically by `scripts/readme_status.py` after each data run. Don't 
 
 **Model record (live picks this season):** 224-121, 64.9% correct.
 
-**Pages (20):** [Page not found](404.html) · [About](about.html) · [Cap sheet](capsheet.html) · [AI GM](desk.html) · [Be the GM](gm.html) · [Transactions](grader.html) · [Guess the player](guess.html) · [Home](home.html) · [Live games](live.html) · [Offseason](offseason.html) · [Multi-year outlook](outlook.html) · [Tonight&#x27;s picks](predict.html) · [Ledger query](query.html) · [Who&#x27;s winning this week](recap.html) · [Sentiment](sentiment.html) · [Starting 5](series.html) · [Season sim](sim.html) · [Play styles](styles.html) · [Tough spots](tough.html) · [Deadline war room](warroom.html)
+**Pages (21):** [Page not found](404.html) · [About](about.html) · [Cap sheet](capsheet.html) · [AI GM](desk.html) · [Be the GM](gm.html) · [Transactions](grader.html) · [Guess the player](guess.html) · [Home](home.html) · [Live games](live.html) · [Offseason](offseason.html) · [Multi-year outlook](outlook.html) · [Tonight&#x27;s picks](predict.html) · [Ledger query](query.html) · [Who&#x27;s winning this week](recap.html) · [Sentiment](sentiment.html) · [Starting 5](series.html) · [Season sim](sim.html) · [Style lab](stylelab.html) · [Play styles](styles.html) · [Tough spots](tough.html) · [Deadline war room](warroom.html)
 
 | Data | Updates | Last changed |
 |---|---|---|
@@ -79,7 +79,7 @@ _Written automatically by `scripts/readme_status.py` after each data run. Don't 
 | Transactions | twice daily | Dec 14, 4:50AM ET |
 | Trade rumors | every two hours | Dec 15, 8:14AM ET |
 | Daily briefing (Gemini) | twice daily | Dec 15, 9:45AM ET |
-| Injury alerts | hourly, evenings | Dec 15, 10:13AM ET |
+| Injury alerts | hourly, evenings | Dec 15, 1:06PM ET |
 | Contract and trade values | Mondays, adjusted nightly | Dec 15, 2:46AM ET |
 | Player stats | Mondays | Dec 14, 11:39AM ET |
 | Weekly digest | Sundays | Dec 13, 11:44PM ET |
