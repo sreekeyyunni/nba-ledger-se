@@ -273,7 +273,7 @@ def fetch_injuries_bdl(today, api_key, out=INJURY_FILE):
     import subprocess
     import time
     rows, cursor = [], None
-    for page in range(5):   # about 2 pages in season; paced for the free tier's 5 requests a minute
+    for page in range(10):   # about 2 pages in season
         url = "https://api.balldontlie.io/v1/player_injuries?per_page=100" + (f"&cursor={cursor}" if cursor else "")
         data = json.loads(bdl_get(url, api_key))
         for inj in data.get("data", []):
@@ -288,10 +288,24 @@ def fetch_injuries_bdl(today, api_key, out=INJURY_FILE):
         cursor = data.get("meta", {}).get("next_cursor")
         if not cursor:
             break
-        time.sleep(13)
+        time.sleep(1.1)   # ALL-STAR tier: 60 requests a minute
     if not rows:
         raise ValueError("balldontlie injury feed came back empty")
     write_csv(out, ["player", "team", "updated", "note"], rows)
+
+
+def merge_injuries_bdl(today, api_key):
+    """Add balldontlie's injured players that ESPN's list misses (ESPN stays first for anyone on both)."""
+    tmp = INJURY_FILE.with_name("injuries_bdl.csv")
+    fetch_injuries_bdl(today, api_key, out=tmp)
+    rows = read_csv(INJURY_FILE)
+    have = {key(r["player"]) for r in rows}
+    extra = [r for r in read_csv(tmp) if key(r["player"]) not in have]
+    tmp.unlink()
+    if extra:
+        write_csv(INJURY_FILE, ["player", "team", "updated", "note"],
+                  [[r["player"], r["team"], r["updated"], r["note"]] for r in rows + extra])
+    print(f"  balldontlie added {len(extra)} injured players ESPN didn't list")
 
 
 # ---------- model ----------
@@ -587,6 +601,11 @@ def main():
             update_scores_bdl(today, api_key)
         try:
             fetch_injuries_espn()
+            if bdl_key():
+                try:
+                    merge_injuries_bdl(today, bdl_key())
+                except Exception as e:
+                    print(f"  balldontlie injuries skipped ({e})")
         except Exception as e:   # ESPN changes its feeds now and then; balldontlie (paid key) or BBRef has the same list
             try:
                 if not bdl_key():
