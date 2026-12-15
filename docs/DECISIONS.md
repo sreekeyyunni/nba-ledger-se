@@ -6,6 +6,8 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-15: Trade values and team value ranks move during games, in the browser (`livevalue.js` on `live.html` and
+  the Ledger), on top of the overnight numbers, which stay the official base. Owner asked for it from the idea list.
 - 2026-12-15: The owner upgraded balldontlie to the NBA ALL-STAR tier ($9.99 a month). Used for licensed box scores
   and a daily injury log (`pipeline/bdl_games.py`); `predict.py` adds its injured players that ESPN misses. It does not
   cover advanced stats (WS, VORP, BPM), contracts or standings, so those stay on Basketball Reference for now; the

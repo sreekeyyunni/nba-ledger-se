@@ -43,7 +43,7 @@ reviews other AIs' pull requests, and keeps the project's memory in the repo, no
    | Area | Owner |
    |---|---|
    | Data pipeline: `pipeline/`, `scripts/`, `.github/workflows/`, `data/` files the jobs write | Lead AI (Claude as of Dec 2026) |
-   | Pages: `*.html`, `nav.js`, page JS (`sim.js`, `simui.js`, `fit.js`, `tough.js`), styling and copy | Any AI |
+   | Pages: `*.html`, `nav.js`, page JS (`sim.js`, `simui.js`, `fit.js`, `tough.js`, `livevalue.js`), styling and copy | Any AI |
    | `worker/` (Cloudflare Worker) | Any AI, through a pull request here only; never edit it in the Cloudflare dashboard (the next deploy overwrites it) |
    | Secrets | Nobody in code. Keys live in GitHub secrets or the Mac's `.env` (see rule 4) |
 
@@ -85,6 +85,7 @@ reviews other AIs' pull requests, and keeps the project's memory in the repo, no
 | `index.html` | Main app: Home, My team, Players, Teams, Trade machine (hash routes) |
 | `gm.html`, `desk.html`, `grader.html`, `offseason.html`, `styles.html`, `sim.html`, `series.html`, `capsheet.html`, `predict.html`, `sentiment.html`, `guess.html` | Be the GM, AI GM, Transactions, Offseason, Play styles, Season sim, Starting 5, Cap sheet, Predictions, Sentiment, Guess the player |
 | `pipeline/live.py`, `data/live_values.csv` | Trade values that move with each night's games (ESPN box scores, game score vs. the player's own three-week norm, $0.25M a point, capped at $10M); `index.html` adds `week_m` to trade values, Home shows movers |
+| `livevalue.js` | Trade values that move during tonight's games, in the browser: ESPN live box scores, game score vs. the player's per-minute pace from `pipeline/data/game_lines.csv` ($0.25M a point; a final game is scored like `live.py` will score it; week plus tonight inside the $10M cap; games already in `game_lines.csv` are skipped). `live.html` shows risers, fallers, team value ranks and a Value column in the box score; `index.html` adds tonight's move to trade values (player page, Players, Trade machine). Polls only while games are live, every 60 seconds |
 | `outlook.html` | Multi-year outlook: contract value by season per team from `trade_values.csv` sv_y1..4, payroll from `cap_sheet.csv`, firsts from `draft_picks.csv` |
 | `recap.html` | "Who's winning": every team's last two weeks from `data/recap.csv`; also feeds the Home hero (your team, risers, fallers) |
 | `tough.html`, `tough.js` | Tough spots (most screwed teams, contract squeezes, stuck players); `tough.js` scoring is shared with the Home card |
