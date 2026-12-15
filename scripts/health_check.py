@@ -126,6 +126,9 @@ def check_workflows(problems, lines):
                 continue
             problems.append(f"Workflow `{wf}`: couldn't read its runs ({e})")
             continue
+        if not last and os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+            lines.append(f"| `{wf}` | not on main yet (added by this pull request) | - |")
+            continue
         if last and last[0]["conclusion"] != "success":
             problems.append(f"Workflow `{wf}`: last run on main ended `{last[0]['conclusion']}` "
                             f"([run]({last[0]['html_url']}))")
