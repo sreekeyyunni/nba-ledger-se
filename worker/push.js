@@ -13,6 +13,8 @@
 // time zone, what was sent. No names, emails or IPs. A phone that turns alerts off, or whose push service
 // answers 404/410, is deleted.
 
+// The feed is a public data file. If the repo goes private, set ALERTS_URL in wrangler.toml [vars] to the
+// site's own copy (e.g. https://<site>/data/push_alerts.json); raw.githubusercontent.com only serves public repos.
 const ALERTS_URL = "https://raw.githubusercontent.com/sreekeyyunni/nba-ledger-se/main/data/push_alerts.json";
 const SUBJECT = "https://sreekeyyunni.github.io/nba-ledger-se/";   // VAPID contact (a URL, no personal email)
 const TEAMS = new Set(("ATL BOS BRK CHI CHO CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC " +
@@ -239,7 +241,7 @@ export async function pushRoute(request, env, headers) {
 // Cron: fetch the alerts feed and let the hub send what's new.
 export async function pushCron(env) {
   if (!env.PUSH_HUB) return;
-  const r = await fetch(ALERTS_URL + "?t=" + Math.floor(Date.now() / 300000), { cf: { cacheTtl: 60 } });
+  const r = await fetch((env.ALERTS_URL || ALERTS_URL) + "?t=" + Math.floor(Date.now() / 300000), { cf: { cacheTtl: 60 } });
   if (!r.ok) return;
   let feed;
   try { feed = await r.json(); } catch { return; }
