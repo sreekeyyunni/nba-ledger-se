@@ -28,6 +28,8 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
 - Confirm the new Monday sentiment job's first run looks as good as the hand-made weeks.
 - Deadline war room (`warroom.html`) is live for the Feb 11, 2027 deadline; watch the rumor feed's tagging quality
   in its first weeks. Later: move the Trade lab in `gm.html` onto the shared `tradecheck.js`.
+- Predictor retest on the richer ML dataset done Dec 15 (`pipeline/ml/results/retest_summary.md`): the line stays
+  best, so live picks are unchanged. Rerun once `pipeline/data/injury_history.csv` has a few months of pregame lists.
 
 ## Next (proposed, not decided)
 

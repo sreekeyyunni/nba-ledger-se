@@ -10,6 +10,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
   pick carries a confidence tier (Toss-up, Lean, Confident, Strong) with that tier's season hit rate, and a Track
   record card shows live picks by tier and week by week next to the Vegas favorites in the same games. Live picks
   only; the calibration rows moved out of Model accountability into it. Owner picked it from the upgrade list.
+- 2026-12-15: Build a better ML dataset and retest the predictor (owner said yes): ESPN box scores since 2021-22
+  for who was missing, Bet Better + ESPN closing lines, rest/form features, walk-forward by season
+  (`pipeline/ml/retest.py`). Start an append-only injury history (`pipeline/injury_log.py`, hourly) so future
+  tests know who was out before tip-off. Basketball Reference data stays private to `pipeline/ml/` experiments.
 - 2026-12-15: Deadline war room (Front office tab): rumor feed from free public news feeds (ESPN news API, RealGM and
   CBS Sports RSS; headline, link and snippet only, no article text), graded on the spot with the same CBA
   salary math as the Trade lab, plus salary-filler suggestions. Gemini Flash-Lite tags rumors at most 3 times a day.
