@@ -82,8 +82,8 @@ _Written automatically by `scripts/readme_status.py` after each data run. Don't 
 | Contract and trade values | Mondays, adjusted nightly | Dec 14, 11:39AM ET |
 | Player stats | Mondays | Dec 14, 11:39AM ET |
 | Weekly digest | Sundays | Dec 13, 11:44PM ET |
-| Film room (Gemini) | Sundays | Dec 14, 8:26AM ET |
-| Media sentiment (Gemini) | Mondays | Dec 7, 3:45PM ET |
+| Film room (Gemini) | Sundays | Dec 14, 10:04PM ET |
+| Media sentiment (Gemini) | Mondays | Dec 14, 3:45PM ET |
 | Play styles | Mondays | Dec 14, 11:39AM ET |
 
 <!-- status:end -->
