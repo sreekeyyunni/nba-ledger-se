@@ -95,6 +95,9 @@ Check actual use at GitHub Settings > Billing and licensing > Usage after the fi
 - `scripts/health_check.py` `SITE`, the Origin header in `deploy-worker.yml`, `gm.html` `PLAY_URL`, README link,
   AGENTS.md (hosting line, layout).
 - `wrangler.jsonc`: `workers_dev: false`, so only the domain serves the site.
+- If the push-alerts Worker cron (PR #53) is merged: set `ALERTS_URL` in `worker/wrangler.toml` `[vars]` to
+  `https://<domain>/data/push_alerts.json`, because raw.githubusercontent.com stops serving a private repo.
+- Check any other job or page that reads from raw.githubusercontent.com or github.io before the flip.
 - Confirm the health check passes against the new site, then hand back for the flip.
 
 ### Owner, in GitHub (last, after the new site has worked for a day or two)
