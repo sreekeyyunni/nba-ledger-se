@@ -25,6 +25,8 @@ COLUMNS = {
     # added after the original columns (pages read by name)
     "GS": ["games_started", "gs"], "PER": ["per"], "TS%": ["ts_pct"], "USG%": ["usg_pct"],
     "OWS": ["ows"], "DWS": ["dws"], "OBPM": ["obpm"], "DBPM": ["dbpm"],
+    # for play_styles.py (Dec 2026)
+    "AST%": ["ast_pct"], "TRB%": ["trb_pct"], "STL%": ["stl_pct"], "BLK%": ["blk_pct"],
 }
 
 

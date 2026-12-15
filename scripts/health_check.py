@@ -44,13 +44,15 @@ FRESH = {
     "data/weekly_digest.md": (8 * DAY, "Sunday digest"),
     # Daily film room tagging (a quiet day with no new clips leaves the file as is)
     "data/film_room.json": (3 * DAY, "daily film room, Gemini"),
+    # Monday sentiment (Gemini with search); one missed Monday is fine
+    "data/sentiment_teams.csv": (15 * DAY, "Monday sentiment, Gemini"),
     # Monday weekly refresh (these change every week; the rest may not)
     "data/movers.csv": (9 * DAY, "Monday weekly"),
     "pipeline/data/advanced_2026_27.csv": (9 * DAY, "Monday weekly"),
-    # Pushed by the Mac on Mondays; one missed Monday is fine, two is worth a look
-    "data/player_styles.csv": (16 * DAY, "Mac, Mondays"),
-    "data/team_styles.csv": (16 * DAY, "Mac, Mondays"),
-    "data/team_styles_league.csv": (16 * DAY, "Mac, Mondays"),
+    "data/player_styles.csv": (9 * DAY, "Monday weekly (ESPN play-by-play)"),
+    "data/team_styles.csv": (9 * DAY, "Monday weekly (ESPN play-by-play)"),
+    "data/team_styles_league.csv": (9 * DAY, "Monday weekly (ESPN play-by-play)"),
+    "pipeline/data/pbp/2026-27/index.csv": (9 * DAY, "Monday weekly (ESPN play-by-play)"),
 }
 
 # Minimum data rows for files that have one row per team.
@@ -60,7 +62,7 @@ MIN_ROWS = {"data/team_power.csv": 30, "data/team_summary.csv": 30, "data/team_c
 # Scheduled workflows: file -> max hours since the last successful run on main (scheduled or manual).
 WORKFLOWS = {"nightly-data.yml": 30, "injury-watch.yml": 30,
              "weekly-data.yml": 8 * 24, "weekly-digest.yml": 8 * 24,
-             "film-room.yml": 30}
+             "film-room.yml": 30, "sentiment.yml": 8 * 24}
 
 SITE = "https://sreekeyyunni.github.io/nba-ledger-se/"
 WORKER = "https://nba-gm-proxy.sreekar-e.workers.dev"

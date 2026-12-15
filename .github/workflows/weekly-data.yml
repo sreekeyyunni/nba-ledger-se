@@ -1,8 +1,8 @@
 # The Monday refresh, on GitHub instead of the Mac: this season's stats from
 # Basketball Reference, this week's contracts (Basketball Reference), the contract, trade and draft pick models, star credit and
 # injury time, the cap sheet, movers and alerts for the followed teams, then a commit
-# to main. Play styles
-# need NBA.com, which times out from GitHub, so they come from the Mac when it runs.
+# to main. Play styles are derived from ESPN play-by-play (pbp.py, play_styles.py), since
+# NBA.com's play-type and tracking data is blocked from GitHub.
 # On a pull request that changes this job it runs as a test: no push, no issue.
 name: Weekly data
 on:
@@ -15,7 +15,8 @@ on:
   pull_request:
     paths: [".github/workflows/weekly-data.yml", "pipeline/stats.py", "pipeline/contracts.py", "pipeline/contract_value.py",
             "pipeline/trade_value.py", "pipeline/draft_picks.py", "pipeline/alerts.py",
-            "pipeline/spotrac_inputs.py", "scripts/build_cap_sheet.py", "scripts/movers.py"]
+            "pipeline/spotrac_inputs.py", "scripts/build_cap_sheet.py", "scripts/movers.py",
+            "pipeline/pbp.py", "pipeline/play_styles.py", "pipeline/data/style_calibration.json"]
 permissions:
   contents: write
   issues: write
@@ -84,6 +85,12 @@ jobs:
         run: python adjust.py ../data
       - name: Alerts for the followed teams
         run: python alerts.py
+      - name: Last week's games, play by play (ESPN)
+        continue-on-error: true   # play styles then use the games already saved
+        run: python pbp.py
+      - name: Play styles from the play-by-play
+        continue-on-error: true   # keep last week's play styles if this fails
+        run: python play_styles.py ../data
       - name: Cap sheet and weekly movers
         working-directory: .
         run: python scripts/build_cap_sheet.py data && python scripts/movers.py data
@@ -105,7 +112,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data pipeline/data/advanced_2026_27.csv pipeline/data/contracts.csv pipeline/data/raw
+          git add data pipeline/data/advanced_2026_27.csv pipeline/data/contracts.csv pipeline/data/raw pipeline/data/pbp
           if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
           git commit -m "Data: $(date '+%b %-d') weekly refresh"
           for i in 1 2 3 4; do

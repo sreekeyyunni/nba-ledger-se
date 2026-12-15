@@ -1,0 +1,2933 @@
+{
+ "league_split": {
+  "handoff_share": 0.14,
+  "iso_share": 0.288,
+  "offscreen_share": 0.094
+ },
+ "note": "Fitted by scripts/calibrate_styles.py on NBA.com data through 2026-12-07.",
+ "player_models": {
+  "drives_pg": {
+   "b": -0.50985,
+   "w": {
+    "ast_pg": 0.76565,
+    "drive_fga_pg": 1.60077,
+    "fta_pg": 0.18897,
+    "ra_fga_pg": -0.50844,
+    "three_fga_pg": -0.03607,
+    "usg_min": 0.41845
+   }
+  },
+  "passes_pg": {
+   "b": -0.32874,
+   "w": {
+    "ast_pg": 2.74048,
+    "astp_min": 1.65667,
+    "cs_fga_pg": 0.61142,
+    "min_pg": 0.70443,
+    "ra_fga_pg": 0.56409,
+    "tov_pg": 1.39855,
+    "usg_min": -1.46764
+   }
+  },
+  "rim_dfg_pct": {
+   "b": 0.73179,
+   "range": [
+    0.4,
+    0.85
+   ],
+   "w": {
+    "blkp": -0.03165,
+    "three_fga_pg": 0.00252,
+    "trbp": -0.23652
+   }
+  },
+  "rim_dfga_pg": {
+   "b": -0.13847,
+   "w": {
+    "blk_min": -0.00479,
+    "blk_pg": 1.63379,
+    "dreb_pg": 0.24053,
+    "min_pg": 0.0365,
+    "oreb_pg": 0.43524,
+    "ra_fga_pg": -0.12725,
+    "three_fga_pg": -0.0371
+   }
+  },
+  "time_of_poss_pg": {
+   "b": 0.40699,
+   "w": {
+    "ast_pg": 0.1784,
+    "astp_min": 0.18124,
+    "drive_fga_pg": 0.30233,
+    "min_pg": -0.00376,
+    "pu_fga_pg": 0.29103,
+    "usg_min": -0.21451
+   }
+  },
+  "touches_pg": {
+   "b": 0.58671,
+   "w": {
+    "ast_pg": 3.43361,
+    "astp_min": 1.20401,
+    "dreb_pg": 0.88451,
+    "fga_pg": 0.88081,
+    "min_pg": 0.47105,
+    "tov_pg": 1.42856,
+    "usg_min": -0.18033
+   }
+  }
+ },
+ "player_scale": {
+  "ast_pct": [
+   0.97245,
+   0.00345
+  ],
+  "ast_pts_created_pg": [
+   1.07227,
+   -0.0621
+  ],
+  "atb3_fg_pct": [
+   1.0,
+   0.0
+  ],
+  "atb3_fga_share": [
+   1.0,
+   0.0
+  ],
+  "blk_pct": [
+   1.00723,
+   -0.0101
+  ],
+  "corner3_fg_pct": [
+   1.0,
+   0.0
+  ],
+  "corner3_fga_share": [
+   1.0,
+   0.0
+  ],
+  "cs_efg": [
+   0.57649,
+   0.23281
+  ],
+  "cs_fga_pg": [
+   0.92349,
+   0.12006
+  ],
+  "cut_freq": [
+   1.44573,
+   0.02577
+  ],
+  "cut_ppp": [
+   0.40017,
+   0.74329
+  ],
+  "dreb_pg": [
+   1.0,
+   0.0
+  ],
+  "fga_pg": [
+   1.0,
+   0.0
+  ],
+  "handoff_freq": [
+   1.36627,
+   0.01338
+  ],
+  "handoff_ppp": [
+   0.08209,
+   0.79384
+  ],
+  "iso_freq": [
+   0.31686,
+   0.0387
+  ],
+  "iso_ppp": [
+   0.48368,
+   0.48584
+  ],
+  "mid_fg_pct": [
+   1.0,
+   0.0
+  ],
+  "mid_fga_share": [
+   1.0,
+   0.0
+  ],
+  "offscreen_freq": [
+   1.10973,
+   0.01938
+  ],
+  "offscreen_ppp": [
+   0.55244,
+   0.42679
+  ],
+  "oreb_pg": [
+   1.0,
+   0.0
+  ],
+  "paint_fg_pct": [
+   1.0,
+   0.0
+  ],
+  "paint_fga_share": [
+   1.0,
+   0.0
+  ],
+  "post_freq": [
+   0.85029,
+   0.01558
+  ],
+  "post_ppp": [
+   0.57345,
+   0.43763
+  ],
+  "prbh_freq": [
+   0.7641,
+   -0.08738
+  ],
+  "prbh_ppp": [
+   0.886,
+   0.07078
+  ],
+  "prroll_freq": [
+   0.37714,
+   0.09135
+  ],
+  "prroll_ppp": [
+   0.04562,
+   1.02458
+  ],
+  "pullup_efg": [
+   0.87231,
+   0.04345
+  ],
+  "pullup_fga_pg": [
+   1.03751,
+   -0.00157
+  ],
+  "putback_freq": [
+   1.09039,
+   0.01176
+  ],
+  "putback_ppp": [
+   0.72818,
+   0.18989
+  ],
+  "ra_fg_pct": [
+   1.0,
+   0.0
+  ],
+  "ra_fga_share": [
+   1.0,
+   0.0
+  ],
+  "reb_pct": [
+   0.86534,
+   0.00012
+  ],
+  "spotup_freq": [
+   0.7881,
+   0.09653
+  ],
+  "spotup_ppp": [
+   0.63689,
+   0.41102
+  ],
+  "stl_pct": [
+   0.99017,
+   0.01228
+  ],
+  "trans_freq": [
+   1.10749,
+   -0.00459
+  ],
+  "trans_ppp": [
+   0.79393,
+   0.25999
+  ],
+  "usg_pct": [
+   0.96916,
+   0.00018
+  ]
+ },
+ "player_split": {
+  "aaron gordon": {
+   "handoff_share": 0.0,
+   "iso_share": 0.6,
+   "offscreen_share": 0.0
+  },
+  "aaron nesmith": {
+   "handoff_share": 0.154,
+   "iso_share": 0.0,
+   "offscreen_share": 0.277
+  },
+  "aaron wiggins": {
+   "handoff_share": 0.268,
+   "iso_share": 0.0,
+   "offscreen_share": 0.232
+  },
+  "ace bailey": {
+   "handoff_share": 0.271,
+   "iso_share": 0.0,
+   "offscreen_share": 0.094
+  },
+  "aj green": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.185
+  },
+  "ajay mitchell": {
+   "handoff_share": 0.255,
+   "iso_share": 0.256,
+   "offscreen_share": 0.133
+  },
+  "al horford": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "alex caruso": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "alex sarr": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "alijah martin": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "allen graves": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "alperen sengun": {
+   "handoff_share": 0.0,
+   "iso_share": 0.646,
+   "offscreen_share": 0.0
+  },
+  "amen thompson": {
+   "handoff_share": 0.36,
+   "iso_share": 0.419,
+   "offscreen_share": 0.0
+  },
+  "andrew nembhard": {
+   "handoff_share": 0.395,
+   "iso_share": 0.182,
+   "offscreen_share": 0.0
+  },
+  "andrew wiggins": {
+   "handoff_share": 0.138,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "anfernee simons": {
+   "handoff_share": 0.112,
+   "iso_share": 0.444,
+   "offscreen_share": 0.224
+  },
+  "anthony black": {
+   "handoff_share": 0.123,
+   "iso_share": 0.153,
+   "offscreen_share": 0.0
+  },
+  "anthony davis": {
+   "handoff_share": 0.0,
+   "iso_share": 0.733,
+   "offscreen_share": 0.0
+  },
+  "anthony edwards": {
+   "handoff_share": 0.307,
+   "iso_share": 0.503,
+   "offscreen_share": 0.179
+  },
+  "anthony gill": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "asa newell": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "ausar thompson": {
+   "handoff_share": 0.0,
+   "iso_share": 0.647,
+   "offscreen_share": 0.0
+  },
+  "austin reaves": {
+   "handoff_share": 0.209,
+   "iso_share": 0.39,
+   "offscreen_share": 0.245
+  },
+  "ayo dosunmu": {
+   "handoff_share": 0.099,
+   "iso_share": 0.191,
+   "offscreen_share": 0.17
+  },
+  "bam adebayo": {
+   "handoff_share": 0.0,
+   "iso_share": 1.0,
+   "offscreen_share": 0.0
+  },
+  "baylor scheierman": {
+   "handoff_share": 0.176,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "ben saraf": {
+   "handoff_share": 0.181,
+   "iso_share": 0.259,
+   "offscreen_share": 0.0
+  },
+  "ben sheppard": {
+   "handoff_share": 0.112,
+   "iso_share": 0.0,
+   "offscreen_share": 0.117
+  },
+  "bennedict mathurin": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "bennett stirtz": {
+   "handoff_share": 0.222,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "bilal coulibaly": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "bobby portis": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "bogdan bogdanovic": {
+   "handoff_share": 0.218,
+   "offscreen_share": 0.0
+  },
+  "bones hyland": {
+   "handoff_share": 0.222,
+   "iso_share": 0.283,
+   "offscreen_share": 0.139
+  },
+  "branden carlson": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "brandin podziemski": {
+   "handoff_share": 0.125,
+   "iso_share": 0.154,
+   "offscreen_share": 0.188
+  },
+  "brandon miller": {
+   "handoff_share": 0.279,
+   "iso_share": 0.318,
+   "offscreen_share": 0.178
+  },
+  "brandon williams": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "brayden burries": {
+   "handoff_share": 0.169,
+   "iso_share": 0.164,
+   "offscreen_share": 0.0
+  },
+  "brice sensabaugh": {
+   "handoff_share": 0.22,
+   "iso_share": 0.254,
+   "offscreen_share": 0.189
+  },
+  "brook lopez": {
+   "handoff_share": 0.0,
+   "iso_share": 1.0,
+   "offscreen_share": 0.0
+  },
+  "bryce mcgowens": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "bub carrington": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "buddy hield": {
+   "handoff_share": 0.143,
+   "iso_share": 0.0,
+   "offscreen_share": 0.143
+  },
+  "cade cunningham": {
+   "handoff_share": 0.388,
+   "iso_share": 0.263,
+   "offscreen_share": 0.15
+  },
+  "caleb martin": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "caleb wilson": {
+   "handoff_share": 0.0,
+   "iso_share": 0.378,
+   "offscreen_share": 0.0
+  },
+  "cam spencer": {
+   "handoff_share": 0.149,
+   "iso_share": 0.109,
+   "offscreen_share": 0.27
+  },
+  "cameron boozer": {
+   "handoff_share": 0.0,
+   "iso_share": 0.289,
+   "offscreen_share": 0.0
+  },
+  "cameron johnson": {
+   "handoff_share": 0.173,
+   "iso_share": 0.0,
+   "offscreen_share": 0.115
+  },
+  "caris levert": {
+   "handoff_share": 0.16,
+   "iso_share": 0.197,
+   "offscreen_share": 0.104
+  },
+  "carter bryant": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "cason wallace": {
+   "handoff_share": 0.134,
+   "iso_share": 0.22,
+   "offscreen_share": 0.038
+  },
+  "cedric coward": {
+   "handoff_share": 0.0,
+   "iso_share": 0.209,
+   "offscreen_share": 0.283
+  },
+  "charles bassey": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "chet holmgren": {
+   "handoff_share": 0.083,
+   "iso_share": 0.758,
+   "offscreen_share": 0.146
+  },
+  "christian anderson": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "christian braun": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "cj mccollum": {
+   "handoff_share": 0.304,
+   "iso_share": 0.238,
+   "offscreen_share": 0.217
+  },
+  "coby white": {
+   "handoff_share": 0.239,
+   "iso_share": 0.149,
+   "offscreen_share": 0.0
+  },
+  "cody williams": {
+   "handoff_share": 0.1,
+   "iso_share": 0.355,
+   "offscreen_share": 0.085
+  },
+  "cole anthony": {
+   "handoff_share": 0.0,
+   "iso_share": 0.117,
+   "offscreen_share": 0.0
+  },
+  "collin gillespie": {
+   "handoff_share": 0.31,
+   "iso_share": 0.0,
+   "offscreen_share": 0.11
+  },
+  "collin murray-boyles": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "collin sexton": {
+   "handoff_share": 0.0,
+   "iso_share": 0.298,
+   "offscreen_share": 0.0
+  },
+  "cooper flagg": {
+   "handoff_share": 0.242,
+   "iso_share": 0.267,
+   "offscreen_share": 0.258
+  },
+  "corey kispert": {
+   "handoff_share": 0.268,
+   "offscreen_share": 0.286
+  },
+  "craig porter": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "daeqwon plowden": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "dalton knecht": {
+   "handoff_share": 0.157,
+   "iso_share": 0.417,
+   "offscreen_share": 0.204
+  },
+  "damian lillard": {
+   "handoff_share": 0.301,
+   "iso_share": 0.312,
+   "offscreen_share": 0.115
+  },
+  "daniel gafford": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "daniss jenkins": {
+   "handoff_share": 0.288,
+   "iso_share": 0.202,
+   "offscreen_share": 0.0
+  },
+  "danny wolf": {
+   "handoff_share": 0.19,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "darius acuff": {
+   "handoff_share": 0.528,
+   "iso_share": 0.214,
+   "offscreen_share": 0.077
+  },
+  "darius garland": {
+   "handoff_share": 0.413,
+   "iso_share": 0.134,
+   "offscreen_share": 0.138
+  },
+  "darryn peterson": {
+   "handoff_share": 0.279,
+   "iso_share": 0.137,
+   "offscreen_share": 0.209
+  },
+  "davion mitchell": {
+   "handoff_share": 0.0,
+   "iso_share": 0.453,
+   "offscreen_share": 0.0
+  },
+  "dayron sharpe": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "deaaron fox": {
+   "handoff_share": 0.224,
+   "iso_share": 0.194,
+   "offscreen_share": 0.158
+  },
+  "dean wade": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "deandre hunter": {
+   "handoff_share": 0.206,
+   "iso_share": 0.457,
+   "offscreen_share": 0.0
+  },
+  "deanthony melton": {
+   "handoff_share": 0.101,
+   "iso_share": 0.183,
+   "offscreen_share": 0.162
+  },
+  "dejounte murray": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "demar derozan": {
+   "handoff_share": 0.3,
+   "iso_share": 0.328,
+   "offscreen_share": 0.0
+  },
+  "deni avdija": {
+   "handoff_share": 0.322,
+   "iso_share": 0.229,
+   "offscreen_share": 0.0
+  },
+  "dennis schroder": {
+   "handoff_share": 0.0,
+   "iso_share": 0.281,
+   "offscreen_share": 0.0
+  },
+  "derik queen": {
+   "handoff_share": 0.0,
+   "iso_share": 0.556,
+   "offscreen_share": 0.0
+  },
+  "derrick jones": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "derrick white": {
+   "handoff_share": 0.225,
+   "iso_share": 0.0,
+   "offscreen_share": 0.07
+  },
+  "desmond bane": {
+   "handoff_share": 0.208,
+   "iso_share": 0.12,
+   "offscreen_share": 0.162
+  },
+  "devin booker": {
+   "handoff_share": 0.345,
+   "iso_share": 0.362,
+   "offscreen_share": 0.338
+  },
+  "devin carter": {
+   "handoff_share": 0.214,
+   "iso_share": 0.265,
+   "offscreen_share": 0.0
+  },
+  "devin vassell": {
+   "handoff_share": 0.135,
+   "iso_share": 0.0,
+   "offscreen_share": 0.291
+  },
+  "dillon brooks": {
+   "handoff_share": 0.106,
+   "iso_share": 0.364,
+   "offscreen_share": 0.099
+  },
+  "domantas sabonis": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "dominick barlow": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "donovan clingan": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "donovan mitchell": {
+   "handoff_share": 0.31,
+   "iso_share": 0.256,
+   "offscreen_share": 0.228
+  },
+  "donte divincenzo": {
+   "handoff_share": 0.224,
+   "iso_share": 0.141,
+   "offscreen_share": 0.229
+  },
+  "dorian finney-smith": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "drake powell": {
+   "handoff_share": 0.136,
+   "iso_share": 0.315,
+   "offscreen_share": 0.0
+  },
+  "draymond green": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "dru smith": {
+   "handoff_share": 0.0,
+   "iso_share": 0.547,
+   "offscreen_share": 0.0
+  },
+  "duncan robinson": {
+   "handoff_share": 0.299,
+   "iso_share": 0.0,
+   "offscreen_share": 0.364
+  },
+  "dylan harper": {
+   "handoff_share": 0.0,
+   "iso_share": 0.202,
+   "offscreen_share": 0.0
+  },
+  "dyson daniels": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "egor demin": {
+   "handoff_share": 0.423,
+   "iso_share": 0.22,
+   "offscreen_share": 0.0
+  },
+  "emanuel sharp": {
+   "handoff_share": 0.186,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "evan mobley": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "franz wagner": {
+   "handoff_share": 0.243,
+   "iso_share": 0.202,
+   "offscreen_share": 0.0
+  },
+  "fred vanvleet": {
+   "handoff_share": 0.244,
+   "iso_share": 0.152,
+   "offscreen_share": 0.0
+  },
+  "gary harris": {
+   "handoff_share": 0.157,
+   "offscreen_share": 0.0
+  },
+  "gary payton": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "gary trent": {
+   "handoff_share": 0.163,
+   "iso_share": 0.206,
+   "offscreen_share": 0.125
+  },
+  "georges niang": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "gg jackson": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "giannis antetokounmpo": {
+   "handoff_share": 0.0,
+   "iso_share": 0.809,
+   "offscreen_share": 0.0
+  },
+  "gradey dick": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "grant williams": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "grayson allen": {
+   "handoff_share": 0.253,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "gui santos": {
+   "handoff_share": 0.0,
+   "iso_share": 1.0,
+   "offscreen_share": 0.0
+  },
+  "harrison barnes": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "herbert jones": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "hugo gonzalez": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "immanuel quickley": {
+   "handoff_share": 0.252,
+   "iso_share": 0.139,
+   "offscreen_share": 0.131
+  },
+  "isaac okoro": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "isaiah collier": {
+   "handoff_share": 0.0,
+   "iso_share": 0.258,
+   "offscreen_share": 0.0
+  },
+  "isaiah hartenstein": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "isaiah joe": {
+   "handoff_share": 0.25,
+   "iso_share": 0.0,
+   "offscreen_share": 0.421
+  },
+  "isaiah stewart": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "ja morant": {
+   "handoff_share": 0.324,
+   "iso_share": 0.161,
+   "offscreen_share": 0.0
+  },
+  "jabari smith": {
+   "handoff_share": 0.143,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jabari walker": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jaden hardy": {
+   "handoff_share": 0.209,
+   "iso_share": 0.259,
+   "offscreen_share": 0.0
+  },
+  "jaden mcdaniels": {
+   "handoff_share": 0.126,
+   "iso_share": 0.247,
+   "offscreen_share": 0.112
+  },
+  "jaime jaquez": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jake laravia": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jakobe walter": {
+   "handoff_share": 0.114,
+   "iso_share": 0.0,
+   "offscreen_share": 0.14
+  },
+  "jalen brunson": {
+   "handoff_share": 0.365,
+   "iso_share": 0.356,
+   "offscreen_share": 0.275
+  },
+  "jalen duren": {
+   "handoff_share": 0.0,
+   "iso_share": 0.75,
+   "offscreen_share": 0.0
+  },
+  "jalen green": {
+   "handoff_share": 0.3,
+   "iso_share": 0.227,
+   "offscreen_share": 0.0
+  },
+  "jalen johnson": {
+   "handoff_share": 0.278,
+   "iso_share": 0.269,
+   "offscreen_share": 0.0
+  },
+  "jalen smith": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jalen suggs": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jalen williams": {
+   "handoff_share": 0.224,
+   "iso_share": 0.28,
+   "offscreen_share": 0.0
+  },
+  "jamal cain": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jamal murray": {
+   "handoff_share": 0.533,
+   "iso_share": 0.191,
+   "offscreen_share": 0.133
+  },
+  "jamal shead": {
+   "handoff_share": 0.215,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jamaree bouyea": {
+   "handoff_share": 1.0,
+   "iso_share": 0.191,
+   "offscreen_share": 0.0
+  },
+  "james harden": {
+   "handoff_share": 0.177,
+   "iso_share": 0.564,
+   "offscreen_share": 0.127
+  },
+  "jamison battle": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.165
+  },
+  "jarace walker": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jared mccain": {
+   "handoff_share": 0.302,
+   "iso_share": 0.231,
+   "offscreen_share": 0.151
+  },
+  "jaren jackson": {
+   "handoff_share": 0.05,
+   "iso_share": 0.823,
+   "offscreen_share": 0.062
+  },
+  "jase richardson": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "javonte green": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jay huff": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jaylen brown": {
+   "handoff_share": 0.109,
+   "iso_share": 0.667,
+   "offscreen_share": 0.209
+  },
+  "jaylen clark": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jaylen wells": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jaylin williams": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jaylon tyson": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jayson tatum": {
+   "handoff_share": 0.156,
+   "iso_share": 0.398,
+   "offscreen_share": 0.333
+  },
+  "jerami grant": {
+   "handoff_share": 0.0,
+   "iso_share": 1.0,
+   "offscreen_share": 0.0
+  },
+  "jeremiah fears": {
+   "handoff_share": 0.181,
+   "iso_share": 0.177,
+   "offscreen_share": 0.0
+  },
+  "jevon carter": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jimmy butler": {
+   "handoff_share": 0.093,
+   "iso_share": 0.574,
+   "offscreen_share": 0.131
+  },
+  "jock landale": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "joel embiid": {
+   "handoff_share": 0.0,
+   "iso_share": 1.0,
+   "offscreen_share": 0.0
+  },
+  "john collins": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "john konchar": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "johnny furphy": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jonathan isaac": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jonathan kuminga": {
+   "handoff_share": 0.131,
+   "iso_share": 0.447,
+   "offscreen_share": 0.0
+  },
+  "jordan clarkson": {
+   "handoff_share": 0.181,
+   "iso_share": 0.265,
+   "offscreen_share": 0.0
+  },
+  "jordan goodwin": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jordan mclaughlin": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jordan miller": {
+   "handoff_share": 0.165,
+   "iso_share": 0.386,
+   "offscreen_share": 0.0
+  },
+  "jordan poole": {
+   "handoff_share": 0.293,
+   "iso_share": 0.229,
+   "offscreen_share": 0.0
+  },
+  "jordan walsh": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jose alvarado": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "josh giddey": {
+   "handoff_share": 0.291,
+   "iso_share": 0.12,
+   "offscreen_share": 0.0
+  },
+  "josh green": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "josh hart": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "josh minott": {
+   "handoff_share": 0.197,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "josh okogie": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jrue holiday": {
+   "handoff_share": 0.24,
+   "iso_share": 0.2,
+   "offscreen_share": 0.0
+  },
+  "julian champagnie": {
+   "handoff_share": 0.098,
+   "offscreen_share": 0.18
+  },
+  "julian strawther": {
+   "handoff_share": 0.296,
+   "iso_share": 0.175,
+   "offscreen_share": 0.079
+  },
+  "julius randle": {
+   "handoff_share": 0.34,
+   "iso_share": 0.527,
+   "offscreen_share": 0.0
+  },
+  "justin champagnie": {
+   "handoff_share": 0.131,
+   "iso_share": 0.233,
+   "offscreen_share": 0.105
+  },
+  "justin edwards": {
+   "handoff_share": 0.079,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "jusuf nurkic": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "karl-anthony towns": {
+   "handoff_share": 0.0,
+   "iso_share": 1.0,
+   "offscreen_share": 0.0
+  },
+  "karlo matkovic": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "kasparas jakucionis": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "kawhi leonard": {
+   "handoff_share": 0.211,
+   "iso_share": 0.422,
+   "offscreen_share": 0.265
+  },
+  "keaton wagler": {
+   "handoff_share": 0.312,
+   "iso_share": 0.128,
+   "offscreen_share": 0.0
+  },
+  "keegan murray": {
+   "handoff_share": 0.232,
+   "offscreen_share": 0.0
+  },
+  "keldon johnson": {
+   "handoff_share": 0.12,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "kelel ware": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "kelly oubre": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "kenrich williams": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "kentavious caldwell-pope": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "keon ellis": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "kevin durant": {
+   "handoff_share": 0.281,
+   "iso_share": 0.429,
+   "offscreen_share": 0.225
+  },
+  "kevin huerter": {
+   "handoff_share": 0.309,
+   "iso_share": 0.0,
+   "offscreen_share": 0.291
+  },
+  "kevin porter": {
+   "handoff_share": 0.262,
+   "iso_share": 0.191,
+   "offscreen_share": 0.0
+  },
+  "keyonte george": {
+   "handoff_share": 0.331,
+   "iso_share": 0.208,
+   "offscreen_share": 0.093
+  },
+  "khris middleton": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "kingston flemings": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "klay thompson": {
+   "handoff_share": 0.322,
+   "iso_share": 0.0,
+   "offscreen_share": 0.268
+  },
+  "kobe sanders": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "kon knueppel": {
+   "handoff_share": 0.247,
+   "iso_share": 0.074,
+   "offscreen_share": 0.195
+  },
+  "kris dunn": {
+   "handoff_share": 0.0,
+   "iso_share": 0.262,
+   "offscreen_share": 0.0
+  },
+  "kris murray": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "kristaps porzingis": {
+   "handoff_share": 0.0,
+   "iso_share": 1.0,
+   "offscreen_share": 0.543
+  },
+  "kyle anderson": {
+   "handoff_share": 0.0,
+   "iso_share": 0.452,
+   "offscreen_share": 0.0
+  },
+  "kyle filipowski": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "kyle kuzma": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "kyrie irving": {
+   "handoff_share": 0.293,
+   "iso_share": 0.433,
+   "offscreen_share": 0.152
+  },
+  "kyshawn george": {
+   "handoff_share": 0.244,
+   "iso_share": 0.207,
+   "offscreen_share": 0.092
+  },
+  "lamelo ball": {
+   "handoff_share": 0.211,
+   "iso_share": 0.285,
+   "offscreen_share": 0.232
+  },
+  "landry shamet": {
+   "handoff_share": 0.178,
+   "offscreen_share": 0.119
+  },
+  "larry nance": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "lauri markkanen": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.439
+  },
+  "lebron james": {
+   "handoff_share": 0.0,
+   "iso_share": 0.524,
+   "offscreen_share": 0.0
+  },
+  "leonard miller": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "liam mcneeley": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "luguentz dort": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.104
+  },
+  "luka doncic": {
+   "handoff_share": 0.222,
+   "iso_share": 0.396,
+   "offscreen_share": 0.512
+  },
+  "luka garza": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "luke kennard": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.187
+  },
+  "malik monk": {
+   "handoff_share": 0.286,
+   "iso_share": 0.203,
+   "offscreen_share": 0.0
+  },
+  "marcus sasser": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "marcus smart": {
+   "handoff_share": 0.0,
+   "iso_share": 0.318,
+   "offscreen_share": 0.0
+  },
+  "mario hezonja": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "matas buzelis": {
+   "handoff_share": 0.0,
+   "iso_share": 0.141,
+   "offscreen_share": 0.0
+  },
+  "matisse thybulle": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "max christie": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.189
+  },
+  "maxime raynaud": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "michael porter": {
+   "handoff_share": 0.434,
+   "iso_share": 0.48,
+   "offscreen_share": 0.166
+  },
+  "mikal bridges": {
+   "handoff_share": 0.16,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "mike conley": {
+   "handoff_share": 0.231,
+   "iso_share": 0.0,
+   "offscreen_share": 0.108
+  },
+  "mikel brown": {
+   "handoff_share": 0.477,
+   "iso_share": 0.127,
+   "offscreen_share": 0.0
+  },
+  "miles bridges": {
+   "handoff_share": 0.0,
+   "iso_share": 0.429,
+   "offscreen_share": 0.0
+  },
+  "miles mcbride": {
+   "handoff_share": 0.19,
+   "offscreen_share": 0.0
+  },
+  "morez johnson": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "moritz wagner": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "moses moody": {
+   "handoff_share": 0.078,
+   "iso_share": 0.462,
+   "offscreen_share": 0.254
+  },
+  "mouhamed gueye": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "myles turner": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "myron gardner": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "naeqwan tomlin": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "naji marshall": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "nate ament": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "naz reid": {
+   "handoff_share": 0.329,
+   "iso_share": 0.378,
+   "offscreen_share": 0.076
+  },
+  "neemias queta": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "nickeil alexander-walker": {
+   "handoff_share": 0.268,
+   "iso_share": 0.0,
+   "offscreen_share": 0.291
+  },
+  "nicolas batum": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "nikola jokic": {
+   "handoff_share": 0.0,
+   "iso_share": 0.526,
+   "offscreen_share": 0.244
+  },
+  "nikola jovic": {
+   "handoff_share": 0.0,
+   "iso_share": 0.519,
+   "offscreen_share": 0.0
+  },
+  "nikola vucevic": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "noa essengue": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "noah clowney": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "noah penda": {
+   "handoff_share": 0.0,
+   "iso_share": 0.571,
+   "offscreen_share": 0.0
+  },
+  "nolan traore": {
+   "handoff_share": 0.182,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "norman powell": {
+   "handoff_share": 0.272,
+   "iso_share": 0.215,
+   "offscreen_share": 0.261
+  },
+  "obi toppin": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.186
+  },
+  "og anunoby": {
+   "handoff_share": 0.113,
+   "iso_share": 0.0,
+   "offscreen_share": 0.226
+  },
+  "olivier-maxence prosper": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "onyeka okongwu": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.106
+  },
+  "ousmane dieng": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "paolo banchero": {
+   "handoff_share": 0.15,
+   "iso_share": 0.473,
+   "offscreen_share": 0.153
+  },
+  "pascal siakam": {
+   "handoff_share": 0.172,
+   "iso_share": 0.55,
+   "offscreen_share": 0.0
+  },
+  "patrick williams": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "paul george": {
+   "handoff_share": 0.248,
+   "iso_share": 0.316,
+   "offscreen_share": 0.248
+  },
+  "paul reed": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "payton pritchard": {
+   "handoff_share": 0.267,
+   "iso_share": 0.357,
+   "offscreen_share": 0.095
+  },
+  "pelle larsson": {
+   "handoff_share": 0.0,
+   "iso_share": 0.361,
+   "offscreen_share": 0.0
+  },
+  "pete nance": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "peyton watson": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "pj washington": {
+   "handoff_share": 0.08,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "precious achiuwa": {
+   "handoff_share": 0.0,
+   "iso_share": 1.0,
+   "offscreen_share": 0.0
+  },
+  "quentin grimes": {
+   "handoff_share": 0.0,
+   "iso_share": 0.435,
+   "offscreen_share": 0.0
+  },
+  "quinten post": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "rasheer fleming": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "reed sheppard": {
+   "handoff_share": 0.245,
+   "iso_share": 0.0,
+   "offscreen_share": 0.163
+  },
+  "rj barrett": {
+   "handoff_share": 0.261,
+   "iso_share": 0.16,
+   "offscreen_share": 0.152
+  },
+  "rob dillingham": {
+   "handoff_share": 0.333,
+   "iso_share": 0.29,
+   "offscreen_share": 0.0
+  },
+  "ron harper": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "ron holland": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "royce oneale": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "rui hachimura": {
+   "handoff_share": 0.0,
+   "iso_share": 0.457,
+   "offscreen_share": 0.121
+  },
+  "ryan conwell": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "ryan dunn": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "ryan nembhard": {
+   "handoff_share": 0.188,
+   "iso_share": 0.16,
+   "offscreen_share": 0.0
+  },
+  "ryan rollins": {
+   "handoff_share": 0.17,
+   "iso_share": 0.145,
+   "offscreen_share": 0.0
+  },
+  "saddiq bey": {
+   "handoff_share": 0.094,
+   "iso_share": 0.421,
+   "offscreen_share": 0.0
+  },
+  "sam hauser": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.179
+  },
+  "sam merrill": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.221
+  },
+  "sandro mamukelashvili": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.11
+  },
+  "scoot henderson": {
+   "handoff_share": 0.204,
+   "iso_share": 0.255,
+   "offscreen_share": 0.0
+  },
+  "scottie barnes": {
+   "handoff_share": 0.0,
+   "iso_share": 0.382,
+   "offscreen_share": 0.278
+  },
+  "scotty pippen": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "shaedon sharpe": {
+   "handoff_share": 0.222,
+   "iso_share": 0.27,
+   "offscreen_share": 0.093
+  },
+  "shai gilgeous-alexander": {
+   "handoff_share": 0.172,
+   "iso_share": 0.43,
+   "offscreen_share": 0.241
+  },
+  "sidy cissoko": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "simone fontecchio": {
+   "handoff_share": 0.035,
+   "iso_share": 0.0,
+   "offscreen_share": 0.194
+  },
+  "sion james": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "spencer jones": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "stephen curry": {
+   "handoff_share": 0.31,
+   "iso_share": 0.352,
+   "offscreen_share": 0.44
+  },
+  "stephon castle": {
+   "handoff_share": 0.123,
+   "iso_share": 0.275,
+   "offscreen_share": 0.0
+  },
+  "svi mykhailiuk": {
+   "handoff_share": 0.143,
+   "offscreen_share": 0.121
+  },
+  "tari eason": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "taurean prince": {
+   "handoff_share": 0.151,
+   "iso_share": 0.0,
+   "offscreen_share": 0.079
+  },
+  "taylor hendricks": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "terance mann": {
+   "handoff_share": 0.141,
+   "iso_share": 0.158,
+   "offscreen_share": 0.0
+  },
+  "terrence shannon": {
+   "handoff_share": 0.124,
+   "iso_share": 0.518,
+   "offscreen_share": 0.0
+  },
+  "thomas bryant": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "tidjane salaun": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "tim hardaway": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "tj mcconnell": {
+   "handoff_share": 0.194,
+   "iso_share": 0.102,
+   "offscreen_share": 0.0
+  },
+  "tobias harris": {
+   "handoff_share": 0.065,
+   "iso_share": 0.456,
+   "offscreen_share": 0.092
+  },
+  "toumani camara": {
+   "handoff_share": 0.075,
+   "offscreen_share": 0.0
+  },
+  "trae young": {
+   "handoff_share": 0.205,
+   "iso_share": 0.083,
+   "offscreen_share": 0.231
+  },
+  "tre johnson": {
+   "handoff_share": 0.0,
+   "iso_share": 0.292,
+   "offscreen_share": 0.247
+  },
+  "tre jones": {
+   "handoff_share": 0.267,
+   "iso_share": 0.178,
+   "offscreen_share": 0.0
+  },
+  "tre mann": {
+   "handoff_share": 0.267,
+   "iso_share": 0.182,
+   "offscreen_share": 0.083
+  },
+  "trevon brazile": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "trey lyles": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.274
+  },
+  "trey murphy": {
+   "handoff_share": 0.187,
+   "iso_share": 0.436,
+   "offscreen_share": 0.143
+  },
+  "tristan da silva": {
+   "handoff_share": 0.078,
+   "iso_share": 0.0,
+   "offscreen_share": 0.116
+  },
+  "ty jerome": {
+   "handoff_share": 0.25,
+   "iso_share": 0.155,
+   "offscreen_share": 0.0
+  },
+  "tyler herro": {
+   "handoff_share": 0.255,
+   "iso_share": 0.223,
+   "offscreen_share": 0.15
+  },
+  "tyler kolek": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "tyrese haliburton": {
+   "handoff_share": 1.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "tyrese maxey": {
+   "handoff_share": 0.277,
+   "iso_share": 0.33,
+   "offscreen_share": 0.156
+  },
+  "tyrese proctor": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "tyus jones": {
+   "handoff_share": 0.0,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "victor wembanyama": {
+   "handoff_share": 0.119,
+   "iso_share": 0.75,
+   "offscreen_share": 0.275
+  },
+  "vit krejci": {
+   "handoff_share": 0.196,
+   "iso_share": 0.0,
+   "offscreen_share": 0.263
+  },
+  "vj edgecombe": {
+   "handoff_share": 0.111,
+   "iso_share": 0.329,
+   "offscreen_share": 0.0
+  },
+  "walter clayton": {
+   "handoff_share": 0.269,
+   "iso_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "wendell carter": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "will richard": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "yaxel lendeborg": {
+   "handoff_share": 0.136,
+   "iso_share": 0.223,
+   "offscreen_share": 0.194
+  },
+  "zaccharie risacher": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "zach collins": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "zach lavine": {
+   "handoff_share": 0.333,
+   "iso_share": 0.375,
+   "offscreen_share": 0.118
+  },
+  "zeke nnaji": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "ziaire williams": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  },
+  "zion williamson": {
+   "handoff_share": 0.0,
+   "iso_share": 0.485,
+   "offscreen_share": 0.0
+  },
+  "zuby ejiofor": {
+   "handoff_share": 0.0,
+   "offscreen_share": 0.0
+  }
+ },
+ "team_frozen": {
+  "def_cut_freq": {
+   "ATL": 0.07,
+   "BOS": 0.052,
+   "BRK": 0.071,
+   "CHI": 0.063,
+   "CHO": 0.072,
+   "CLE": 0.069,
+   "DAL": 0.079,
+   "DEN": 0.08,
+   "DET": 0.062,
+   "GSW": 0.073,
+   "HOU": 0.069,
+   "IND": 0.066,
+   "LAC": 0.073,
+   "LAL": 0.079,
+   "MEM": 0.069,
+   "MIA": 0.075,
+   "MIL": 0.069,
+   "MIN": 0.061,
+   "NOP": 0.066,
+   "NYK": 0.061,
+   "OKC": 0.062,
+   "ORL": 0.073,
+   "PHI": 0.074,
+   "PHO": 0.076,
+   "POR": 0.085,
+   "SAC": 0.057,
+   "SAS": 0.074,
+   "TOR": 0.06,
+   "UTA": 0.06,
+   "WAS": 0.066
+  },
+  "def_handoff_freq": {
+   "ATL": 0.051,
+   "BOS": 0.056,
+   "BRK": 0.035,
+   "CHI": 0.039,
+   "CHO": 0.059,
+   "CLE": 0.048,
+   "DAL": 0.049,
+   "DEN": 0.053,
+   "DET": 0.043,
+   "GSW": 0.044,
+   "HOU": 0.046,
+   "IND": 0.052,
+   "LAC": 0.048,
+   "LAL": 0.039,
+   "MEM": 0.061,
+   "MIA": 0.051,
+   "MIL": 0.068,
+   "MIN": 0.049,
+   "NOP": 0.05,
+   "NYK": 0.051,
+   "OKC": 0.05,
+   "ORL": 0.055,
+   "PHI": 0.053,
+   "PHO": 0.051,
+   "POR": 0.072,
+   "SAC": 0.04,
+   "SAS": 0.087,
+   "TOR": 0.041,
+   "UTA": 0.049,
+   "WAS": 0.056
+  },
+  "def_handoff_ppp": {
+   "ATL": 0.828,
+   "BOS": 0.993,
+   "BRK": 0.866,
+   "CHI": 0.876,
+   "CHO": 1.056,
+   "CLE": 0.912,
+   "DAL": 0.81,
+   "DEN": 0.786,
+   "DET": 1.0,
+   "GSW": 0.952,
+   "HOU": 0.983,
+   "IND": 0.915,
+   "LAC": 0.785,
+   "LAL": 0.654,
+   "MEM": 1.057,
+   "MIA": 0.918,
+   "MIL": 0.968,
+   "MIN": 0.807,
+   "NOP": 0.881,
+   "NYK": 0.819,
+   "OKC": 0.915,
+   "ORL": 0.952,
+   "PHI": 0.978,
+   "PHO": 0.787,
+   "POR": 0.818,
+   "SAC": 0.796,
+   "SAS": 0.879,
+   "TOR": 0.753,
+   "UTA": 0.872,
+   "WAS": 1.007
+  },
+  "def_iso_freq": {
+   "ATL": 0.07,
+   "BOS": 0.041,
+   "BRK": 0.086,
+   "CHI": 0.086,
+   "CHO": 0.07,
+   "CLE": 0.076,
+   "DAL": 0.066,
+   "DEN": 0.065,
+   "DET": 0.072,
+   "GSW": 0.068,
+   "HOU": 0.06,
+   "IND": 0.074,
+   "LAC": 0.073,
+   "LAL": 0.06,
+   "MEM": 0.053,
+   "MIA": 0.084,
+   "MIL": 0.052,
+   "MIN": 0.05,
+   "NOP": 0.061,
+   "NYK": 0.055,
+   "OKC": 0.049,
+   "ORL": 0.063,
+   "PHI": 0.055,
+   "PHO": 0.074,
+   "POR": 0.06,
+   "SAC": 0.058,
+   "SAS": 0.058,
+   "TOR": 0.076,
+   "UTA": 0.05,
+   "WAS": 0.052
+  },
+  "def_iso_ppp": {
+   "ATL": 0.906,
+   "BOS": 0.98,
+   "BRK": 1.02,
+   "CHI": 1.098,
+   "CHO": 0.973,
+   "CLE": 1.0,
+   "DAL": 1.089,
+   "DEN": 0.76,
+   "DET": 0.797,
+   "GSW": 1.025,
+   "HOU": 1.013,
+   "IND": 1.059,
+   "LAC": 0.934,
+   "LAL": 0.748,
+   "MEM": 1.036,
+   "MIA": 1.01,
+   "MIL": 1.049,
+   "MIN": 0.783,
+   "NOP": 1.043,
+   "NYK": 0.949,
+   "OKC": 0.814,
+   "ORL": 0.84,
+   "PHI": 0.865,
+   "PHO": 0.785,
+   "POR": 0.861,
+   "SAC": 1.0,
+   "SAS": 0.867,
+   "TOR": 0.966,
+   "UTA": 0.739,
+   "WAS": 0.765
+  },
+  "def_offscreen_freq": {
+   "ATL": 0.036,
+   "BOS": 0.035,
+   "BRK": 0.035,
+   "CHI": 0.043,
+   "CHO": 0.045,
+   "CLE": 0.027,
+   "DAL": 0.037,
+   "DEN": 0.037,
+   "DET": 0.03,
+   "GSW": 0.032,
+   "HOU": 0.037,
+   "IND": 0.035,
+   "LAC": 0.033,
+   "LAL": 0.022,
+   "MEM": 0.038,
+   "MIA": 0.041,
+   "MIL": 0.042,
+   "MIN": 0.035,
+   "NOP": 0.04,
+   "NYK": 0.045,
+   "OKC": 0.038,
+   "ORL": 0.047,
+   "PHI": 0.026,
+   "PHO": 0.03,
+   "POR": 0.03,
+   "SAC": 0.042,
+   "SAS": 0.031,
+   "TOR": 0.04,
+   "UTA": 0.047,
+   "WAS": 0.039
+  },
+  "def_offscreen_ppp": {
+   "ATL": 0.862,
+   "BOS": 0.94,
+   "BRK": 1.037,
+   "CHI": 1.037,
+   "CHO": 1.094,
+   "CLE": 1.086,
+   "DAL": 0.705,
+   "DEN": 0.943,
+   "DET": 1.236,
+   "GSW": 1.04,
+   "HOU": 0.883,
+   "IND": 0.954,
+   "LAC": 1.096,
+   "LAL": 1.328,
+   "MEM": 0.561,
+   "MIA": 1.111,
+   "MIL": 1.103,
+   "MIN": 1.0,
+   "NOP": 0.944,
+   "NYK": 0.928,
+   "OKC": 0.86,
+   "ORL": 1.167,
+   "PHI": 0.866,
+   "PHO": 1.189,
+   "POR": 1.122,
+   "SAC": 1.0,
+   "SAS": 1.0,
+   "TOR": 1.207,
+   "UTA": 1.0,
+   "WAS": 0.882
+  },
+  "def_post_ppp": {
+   "ATL": 0.991,
+   "BOS": 0.884,
+   "BRK": 0.884,
+   "CHI": 0.951,
+   "CHO": 0.844,
+   "CLE": 0.982,
+   "DAL": 0.973,
+   "DEN": 1.043,
+   "DET": 0.875,
+   "GSW": 0.823,
+   "HOU": 0.894,
+   "IND": 1.274,
+   "LAC": 0.987,
+   "LAL": 0.913,
+   "MEM": 0.919,
+   "MIA": 0.983,
+   "MIL": 1.104,
+   "MIN": 1.048,
+   "NOP": 1.116,
+   "NYK": 0.874,
+   "OKC": 0.843,
+   "ORL": 1.113,
+   "PHI": 1.0,
+   "PHO": 0.874,
+   "POR": 0.93,
+   "SAC": 0.989,
+   "SAS": 0.733,
+   "TOR": 0.854,
+   "UTA": 1.078,
+   "WAS": 1.012
+  },
+  "def_prroll_freq": {
+   "ATL": 0.062,
+   "BOS": 0.048,
+   "BRK": 0.062,
+   "CHI": 0.055,
+   "CHO": 0.048,
+   "CLE": 0.048,
+   "DAL": 0.05,
+   "DEN": 0.055,
+   "DET": 0.053,
+   "GSW": 0.057,
+   "HOU": 0.046,
+   "IND": 0.062,
+   "LAC": 0.049,
+   "LAL": 0.041,
+   "MEM": 0.062,
+   "MIA": 0.051,
+   "MIL": 0.05,
+   "MIN": 0.07,
+   "NOP": 0.051,
+   "NYK": 0.072,
+   "OKC": 0.054,
+   "ORL": 0.056,
+   "PHI": 0.062,
+   "PHO": 0.052,
+   "POR": 0.051,
+   "SAC": 0.073,
+   "SAS": 0.059,
+   "TOR": 0.066,
+   "UTA": 0.057,
+   "WAS": 0.076
+  },
+  "def_prroll_ppp": {
+   "ATL": 1.161,
+   "BOS": 1.026,
+   "BRK": 1.274,
+   "CHI": 1.197,
+   "CHO": 0.951,
+   "CLE": 1.16,
+   "DAL": 1.125,
+   "DEN": 1.053,
+   "DET": 1.024,
+   "GSW": 1.104,
+   "HOU": 1.154,
+   "IND": 0.942,
+   "LAC": 1.333,
+   "LAL": 1.11,
+   "MEM": 0.894,
+   "MIA": 1.244,
+   "MIL": 1.194,
+   "MIN": 1.047,
+   "NOP": 1.237,
+   "NYK": 1.112,
+   "OKC": 1.007,
+   "ORL": 1.11,
+   "PHI": 1.032,
+   "PHO": 1.177,
+   "POR": 0.921,
+   "SAC": 1.189,
+   "SAS": 1.179,
+   "TOR": 1.119,
+   "UTA": 0.942,
+   "WAS": 0.894
+  },
+  "drives_pg": {
+   "ATL": 57.6,
+   "BOS": 46.4,
+   "BRK": 48.9,
+   "CHI": 65.3,
+   "CHO": 54.0,
+   "CLE": 49.8,
+   "DAL": 52.7,
+   "DEN": 45.8,
+   "DET": 53.8,
+   "GSW": 55.0,
+   "HOU": 54.5,
+   "IND": 56.4,
+   "LAC": 43.4,
+   "LAL": 52.4,
+   "MEM": 50.0,
+   "MIA": 50.9,
+   "MIL": 58.2,
+   "MIN": 58.8,
+   "NOP": 60.2,
+   "NYK": 54.7,
+   "OKC": 53.3,
+   "ORL": 62.6,
+   "PHI": 49.6,
+   "PHO": 53.4,
+   "POR": 59.6,
+   "SAC": 52.3,
+   "SAS": 61.8,
+   "TOR": 58.2,
+   "UTA": 55.0,
+   "WAS": 47.3
+  },
+  "elbow_touches_pg": {
+   "ATL": 6.1,
+   "BOS": 7.6,
+   "BRK": 9.6,
+   "CHI": 6.7,
+   "CHO": 8.0,
+   "CLE": 8.8,
+   "DAL": 10.2,
+   "DEN": 14.6,
+   "DET": 10.3,
+   "GSW": 8.6,
+   "HOU": 12.3,
+   "IND": 8.3,
+   "LAC": 8.0,
+   "LAL": 7.1,
+   "MEM": 7.1,
+   "MIA": 8.1,
+   "MIL": 6.2,
+   "MIN": 6.4,
+   "NOP": 8.0,
+   "NYK": 7.1,
+   "OKC": 8.1,
+   "ORL": 7.7,
+   "PHI": 9.5,
+   "PHO": 7.9,
+   "POR": 9.4,
+   "SAC": 10.0,
+   "SAS": 11.4,
+   "TOR": 10.3,
+   "UTA": 7.8,
+   "WAS": 7.2
+  },
+  "off_cut_ppp": {
+   "ATL": 1.308,
+   "BOS": 1.333,
+   "BRK": 1.285,
+   "CHI": 1.374,
+   "CHO": 1.322,
+   "CLE": 1.257,
+   "DAL": 1.261,
+   "DEN": 1.271,
+   "DET": 1.204,
+   "GSW": 1.284,
+   "HOU": 1.284,
+   "IND": 1.281,
+   "LAC": 1.333,
+   "LAL": 1.203,
+   "MEM": 1.316,
+   "MIA": 1.437,
+   "MIL": 1.216,
+   "MIN": 1.15,
+   "NOP": 1.246,
+   "NYK": 1.291,
+   "OKC": 1.202,
+   "ORL": 1.361,
+   "PHI": 1.35,
+   "PHO": 1.355,
+   "POR": 1.297,
+   "SAC": 1.174,
+   "SAS": 1.213,
+   "TOR": 1.227,
+   "UTA": 1.306,
+   "WAS": 1.385
+  },
+  "off_handoff_ppp": {
+   "ATL": 0.822,
+   "BOS": 0.935,
+   "BRK": 1.074,
+   "CHI": 0.849,
+   "CHO": 0.772,
+   "CLE": 0.867,
+   "DAL": 0.913,
+   "DEN": 0.929,
+   "DET": 0.86,
+   "GSW": 1.02,
+   "HOU": 0.871,
+   "IND": 0.698,
+   "LAC": 0.983,
+   "LAL": 0.713,
+   "MEM": 0.854,
+   "MIA": 0.938,
+   "MIL": 0.891,
+   "MIN": 0.79,
+   "NOP": 0.682,
+   "NYK": 0.994,
+   "OKC": 0.916,
+   "ORL": 0.76,
+   "PHI": 1.011,
+   "PHO": 0.946,
+   "POR": 0.783,
+   "SAC": 0.939,
+   "SAS": 0.888,
+   "TOR": 0.982,
+   "UTA": 0.854,
+   "WAS": 1.025
+  },
+  "off_iso_ppp": {
+   "ATL": 0.643,
+   "BOS": 0.876,
+   "BRK": 0.935,
+   "CHI": 0.96,
+   "CHO": 0.927,
+   "CLE": 1.093,
+   "DAL": 1.077,
+   "DEN": 1.008,
+   "DET": 0.897,
+   "GSW": 0.982,
+   "HOU": 0.945,
+   "IND": 1.057,
+   "LAC": 0.921,
+   "LAL": 1.044,
+   "MEM": 1.055,
+   "MIA": 1.088,
+   "MIL": 0.897,
+   "MIN": 0.933,
+   "NOP": 0.843,
+   "NYK": 0.976,
+   "OKC": 0.896,
+   "ORL": 0.783,
+   "PHI": 0.909,
+   "PHO": 0.951,
+   "POR": 0.882,
+   "SAC": 0.81,
+   "SAS": 0.755,
+   "TOR": 0.763,
+   "UTA": 0.863,
+   "WAS": 0.924
+  },
+  "off_offscreen_ppp": {
+   "ATL": 0.957,
+   "BOS": 1.083,
+   "BRK": 1.014,
+   "CHI": 1.028,
+   "CHO": 0.643,
+   "CLE": 0.779,
+   "DAL": 0.989,
+   "DEN": 1.023,
+   "DET": 1.079,
+   "GSW": 1.09,
+   "HOU": 1.079,
+   "IND": 0.809,
+   "LAC": 0.844,
+   "LAL": 1.035,
+   "MEM": 1.247,
+   "MIA": 1.013,
+   "MIL": 1.067,
+   "MIN": 1.167,
+   "NOP": 0.931,
+   "NYK": 1.234,
+   "OKC": 0.803,
+   "ORL": 0.935,
+   "PHI": 1.115,
+   "PHO": 1.01,
+   "POR": 0.615,
+   "SAC": 0.731,
+   "SAS": 1.104,
+   "TOR": 1.0,
+   "UTA": 0.867,
+   "WAS": 0.918
+  },
+  "off_prroll_freq": {
+   "ATL": 0.032,
+   "BOS": 0.066,
+   "BRK": 0.037,
+   "CHI": 0.054,
+   "CHO": 0.054,
+   "CLE": 0.081,
+   "DAL": 0.057,
+   "DEN": 0.055,
+   "DET": 0.054,
+   "GSW": 0.046,
+   "HOU": 0.051,
+   "IND": 0.066,
+   "LAC": 0.071,
+   "LAL": 0.043,
+   "MEM": 0.067,
+   "MIA": 0.034,
+   "MIL": 0.06,
+   "MIN": 0.043,
+   "NOP": 0.05,
+   "NYK": 0.075,
+   "OKC": 0.052,
+   "ORL": 0.08,
+   "PHI": 0.065,
+   "PHO": 0.037,
+   "POR": 0.056,
+   "SAC": 0.055,
+   "SAS": 0.057,
+   "TOR": 0.062,
+   "UTA": 0.06,
+   "WAS": 0.076
+  },
+  "off_prroll_ppp": {
+   "ATL": 1.3,
+   "BOS": 1.086,
+   "BRK": 1.103,
+   "CHI": 1.06,
+   "CHO": 0.884,
+   "CLE": 1.151,
+   "DAL": 1.052,
+   "DEN": 1.055,
+   "DET": 1.105,
+   "GSW": 1.018,
+   "HOU": 1.176,
+   "IND": 1.16,
+   "LAC": 1.081,
+   "LAL": 0.947,
+   "MEM": 1.023,
+   "MIA": 1.235,
+   "MIL": 1.067,
+   "MIN": 0.966,
+   "NOP": 1.096,
+   "NYK": 1.111,
+   "OKC": 1.178,
+   "ORL": 1.222,
+   "PHI": 0.976,
+   "PHO": 1.056,
+   "POR": 1.141,
+   "SAC": 1.059,
+   "SAS": 1.181,
+   "TOR": 1.122,
+   "UTA": 1.166,
+   "WAS": 1.021
+  },
+  "paint_touches_pg": {
+   "ATL": 26.5,
+   "BOS": 28.1,
+   "BRK": 22.7,
+   "CHI": 23.8,
+   "CHO": 24.2,
+   "CLE": 24.4,
+   "DAL": 25.9,
+   "DEN": 25.6,
+   "DET": 25.9,
+   "GSW": 27.8,
+   "HOU": 28.3,
+   "IND": 28.1,
+   "LAC": 22.6,
+   "LAL": 26.7,
+   "MEM": 27.6,
+   "MIA": 24.1,
+   "MIL": 24.9,
+   "MIN": 25.3,
+   "NOP": 24.9,
+   "NYK": 22.7,
+   "OKC": 23.2,
+   "ORL": 22.7,
+   "PHI": 19.3,
+   "PHO": 23.1,
+   "POR": 24.0,
+   "SAC": 24.2,
+   "SAS": 25.9,
+   "TOR": 27.7,
+   "UTA": 24.0,
+   "WAS": 25.2
+  },
+  "passes_pg": {
+   "ATL": 297.7,
+   "BOS": 290.4,
+   "BRK": 292.3,
+   "CHI": 313.2,
+   "CHO": 294.0,
+   "CLE": 268.7,
+   "DAL": 285.6,
+   "DEN": 301.8,
+   "DET": 286.2,
+   "GSW": 327.3,
+   "HOU": 290.5,
+   "IND": 322.0,
+   "LAC": 275.5,
+   "LAL": 274.3,
+   "MEM": 277.1,
+   "MIA": 285.3,
+   "MIL": 270.1,
+   "MIN": 288.5,
+   "NOP": 294.2,
+   "NYK": 312.2,
+   "OKC": 258.0,
+   "ORL": 304.3,
+   "PHI": 299.9,
+   "PHO": 289.5,
+   "POR": 282.5,
+   "SAC": 261.6,
+   "SAS": 289.1,
+   "TOR": 282.3,
+   "UTA": 285.8,
+   "WAS": 258.5
+  },
+  "post_touches_pg": {
+   "ATL": 5.5,
+   "BOS": 4.9,
+   "BRK": 5.1,
+   "CHI": 3.3,
+   "CHO": 4.7,
+   "CLE": 5.5,
+   "DAL": 4.6,
+   "DEN": 10.9,
+   "DET": 4.7,
+   "GSW": 8.5,
+   "HOU": 8.5,
+   "IND": 8.5,
+   "LAC": 6.7,
+   "LAL": 4.1,
+   "MEM": 7.5,
+   "MIA": 12.0,
+   "MIL": 4.2,
+   "MIN": 3.9,
+   "NOP": 9.4,
+   "NYK": 4.3,
+   "OKC": 4.4,
+   "ORL": 4.1,
+   "PHI": 8.5,
+   "PHO": 6.3,
+   "POR": 2.8,
+   "SAC": 4.5,
+   "SAS": 5.4,
+   "TOR": 6.3,
+   "UTA": 2.2,
+   "WAS": 6.8
+  }
+ },
+ "team_scale": {
+  "atb3_fg_pct": [
+   1.0,
+   0.0
+  ],
+  "atb3_fga_share": [
+   1.0,
+   0.0
+  ],
+  "corner3_fg_pct": [
+   1.0,
+   0.0
+  ],
+  "corner3_fga_share": [
+   1.0,
+   0.0
+  ],
+  "cs_efg": [
+   0.94058,
+   0.03889
+  ],
+  "cs_fga_pg": [
+   0.92843,
+   0.96642
+  ],
+  "def_cut_ppp": [
+   0.59339,
+   0.45045
+  ],
+  "def_efg": [
+   1.00256,
+   -0.00124
+  ],
+  "def_fta_rate": [
+   1.00205,
+   -0.00095
+  ],
+  "def_oreb_pct": [
+   0.98476,
+   0.04852
+  ],
+  "def_post_freq": [
+   0.52734,
+   0.00803
+  ],
+  "def_prbh_freq": [
+   0.92808,
+   -0.13347
+  ],
+  "def_prbh_ppp": [
+   0.91964,
+   0.07617
+  ],
+  "def_putback_freq": [
+   0.92655,
+   0.01616
+  ],
+  "def_putback_ppp": [
+   0.82433,
+   0.07862
+  ],
+  "def_spotup_freq": [
+   1.23855,
+   0.01706
+  ],
+  "def_spotup_ppp": [
+   0.69046,
+   0.34495
+  ],
+  "def_tov_pct": [
+   1.18869,
+   0.00061
+  ],
+  "def_trans_freq": [
+   1.03181,
+   0.00713
+  ],
+  "def_trans_ppp": [
+   0.8618,
+   0.17119
+  ],
+  "drtg": [
+   0.99559,
+   -1.42618
+  ],
+  "mid_fg_pct": [
+   1.0,
+   0.0
+  ],
+  "mid_fga_share": [
+   1.0,
+   0.0
+  ],
+  "off_cut_freq": [
+   0.8728,
+   0.03716
+  ],
+  "off_efg": [
+   0.99259,
+   0.00389
+  ],
+  "off_fta_rate": [
+   1.01825,
+   -0.00536
+  ],
+  "off_handoff_freq": [
+   1.5024,
+   -0.00334
+  ],
+  "off_iso_freq": [
+   0.4638,
+   0.00447
+  ],
+  "off_offscreen_freq": [
+   1.41552,
+   -0.00032
+  ],
+  "off_oreb_pct": [
+   0.89092,
+   0.07405
+  ],
+  "off_post_freq": [
+   0.97787,
+   -0.01232
+  ],
+  "off_post_ppp": [
+   1.18346,
+   -0.09869
+  ],
+  "off_prbh_freq": [
+   0.57995,
+   -0.02399
+  ],
+  "off_prbh_ppp": [
+   0.85277,
+   0.13651
+  ],
+  "off_putback_freq": [
+   1.11242,
+   0.00863
+  ],
+  "off_putback_ppp": [
+   0.97693,
+   -0.10364
+  ],
+  "off_spotup_freq": [
+   0.71706,
+   0.11613
+  ],
+  "off_spotup_ppp": [
+   0.55876,
+   0.47693
+  ],
+  "off_tov_pct": [
+   1.17228,
+   0.00283
+  ],
+  "off_trans_freq": [
+   1.43542,
+   -0.05849
+  ],
+  "off_trans_ppp": [
+   0.7717,
+   0.26906
+  ],
+  "ortg": [
+   1.03523,
+   -6.03229
+  ],
+  "pace": [
+   0.95448,
+   6.12723
+  ],
+  "paint_fg_pct": [
+   1.0,
+   0.0
+  ],
+  "paint_fga_share": [
+   1.0,
+   0.0
+  ],
+  "pullup_efg": [
+   0.95284,
+   0.01865
+  ],
+  "pullup_fga_pg": [
+   0.94186,
+   1.84509
+  ],
+  "ra_fg_pct": [
+   1.0,
+   0.0
+  ],
+  "ra_fga_share": [
+   1.0,
+   0.0
+  ]
+ },
+ "team_split": {
+  "ATL": {
+   "handoff_share": 0.19,
+   "iso_share": 0.209,
+   "offscreen_share": 0.172
+  },
+  "BOS": {
+   "handoff_share": 0.17,
+   "iso_share": 0.332,
+   "offscreen_share": 0.134
+  },
+  "BRK": {
+   "handoff_share": 0.261,
+   "iso_share": 0.304,
+   "offscreen_share": 0.08
+  },
+  "CHI": {
+   "handoff_share": 0.125,
+   "iso_share": 0.186,
+   "offscreen_share": 0.085
+  },
+  "CHO": {
+   "handoff_share": 0.197,
+   "iso_share": 0.257,
+   "offscreen_share": 0.07
+  },
+  "CLE": {
+   "handoff_share": 0.124,
+   "iso_share": 0.357,
+   "offscreen_share": 0.107
+  },
+  "DAL": {
+   "handoff_share": 0.164,
+   "iso_share": 0.267,
+   "offscreen_share": 0.117
+  },
+  "DEN": {
+   "handoff_share": 0.21,
+   "iso_share": 0.278,
+   "offscreen_share": 0.118
+  },
+  "DET": {
+   "handoff_share": 0.219,
+   "iso_share": 0.275,
+   "offscreen_share": 0.178
+  },
+  "GSW": {
+   "handoff_share": 0.117,
+   "iso_share": 0.229,
+   "offscreen_share": 0.16
+  },
+  "HOU": {
+   "handoff_share": 0.18,
+   "iso_share": 0.366,
+   "offscreen_share": 0.108
+  },
+  "IND": {
+   "handoff_share": 0.137,
+   "iso_share": 0.259,
+   "offscreen_share": 0.115
+  },
+  "LAC": {
+   "handoff_share": 0.164,
+   "iso_share": 0.209,
+   "offscreen_share": 0.087
+  },
+  "LAL": {
+   "handoff_share": 0.103,
+   "iso_share": 0.381,
+   "offscreen_share": 0.183
+  },
+  "MEM": {
+   "handoff_share": 0.054,
+   "iso_share": 0.179,
+   "offscreen_share": 0.101
+  },
+  "MIA": {
+   "handoff_share": 0.134,
+   "iso_share": 0.53,
+   "offscreen_share": 0.09
+  },
+  "MIL": {
+   "handoff_share": 0.112,
+   "iso_share": 0.2,
+   "offscreen_share": 0.062
+  },
+  "MIN": {
+   "handoff_share": 0.122,
+   "iso_share": 0.331,
+   "offscreen_share": 0.132
+  },
+  "NOP": {
+   "handoff_share": 0.119,
+   "iso_share": 0.328,
+   "offscreen_share": 0.081
+  },
+  "NYK": {
+   "handoff_share": 0.164,
+   "iso_share": 0.364,
+   "offscreen_share": 0.131
+  },
+  "OKC": {
+   "handoff_share": 0.168,
+   "iso_share": 0.352,
+   "offscreen_share": 0.095
+  },
+  "ORL": {
+   "handoff_share": 0.132,
+   "iso_share": 0.183,
+   "offscreen_share": 0.059
+  },
+  "PHI": {
+   "handoff_share": 0.12,
+   "iso_share": 0.456,
+   "offscreen_share": 0.113
+  },
+  "PHO": {
+   "handoff_share": 0.176,
+   "iso_share": 0.291,
+   "offscreen_share": 0.121
+  },
+  "POR": {
+   "handoff_share": 0.186,
+   "iso_share": 0.244,
+   "offscreen_share": 0.043
+  },
+  "SAC": {
+   "handoff_share": 0.273,
+   "iso_share": 0.275,
+   "offscreen_share": 0.066
+  },
+  "SAS": {
+   "handoff_share": 0.111,
+   "iso_share": 0.317,
+   "offscreen_share": 0.141
+  },
+  "TOR": {
+   "handoff_share": 0.147,
+   "iso_share": 0.204,
+   "offscreen_share": 0.134
+  },
+  "UTA": {
+   "handoff_share": 0.21,
+   "iso_share": 0.225,
+   "offscreen_share": 0.132
+  },
+  "WAS": {
+   "handoff_share": 0.116,
+   "iso_share": 0.231,
+   "offscreen_share": 0.108
+  }
+ }
+}

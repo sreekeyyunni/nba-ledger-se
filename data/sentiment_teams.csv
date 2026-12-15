@@ -1,31 +1,31 @@
 week,Team,record,score,label,preseason_tone,week_tone,gap,mentions,storyline,sources,rank,change
-2026-12-07,HOU,18-5,90,Rolling,1.5,2.0,25,2,"Six straight wins, the longest active streak; Sengun's MVP case grows",CP BR,1,0
-2026-12-07,MIA,14-7,90,Rolling,1.5,2.0,25,2,"11 wins in 12; Giannis at 29.4, 13 and 64% shooting",CP BR,2,15
-2026-12-07,SAS,19-5,85,Rolling,2.0,1.5,-25,2,"Wembanyama dominating, 120+ in four straight; Cup semifinal favorite",CP BR,3,-15
-2026-12-07,ATL,14-8,65,Rolling,1.0,1.5,25,2,Knocked Philly out of the NBA Cup and won its group; Cup semifinal vs Boston,CP BR,4,0
-2026-12-07,BOS,15-8,55,Rolling,0.5,1.5,50,2,"Three straight wins after a 1-6 slide; White's shot is back, Pritchard best sixth man",CP BR,5,100
-2026-12-07,ORL,11-10,55,Rolling,0.5,1.5,50,2,"Four straight wins and above .500; Franz Wagner at 28.5, 7.6 and 7.1",CP BR,6,15
-2026-12-07,MIN,18-6,50,Rolling,1.0,1.0,0,2,"Winning without Edwards; Kuminga and Hyland stepping up, Ball's ankle hurt",CP BR,7,15
-2026-12-07,LAL,18-5,45,Warm,1.5,0.5,-50,2,"Lost in the Cup and to Houston; Reaves healthy, Luka leads the league at 35.9",CP BR,8,0
-2026-12-07,CHI,8-13,35,Warm,-0.5,1.5,100,2,Four straight wins; Buzelis scoring 20.7 a night,CP BR,9,15
-2026-12-07,MEM,16-8,35,Warm,1.0,0.5,-25,2,"In the Cup semifinal, 4-4 in eight with Boozer still out",CP BR,10,0
-2026-12-07,IND,8-14,20,Warm,-0.5,1.0,75,2,Haliburton is back; Siakam scored 31 a night over two games,CP BR,11,70
-2026-12-07,GSW,11-10,5,Mixed,-0.5,0.5,50,2,Curry due back vs New Orleans after missing nine games,CP BR,12,30
-2026-12-07,PHI,18-6,5,Mixed,1.0,-0.5,-75,2,Knocked out of the Cup by Atlanta; three losses in seven,CP BR,13,0
-2026-12-07,DET,14-8,0,Mixed,0.0,0.0,0,2,"Ausar Thompson coming into his own, but Duren hurt again",CP BR,14,15
-2026-12-07,UTA,6-18,0,Mixed,-1.5,1.0,125,2,"Three wins in four, including a rout of Milwaukee; young core clicking",CP BR,15,30
-2026-12-07,POR,15-8,-5,Mixed,0.5,-0.5,-50,2,Lost to Minnesota and Memphis; still sixth in defense,CP BR,16,-95
-2026-12-07,PHO,10-12,-10,Mixed,-0.5,0.0,25,2,Traded Jalen Green for Dejounte Murray,CP BR,17,15
-2026-12-07,BRK,6-15,-15,Cooling,-1.5,0.5,100,2,Won three of five behind MPJ and Randle,CP BR,18,30
-2026-12-07,WAS,8-15,-20,Cooling,-1.0,0.0,50,3,Keefe fired; interim Caporn's third game was a win at MSG that snapped a four-game skid,CP DAZN BR,19,70
-2026-12-07,DEN,12-9,-25,Cooling,-0.5,-0.5,0,2,Snapped a three-game skid; defense keeps them out of contention talk,CP BR,20,-10
-2026-12-07,DAL,12-10,-45,Cooling,0.0,-1.5,-75,2,Three straight losses and winless in Cup week; Flagg still rising,CP BR,21,-125
-2026-12-07,NOP,7-16,-45,Cooling,-1.5,-0.5,50,2,"Traded for Jalen Green, who debuts Monday",CP BR,22,15
-2026-12-07,TOR,8-13,-50,Gloomy,-1.0,-1.0,0,2,"Kawhi still out, Barrett missed seven straight; defense slipping",CP BR,23,-70
-2026-12-07,MIL,5-19,-55,Gloomy,-2.0,-0.5,75,2,"Three straight wins, then lost to Utah",CP BR,24,0
-2026-12-07,CLE,10-13,-65,Gloomy,-1.0,-1.5,-25,2,Three games under .500 for the first time since 2020-21; 28th in defense,CP BR,25,-25
-2026-12-07,OKC,11-12,-65,Gloomy,-1.0,-1.5,-25,2,Below .500 for the first time in three years; three wins since Nov 7,CP BR,26,0
-2026-12-07,CHO,5-15,-70,Gloomy,-2.0,-1.0,50,2,Still banged up; Knueppel hasn't been healthy all year,CP BR,27,15
-2026-12-07,NYK,12-11,-70,Gloomy,-0.5,-2.0,-75,3,"Five straight losses, the first such streak since 2022, including to Washington",CP DAZN BR,28,-100
-2026-12-07,LAC,5-17,-85,Gloomy,-2.0,-1.5,25,2,Out of the playoff picture; six losses in seven since Ingram's debut,CP BR,29,0
-2026-12-07,SAC,2-20,-100,Gloomy,-2.0,-2.0,0,2,"Six straight losses; fired Doug Christie, Woodson interim; LaVine and Sabonis on the block",CP BR,30,-15
+2026-12-14,MIA,16-8,90,Rolling,1.5,2.0,25,2,"13-2 in 15, best in the league; beat the Knicks and Cleveland by 50",CP BR,1,0
+2026-12-14,BOS,17-8,80,Rolling,1.0,2.0,50,2,Won the NBA Cup; six straight wins and first in defensive rating,CP BR,2,25
+2026-12-14,HOU,19-6,60,Rolling,1.5,1.0,-25,2,Seven-game streak snapped at Chicago; still the best offense,CP BR,3,-30
+2026-12-14,SAS,21-5,55,Rolling,2.0,0.5,-75,2,Lost the Cup final to Boston; Fox and Keldon Johnson out weeks,CP BR,4,-30
+2026-12-14,MIN,19-7,50,Rolling,1.0,1.0,0,2,5-2 without LaMelo Ball; Anthony Davis rumors,CP BR,5,0
+2026-12-14,GSW,14-10,35,Warm,-0.5,1.5,100,2,Three straight wins since Curry returned; Podziemski 47 over two games,CP BR,6,30
+2026-12-14,IND,10-15,35,Warm,-0.5,1.5,100,2,Beat Miami and Detroit with Haliburton back; may be a buyer,CP BR,7,15
+2026-12-14,ATL,15-9,20,Warm,1.0,0.0,-50,2,"Banged up: McCollum out since mid-November, Dort and Jalen Johnson hurt",CP BR,8,-45
+2026-12-14,MEM,17-9,20,Warm,1.0,0.0,-50,2,Boozer and Jerome out; Cam Spencer breaking out at 19 a night,CP BR,9,-15
+2026-12-14,LAL,18-6,15,Warm,1.5,-0.5,-100,2,Luka's calf bruise; lost to Utah 120-119; bench needs help,CP BR,10,-30
+2026-12-14,CHI,10-14,5,Mixed,-0.5,0.5,50,2,"Lost by 27 to Brooklyn, but six wins in eight; snapped Houston's streak",CP BR,11,-30
+2026-12-14,BRK,8-16,0,Mixed,-1.5,1.0,125,2,Praised for the Trey Murphy III trade; Demin and Brown are the core,CP BR,12,15
+2026-12-14,DAL,13-10,0,Mixed,0.0,0.0,0,2,Ended a three-game skid; Flagg led the team in scoring seven straight,CP BR,13,45
+2026-12-14,DET,15-9,0,Mixed,0.0,0.0,0,2,Cade out two-plus weeks (knee); Jenkins and Ausar filling in,CP BR,14,0
+2026-12-14,UTA,7-19,0,Mixed,-1.5,1.0,125,2,Competitive; George's game-winner beat the Lakers,CP BR,15,0
+2026-12-14,TOR,10-14,-5,Mixed,-1.0,0.5,75,2,"Barnes scored 54, tying the franchise record; Kawhi back in coming weeks",CP BR,16,45
+2026-12-14,OKC,13-12,-20,Cooling,-1.0,0.0,50,2,Holmgren still out; rookie Mara 10+ in 11 straight,CP BR,17,45
+2026-12-14,ORL,12-11,-20,Cooling,0.5,-1.0,-75,2,"Franz Wagner out at least a week, Banchero out with no return date",CP BR,18,-75
+2026-12-14,PHI,18-8,-25,Cooling,1.0,-1.5,-125,2,"Lost four of six; Brown's hamstring, Maxey under 40%, Embiid quiet",CP BR,19,-30
+2026-12-14,POR,15-10,-35,Cooling,0.5,-1.5,-100,2,"Three straight losses; Lillard out since Nov 25, Holiday out too",CP BR,20,-30
+2026-12-14,CHO,6-17,-40,Cooling,-2.0,0.0,100,2,Likely lottery; Knueppel back in one to two weeks,CP BR,21,30
+2026-12-14,DEN,13-10,-40,Cooling,-0.5,-1.0,-25,2,"4-5 since Nov 20 with a leaky defense; over the second apron, few trade options",CP BR,22,-15
+2026-12-14,SAC,3-21,-40,Cooling,-2.0,0.0,100,2,Three wins all over top-12 teams; Acuff 20+ in seven straight,CP BR,23,60
+2026-12-14,WAS,9-16,-50,Gloomy,-1.0,-1.0,0,2,Not seen as a playoff team; Anthony Davis reportedly expected to ask for a trade,CP BR,24,-30
+2026-12-14,PHO,10-14,-55,Gloomy,-0.5,-1.5,-50,2,Winless since the Jalen Green trade; Booker at his lowest scoring since 2016-17,CP BR,25,-45
+2026-12-14,NYK,13-12,-70,Gloomy,-0.5,-2.0,-75,2,Defending champs lost six of seven; Anunoby's hamstring,CP BR,26,0
+2026-12-14,NOP,8-18,-75,Gloomy,-1.5,-1.5,0,2,Front office called the league's worst-run; Herb Jones and Missi on the block,CP BR,27,-30
+2026-12-14,CLE,10-15,-90,Gloomy,-1.5,-2.0,-25,2,"Eight losses in ten; the Harden trade called a major mistake, 'dysfunction'",CP BR,28,-25
+2026-12-14,LAC,5-19,-100,Gloomy,-2.0,-2.0,0,2,1-11 in 12; first playoff miss since 2010-11 looks likely,CP BR,29,-15
+2026-12-14,MIL,5-21,-100,Gloomy,-2.0,-2.0,0,2,"Outscored by 71 over three games, allowing 130+ each night",CP BR,30,-45

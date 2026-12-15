@@ -1,0 +1,39 @@
+# Roadmap
+
+What the project is for and what's next. The Lead AI keeps this current (see AGENTS.md).
+Last reviewed: Dec 14, 2026.
+
+## What this is
+
+The Second Apron is a fun NBA product first: every team as a balance sheet, plus tools fans come back to
+(trade machine, Be the GM, predictions, Guess the Player). Whether it ever makes money is undecided and is not
+a goal for now. It should stay cheap or free to run, fully automated, auditable, and easy to hand to any AI model.
+
+## Owner's goals
+
+- **Launch and get traffic.** Real visitors, not just a working site. Natural moments: the Feb 11, 2027 trade
+  deadline (trade tools) and the Feb 19-21 All-Star break in Phoenix.
+- **Fully automated and auditable.** No step should need the Mac or a person; every number traceable to its
+  source and date (git history, locked predictions log, health check).
+- **Privacy for the owner.** The site shouldn't put the owner's real name in front of visitors.
+- **Hosting on Cloudflare** is the long-term preference (the AI GM Worker is already there; pages are on GitHub Pages today).
+- **Model-agnostic.** The owner can switch the main AI at any time and the project continues without losing context.
+- **Maybe monetize later.** Only if it takes off; nothing is built for it yet.
+
+## Now
+
+- Merge or close open pull requests: #39 (film room daily) and #2 (old landing page from October, likely stale).
+- Confirm the new Monday sentiment job's first run looks as good as the hand-made weeks.
+
+## Next (proposed, not decided)
+
+- Traffic plan for the trade deadline: shareable trade-value and pick-ownership cards, posts on r/nba and X
+  (the Sunday digest already drafts an X thread).
+- Privacy: the repo and URLs show the owner's GitHub handle and the Worker's `sreekar-e` subdomain. Options: an
+  own domain on Cloudflare, a project-only GitHub account or organization, a private repo with public Pages elsewhere.
+- Move pages from GitHub Pages to Cloudflare Pages (same static files, no build step).
+- Check data source terms before anything is ever sold (Basketball Reference contracts and stats in particular).
+
+## Considered and not used
+
+- Vercel (the Hobby plan bars commercial use) and Netlify (hard free-tier cap) for hosting, Oct 2026.

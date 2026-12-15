@@ -1,12 +1,13 @@
 # Working in this repo (for any AI tool or person)
 
 This repo is the source of truth for The Second Apron (formerly NBA Asset Tracker). The public site is GitHub Pages from
-`main`. The Ledger app in Claude (the Second Apron artifact) is republished from this repo with `scripts/to_ledger.sh`.
+`main`. The Ledger app in Claude (the Second Apron artifact) is an optional extra, republished from this repo with
+`scripts/to_ledger.sh`. The public site must keep working without it.
 
 ## Rules
 
 1. Work on a branch and open a pull request. Do not push straight to `main`
-   (only the scheduled GitHub Actions data jobs and the Mac's play-style push do that).
+   (only the scheduled GitHub Actions data jobs and the README status job do that).
    See "Working with multiple AI models" below.
 2. Never edit, reorder or rewrite `pipeline/outputs/predictions_log.csv`. It is the locked record of picks.
 3. `nav.js` is the only menu. Pages sit in six sections with tabs (Home and About, This week, My team, League, Front office, Games); add a page as a tab in `SECTIONS` in `nav.js`; do not build a second menu. Pages load it as `nav.js?v=YYYYMMDD`: bump that date in every page when you change `nav.js`, so browsers do not keep the old copy.
@@ -18,8 +19,19 @@ This repo is the source of truth for The Second Apron (formerly NBA Asset Tracke
 
 ## Working with multiple AI models
 
-Several AI tools (Claude, Gemini, Codex, Jules, Cursor, Copilot) may work in this repo. This file is
-the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. Put new rules here.
+Several AI tools (Claude, Gemini, Codex, Jules, Cursor, Copilot) may work in this repo, and the owner can switch the
+main one at any time. This file is the one rulebook for all of them; `CLAUDE.md`, `GEMINI.md`,
+`.github/copilot-instructions.md` and `.cursor/rules/agents.mdc` only point here. Put new rules here.
+
+**Lead AI.** Whichever model the owner is mainly working with right now. It owns the pipeline (table below),
+reviews other AIs' pull requests, and keeps the project's memory in the repo, not in its own chat history:
+
+- Read [docs/ROADMAP.md](docs/ROADMAP.md) and the latest entries in [docs/DECISIONS.md](docs/DECISIONS.md) before
+  starting. They say what the project is for, what's next and why things are the way they are.
+- When the owner decides something (a feature, a data source, a rule, dropping an idea), add a dated line to
+  `docs/DECISIONS.md` in the same pull request. When a roadmap item ships, starts or is dropped, update
+  `docs/ROADMAP.md`.
+- Nothing a new model needs should live only in one AI's chats or memory. If you learn it from the owner, write it down here.
 
 1. **Branch and pull request, always.** Each AI works on its own branch (name it after the tool and
    the task, e.g. `gemini/fix-recap-copy`) and opens a pull request into `main`. No AI pushes to `main`.
@@ -30,7 +42,7 @@ the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. P
 
    | Area | Owner |
    |---|---|
-   | Data pipeline: `pipeline/`, `scripts/`, `.github/workflows/`, `data/` files the jobs write | Claude |
+   | Data pipeline: `pipeline/`, `scripts/`, `.github/workflows/`, `data/` files the jobs write | Lead AI (Claude as of Dec 2026) |
    | Pages: `*.html`, `nav.js`, page JS (`sim.js`, `simui.js`, `fit.js`, `tough.js`), styling and copy | Any AI |
    | `worker/` (Cloudflare Worker) | Any AI, through a pull request here only; never edit it in the Cloudflare dashboard (the next deploy overwrites it) |
    | Secrets | Nobody in code. Keys live in GitHub secrets or the Mac's `.env` (see rule 4) |
@@ -43,25 +55,25 @@ the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. P
    change the script that writes them instead, or your edit is overwritten on the next run.
 5. **The Mac clone is pull-only.** `~/nba-ledger-se-sync` on the owner's Mac pulls `main` every 15 minutes
    (a launchd job, `nba-site-sync`). Don't edit files there: local edits pause the sync.
-   The Mac's only push is the Monday play-style files (`push_styles.sh`).
+   The Mac pushes nothing: since Dec 2026 play styles are built on GitHub too (its old `push_styles.sh` is retired).
 6. **Say what you did.** Pull request description: what changed, which pages or files, how you tested
    it (see "Testing a change"). If you change a rule or the layout, update this file in the same pull request.
 
 ### Handing a task to Gemini
 
-`.github/workflows/gemini-handoff.yml` lets Claude (or the owner) hand Gemini a task through GitHub:
+`.github/workflows/gemini-handoff.yml` lets the Lead AI (or the owner) hand Gemini a task through GitHub:
 
 1. Open an issue whose title or body mentions `@gemini-cli` and says the task: what to change, which files,
    what done looks like. Keep it to one small task. A later comment with `@gemini-cli` on the issue, or on
    Gemini's pull request, sends Gemini back to the same branch with that comment as the new request.
-2. Only `sreekeyyunni` can trigger it (Claude works as that account). Anyone else's issue or comment is ignored,
+2. Only `sreekeyyunni` can trigger it (AI tools work as that account). Anyone else's issue or comment is ignored,
    so strangers can't spend the free quota on this public repo.
 3. Gemini (Gemini CLI via `google-github-actions/run-gemini-cli`, key `GEMINI_API_KEY2`, `gemini-3.8-flash`,
    then `gemini-3.6-flash` if that run fails) reads this file as its rulebook. It has file tools only:
    no shell, no git, no GitHub token, so it can't run tests or the pipeline.
 4. The workflow commits to `gemini/issue-N`, refuses to push anything that looks like an API key, opens a pull
    request into `main` and comments the link on the issue. It never pushes to `main`.
-5. Claude reviews and tests the pull request (see "Testing a change") before it merges, like any other AI's.
+5. The Lead AI reviews and tests the pull request (see "Testing a change") before it merges, like any other AI's.
 
 ## Layout
 
@@ -82,7 +94,9 @@ the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. P
 | `pipeline/weekly_digest.py`, `data/weekly_digest.md` | Sunday newsletter + 5-post X thread from movers, the model's week and roster moves (`.github/workflows/weekly-digest.yml`, Sundays 14:00 UTC) |
 | `pipeline/clv_audit.py`, `data/model_audit.json` | "Model accountability" card on `predict.html`: Brier (us vs. closing line), record against the closing spread, CLV (needs pregame lines, kept since Dec 12, 2026), calibration buckets, plus a 3-bullet Gemini diagnosis. Nightly; numbers are written even without a key |
 | `pipeline/injury_watch.py`, `data/injury_alerts.json` | Hourly 21:00-03:00 UTC (`injury-watch.yml`): ESPN injuries re-rated with `predict.team_rating`, compared with the injuries each locked pick counted; flags games whose spread moves 1+ (watch) or 2.5+ points (high). Gemini `gemini-3.5-flash-lite` writes a line only when something is flagged; optional `DISCORD_WEBHOOK_URL` secret. Shown in the Home ticker (high only) and on `predict.html` |
+| `pipeline/pbp.py`, `pipeline/play_styles.py` | Play styles on GitHub (Mondays). `pbp.py` saves each finished game's ESPN play-by-play once in `pipeline/data/pbp/2026-27/<event>.json.gz` (shots with court spots, free throws, rebounds, turnovers; never re-fetched). `play_styles.py` derives the NBA.com-style columns from them: shot zones, catch-and-shoot/pull-up, transition, putbacks, post-ups, cuts and rim finishes come straight from the plays; the pick-and-roll vs. isolation and spot-up vs. off-screen vs. handoff splits, drives, passes, touches, time of possession and rim defense are estimated, and team paint/elbow/post touches and a few weak team play types stay at the last NBA.com values. `pipeline/data/style_calibration.json` holds those splits, models and scale lines, fitted by `scripts/calibrate_styles.py` on the Mac's last NBA.com pull (`pipeline/data/nba_com_2026-12-07/`). Players under 150 minutes keep last season's NBA.com row |
 | `pipeline/film_room.py`, `data/film_room.json` | Film room on `recap.html`: Gemini tags 3-8 key plays (play type, result, players, why it worked) per official NBA highlight clip. `.github/workflows/film-room.yml` scans the feed every two hours overnight (no Gemini) into a clip queue kept in the Actions cache (`pipeline/data/film_queue.json`, not committed), and tags up to 6 clips a day at 15:30 UTC, teams with no clip in the last 7 days first, so every team gets 1-2 clips a week; keeps 14 days |
+| `scripts/readme_status.py`, `.github/workflows/readme-status.yml` | Rewrites only the `<!-- status:start -->` ... `<!-- status:end -->` block in `README.md` (pages, live-pick record, when each feed last changed) after each data job and when pages change, and pushes to `main`. Edit the rest of the README by pull request; never edit inside the block. When you add a page it shows up on its own; when you add a data feed, add it to `FEEDS` |
 | `scripts/health_check.py`, `.github/workflows/health-check.yml` | Health check, daily and after each Nightly/Weekly/digest run: data files fresh for their schedule (limits in `FRESH`) and non-empty, scheduled workflows succeeding, site and Worker answering. Problems open one "Site health check failing" issue (GitHub emails the owner), which closes itself once all pass. When you add a data file or schedule, add it to `FRESH` or `WORKFLOWS` |
 | `query.html` | Ledger query (League tab): a question goes to the Worker's `/query` route, which returns only a JSON plan `{dataset, filters:[{col, op, val}], sortBy, sortDir, limit, chartType, xCol, yCol, summary}` checked against an allow-list (datasets `trade_values`, `team_cap`, `predictions`; ops `= != > >= < <= contains in`). The page re-checks the plan, runs it on the CSVs in the browser, and draws an inline SVG bar or scatter chart. Derived columns: `Conf`, `Pos` (from `positions.csv`), `over_tax_m`, `over_apron1_m`, `over_apron2_m`. Keep the column lists in `query.html` and `worker.js` the same |
 | `desk.html` public mode | Without the Claude app the AI GM chat posts to the Worker above, with a text snapshot of the team (roster, cap, picks, league table, page-checked legal trades); the trade finder stays below it |
@@ -90,22 +104,23 @@ the one rulebook for all of them; `CLAUDE.md` and `GEMINI.md` only point here. P
 | `sim.js`, `simui.js`, `fit.js` | Season simulator, its UI helpers, play-style fit |
 | `data/` | Everything the pages read at load time |
 | `logos/` | Team logos, `<TEAM>.png` |
+| `docs/` | `ROADMAP.md` (goals, now, next) and `DECISIONS.md` (dated decisions, newest first); the Lead AI keeps both current |
 | `pipeline/` | Python run by GitHub Actions (`.github/workflows/nightly-data.yml` twice daily, `weekly-data.yml` Mondays) |
 | `scripts/` | `to_ledger.sh` (repo to Claude app), `sync.sh` (old reverse direction), `pwa.py`, `movers.py`, `build_cap_sheet.py` |
 
 ## Data files and who writes them
 
-Writers: **Mac** = the owner's Mac (`refresh.py`, Mondays; now only needed for play styles),
+Writers: **Mac** = the owner's Mac (`refresh.py`, Mondays; no longer needed for the weekly site data),
 **Actions** = `pipeline/` twice daily (about 4:30pm and 2am ET), **Weekly** = `weekly-data.yml` on GitHub,
 Mondays 9am ET (`pipeline/stats.py`, `contracts.py`, `contract_value.py`, `trade_value.py`, `draft_picks.py`, `adjust.py`,
-`alerts.py`, cap sheet, movers), **Claude** = the integrator. The Mac is a backup, and the only source of play styles.
+`alerts.py`, cap sheet, movers, `pbp.py`, `play_styles.py`), **Lead AI** = the integrator. The Mac is only a backup.
 
 | File | Columns (key ones) | Writer |
 |---|---|---|
 | `contract_value.csv` | Player, Team, G, MP, WS, VORP, salary_m, market_value_m, surplus_m, healthy_surplus_m, ..., star_tier, star_m, games_out, injury_m, injury_note | Weekly (`pipeline/contract_value.py`), then Actions (`pipeline/adjust.py`) |
 | `contracts_clean.csv` | Player, Team, 2026-27 ... 2031-32, option_years, flag | Weekly, from `pipeline/data/contracts.csv` (`pipeline/contracts.py`, Basketball Reference, Mondays) |
 | `trade_values.csv` | Player, Team, Age, years_left, trade_value_m, sv_y1..sv_y6, rookie_scale, flag, star_m, injury_m | Weekly (`trade_value.py`), then Actions (`adjust.py`) |
-| `accolades.csv` | Player, season, honor (All-NBA) for star credit | By hand / Claude |
+| `accolades.csv` | Player, season, honor (All-NBA) for star credit | Actions (`pipeline/accolades.py`, nightly; one Basketball Reference request only when a new season's teams are out) |
 | `positions.csv` | Player, Pos (for Guess the player) | Actions (`adjust.py`) |
 | `team_summary.csv` | Team, active_m, dead_m, team_surplus_m, net_m, best/worst_contract, ..., adj_net_m | Weekly, then Actions (`adjust.py`) |
 | `team_cap.csv` | payroll, cap, tax, aprons by team | Weekly (`trade_value.py`; payroll from the Mac's Spotrac capture, carried forward) |
@@ -115,9 +130,9 @@ Mondays 9am ET (`pipeline/stats.py`, `contracts.py`, `contract_value.py`, `trade
 | `dead_2027_28.csv` | Team, dead_m | Mac |
 | `draft_picks.csv` | pick_id, year, round, original_team, owner, protection, value_m, ... | Weekly (`draft_picks.py`; ownership carried forward, see `spotrac_inputs.py`) |
 | `prospects.csv` | Rank, Name, Pos, School, Class, Age, Height | Mac |
-| `player_styles.csv`, `team_styles.csv`, `team_styles_league.csv` | play-type frequencies and efficiency | Mac (NBA.com, which times out from GitHub) |
+| `player_styles.csv`, `team_styles.csv`, `team_styles_league.csv` | play-type frequencies and efficiency, shot zones, tracking (NBA.com columns) | Weekly (`pipeline/play_styles.py`, from ESPN play-by-play; NBA.com itself is blocked from GitHub) |
 | `player_ids.csv` | Player, nba_id (for headshots) | Mac |
-| `sentiment_teams.csv`, `sentiment_players.csv`, `sentiment_sources.csv` | week, Team/Player, score, label, ... | Claude (Mondays) |
+| `sentiment_teams.csv`, `sentiment_players.csv`, `sentiment_sources.csv` | week, Team/Player, score, label, ... | Actions (`pipeline/sentiment.py`, `sentiment.yml`, Mondays: Gemini searches the week's coverage, the script does the math; see its docstring for the formulas) |
 | `predictions.csv` | date, away, home, home_prob, pick, status, correct, mode, ..., formula_prob, market_prob, market_spread | Actions. Since Dec 13, 2026 `home_prob` blends the betting line with the formula (`MARKET_BLEND` in `predict.py`, from `pipeline/ml/odds_backtest.py`) |
 | `odds.csv` (copy of `pipeline/data/odds.csv`) | date, away, home, kind (pregame/close), source, books, home_spread, total, home_prob, fetched_at | Actions (`pipeline/odds.py`: pregame line from The Odds API once a day, 2 of the free 500 monthly credits, ESPN DraftKings as backup; ESPN closing lines after games) |
 | `pipeline/outputs/formula_vs_market_log.csv` | date, away, home, formula_prob, market_prob, market_spread for each locked live pick (append only) | Actions (`predict.py`) |
