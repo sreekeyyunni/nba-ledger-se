@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-15: Build a better ML dataset and retest the predictor (owner said yes): ESPN box scores since 2021-22
+  for who was missing, Bet Better + ESPN closing lines, rest/form features, walk-forward by season
+  (`pipeline/ml/retest.py`). Start an append-only injury history (`pipeline/injury_log.py`, hourly) so future
+  tests know who was out before tip-off. Basketball Reference data stays private to `pipeline/ml/` experiments.
 - 2026-12-14: Keep the project model-agnostic: one rulebook (AGENTS.md) for every AI, a "Lead AI" role instead of
   naming Claude, project memory in `docs/`, pointer files for Claude, Gemini, Copilot and Cursor. Claude stays the
   Lead AI for now; this is insurance, not a switch.

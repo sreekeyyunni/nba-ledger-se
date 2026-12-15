@@ -24,6 +24,8 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
 
 - Merge or close open pull requests: #39 (film room daily) and #2 (old landing page from October, likely stale).
 - Confirm the new Monday sentiment job's first run looks as good as the hand-made weeks.
+- Predictor retest on the richer ML dataset (who was missing, closing lines, rest, form):
+  `pipeline/ml/results/retest_summary.md`. Live picks change only if a model clearly beats the line.
 
 ## Next (proposed, not decided)
 

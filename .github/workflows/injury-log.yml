@@ -1,0 +1,42 @@
+# Injury history for the ML dataset (pipeline/injury_log.py): ESPN's injury list, logged only when
+# something changes, so a later backtest knows who was out at each tip-off.
+# One ESPN request a run, Python standard library only, no keys, no Gemini. Hourly 16:00-03:00 UTC (about noon-10pm ET) and 08:00 UTC.
+# Commits pipeline/data/injury_history.csv to main only when it changed.
+name: Injury log
+on:
+  schedule:
+    - cron: "15 16-23 * * *"
+    - cron: "15 0-3 * * *"
+    - cron: "15 8 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: injury-log
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Log changes to ESPN's injury list
+        run: python injury_log.py
+      - name: Commit and push if anything changed
+        run: |
+          cd ..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/data/injury_history.csv
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Data: injury log $(TZ=America/New_York date '+%b %-d %-I:%M%p ET')"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null
+            sleep $((i * 5))
+          done
+          exit 1
