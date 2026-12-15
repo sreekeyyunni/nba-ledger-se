@@ -2,9 +2,13 @@
 // POST {userPrompt, teamContext, history = [], tradeReceipt?, capAudit?} -> {reply}.
 // POST /query {query, schemas} -> {plan} (a validated JSON filter/sort/chart spec; the page executes it). history is [{role: "user"|"model", text}], last 6 kept, 800 chars each. 429 when a visitor asks more than 10 times a minute
 // or Gemini's quota is hit. Deployed from the repo; see wrangler.toml.
+// /push/* and the cron trigger: opt-in phone alerts for a fan's team, see push.js.
 // Spend guard (paid Gemini since Dec 15, 2026; budget in docs/GEMINI_BUDGET.md): the GeminiBudget Durable
 // Object counts every Gemini call site-wide, per route, per UTC day and month. Past the cap the Worker answers
 // 503 {reply|error, limit: "day"|"month"} without calling Gemini. Chat uses Flash with low thinking; /query uses Flash-Lite.
+
+import { pushRoute, pushCron } from "./push.js";
+export { PushHub } from "./push.js";
 
 // Site origins the browser may call from. The Cloudflare-hosted site's origins (custom domain, workers.dev while
 // testing) come from SITE_ORIGINS in wrangler.toml [vars], comma-separated, so the move off GitHub Pages is config only.
@@ -32,7 +36,7 @@ function cors(request, env = {}) {
   const allowed = [...extra, ...ALLOWED_ORIGINS];
   return {
     "Access-Control-Allow-Origin": allowed.includes(origin) ? origin : allowed[0],
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Expose-Headers": "Retry-After",
     "Vary": "Origin",
@@ -191,6 +195,9 @@ export default {
   async fetch(request, env) {
     const headers = cors(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
+    // Opt-in phone alerts (push.js): their own routes, no Gemini involved.
+    const pushed = await pushRoute(request, env, headers);
+    if (pushed) return pushed;
     if (request.method !== "POST") return json({ reply: "Method not allowed" }, 405, headers);
 
     // Per-IP rate limit. Fails open if the binding is missing so the chat never goes dark over config.
@@ -273,5 +280,10 @@ export default {
       if (reply) return json({ reply, model }, 200, headers);
     }
     return json({ reply: "AI GM is temporarily unavailable. Try again shortly." }, lastStatus === 429 ? 429 : 502, headers);
+  },
+
+  // Every 10 minutes (wrangler.toml [triggers]): send new team alerts to phones that opted in.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(pushCron(env));
   },
 };

@@ -82,6 +82,9 @@ jobs:
           if $manual || $morning; then
             python clv_audit.py ../data || echo "clv_audit.py failed"   # numbers always; Gemini diagnosis when the key works
           fi
+      - name: Phone alerts feed (pipeline/push_alerts.py; the Worker sends it to phones that opted in)
+        continue-on-error: true
+        run: python push_alerts.py ../data
       - name: Copy to the site and push
         run: |
           cp outputs/predictions.csv outputs/team_power.csv outputs/sim_data.json ../data/
@@ -94,7 +97,7 @@ jobs:
                   data/contract_value.csv data/trade_values.csv data/team_summary.csv data/accolades.csv data/positions.csv data/live_values.csv data/recap.csv \
                   pipeline/data pipeline/outputs/predictions_log.csv
           # Gemini files exist only once GEMINI_API_KEY has produced them
-          for f in data/daily_recap.json data/video_intel.json data/edge_notes.json data/model_audit.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in data/daily_recap.json data/video_intel.json data/edge_notes.json data/model_audit.json data/push_alerts.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
           git commit -m "Data: $(date '+%b %-d %-I:%M%p ET') nightly run"
           for i in 1 2 3 4; do

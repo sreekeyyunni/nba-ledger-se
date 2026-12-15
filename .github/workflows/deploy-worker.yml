@@ -32,10 +32,11 @@ jobs:
             exit 0
           fi
           [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::notice::No CLOUDFLARE_ACCOUNT_ID; letting wrangler look it up from the token."; unset CLOUDFLARE_ACCOUNT_ID; }
-          npx -y wrangler@4 deploy
+          # -c is required: without it wrangler picks up the site's wrangler.jsonc in the repo root instead
+          npx -y wrangler@4 deploy -c wrangler.toml
           # One key for everything: the repo's GEMINI_API_KEY secret becomes the Worker's encrypted secret.
           # Never store the key as a plain-text Worker variable: wrangler prints those in deploy logs.
-          if [ -n "$GEMINI_API_KEY" ]; then printf '%s' "$GEMINI_API_KEY" | npx -y wrangler@4 secret put GEMINI_API_KEY >/dev/null && echo "Worker secret GEMINI_API_KEY updated"; fi
+          if [ -n "$GEMINI_API_KEY" ]; then printf '%s' "$GEMINI_API_KEY" | npx -y wrangler@4 secret put GEMINI_API_KEY -c wrangler.toml >/dev/null && echo "Worker secret GEMINI_API_KEY updated"; fi
       - name: Smoke test (CORS preflight, then one real question)
         run: |
           sleep 5
@@ -55,3 +56,5 @@ jobs:
             -d '{"query":"Top 10 teams by 2nd-apron exposure"}')
           echo "QUERY $code"; head -c 600 plan.json; echo
           [ "$code" = "200" ] && python3 -c "import json; p=json.load(open('plan.json'))['plan']; assert p['dataset'] in ('team_cap','trade_values','predictions')"
+          # Phone alerts: the VAPID public key must come back (made once, kept in the PushHub Durable Object)
+          curl -sf "$URL/push/key" -H "Origin: https://sreekeyyunni.github.io" | python3 -c "import json,sys; k=json.load(sys.stdin)['publicKey']; assert len(k) > 80; print('push key ok')"
