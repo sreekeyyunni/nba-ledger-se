@@ -24,6 +24,8 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
 
 - Merge or close open pull requests: #39 (film room daily) and #2 (old landing page from October, likely stale).
 - Confirm the new Monday sentiment job's first run looks as good as the hand-made weeks.
+- Deadline war room (`warroom.html`) is live for the Feb 11, 2027 deadline; watch the rumor feed's tagging quality
+  in its first weeks. Later: move the Trade lab in `gm.html` onto the shared `tradecheck.js`.
 
 ## Next (proposed, not decided)
 
