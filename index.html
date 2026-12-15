@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#16212D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Second Apron"><!--/pwa--><script>if(!location.hash)location.replace("home.html")</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<script src="nav.js?v=20261213e" data-page="ledger"></script>
+<script src="nav.js?v=20261215e" data-page="ledger"></script>
 <script src="fit.js"></script>
 <script src="sim.js"></script>
 <script src="simui.js"></script>
@@ -197,8 +197,8 @@ const mapPlayer=(r,i)=>({id:i,star:N(r.star_tier)||0,starm:N(r.star_m)||0,out:N(
 const mapTeam=r=>({team:r.Team,picks:N(r.pick_value_m),active:N(r.active_m),dead:N(r.dead_m),retained:N(r.retained_m),cash:N(r.total_cash_m)});
 const TEAM={ATL:["Atlanta Hawks","#C8102E","#FDB927"],BOS:["Boston Celtics","#007A33","#BA9653"],BRK:["Brooklyn Nets","#000000","#A1A1A4"],CHO:["Charlotte Hornets","#1D1160","#00788C"],CHI:["Chicago Bulls","#CE1141","#000000"],CLE:["Cleveland Cavaliers","#860038","#FDBB30"],DAL:["Dallas Mavericks","#00538C","#B8C4CA"],DEN:["Denver Nuggets","#0E2240","#FEC524"],DET:["Detroit Pistons","#C8102E","#1D42BA"],GSW:["Golden State Warriors","#1D428A","#FFC72C"],HOU:["Houston Rockets","#CE1141","#C4CED4"],IND:["Indiana Pacers","#002D62","#FDBB30"],LAC:["LA Clippers","#C8102E","#1D428A"],LAL:["Los Angeles Lakers","#552583","#FDB927"],MEM:["Memphis Grizzlies","#5D76A9","#12173F"],MIA:["Miami Heat","#98002E","#F9A01B"],MIL:["Milwaukee Bucks","#00471B","#EEE1C6"],MIN:["Minnesota Timberwolves","#0C2340","#78BE20"],NOP:["New Orleans Pelicans","#0C2340","#C8102E"],NYK:["New York Knicks","#006BB6","#F58426"],OKC:["Oklahoma City Thunder","#007AC1","#EF3B24"],ORL:["Orlando Magic","#0077C0","#C4CED4"],PHI:["Philadelphia 76ers","#006BB6","#ED174C"],PHO:["Phoenix Suns","#1D1160","#E56020"],POR:["Portland Trail Blazers","#E03A3E","#000000"],SAC:["Sacramento Kings","#5A2D81","#63727A"],SAS:["San Antonio Spurs","#000000","#C4CED4"],TOR:["Toronto Raptors","#CE1141","#000000"],UTA:["Utah Jazz","#002B5C","#F9A01B"],WAS:["Washington Wizards","#002B5C","#E31837"]};
 const tinfo=a=>TEAM[a]||[a,"#5B6878","#C3CCD6"];
-const badge=(a,s)=>`<img class="badge" src="logos/${a}.png" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px;object-fit:contain">`;
-function badgeEl(a,cx,cy,r,parent,op){return el("image",{href:`logos/${a}.png`,x:cx-r,y:cy-r,width:2*r,height:2*r,opacity:op==null?1:op,"pointer-events":"none",preserveAspectRatio:"xMidYMid meet"},parent)}
+const badge=(a,s)=>`<img class="badge" src="badges/${a}.svg" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px;object-fit:contain">`;
+function badgeEl(a,cx,cy,r,parent,op){return el("image",{href:`badges/${a}.svg`,x:cx-r,y:cy-r,width:2*r,height:2*r,opacity:op==null?1:op,"pointer-events":"none",preserveAspectRatio:"xMidYMid meet"},parent)}
 const LENS={actual:{label:"Last season",note:"Last season: 2025-26 Win Shares as they happened. Injured players are charged for the games they missed."},
   healthy:{label:"If healthy",note:"If healthy: each player is projected to all 82 games at his own minutes per game, so injured starters get full credit and bench players stay bench-sized."},
   blended:{label:"Healthy + 2026-27",note:"Healthy + 2026-27: the if-healthy projection, with this season's games pooled in by minutes so recent form counts more as the season goes on. Early in the season it barely moves most players; small-sample players (rookies, last season's injured) are valued on this season alone."}};
@@ -524,7 +524,7 @@ async function verdictImage(){
   g.fillStyle="#6E9BFF";g.font="600 22px 'IBM Plex Mono',monospace";g.fillText("THE SECOND APRON · TRADE VERDICT",60,62);
   const wrap=(txt,x,y,w,lh,max)=>{const lines=[];let line="";for(const wd of txt.split(" ")){const tst=line?line+" "+wd:wd;if(g.measureText(tst).width>w&&line){lines.push(line);line=wd}else line=tst}lines.push(line);
     if(lines.length>max){lines.length=max;lines[max-1]+=" …"}lines.forEach((l,i)=>g.fillText(l,x,y+i*lh))};
-  for(const [i,s] of [[0,t.sa],[1,t.sb]]){const x=60+i*560,img=await loadImg(`logos/${s.team}.png`);
+  for(const [i,s] of [[0,t.sa],[1,t.sb]]){const x=60+i*560,img=await loadImg(`badges/${s.team}.svg`);
     g.fillStyle="#111E44";g.fillRect(x,96,520,330);g.fillStyle=tinfo(s.team)[1]||ink;g.fillRect(x,96,520,6);
     if(img)g.drawImage(img,x+24,124,64,64);
     g.fillStyle=ink;g.font="700 40px 'Barlow Condensed','Arial Narrow',sans-serif";g.fillText(tinfo(s.team)[0].toUpperCase(),x+104,170);

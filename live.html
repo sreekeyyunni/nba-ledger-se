@@ -62,7 +62,7 @@ footer{margin-top:32px;font-size:12.5px;color:var(--muted)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (max-width:520px){.big img{width:34px;height:34px}.big .t,.big .t.h{flex-direction:column;text-align:center;gap:4px}.big b{font-size:15px}.plays li{grid-template-columns:52px 20px minmax(0,1fr) auto;font-size:13.5px}}
 </style></head><body>
-<script src="nav.js?v=20261213e" data-page="live"></script>
+<script src="nav.js?v=20261215e" data-page="live"></script>
 <main>
 <header class="mast"><h1>Live <span>games</span></h1><div class="date" id="today"></div></header>
 <div class="days" id="days"></div>
@@ -122,7 +122,7 @@ function drawBoard(){var me=myTeam();
  if(!GAMES.length){$("board").innerHTML='<p class="sub">No games on this day. <a href="predict.html">See the next games →</a></p>';return}
  GAMES.sort(function(a,b){var m=function(g){return g.home===me||g.away===me?0:g.state==="in"?1:g.state==="pre"?2:3};return m(a)-m(b)||a.start-b.start});
  $("board").innerHTML=GAMES.map(function(g){var live=g.state==="in",pre=g.state==="pre",pg=pregame(g),pk=pg.p>=.5?g.home:g.away,pp=Math.round(100*Math.max(pg.p,1-pg.p));
-  var row=function(t,s,o){return '<div class="tm'+(g.state==="post"&&s<o?" lose":"")+'"><img src="logos/'+t+'.png" alt="">'+t+(pre?"":'<span class="sc">'+s+"</span>")+"</div>"};
+  var row=function(t,s,o){return '<div class="tm'+(g.state==="post"&&s<o?" lose":"")+'"><img src="badges/'+t+'.svg" alt="">'+t+(pre?"":'<span class="sc">'+s+"</span>")+"</div>"};
   var st=pre?g.start.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+" · Pick "+pk+" "+pp+"%":live?esc(g.detail)+" · "+(g.hs>=g.as?g.home:g.away)+" "+Math.round(100*Math.max(winProb(pg.p,g.hs-g.as,secsLeft(g.period,g.clock)),1-winProb(pg.p,g.hs-g.as,secsLeft(g.period,g.clock))))+"%":esc(g.detail);
   return '<button class="gm" type="button" data-id="'+g.id+'" aria-pressed="'+(g.id===sel)+'">'+row(g.away,g.as,g.hs)+row(g.home,g.hs,g.as)+'<div class="st'+(live?" on":"")+'">'+st+"</div></button>"}).join("");
  [].forEach.call($("board").querySelectorAll(".gm"),function(b){b.onclick=function(){sel=b.dataset.id;setHash();DATA=null;drawBoard();loadGame();$("game").scrollIntoView({behavior:"smooth",block:"start"})}})}
@@ -153,7 +153,7 @@ function drawGame(){var sm=DATA,c=sm.header.competitions[0],g=GAMES.filter(funct
  if(sm.predictor&&sm.predictor.homeTeam&&sm.predictor.homeTeam.gameProjection)g.espnP=+sm.predictor.homeTeam.gameProjection/100;
  var pg=pregame(g),pre=g.state==="pre",left=secsLeft(g.period,g.clock),hp=pre?pg.p:winProb(pg.p,g.hs-g.as,g.state==="post"?0:left);
  $("game").hidden=false;
- var tm=function(t,nm,rec,cls){return '<div class="t'+cls+'"><img src="logos/'+t+'.png" alt=""><div><b>'+esc(nm)+'</b><small>'+esc(rec)+"</small></div></div>"};
+ var tm=function(t,nm,rec,cls){return '<div class="t'+cls+'"><img src="badges/'+t+'.svg" alt=""><div><b>'+esc(nm)+'</b><small>'+esc(rec)+"</small></div></div>"};
  $("big").innerHTML=tm(g.away,g.aname,g.arec,"")+'<div class="s">'+(pre?"vs":g.as+"–"+g.hs)+"<small>"+esc(pre?g.start.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):g.detail)+"</small></div>"+tm(g.home,g.hname,g.hrec," h");
  var ap=Math.round(100*(1-hp)),hpp=100-ap,col=function(t){return t===myTeam()?"var(--blue)":"var(--muted)"};
  var line=pg.row&&pg.row.market_spread!==""&&pg.row.market_spread!=null?(function(){var ms=+pg.row.market_spread;return Math.abs(ms)<.5?" · Vegas: pick'em":" · Vegas: "+(ms<0?g.home:g.away)+" −"+Math.abs(ms).toFixed(1)})():"";
@@ -183,7 +183,7 @@ function drawBox(sm,g){var el=$("box"),P=sm.boxscore&&sm.boxscore.players||[];
  var ord=[g.aid,g.hid];P=P.slice().sort(function(a,b){return ord.indexOf(a.team.id)-ord.indexOf(b.team.id)});
  el.innerHTML=lines(sm)+P.map(function(t){var s=t.statistics[0],L=s.labels,ix=function(k){return L.indexOf(k)};
   var rows=s.athletes.filter(function(a){return a.stats&&a.stats.length}).sort(function(a,b){return(+b.stats[ix("PTS")]||0)-(+a.stats[ix("PTS")]||0)}).slice(0,5);
-  return '<table><thead><tr><th><img src="logos/'+code(t.team.abbreviation)+'.png" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">'+code(t.team.abbreviation)+'</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th></tr></thead><tbody>'+
+  return '<table><thead><tr><th><img src="badges/'+code(t.team.abbreviation)+'.svg" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">'+code(t.team.abbreviation)+'</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th></tr></thead><tbody>'+
    rows.map(function(a){return "<tr><td>"+esc(a.athlete.shortName)+"</td><td>"+esc(a.stats[ix("MIN")])+"</td><td><b>"+esc(a.stats[ix("PTS")])+"</b></td><td>"+esc(a.stats[ix("REB")])+"</td><td>"+esc(a.stats[ix("AST")])+"</td></tr>"}).join("")+"</tbody></table>"}).join("")}
 
 function lines(sm){var C=sm.header.competitions[0].competitors.slice().sort(function(a,b){return(a.homeAway==="away"?0:1)-(b.homeAway==="away"?0:1)});
@@ -194,7 +194,7 @@ function lines(sm){var C=sm.header.competitions[0].competitors.slice().sort(func
 function drawPlays(sm,g){var tid={};tid[g.hid]=g.home;tid[g.aid]=g.away;
  var P=(sm.plays||[]).filter(function(p){return !onlyScoring||p.scoringPlay}).slice(-25).reverse();
  $("plays").innerHTML=P.length?P.map(function(p){var t=p.team&&tid[p.team.id];
-  return '<li class="'+(p.scoringPlay?"pt":"")+'"><span class="c">'+esc((p.period&&p.period.number>4?"OT":"Q"+(p.period&&p.period.number||""))+" "+(p.clock&&p.clock.displayValue||""))+"</span>"+(t?'<img src="logos/'+t+'.png" alt="'+t+'">':"<span></span>")+'<span class="tx">'+esc(p.text)+'</span><span class="sc">'+p.awayScore+"–"+p.homeScore+"</span></li>"}).join(""):'<li><span></span><span></span><span class="sub">Plays show up here once the game starts.</span><span></span></li>'}
+  return '<li class="'+(p.scoringPlay?"pt":"")+'"><span class="c">'+esc((p.period&&p.period.number>4?"OT":"Q"+(p.period&&p.period.number||""))+" "+(p.clock&&p.clock.displayValue||""))+"</span>"+(t?'<img src="badges/'+t+'.svg" alt="'+t+'">':"<span></span>")+'<span class="tx">'+esc(p.text)+'</span><span class="sc">'+p.awayScore+"–"+p.homeScore+"</span></li>"}).join(""):'<li><span></span><span></span><span class="sub">Plays show up here once the game starts.</span><span></span></li>'}
 $("tog").onclick=function(){onlyScoring=!onlyScoring;this.setAttribute("aria-pressed",onlyScoring);this.textContent=onlyScoring?"All plays":"Scoring plays only";if(DATA)drawPlays(DATA,GAMES.filter(function(x){return x.id===sel})[0])};
 
 document.addEventListener("visibilitychange",function(){if(document.hidden){clearTimeout(tBoard);clearTimeout(tGame);tGame=null}else loadBoard().then(function(){var g=GAMES.filter(function(x){return x.id===sel})[0];if(g&&g.state==="in")loadGame()})});

@@ -76,7 +76,7 @@
   // Your-team switcher: every page reads the saved team on load, so a change reloads the page
   function teamPicker(t){
     var ok=t&&TEAMS[t];
-    return '<label class="mt'+(ok?"":" none")+'" title="Your team">'+(ok?'<img src="logos/'+t+'.png" alt="">':"")+'<select aria-label="Your team">'+(ok?"":'<option value="">Pick your team</option>')+
+    return '<label class="mt'+(ok?"":" none")+'" title="Your team">'+(ok?'<img src="badges/'+t+'.svg" alt="">':"")+'<select aria-label="Your team">'+(ok?"":'<option value="">Pick your team</option>')+
       Object.keys(TEAMS).sort(function(a,b){return TEAMS[a].localeCompare(TEAMS[b])}).map(function(k){return '<option value="'+k+'"'+(k===t?" selected":"")+">"+TEAMS[k]+"</option>"}).join("")+"</select></label>";
   }
   nav.addEventListener("change",function(e){if(e.target.matches(".mt select")&&e.target.value){try{localStorage.setItem("myTeam",e.target.value)}catch(_){}location.reload()}});

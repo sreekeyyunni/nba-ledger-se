@@ -39,7 +39,7 @@ footer{color:var(--muted);font-size:12px;max-width:84ch;border-top:1px solid var
 .warnnote{color:var(--warn);border-left:3px solid var(--warn);padding-left:8px;max-width:70ch}
 .notice{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:0}
 </style></head><body>
-<script src="nav.js?v=20261213e" data-page="capsheet"></script>
+<script src="nav.js?v=20261215e" data-page="capsheet"></script>
 <div class="wrap">
 <header><p class="eyebrow">The Second Apron · Three-year cap math · Oct 26, 2026</p><h1>Cap Sheet</h1>
 <p class="lede">Every team's payroll, luxury tax, apron status, exceptions, cap holds, dead money and picks for 2026-27, 2027-28 and 2028-29. Click a team for every line item.</p></header>
@@ -59,7 +59,7 @@ const sg=v=>(v>=0?"+":"−")+"$"+Math.abs(v).toFixed(1)+"M";
 function parseCSV(t){const rows=t.trim().split("\n").map(l=>{l=l.replace(/\r$/,"");const o=[];let c="",q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===","&&!q){o.push(c);c=""}else c+=ch}o.push(c);return o});const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])))}
 const TEAM={ATL:["Atlanta Hawks","#C8102E"],BOS:["Boston Celtics","#007A33"],BRK:["Brooklyn Nets","#000000"],CHO:["Charlotte Hornets","#1D1160"],CHI:["Chicago Bulls","#CE1141"],CLE:["Cleveland Cavaliers","#860038"],DAL:["Dallas Mavericks","#00538C"],DEN:["Denver Nuggets","#0E2240"],DET:["Detroit Pistons","#C8102E"],GSW:["Golden State Warriors","#1D428A"],HOU:["Houston Rockets","#CE1141"],IND:["Indiana Pacers","#002D62"],LAC:["LA Clippers","#C8102E"],LAL:["Los Angeles Lakers","#552583"],MEM:["Memphis Grizzlies","#5D76A9"],MIA:["Miami Heat","#98002E"],MIL:["Milwaukee Bucks","#00471B"],MIN:["Minnesota Timberwolves","#0C2340"],NOP:["New Orleans Pelicans","#0C2340"],NYK:["New York Knicks","#006BB6"],OKC:["Oklahoma City Thunder","#007AC1"],ORL:["Orlando Magic","#0077C0"],PHI:["Philadelphia 76ers","#006BB6"],PHO:["Phoenix Suns","#1D1160"],POR:["Portland Trail Blazers","#E03A3E"],SAC:["Sacramento Kings","#5A2D81"],SAS:["San Antonio Spurs","#000000"],TOR:["Toronto Raptors","#CE1141"],UTA:["Utah Jazz","#002B5C"],WAS:["Washington Wizards","#002B5C"]};
 const tname=a=>(TEAM[a]||[a])[0];
-const badge=(a,s)=>`<img class="badge" src="logos/${a}.png" alt="" width="${s}" height="${s}">`;
+const badge=(a,s)=>`<img class="badge" src="badges/${a}.svg" alt="" width="${s}" height="${s}">`;
 const SEAS=["2026-27","2027-28","2028-29"];
 const NOTE={"2026-27":"Current season: Spotrac cash payroll.","2027-28":"Projected: options assumed picked up, roster filled to 12.","2028-29":"Heads up: 2028-29 counts only contracts already signed. Future signings, extensions and draft picks will fill much of that space, so teams look like they have more room than they will."};
 const TIERC={"under cap":"g","over cap":"","over tax":"w","over 1st apron":"w","over 2nd apron":"b"};

@@ -15,7 +15,7 @@ Plain static files served by GitHub Pages from `main`, no build step, no framewo
 - `data/*.csv` and `data/*.json`, read by the pages at load time
 - `pipeline/` (Python) writes the data on GitHub Actions; `scripts/` holds the helpers
 - `worker/` is a Cloudflare Worker that lets the public AI GM and Ledger query reach Gemini without a key in any page
-- `logos/*.png` team logos
+- `badges/*.svg` team-color code badges (no official logos; `scripts/make_badges.py` writes them from the colors in `nav.js`)
 
 This repo is the source of truth. The Ledger app in Claude is an optional extra, republished from it with
 `scripts/to_ledger.sh`.

@@ -29,7 +29,7 @@ h1{font:700 clamp(30px,6vw,46px)/1.05 'Barlow Condensed','Arial Narrow',system-u
 .empty{color:var(--muted)}
 .note{color:var(--muted);font-size:12.5px;max-width:760px;margin-top:22px}
 </style></head><body>
-<script src="nav.js?v=20261213e" data-page="recap"></script>
+<script src="nav.js?v=20261215e" data-page="recap"></script>
 <main>
 <h1>Who's winning this week</h1>
 <p class="lede">Didn't watch? Here's every team's last two weeks in plain English: what's working, who's hot or cold, and whether the schedule helped.</p>
@@ -50,7 +50,7 @@ var LBL={up:"Rising",down:"Sliding",even:"Steady",turning:"Turning"},ORD={up:0,t
 function mine(){try{return localStorage.getItem("myTeam")||""}catch(e){return""}}
 function card(r,my){var m=parseFloat(r.l2_margin),o=parseFloat(r.opp_rating),name=(r.headline||"").split(":")[0];
  var lines=[r.line1,r.line2,r.line3].filter(Boolean);
- return '<article class="rc'+(my?" mine":"")+'" id="t-'+r.Team+'"><div class="rh"><img src="logos/'+r.Team+'.png" alt=""><div><b>'+esc(name||r.Team)+(my?" · your team":"")+'</b><span>'+esc(r.season_w+"-"+r.season_l)+' season</span></div><span class="chip '+(r.trend||"even")+'">'+(LBL[r.trend]||"Steady")+'</span></div>'+
+ return '<article class="rc'+(my?" mine":"")+'" id="t-'+r.Team+'"><div class="rh"><img src="badges/'+r.Team+'.svg" alt=""><div><b>'+esc(name||r.Team)+(my?" · your team":"")+'</b><span>'+esc(r.season_w+"-"+r.season_l)+' season</span></div><span class="chip '+(r.trend||"even")+'">'+(LBL[r.trend]||"Steady")+'</span></div>'+
   '<p class="vd">'+esc(r.verdict)+'</p>'+(lines.length?'<ul>'+lines.map(function(l){return"<li>"+esc(l)+"</li>"}).join("")+'</ul>':"")+
   (r.schedule?'<p class="sch">'+esc(r.schedule)+'</p>':"")+
   filmBlock(r.Team)+
