@@ -153,11 +153,8 @@ Mondays 9am ET (`pipeline/stats.py`, `contracts.py`, `contract_value.py`, `trade
 | `daily_recap.json` | headline, bullets (3), updated_at | Actions (`pipeline/briefing.py`, Gemini, 2am ET run; only when `GEMINI_API_KEY` is set) |
 | `video_intel.json` | updated_at, items: title, url, teams, published, injury_notes, rotation_shifts, sentiment_signal, sentiment_note | Actions (`pipeline/video_scout.py`, Gemini Flash-Lite, 1 clip a run) |
 | `film_room.json` | updated_at, plays: team, game, play_type (P&R, transition, iso, spot-up, post, putback), result, players_involved, why_it_worked_or_failed, video_url, video_title, published, tagged_at | Actions (`pipeline/film_room.py`, `film-room.yml`, daily, Gemini Flash-Lite) |
-<<<<<<< HEAD
 | `pipeline/data/injury_history.csv` | fetched_at (UTC), date_et, team, player, espn_id, status, type, injury_date, return_date, note; append only | Actions (`pipeline/injury_log.py`, `injury-log.yml`) |
-=======
 | `rumors.json` | updated_at, deadline, sources, gemini_calls, items: id, title, url, source, published, snippet, kind (rumor/talks/agreed), teams, players [{name, team}], deal {teams, moves [{player, from, to}], picks}, summary, by | Actions (`pipeline/rumors.py`, `rumors.yml`, every two hours; commits only when there are new items) |
->>>>>>> origin/main
 | `movers.csv`, `snapshots/` | kind, key, team, value, prev_value, rank, prev_rank, since | Weekly (`scripts/movers.py`) |
 
 Weekly alerts for the followed teams (`pipeline/follow.json`) are posted as a GitHub issue each Monday.

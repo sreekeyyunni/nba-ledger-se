@@ -9,6 +9,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 - 2026-12-15: The site should look good and install like an app on iPhone, including the folding iPhone Duo (owner's ask).
   Home-screen app with the black top bar running under the status bar, new "/SA" icon and launch screens, phone layouts
   checked from 320px to the open Duo. No caching service worker, so data never goes stale.
+- 2026-12-15: Public prediction track record on `predict.html` to build trust before promoting the site: every
+  pick carries a confidence tier (Toss-up, Lean, Confident, Strong) with that tier's season hit rate, and a Track
+  record card shows live picks by tier and week by week next to the Vegas favorites in the same games. Live picks
+  only; the calibration rows moved out of Model accountability into it. Owner picked it from the upgrade list.
 - 2026-12-15: Build a better ML dataset and retest the predictor (owner said yes): ESPN box scores since 2021-22
   for who was missing, Bet Better + ESPN closing lines, rest/form features, walk-forward by season
   (`pipeline/ml/retest.py`). Start an append-only injury history (`pipeline/injury_log.py`, hourly) so future
