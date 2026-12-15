@@ -30,7 +30,7 @@ import predict
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "../data")
 OUT = DATA / "injury_alerts.json"
 HIGH, WATCH = 2.5, 1.0
-LITE = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+LITE = gemini_call.LITE
 LISTED = re.compile(r"([^;(]+?) \((out|questionable), ([\d.]+) pts\)")
 
 
@@ -135,7 +135,7 @@ def main():
         schema = {"type": "object", "properties": {"notes": {"type": "array", "items": {"type": "object", "properties": {
             "matchup": {"type": "string"}, "note": {"type": "string"}}, "required": ["matchup", "note"]}}}, "required": ["notes"]}
         try:
-            got = gemini_call.generate_json(prompt, schema, models=LITE)
+            got = gemini_call.generate_json(prompt, schema, models=LITE, max_tokens=1024)
             notes = {n.get("matchup", "").replace(" ", ""): str(n.get("note", "")).strip() for n in got.get("notes", [])}
             for x in alerts:
                 x["note"] = notes.get(x["matchup"].replace(" ", ""), "")
