@@ -116,7 +116,7 @@ jobs:
           prompt: ${{ steps.task.outputs.prompt }}
           settings: |-
             {
-              "model": { "maxSessionTurns": 60 },
+              "model": { "maxSessionTurns": 25 },
               "context": { "fileName": ["AGENTS.md"] },
               "privacy": { "usageStatisticsEnabled": false },
               "tools": { "core": ["list_directory", "read_file", "write_file", "glob", "grep_search", "replace"] }
@@ -126,30 +126,11 @@ jobs:
         if: steps.branch.outputs.skip != 'true' && steps.gemini.outcome == 'failure'
         run: git reset -q --hard && git clean -fdq -e .gemini -e gemini-artifacts
 
-      - name: Run Gemini again on the fallback model (gemini-3.6-flash)
-        id: gemini_fallback
-        if: steps.branch.outputs.skip != 'true' && steps.gemini.outcome == 'failure'
-        uses: google-github-actions/run-gemini-cli@e061df3d60a224aed843cdac838189d1f6bff576 # v0.1.9
-        env:
-          GEMINI_CLI_TRUST_WORKSPACE: "true"
-        with:
-          gemini_api_key: ${{ secrets.GEMINI_API_KEY2 }}
-          gemini_model: gemini-3.6-flash
-          workflow_name: gemini-handoff
-          prompt: ${{ steps.task.outputs.prompt }}
-          settings: |-
-            {
-              "model": { "maxSessionTurns": 60 },
-              "context": { "fileName": ["AGENTS.md"] },
-              "privacy": { "usageStatisticsEnabled": false },
-              "tools": { "core": ["list_directory", "read_file", "write_file", "glob", "grep_search", "replace"] }
-            }
-
       - name: Commit, push and open the pull request
         if: steps.branch.outputs.skip != 'true'
         env:
           KEY: ${{ secrets.GEMINI_API_KEY2 }}
-          SUMMARY: ${{ steps.gemini_fallback.outputs.summary || steps.gemini.outputs.summary }}
+          SUMMARY: ${{ steps.gemini.outputs.summary }}
           TITLE: ${{ github.event.issue.title }}
           REF: ${{ steps.branch.outputs.ref }}
           ISSUE: ${{ steps.branch.outputs.issue }}

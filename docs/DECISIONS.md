@@ -6,6 +6,9 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-15: Gemini billing is on (prepaid credits); the owner's ceiling is $5-10 a month. Budget about $8 with
+  per-job caps, Flash-Lite for simple jobs, low thinking, and a site-wide daily/monthly cap on the public Worker.
+  Free-tier fallbacks that doubled spend (handoff rerun, 2.5 Flash) are gone. See docs/GEMINI_BUDGET.md.
 - 2026-12-14: Keep the project model-agnostic: one rulebook (AGENTS.md) for every AI, a "Lead AI" role instead of
   naming Claude, project memory in `docs/`, pointer files for Claude, Gemini, Copilot and Cursor. Claude stays the
   Lead AI for now; this is insurance, not a switch.

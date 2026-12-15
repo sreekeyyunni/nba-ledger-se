@@ -17,8 +17,9 @@ Writes data/film_room.json: {"updated_at", "plays": [{team, game, play_type, res
        players_involved, why_it_worked_or_failed, video_url, video_title, published, tagged_at}]},
 newest first, plays from the last KEEP_DAYS days, at most KEEP_PLAYS. Shown per team on recap.html.
 
-Free-tier guardrails: a clip is sent at most once, at most MAX_VIDEOS clips a day, and a quota
-error (429) stops the run instead of spending the fallback model too.
+Cost guardrails (paid tier, see docs/GEMINI_BUDGET.md): a clip is sent at most once, at most
+MAX_VIDEOS clips a day, only the first FILM_MAX_SECONDS of each, on Flash-Lite (Flash only if Lite
+fails), about 1.5 cents a clip. A quota (429) or budget error stops the run; the clip stays queued.
 Needs GEMINI_API_KEY to tag. Without it (or if the feed or Gemini fails) it exits 0 and leaves the
 file (a first run with no plays writes an empty one, so the page and the health check have a file).
 Runs from .github/workflows/film-room.yml.
@@ -38,7 +39,10 @@ OUT = DATA / "film_room.json"
 QUEUE = Path(__file__).resolve().parent / "data" / "film_queue.json"
 MAX_VIDEOS, KEEP_DAYS, KEEP_PLAYS = 6, 14, 600
 WEEK_DAYS, TARGET = 7, 2      # each team wants TARGET tagged clips in the last WEEK_DAYS days
-MODELS = ["gemini-3.8-flash", "gemini-3.6-flash"]
+# Paid tier: first 5 minutes at 1 fps (~31k tokens) on Flash-Lite, about 1.5 cents a clip, ~$2.50 a month.
+FILM_MAX_SECONDS = 300
+MODELS = gemini_call.LITE + gemini_call.FLASH[:1]
+gemini_call.MAX_CALLS = max(gemini_call.MAX_CALLS, MAX_VIDEOS + 4)
 PLAY_TYPES = ["P&R", "transition", "iso", "spot-up", "post", "putback"]
 
 SCHEMA = {
@@ -193,13 +197,13 @@ def main():
     for v in picks:
         try:
             raw = gemini_call.generate_json(
-                types.Content(role="user", parts=[video_part(v["url"]),
+                types.Content(role="user", parts=[video_part(v["url"], fps=None, max_seconds=FILM_MAX_SECONDS),
                                                   types.Part(text=PROMPT.format(title=v["title"], teams=", ".join(v["teams"])))]),
-                schema_for(v["teams"]), models=MODELS)
+                schema_for(v["teams"]), models=MODELS, max_tokens=4096)
         except Exception as e:
             print(f"Skipped {v['url']}: {str(e)[:200]}")
-            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-                print("Gemini quota hit; stopping this run (the clip stays queued).")
+            if isinstance(e, gemini_call.BudgetError) or "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+                print("Gemini quota or budget hit; stopping this run (the clip stays queued).")
                 break
             done[v["url"]] = now_iso()[:10]    # unwatchable clip: don't spend quota on it again
             continue

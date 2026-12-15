@@ -2,6 +2,7 @@
 # The NBA feed lists only its latest 15 videos, so cheap scans (no Gemini) every two hours queue new
 # highlight clips (queue kept in the Actions cache), and one daily run tags up to 6 of them,
 # teams with no clip this week first, into data/film_room.json (shown on recap.html).
+# Gemini Flash-Lite, first 5 minutes of each clip: about $2.50 a month (docs/GEMINI_BUDGET.md).
 name: Film room
 on:
   schedule:

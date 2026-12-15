@@ -1,19 +1,20 @@
 """
 Postgame Film & Presser Intel: python video_scout.py [data dir]
 
-Reads the NBA's public YouTube feed (one RSS request), picks at most 2 new videos about teams
+Reads the NBA's public YouTube feed (one RSS request), picks at most MAX_VIDEOS (default 1) new videos about teams
 on the recent betting slate (data/odds.csv), preferring postgame press conferences and
 interviews over highlights, and has Gemini watch each one straight from its YouTube URL.
 
 Writes data/video_intel.json: {"updated_at", "items": [{title, url, teams, published,
        injury_notes, rotation_shifts, sentiment_signal, analyzed_at}]}, newest first, last 12 kept.
-Videos already in the file are never sent again, so each run spends at most 2 Gemini calls.
+Videos already in the file are never sent again, so each run spends at most MAX_VIDEOS Gemini calls.
 
 Needs GEMINI_API_KEY. Without it (or if the feed or Gemini fails) it exits 0 and leaves the file.
-Gemini can only watch public YouTube videos; the free tier allows 8 hours of YouTube a day.
+Gemini can only watch public YouTube videos. Cost: see docs/GEMINI_BUDGET.md.
 """
 import csv
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -26,7 +27,11 @@ import gemini_call
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "../data")
 OUT = DATA / "video_intel.json"
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=UCWJ2lWNubArHWmf3FIHbfcQ"
-MAX_VIDEOS, KEEP, SLATE_DAYS = 2, 12, 1
+# Paid tier: one clip per run (two runs a day) on Flash-Lite, first 8 minutes at 0.5 fps,
+# about 25k tokens or under a cent a clip. GEMINI_SCOUT_VIDEOS overrides the count.
+MAX_VIDEOS = int(os.environ.get("GEMINI_SCOUT_VIDEOS", "1") or 1)
+KEEP, SLATE_DAYS = 12, 1
+SCOUT_FPS, SCOUT_MAX_SECONDS = 0.5, 480
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "media": "http://search.yahoo.com/mrss/"}
 NAMES = {"ATL": ["Hawks", "Atlanta"], "BOS": ["Celtics", "Boston"], "BRK": ["Nets", "Brooklyn"],
@@ -99,12 +104,8 @@ actually said or shown: injuries and availability, rotation or role changes, and
 team. Do not guess. Keep each note under 25 words. Return JSON."""
 
 
-def video_part(url):
-    from google.genai import types
-    try:
-        return types.Part.from_uri(file_uri=url, mime_type="video/*")
-    except Exception:
-        return types.Part(file_data=types.FileData(file_uri=url))
+def video_part(url, fps=SCOUT_FPS, max_seconds=SCOUT_MAX_SECONDS):
+    return gemini_call.video_part(url, fps=fps, max_seconds=max_seconds)
 
 
 def main():
@@ -143,7 +144,10 @@ def main():
         try:
             out = gemini_call.generate_json(
                 types.Content(role="user", parts=[video_part(v["url"]), types.Part(text=PROMPT.format(title=v["title"]))]),
-                SCHEMA)
+                SCHEMA, models=gemini_call.LITE, max_tokens=2048)
+        except gemini_call.BudgetError as e:
+            print(f"Stopping: {e}")
+            break
         except Exception as e:
             print(f"Skipped {v['url']}: {e}")
             continue

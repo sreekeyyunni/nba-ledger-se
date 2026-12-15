@@ -142,7 +142,8 @@ def main():
     if gemini_call.has_key():
         try:
             out = gemini_call.generate_json("Metrics:\n" + json.dumps({k: audit[k] for k in ("windows", "calibration")}, indent=1) +
-                                            "\n\nWrite the 3-bullet diagnosis as JSON.", SCHEMA, system=SYSTEM)
+                                            "\n\nWrite the 3-bullet diagnosis as JSON.", SCHEMA, system=SYSTEM,
+                                            models=gemini_call.LITE, max_tokens=2048)
             audit["diagnosis"] = [str(b).strip() for b in out.get("diagnosis", []) if str(b).strip()][:3]
             audit["diagnosis_at"] = audit["updated_at"]
         except Exception as e:

@@ -17,6 +17,16 @@ namespace_id = "1001"
 
 preview_urls = false
 
+# Site-wide Gemini spend guard: daily and monthly call counters (see LIMITS in worker.js).
+# SQLite-backed Durable Objects are on the Workers free plan.
+[[durable_objects.bindings]]
+name = "GEMINI_BUDGET"
+class_name = "GeminiBudget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GeminiBudget"]
+
 # Keep Cloudflare's request logs on (they were on in the dashboard)
 [observability]
 enabled = true
