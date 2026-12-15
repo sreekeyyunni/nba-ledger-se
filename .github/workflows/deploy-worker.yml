@@ -12,7 +12,7 @@ permissions:
 concurrency: deploy-worker
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim   # 1-CPU runner: a third of the minute cost once the repo is private (15-minute job cap)
     timeout-minutes: 10
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -32,10 +32,11 @@ jobs:
             exit 0
           fi
           [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::notice::No CLOUDFLARE_ACCOUNT_ID; letting wrangler look it up from the token."; unset CLOUDFLARE_ACCOUNT_ID; }
-          npx -y wrangler@4 deploy
+          # -c is required: without it wrangler picks up the site's wrangler.jsonc in the repo root instead
+          npx -y wrangler@4 deploy -c wrangler.toml
           # One key for everything: the repo's GEMINI_API_KEY secret becomes the Worker's encrypted secret.
           # Never store the key as a plain-text Worker variable: wrangler prints those in deploy logs.
-          if [ -n "$GEMINI_API_KEY" ]; then printf '%s' "$GEMINI_API_KEY" | npx -y wrangler@4 secret put GEMINI_API_KEY >/dev/null && echo "Worker secret GEMINI_API_KEY updated"; fi
+          if [ -n "$GEMINI_API_KEY" ]; then printf '%s' "$GEMINI_API_KEY" | npx -y wrangler@4 secret put GEMINI_API_KEY -c wrangler.toml >/dev/null && echo "Worker secret GEMINI_API_KEY updated"; fi
       - name: Smoke test (CORS preflight, then one real question)
         run: |
           sleep 5

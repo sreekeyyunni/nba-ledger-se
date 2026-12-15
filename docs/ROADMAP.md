@@ -37,7 +37,9 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
   (the Sunday digest already drafts an X thread).
 - Privacy: the repo and URLs show the owner's GitHub handle and the Worker's `sreekar-e` subdomain. Options: an
   own domain on Cloudflare, a project-only GitHub account or organization, a private repo with public Pages elsewhere.
-- Move pages from GitHub Pages to Cloudflare Pages (same static files, no build step).
+- Move pages from GitHub Pages to Cloudflare (same static files, no build step) so the repo can go private.
+  Prepared Dec 15, 2026: config and steps in [CLOUDFLARE_HOSTING.md](CLOUDFLARE_HOSTING.md); waiting on the owner's
+  domain and Cloudflare setup.
 - Check data source terms before anything is ever sold (Basketball Reference contracts and stats in particular).
 
 ## Considered and not used

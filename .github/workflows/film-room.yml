@@ -20,7 +20,8 @@ permissions:
 concurrency: film-room
 jobs:
   film:
-    runs-on: ubuntu-latest
+    # Feed scans (no Gemini) take a minute on the cheap 1-CPU runner; the daily tagging run can take 10+ minutes
+    runs-on: ${{ (github.event.schedule == '15 1,3,5,7,9,11,13,21,23 * * *' || inputs.scan_only == true) && 'ubuntu-slim' || 'ubuntu-latest' }}
     timeout-minutes: 25
     env:
       SCAN_ONLY: ${{ github.event.schedule == '15 1,3,5,7,9,11,13,21,23 * * *' || inputs.scan_only == true }}

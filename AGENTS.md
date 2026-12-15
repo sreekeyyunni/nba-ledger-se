@@ -110,6 +110,7 @@ reviews other AIs' pull requests, and keeps the project's memory in the repo, no
 | `sim.js`, `simui.js`, `fit.js` | Season simulator, its UI helpers, play-style fit |
 | `data/` | Everything the pages read at load time |
 | `badges/` | Team-color code badges, `<TEAM>.svg`, written by `scripts/make_badges.py` from the team colors in `nav.js`. No official NBA or team logos anywhere on the site (trademark); use `badges/<TEAM>.svg` wherever a team mark is needed |
+| `wrangler.jsonc`, `.assetsignore`, `404.html` | Cloudflare hosting, prepared but not live yet (see [docs/CLOUDFLARE_HOSTING.md](docs/CLOUDFLARE_HOSTING.md)): Cloudflare serves the repo root as static files, minus what `.assetsignore` lists. A new file a page fetches outside `data/` and `badges/` may need an exception there. Any `wrangler` command for the AI GM Worker must pass `-c worker/wrangler.toml` (or `-c wrangler.toml` inside `worker/`): wrangler otherwise finds the root `wrangler.jsonc` and would deploy the site instead |
 | `docs/` | `ROADMAP.md` (goals, now, next) and `DECISIONS.md` (dated decisions, newest first); the Lead AI keeps both current |
 | `pipeline/` | Python run by GitHub Actions (`.github/workflows/nightly-data.yml` twice daily, `weekly-data.yml` Mondays) |
 | `scripts/` | `to_ledger.sh` (repo to Claude app), `sync.sh` (old reverse direction), `pwa.py`, `movers.py`, `build_cap_sheet.py` |
