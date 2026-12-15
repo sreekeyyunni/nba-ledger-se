@@ -1,0 +1,5 @@
+AI GM Worker
+Live games
+Site
+Workflow `game-stories.yml`
+`data/game_stories.json`

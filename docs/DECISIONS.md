@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-15: "Explain this game in 60 seconds": a short story of why each game was won, for fans who don't watch.
+  Code works out the facts from the play-by-play; Gemini Flash-Lite only writes them up (about $0.50 a month).
+  Shown on Who's winning and Live. Owner picked it from the idea list (with push alerts, deadline war room and a
+  public track record; push alerts must stay optional).
 - 2026-12-15: Trade values and team value ranks move during games, in the browser (`livevalue.js` on `live.html` and
   the Ledger), on top of the overnight numbers, which stay the official base. Owner asked for it from the idea list.
 - 2026-12-15: Gemini billing is on (prepaid credits); the owner's ceiling is $5-10 a month. Budget about $8 with

@@ -22,6 +22,7 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
 
 ## Now
 
+- Explain this game in 60 seconds (`game_story.py`): check the first Gemini-written stories after the next nightly run.
 - Merge or close open pull requests: #39 (film room daily) and #2 (old landing page from October, likely stale).
 - Confirm the new Monday sentiment job's first run looks as good as the hand-made weeks.
 
