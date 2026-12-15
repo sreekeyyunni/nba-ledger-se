@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-14T12:12:20Z",
-  "date": "2026-12-14",
+  "updated_at": "2026-12-15T15:13:30Z",
+  "date": "2026-12-15",
   "active": false,
   "alerts": [
     {
-      "matchup": "WAS @ BOS",
-      "away": "WAS",
-      "home": "BOS",
-      "time_et": "7:30p",
+      "matchup": "SAS @ CLE",
+      "away": "SAS",
+      "home": "CLE",
+      "time_et": "8:00p",
       "level": "watch",
-      "spread_shift": -1.5,
-      "team_hurt": "BOS",
+      "spread_shift": 2.1,
+      "team_hurt": "SAS",
       "new_out": [],
-      "pick": "BOS",
-      "note": "BOS is hurt and injury statuses changed, shifting the spread 1.5 points toward WAS."
+      "pick": "SAS",
+      "note": "SAS is hurt and the spread moves 2.1 points toward CLE due to newly changed injury statuses, impacting our SAS pick."
     }
   ]
 }
