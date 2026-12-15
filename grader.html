@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#16212D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Second Apron"><!--/pwa--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<script src="nav.js?v=20261213e" data-page="grader"></script>
+<script src="nav.js?v=20261215e" data-page="grader"></script>
 <script src="fit.js"></script>
 <script src="sim.js"></script>
 <script src="simui.js"></script>
@@ -182,7 +182,7 @@ const N=v=>v===""||v==null?null:+v;
 const TEAM={ATL:["Atlanta Hawks","#C8102E"],BOS:["Boston Celtics","#007A33"],BRK:["Brooklyn Nets","#000000"],CHO:["Charlotte Hornets","#1D1160"],CHI:["Chicago Bulls","#CE1141"],CLE:["Cleveland Cavaliers","#860038"],DAL:["Dallas Mavericks","#00538C"],DEN:["Denver Nuggets","#0E2240"],DET:["Detroit Pistons","#C8102E"],GSW:["Golden State Warriors","#1D428A"],HOU:["Houston Rockets","#CE1141"],IND:["Indiana Pacers","#002D62"],LAC:["LA Clippers","#C8102E"],LAL:["Los Angeles Lakers","#552583"],MEM:["Memphis Grizzlies","#5D76A9"],MIA:["Miami Heat","#98002E"],MIL:["Milwaukee Bucks","#00471B"],MIN:["Minnesota Timberwolves","#0C2340"],NOP:["New Orleans Pelicans","#0C2340"],NYK:["New York Knicks","#006BB6"],OKC:["Oklahoma City Thunder","#007AC1"],ORL:["Orlando Magic","#0077C0"],PHI:["Philadelphia 76ers","#006BB6"],PHO:["Phoenix Suns","#1D1160"],POR:["Portland Trail Blazers","#E03A3E"],SAC:["Sacramento Kings","#5A2D81"],SAS:["San Antonio Spurs","#000000"],TOR:["Toronto Raptors","#CE1141"],UTA:["Utah Jazz","#002B5C"],WAS:["Washington Wizards","#002B5C"]};
 const CODES=Object.keys(TEAM).sort();
 const nick=a=>TEAM[a]?TEAM[a][0].split(" ").slice(a==="POR"?-2:-1).join(" "):a;
-const badge=(a,s)=>`<img class="badge" src="logos/${a}.png" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px">`;
+const badge=(a,s)=>`<img class="badge" src="badges/${a}.svg" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px">`;
 
 // Team words the parser recognises. Abbreviations only count when written in capitals.
 const ABBR={ATL:"ATL",BOS:"BOS",BKN:"BRK",BRK:"BRK",CHA:"CHO",CHO:"CHO",CHI:"CHI",CLE:"CLE",DAL:"DAL",DEN:"DEN",DET:"DET",GSW:"GSW",GS:"GSW",HOU:"HOU",IND:"IND",LAC:"LAC",LAL:"LAL",MEM:"MEM",MIA:"MIA",MIL:"MIL",MIN:"MIN",NOP:"NOP",NO:"NOP",NYK:"NYK",NY:"NYK",OKC:"OKC",ORL:"ORL",PHI:"PHI",PHX:"PHO",PHO:"PHO",POR:"POR",SAC:"SAC",SAS:"SAS",SA:"SAS",TOR:"TOR",UTA:"UTA",UTAH:"UTA",WAS:"WAS",WSH:"WAS"};
@@ -452,7 +452,7 @@ async function drawCard(G,headline,vt){
   const tok=++drawToken;const cv=$("#cv"),x=cv.getContext("2d"),W=1200,H=675;
   const C={bg:css("--bg"),card:css("--surface"),ink:css("--ink"),muted:css("--muted"),line:css("--line"),accent:css("--accent"),good:css("--good"),bad:css("--bad"),warn:css("--warn")};
   try{await document.fonts.load('700 40px "Barlow Condensed"');await document.fonts.load('500 20px "IBM Plex Mono"')}catch(e){}
-  const T=G.teams.slice(0,4);const logos=await Promise.all(T.map(t=>loadImg(`logos/${t.team}.png`)));if(tok!==drawToken)return;
+  const T=G.teams.slice(0,4);const logos=await Promise.all(T.map(t=>loadImg(`badges/${t.team}.svg`)));if(tok!==drawToken)return;
   x.fillStyle=C.bg;x.fillRect(0,0,W,H);
   x.fillStyle=C.accent;x.font='500 22px "IBM Plex Mono",monospace';x.textBaseline="alphabetic";x.fillText("THE SECOND APRON · TRADE GRADE",60,78);
   x.fillStyle=C.ink;x.font='700 64px "Barlow Condensed","Arial Narrow",sans-serif';x.fillText(headline.toUpperCase(),60,146);

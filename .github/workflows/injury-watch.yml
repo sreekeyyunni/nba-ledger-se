@@ -1,6 +1,6 @@
 # Hourly pre-tip injury & lineup watch (pipeline/injury_watch.py): 21:00-03:00 UTC, about 4-10pm ET.
 # One ESPN request per run; Gemini (gemini-3.5-flash-lite) only when a game is flagged.
-# Commits data/injury_alerts.json only when the alerts change.
+# Commits data/injury_alerts.json (and the phone alerts feed data/push_alerts.json) only when they change.
 name: Injury watch
 on:
   schedule:
@@ -32,10 +32,12 @@ jobs:
         run: |
           mkdir -p outputs && cp ../data/contract_value.csv outputs/
           python injury_watch.py ../data
+          python push_alerts.py ../data || echo "push_alerts.py failed"   # phone alerts feed for the Worker
       - name: Commit and push if the alerts changed
         run: |
           cd ..
           [ -f data/injury_alerts.json ] || exit 0
+          [ -f data/push_alerts.json ] && git add data/push_alerts.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/injury_alerts.json

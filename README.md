@@ -15,7 +15,7 @@ Plain static files served by GitHub Pages from `main`, no build step, no framewo
 - `data/*.csv` and `data/*.json`, read by the pages at load time
 - `pipeline/` (Python) writes the data on GitHub Actions; `scripts/` holds the helpers
 - `worker/` is a Cloudflare Worker that lets the public AI GM and Ledger query reach Gemini without a key in any page
-- `logos/*.png` team logos
+- `badges/*.svg` team-color code badges (no official logos; `scripts/make_badges.py` writes them from the colors in `nav.js`)
 
 This repo is the source of truth. The Ledger app in Claude is an optional extra, republished from it with
 `scripts/to_ledger.sh`.
@@ -67,23 +67,23 @@ Small tasks can be handed to Gemini by opening an issue that mentions `@gemini-c
 
 _Written automatically by `scripts/readme_status.py` after each data run. Don't edit inside this block._
 
-**Model record (live picks this season):** 218-116, 65.3% correct.
+**Model record (live picks this season):** 219-119, 64.8% correct.
 
 **Pages (18):** [About](about.html) · [Cap Sheet](capsheet.html) · [AI GM Desk](desk.html) · [Be the GM](gm.html) · [Transaction Grader](grader.html) · [Guess the Player](guess.html) · [Home](home.html) · [Live games](live.html) · [Offseason Mode](offseason.html) · [Multi-year Outlook](outlook.html) · [Game Predictions](predict.html) · [Ledger Query](query.html) · [Who's Winning](recap.html) · [Sentiment Pulse](sentiment.html) · [Starting Five Series](series.html) · [Season Sim](sim.html) · [Play Styles](styles.html) · [Tough Spots](tough.html)
 
 | Data | Updates | Last changed |
 |---|---|---|
-| Predictions | twice daily | Dec 14, 4:50AM ET |
-| Live trade values | twice daily | Dec 14, 4:50AM ET |
+| Predictions | twice daily | Dec 14, 10:13PM ET |
+| Live trade values | twice daily | Dec 14, 10:13PM ET |
 | Betting lines | twice daily | Dec 14, 4:50AM ET |
 | Transactions | twice daily | Dec 14, 4:50AM ET |
-| Daily briefing (Gemini) | twice daily | Dec 14, 4:50AM ET |
+| Daily briefing (Gemini) | twice daily | Dec 14, 10:13PM ET |
 | Injury alerts | hourly, evenings | Dec 14, 7:12AM ET |
-| Contract and trade values | Mondays, adjusted nightly | Dec 14, 11:39AM ET |
+| Contract and trade values | Mondays, adjusted nightly | Dec 15, 2:46AM ET |
 | Player stats | Mondays | Dec 14, 11:39AM ET |
 | Weekly digest | Sundays | Dec 13, 11:44PM ET |
-| Film room (Gemini) | Sundays | Dec 14, 8:26AM ET |
-| Media sentiment (Gemini) | Mondays | Dec 7, 3:45PM ET |
-| Play styles | Mondays | Dec 14, 11:39AM ET |
+| Film room (Gemini) | Sundays | Dec 14, 10:04PM ET |
+| Media sentiment (Gemini) | Mondays | Dec 14, 3:45PM ET |
+| Play styles | Mondays | Dec 15, 2:46AM ET |
 
 <!-- status:end -->

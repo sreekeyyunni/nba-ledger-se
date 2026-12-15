@@ -10,6 +10,17 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
   for who was missing, Bet Better + ESPN closing lines, rest/form features, walk-forward by season
   (`pipeline/ml/retest.py`). Start an append-only injury history (`pipeline/injury_log.py`, hourly) so future
   tests know who was out before tip-off. Basketball Reference data stays private to `pipeline/ml/` experiments.
+- 2026-12-15: Phone alerts for your team (big trade-value swings, injury news that moves a game, disagreements with
+  Vegas). Owner's rule: strictly optional, off by default, easy to turn off. Free only: Web Push with VAPID keys made
+  and kept by the Worker (no new secrets), phones stored in a Durable Object with only the push address, team, kinds
+  and time zone; at most 3 a day, none 10pm-8am local. iPhone needs the site on the Home Screen.
+- 2026-12-15: Trade values and team value ranks move during games, in the browser (`livevalue.js` on `live.html` and
+  the Ledger), on top of the overnight numbers, which stay the official base. Owner asked for it from the idea list.
+- 2026-12-15: Gemini billing is on (prepaid credits); the owner's ceiling is $5-10 a month. Budget about $8 with
+  per-job caps, Flash-Lite for simple jobs, low thinking, and a site-wide daily/monthly cap on the public Worker.
+  Free-tier fallbacks that doubled spend (handoff rerun, 2.5 Flash) are gone. See docs/GEMINI_BUDGET.md.
+- 2026-12-15: No official NBA or team logos on the site (trademark risk before promoting it). Every team mark is a
+  team-color code badge (`badges/<TEAM>.svg`, from `scripts/make_badges.py`); the `logos/` PNGs are deleted.
 - 2026-12-14: Keep the project model-agnostic: one rulebook (AGENTS.md) for every AI, a "Lead AI" role instead of
   naming Claude, project memory in `docs/`, pointer files for Claude, Gemini, Copilot and Cursor. Claude stays the
   Lead AI for now; this is insurance, not a switch.

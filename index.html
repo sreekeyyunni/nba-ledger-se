@@ -1,5 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#16212D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Second Apron"><!--/pwa--><script>if(!location.hash)location.replace("home.html")</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<script src="nav.js?v=20261213e" data-page="ledger"></script>
+<script src="nav.js?v=20261215e" data-page="ledger"></script>
+<script src="livevalue.js"></script>
+<script src="alerts.js"></script>
 <script src="fit.js"></script>
 <script src="sim.js"></script>
 <script src="simui.js"></script>
@@ -197,8 +199,8 @@ const mapPlayer=(r,i)=>({id:i,star:N(r.star_tier)||0,starm:N(r.star_m)||0,out:N(
 const mapTeam=r=>({team:r.Team,picks:N(r.pick_value_m),active:N(r.active_m),dead:N(r.dead_m),retained:N(r.retained_m),cash:N(r.total_cash_m)});
 const TEAM={ATL:["Atlanta Hawks","#C8102E","#FDB927"],BOS:["Boston Celtics","#007A33","#BA9653"],BRK:["Brooklyn Nets","#000000","#A1A1A4"],CHO:["Charlotte Hornets","#1D1160","#00788C"],CHI:["Chicago Bulls","#CE1141","#000000"],CLE:["Cleveland Cavaliers","#860038","#FDBB30"],DAL:["Dallas Mavericks","#00538C","#B8C4CA"],DEN:["Denver Nuggets","#0E2240","#FEC524"],DET:["Detroit Pistons","#C8102E","#1D42BA"],GSW:["Golden State Warriors","#1D428A","#FFC72C"],HOU:["Houston Rockets","#CE1141","#C4CED4"],IND:["Indiana Pacers","#002D62","#FDBB30"],LAC:["LA Clippers","#C8102E","#1D428A"],LAL:["Los Angeles Lakers","#552583","#FDB927"],MEM:["Memphis Grizzlies","#5D76A9","#12173F"],MIA:["Miami Heat","#98002E","#F9A01B"],MIL:["Milwaukee Bucks","#00471B","#EEE1C6"],MIN:["Minnesota Timberwolves","#0C2340","#78BE20"],NOP:["New Orleans Pelicans","#0C2340","#C8102E"],NYK:["New York Knicks","#006BB6","#F58426"],OKC:["Oklahoma City Thunder","#007AC1","#EF3B24"],ORL:["Orlando Magic","#0077C0","#C4CED4"],PHI:["Philadelphia 76ers","#006BB6","#ED174C"],PHO:["Phoenix Suns","#1D1160","#E56020"],POR:["Portland Trail Blazers","#E03A3E","#000000"],SAC:["Sacramento Kings","#5A2D81","#63727A"],SAS:["San Antonio Spurs","#000000","#C4CED4"],TOR:["Toronto Raptors","#CE1141","#000000"],UTA:["Utah Jazz","#002B5C","#F9A01B"],WAS:["Washington Wizards","#002B5C","#E31837"]};
 const tinfo=a=>TEAM[a]||[a,"#5B6878","#C3CCD6"];
-const badge=(a,s)=>`<img class="badge" src="logos/${a}.png" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px;object-fit:contain">`;
-function badgeEl(a,cx,cy,r,parent,op){return el("image",{href:`logos/${a}.png`,x:cx-r,y:cy-r,width:2*r,height:2*r,opacity:op==null?1:op,"pointer-events":"none",preserveAspectRatio:"xMidYMid meet"},parent)}
+const badge=(a,s)=>`<img class="badge" src="badges/${a}.svg" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px;object-fit:contain">`;
+function badgeEl(a,cx,cy,r,parent,op){return el("image",{href:`badges/${a}.svg`,x:cx-r,y:cy-r,width:2*r,height:2*r,opacity:op==null?1:op,"pointer-events":"none",preserveAspectRatio:"xMidYMid meet"},parent)}
 const LENS={actual:{label:"Last season",note:"Last season: 2025-26 Win Shares as they happened. Injured players are charged for the games they missed."},
   healthy:{label:"If healthy",note:"If healthy: each player is projected to all 82 games at his own minutes per game, so injured starters get full credit and bench players stay bench-sized."},
   blended:{label:"Healthy + 2026-27",note:"Healthy + 2026-27: the if-healthy projection, with this season's games pooled in by minutes so recent form counts more as the season goes on. Early in the season it barely moves most players; small-sample players (rookies, last season's injured) are valued on this season alone."}};
@@ -428,7 +430,7 @@ function drawPlayer(){
   const sim=t?similar(t):[];
   const owed=t&&t.tot!=null?t.tot:null;
   v.innerHTML=`<div class="banner" style="--teamc:${ti[1]}">${badge(team,64)}<div class="who"><h2>${esc(nm)}</h2><p class="sub">${ti[0]}${t&&t.age?` · age ${t.age.toFixed(0)}`:""}${p&&p.rookie||t&&t.rookie?" · rookie deal":""}${p&&p.small||t&&t.small?" · small sample":""}</p></div>
-    <dl class="stats"><div><dt>2026-27 salary</dt><dd>${money((t||p).sal)}</dd></div><div><dt>Years left</dt><dd>${t&&t.yrs!=null?t.yrs.toFixed(0):"–"}</dd></div><div><dt>Owed, all years</dt><dd>${money(owed)}</dd></div><div><dt>Trade value</dt><dd class="${cls(t&&t.tv)}">${sgn(t&&t.tv)}</dd></div></dl>${t&&t.live?`<p class="sub" style="flex-basis:100%"><b class="${cls(t.live.w)}">${t.live.w>0?"▲":"▼"} ${sgn(t.live.w)} this week</b> from his last ${t.live.games} game${t.live.games===1?"":"s"} against his own norm. Last game (${fmtDay(t.live.date)}): ${esc(t.live.line)}.</p>`:""}
+    <dl class="stats"><div><dt>2026-27 salary</dt><dd>${money((t||p).sal)}</dd></div><div><dt>Years left</dt><dd>${t&&t.yrs!=null?t.yrs.toFixed(0):"–"}</dd></div><div><dt>Owed, all years</dt><dd>${money(owed)}</dd></div><div><dt>Trade value</dt><dd class="${cls(t&&t.tv)}">${sgn(t&&t.tv)}</dd></div></dl>${t&&t.live?`<p class="sub" style="flex-basis:100%"><b class="${cls(t.live.w)}">${t.live.w>0?"▲":"▼"} ${sgn(t.live.w)} this week</b> from his last ${t.live.games} game${t.live.games===1?"":"s"} against his own norm. Last game (${fmtDay(t.live.date)}): ${esc(t.live.line)}.</p>`:""}${t&&t.night?`<p class="sub" style="flex-basis:100%"><b class="${cls(t.night.w)}">${t.night.w>0?"▲":"▼"} ${sgn(t.night.w)} tonight</b> (${esc(t.night.status)}): ${esc(t.night.line)} in ${Math.round(t.night.min)} min. <a href="live.html">Live games</a></p>`:""}
     <button class="btn" id="pBack">Back</button></div>
   <div class="hcard"><h4>Contract timeline and value by season</h4>${pChart(rows,{salary:true})}
     <p class="sub">Bars are surplus: what the player is worth in Win Shares minus what he's paid. 2025-26 is what actually happened; the lighter bars are the projection behind his trade value (aging curve, salary cap growth, discounted 8% a year). ${c?"Salaries under each season come from his contract"+(c.opt?", with PO/TO marking player and team options.":"."):"Per-season salaries arrive with the next data refresh."}</p></div>
@@ -474,6 +476,7 @@ function drawHome(){
    <dl class="stats"><div><dt>Payroll</dt><dd>${money(c.payroll)}</dd></div><div><dt>Dead money</dt><dd>${t.dead?money(t.dead):"–"}</dd></div><div><dt>Contract surplus</dt><dd class="${cls(tval(t,"sur"))}">${sgn(tval(t,"sur"))}</dd></div><div><dt>Roster trade value</dt><dd class="${cls(ros.reduce((s,p)=>s+p.tv,0))}">${sgn(ros.reduce((s,p)=>s+p.tv,0))}</dd></div><div><dt>Committed, all years</dt><dd>${money(owed)}</dd></div></dl>
    <button class="btn" id="changeTeam">Change team</button></div>
   <div class="hcard"><h4>Cap sheet, 2026-27</h4>${capBar(c)}<p class="sub">${c.payroll>c.apron2?"Over the second apron: can't combine salaries in trades and can only take back what one player earns.":c.payroll>c.apron1?"Over the first apron: no expanded trade exception and no $250K cushion when matching salary.":c.payroll>c.tax?"Paying the luxury tax, with room below the first apron.":c.payroll>c.cap?"Over the cap but under the tax.":"Under the cap, with room to absorb salary."}</p></div>
+  ${window.SAAlerts?`<div class="hcard" id="pushCard"></div>`:""}
   ${(()=>{const ps=Object.values(MOVE).filter(m=>m.r!=null&&MOVE["player|"+m.name]===m&&m.pr!=null);if(!ps.length)return"";
     const up=ps.slice().sort((a,b)=>b.d-a.d).slice(0,3),dn=ps.slice().sort((a,b)=>a.d-b.d).slice(0,3),mine=ps.filter(m=>m.team===T).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0];
     const li=m=>`<li>${badge(m.team,16)} ${esc(m.name)} <span class="${m.d>=0?"pos":"neg"}">${m.d>=0?"+":"−"}${money(Math.abs(m.d))}</span></li>`;
@@ -486,6 +489,7 @@ function drawHome(){
   <div class="hcard"><h4>Roster</h4><div class="tablewrap" style="border:0;max-height:none"><table><thead><tr><th>Player</th><th class="num">2026-27</th><th class="num">Years</th><th class="num">Total owed</th><th class="num">This season</th><th class="num">Trade value</th></tr></thead><tbody>${byTV.map(p=>`<tr><td><a href="#" data-player="${esc(p.name)}" data-pt="${p.team}">${esc(p.name)}</a>${p.rookie?" <span class='chip'>rookie</span>":""}${p.small?" <span class='chip warn'>small</span>":""}</td><td class="num">${money(p.sal)}</td><td class="num">${p.yrs==null?"–":p.yrs.toFixed(0)}</td><td class="num">${money(p.tot)}</td><td class="num ${cls(p.now)}">${sgn(p.now)}</td><td class="num ${cls(p.tv)}">${sgn(p.tv)}</td></tr>`).join("")}</tbody></table></div></div>
   ${pickMap(T)}
   ${TOOLS.length?`<div class="hcard"><h4>More tools for ${ti[0]}</h4><ul class="hlist">${TOOLS.map(t=>`<li><span><a href="${t.url}">${t.name}</a></span><span class="sub">${t.what}</span></li>`).join("")}</ul></div>`:""}`;
+  if(window.SAAlerts)SAAlerts.mount($("#pushCard"),T,ti[0]);
 }
 document.addEventListener("click",e=>{
   const pt=e.target.closest(".pteam");if(pt){myTeam=pt.dataset.team;try{localStorage.setItem("myTeam",myTeam)}catch(_){}if(window.appNav)appNav.refresh();ideas=null;drawHome();window.scrollTo({top:$("#home-view").offsetTop-80});return}
@@ -524,7 +528,7 @@ async function verdictImage(){
   g.fillStyle="#6E9BFF";g.font="600 22px 'IBM Plex Mono',monospace";g.fillText("THE SECOND APRON · TRADE VERDICT",60,62);
   const wrap=(txt,x,y,w,lh,max)=>{const lines=[];let line="";for(const wd of txt.split(" ")){const tst=line?line+" "+wd:wd;if(g.measureText(tst).width>w&&line){lines.push(line);line=wd}else line=tst}lines.push(line);
     if(lines.length>max){lines.length=max;lines[max-1]+=" …"}lines.forEach((l,i)=>g.fillText(l,x,y+i*lh))};
-  for(const [i,s] of [[0,t.sa],[1,t.sb]]){const x=60+i*560,img=await loadImg(`logos/${s.team}.png`);
+  for(const [i,s] of [[0,t.sa],[1,t.sb]]){const x=60+i*560,img=await loadImg(`badges/${s.team}.svg`);
     g.fillStyle="#111E44";g.fillRect(x,96,520,330);g.fillStyle=tinfo(s.team)[1]||ink;g.fillRect(x,96,520,6);
     if(img)g.drawImage(img,x+24,124,64,64);
     g.fillStyle=ink;g.font="700 40px 'Barlow Condensed','Arial Narrow',sans-serif";g.fillText(tinfo(s.team)[0].toUpperCase(),x+104,170);
@@ -659,6 +663,7 @@ async function boot(){
     // Trade values move with each night's games (data/live_values.csv, from pipeline/live.py on GitHub)
     const lv=await fetch("data/live_values.csv").then(r=>r.ok?r.text():"").catch(()=>"");
     if(lv){const L={};parseCSV(lv).forEach(r=>{L[r.Player+"|"+r.Team]=r});tvals.forEach(t=>{const r=L[t.name+"|"+t.team],w=r&&N(r.week_m);if(w){t.live={w,line:r.last_line,date:r.last_date,games:N(r.games)};t.tv=(t.tv||0)+w}})}
+    tvals.forEach(t=>t.tv0=t.tv||0);
     const mv=await fetch("data/movers.csv").then(r=>r.ok?r.text():"").catch(()=>"");
     if(mv)parseCSV(mv).forEach(r=>{if(r.prev_value==="")return;MOVE[r.kind+"|"+r.key]={d:N(r.value)-N(r.prev_value),r:N(r.rank),pr:N(r.prev_rank),since:r.since,team:r.team,name:r.key}});
     const yc=await fetch("data/contracts_clean.csv").then(r=>r.ok?r.text():"").catch(()=>"");
@@ -693,6 +698,10 @@ window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h.st
 // A trade handed over from another page (the AI GM's trade finder): {a,b,outA,outB}
 try{const L=JSON.parse(localStorage.getItem("tmLoad")||"null");localStorage.removeItem("tmLoad");if(L&&caps[L.a]&&caps[L.b]&&location.hash==="#trade"){tr.a=L.a;tr.b=L.b;tr.out={[L.a]:new Set(L.outA||[]),[L.b]:new Set(L.outB||[])};sugg=null}}catch(e){}
 if(location.hash.startsWith("#player/")){st.pfrom="players";openPlayer(decodeURIComponent(location.hash.slice(8)))}else setTab(["#home","#players","#teams","#trade"].includes(location.hash)?location.hash.slice(1):"home");
+// Tonight's games move trade values live (livevalue.js, ESPN box scores); redraw when a value changes
+if(window.LiveValue)LiveValue.start(S=>{let ch=false;tvals.forEach(t=>{const p=S.players[LiveValue.norm(t.name)],n=p&&p.played&&p.team===t.team?p:null,w=n?n.tonight:0;
+  if(Math.abs(((t.night&&t.night.w)||0)-w)>.001)ch=true;t.night=n&&Math.abs(w)>=.05?{w,line:n.line,min:n.min,status:n.final?"Final":n.status}:null;t.tv=t.tv0+w});
+  const busy=document.activeElement&&document.activeElement.matches("input,select,textarea");if(ch&&!busy){if(st.tab==="trade")drawTrade();else render()}}).catch(()=>{});
 }
 document.addEventListener("seasonsim",()=>{if(!players.length)return;if(st.tab==="trade")drawTrade();else if(st.tab==="home")render()});
 document.addEventListener("stylefit",()=>{if(!players.length)return;if(st.tab==="trade")drawTrade();else render()});

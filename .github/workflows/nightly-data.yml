@@ -71,10 +71,20 @@ jobs:
           cp outputs/predictions.csv ../data/ || true
           [ -f data/odds.csv ] && cp data/odds.csv ../data/ || true
           [ -f outputs/transactions.csv ] && cp outputs/transactions.csv ../data/ || true
-          python briefing.py ../data || echo "briefing.py failed"
+          # Paid Gemini (budget ~$8/month, docs/GEMINI_BUDGET.md): briefing and the CLV diagnosis once a day
+          # on the 2am ET run (after grading), edge notes once a day on the 5:30pm run (fresh lines),
+          # video scout one clip each run. A manual run does everything.
+          manual=false; [ "${{ github.event_name }}" = "workflow_dispatch" ] && manual=true
+          morning=false; [ "$(date -u +%-H)" -lt 12 ] && morning=true
+          if $manual || $morning; then python briefing.py ../data || echo "briefing.py failed"; fi
           python video_scout.py ../data || echo "video_scout.py failed"
-          python edge_notes.py ../data || echo "edge_notes.py failed"
-          python clv_audit.py ../data || echo "clv_audit.py failed"   # numbers always; Gemini diagnosis when the key works
+          if $manual || ! $morning; then python edge_notes.py ../data || echo "edge_notes.py failed"; fi
+          if $manual || $morning; then
+            python clv_audit.py ../data || echo "clv_audit.py failed"   # numbers always; Gemini diagnosis when the key works
+          fi
+      - name: Phone alerts feed (pipeline/push_alerts.py; the Worker sends it to phones that opted in)
+        continue-on-error: true
+        run: python push_alerts.py ../data
       - name: Copy to the site and push
         run: |
           cp outputs/predictions.csv outputs/team_power.csv outputs/sim_data.json ../data/
@@ -87,7 +97,7 @@ jobs:
                   data/contract_value.csv data/trade_values.csv data/team_summary.csv data/accolades.csv data/positions.csv data/live_values.csv data/recap.csv \
                   pipeline/data pipeline/outputs/predictions_log.csv
           # Gemini files exist only once GEMINI_API_KEY has produced them
-          for f in data/daily_recap.json data/video_intel.json data/edge_notes.json data/model_audit.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in data/daily_recap.json data/video_intel.json data/edge_notes.json data/model_audit.json data/push_alerts.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
           git commit -m "Data: $(date '+%b %-d %-I:%M%p ET') nightly run"
           for i in 1 2 3 4; do

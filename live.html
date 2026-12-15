@@ -61,12 +61,35 @@ td:first-child{white-space:normal}td b{font-weight:800}
 footer{margin-top:32px;font-size:12.5px;color:var(--muted)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (max-width:520px){.big img{width:34px;height:34px}.big .t,.big .t.h{flex-direction:column;text-align:center;gap:4px}.big b{font-size:15px}.plays li{grid-template-columns:52px 20px minmax(0,1fr) auto;font-size:13.5px}}
+/* trade values tonight (livevalue.js) */
+.mvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
+.mvs h3{margin:14px 0 0;font:800 12.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mv{list-style:none;margin:6px 0 0;padding:0}
+.mv li{display:grid;grid-template-columns:44px 20px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.mv li.me{background:var(--me)}.mv li img{width:20px;height:20px}
+.mv .rk{font:800 13px Inter,sans-serif;color:var(--muted)}.mv .rk small{display:block;font-size:11.5px;font-weight:700}
+.mv a{text-decoration:none;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.mv a:hover{text-decoration:underline}
+.mv .ln{display:block;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv .d{text-align:right;font-weight:800;white-space:nowrap}.mv .d small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.up{color:var(--good)}.dn{color:var(--bad)}
+#lvTeams td img{width:18px;height:18px;vertical-align:-4px;margin-right:6px}#lvTeams tr.me td{background:var(--me)}
+#lvTeams .tl{font-size:12px;color:var(--muted);font-weight:600;margin-left:4px}
+@media (max-width:420px){.mv li{grid-template-columns:38px 18px minmax(0,1fr) auto;gap:6px;font-size:14px}.mv li img{width:18px;height:18px}#lvTeams .tl{display:none}}
 </style></head><body>
-<script src="nav.js?v=20261213e" data-page="live"></script>
+<script src="nav.js?v=20261215e" data-page="live"></script>
+<script src="livevalue.js"></script>
 <main>
 <header class="mast"><h1>Live <span>games</span></h1><div class="date" id="today"></div></header>
 <div class="days" id="days"></div>
 <div class="games" id="board" aria-live="polite"><p class="sub">Loading scores…</p></div>
+<section id="lv" aria-live="polite">
+<div class="sec"><h2>Trade values tonight</h2><a href="index.html#players">All players →</a></div>
+<p class="note" id="lvNote">Loading trade values…</p>
+<div class="mvs"><div><h3>Risers</h3><ul class="mv" id="lvUp"></ul></div><div><h3>Fallers</h3><ul class="mv" id="lvDn"></ul></div></div>
+<div class="sec"><h2>Team value ranks</h2><button class="tog" id="lvAll" type="button" aria-pressed="false">All 30 teams</button></div>
+<div id="lvTeams"></div>
+<p class="note">A player moves $0.25M for every game-score point he is above or below his usual pace (his last three weeks, per minute played). A final game counts the way the overnight update will count it, and the overnight numbers take over from there. Team value is the sum of the roster's trade values.</p>
+</section>
 <section id="game" hidden>
 <div class="big" id="big"></div>
 <div id="wp"></div>
@@ -122,7 +145,7 @@ function drawBoard(){var me=myTeam();
  if(!GAMES.length){$("board").innerHTML='<p class="sub">No games on this day. <a href="predict.html">See the next games →</a></p>';return}
  GAMES.sort(function(a,b){var m=function(g){return g.home===me||g.away===me?0:g.state==="in"?1:g.state==="pre"?2:3};return m(a)-m(b)||a.start-b.start});
  $("board").innerHTML=GAMES.map(function(g){var live=g.state==="in",pre=g.state==="pre",pg=pregame(g),pk=pg.p>=.5?g.home:g.away,pp=Math.round(100*Math.max(pg.p,1-pg.p));
-  var row=function(t,s,o){return '<div class="tm'+(g.state==="post"&&s<o?" lose":"")+'"><img src="logos/'+t+'.png" alt="">'+t+(pre?"":'<span class="sc">'+s+"</span>")+"</div>"};
+  var row=function(t,s,o){return '<div class="tm'+(g.state==="post"&&s<o?" lose":"")+'"><img src="badges/'+t+'.svg" alt="">'+t+(pre?"":'<span class="sc">'+s+"</span>")+"</div>"};
   var st=pre?g.start.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+" · Pick "+pk+" "+pp+"%":live?esc(g.detail)+" · "+(g.hs>=g.as?g.home:g.away)+" "+Math.round(100*Math.max(winProb(pg.p,g.hs-g.as,secsLeft(g.period,g.clock)),1-winProb(pg.p,g.hs-g.as,secsLeft(g.period,g.clock))))+"%":esc(g.detail);
   return '<button class="gm" type="button" data-id="'+g.id+'" aria-pressed="'+(g.id===sel)+'">'+row(g.away,g.as,g.hs)+row(g.home,g.hs,g.as)+'<div class="st'+(live?" on":"")+'">'+st+"</div></button>"}).join("");
  [].forEach.call($("board").querySelectorAll(".gm"),function(b){b.onclick=function(){sel=b.dataset.id;setHash();DATA=null;drawBoard();loadGame();$("game").scrollIntoView({behavior:"smooth",block:"start"})}})}
@@ -143,7 +166,7 @@ function loadBoard(){drawDays();
  .catch(function(){fails++;$("board").innerHTML='<p class="sub">Live scores aren\'t answering right now. We\'ll try again shortly.</p>';schedule()})}
 
 function loadGame(){clearTimeout(tGame);tGame=null;if(!sel)return;var id=sel;
- get(API+"summary?event="+id).then(function(sm){if(id!==sel)return;DATA=sm;drawGame();
+ get(API+"summary?event="+id).then(function(sm){if(window.LiveValue)LiveValue.ingest(id,sm);if(id!==sel)return;DATA=sm;drawGame();
   var st=sm.header.competitions[0].status.type.state;if(st==="in"&&!document.hidden)tGame=setTimeout(loadGame,20e3)})
  .catch(function(){if(id===sel&&!document.hidden)tGame=setTimeout(loadGame,60e3)})}
 
@@ -153,7 +176,7 @@ function drawGame(){var sm=DATA,c=sm.header.competitions[0],g=GAMES.filter(funct
  if(sm.predictor&&sm.predictor.homeTeam&&sm.predictor.homeTeam.gameProjection)g.espnP=+sm.predictor.homeTeam.gameProjection/100;
  var pg=pregame(g),pre=g.state==="pre",left=secsLeft(g.period,g.clock),hp=pre?pg.p:winProb(pg.p,g.hs-g.as,g.state==="post"?0:left);
  $("game").hidden=false;
- var tm=function(t,nm,rec,cls){return '<div class="t'+cls+'"><img src="logos/'+t+'.png" alt=""><div><b>'+esc(nm)+'</b><small>'+esc(rec)+"</small></div></div>"};
+ var tm=function(t,nm,rec,cls){return '<div class="t'+cls+'"><img src="badges/'+t+'.svg" alt=""><div><b>'+esc(nm)+'</b><small>'+esc(rec)+"</small></div></div>"};
  $("big").innerHTML=tm(g.away,g.aname,g.arec,"")+'<div class="s">'+(pre?"vs":g.as+"–"+g.hs)+"<small>"+esc(pre?g.start.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):g.detail)+"</small></div>"+tm(g.home,g.hname,g.hrec," h");
  var ap=Math.round(100*(1-hp)),hpp=100-ap,col=function(t){return t===myTeam()?"var(--blue)":"var(--muted)"};
  var line=pg.row&&pg.row.market_spread!==""&&pg.row.market_spread!=null?(function(){var ms=+pg.row.market_spread;return Math.abs(ms)<.5?" · Vegas: pick'em":" · Vegas: "+(ms<0?g.home:g.away)+" −"+Math.abs(ms).toFixed(1)})():"";
@@ -178,13 +201,13 @@ function drawChart(sm,g,p0){var plays=sm.plays||[],el=$("chart");
   '<polyline points="'+pts(ours)+'" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/></svg>'+
   '<div class="leg"><span><i style="background:var(--blue)"></i>Our model</span>'+(espn.length?'<span><i style="background:var(--muted)"></i>ESPN</span>':"")+"<span>Up means "+g.home+", down means "+g.away+"</span></div>"}
 
-function drawBox(sm,g){var el=$("box"),P=sm.boxscore&&sm.boxscore.players||[];
+function drawBox(sm,g){var LV=window.LiveValue&&LiveValue.state,el=$("box"),P=sm.boxscore&&sm.boxscore.players||[];
  if(!P.length){el.innerHTML='<p class="sub" style="margin-top:12px">Box score after tip-off. '+lines(sm)+"</p>";return}
  var ord=[g.aid,g.hid];P=P.slice().sort(function(a,b){return ord.indexOf(a.team.id)-ord.indexOf(b.team.id)});
  el.innerHTML=lines(sm)+P.map(function(t){var s=t.statistics[0],L=s.labels,ix=function(k){return L.indexOf(k)};
   var rows=s.athletes.filter(function(a){return a.stats&&a.stats.length}).sort(function(a,b){return(+b.stats[ix("PTS")]||0)-(+a.stats[ix("PTS")]||0)}).slice(0,5);
-  return '<table><thead><tr><th><img src="logos/'+code(t.team.abbreviation)+'.png" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">'+code(t.team.abbreviation)+'</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th></tr></thead><tbody>'+
-   rows.map(function(a){return "<tr><td>"+esc(a.athlete.shortName)+"</td><td>"+esc(a.stats[ix("MIN")])+"</td><td><b>"+esc(a.stats[ix("PTS")])+"</b></td><td>"+esc(a.stats[ix("REB")])+"</td><td>"+esc(a.stats[ix("AST")])+"</td></tr>"}).join("")+"</tbody></table>"}).join("")}
+  return '<table><thead><tr><th><img src="badges/'+code(t.team.abbreviation)+'.svg" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px">'+code(t.team.abbreviation)+'</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th>'+(LV?'<th title="Trade value move tonight">Value</th>':'')+'</tr></thead><tbody>'+
+   rows.map(function(a){return "<tr><td>"+esc(a.athlete.shortName)+"</td><td>"+esc(a.stats[ix("MIN")])+"</td><td><b>"+esc(a.stats[ix("PTS")])+"</b></td><td>"+esc(a.stats[ix("REB")])+"</td><td>"+esc(a.stats[ix("AST")])+"</td>"+(LV?"<td>"+lvCell(a.athlete.displayName)+"</td>":"")+"</tr>"}).join("")+"</tbody></table>"}).join("")}
 
 function lines(sm){var C=sm.header.competitions[0].competitors.slice().sort(function(a,b){return(a.homeAway==="away"?0:1)-(b.homeAway==="away"?0:1)});
  var n=Math.max.apply(null,C.map(function(c){return(c.linescores||[]).length}));if(!n)return"";
@@ -194,10 +217,30 @@ function lines(sm){var C=sm.header.competitions[0].competitors.slice().sort(func
 function drawPlays(sm,g){var tid={};tid[g.hid]=g.home;tid[g.aid]=g.away;
  var P=(sm.plays||[]).filter(function(p){return !onlyScoring||p.scoringPlay}).slice(-25).reverse();
  $("plays").innerHTML=P.length?P.map(function(p){var t=p.team&&tid[p.team.id];
-  return '<li class="'+(p.scoringPlay?"pt":"")+'"><span class="c">'+esc((p.period&&p.period.number>4?"OT":"Q"+(p.period&&p.period.number||""))+" "+(p.clock&&p.clock.displayValue||""))+"</span>"+(t?'<img src="logos/'+t+'.png" alt="'+t+'">':"<span></span>")+'<span class="tx">'+esc(p.text)+'</span><span class="sc">'+p.awayScore+"–"+p.homeScore+"</span></li>"}).join(""):'<li><span></span><span></span><span class="sub">Plays show up here once the game starts.</span><span></span></li>'}
+  return '<li class="'+(p.scoringPlay?"pt":"")+'"><span class="c">'+esc((p.period&&p.period.number>4?"OT":"Q"+(p.period&&p.period.number||""))+" "+(p.clock&&p.clock.displayValue||""))+"</span>"+(t?'<img src="badges/'+t+'.svg" alt="'+t+'">':"<span></span>")+'<span class="tx">'+esc(p.text)+'</span><span class="sc">'+p.awayScore+"–"+p.homeScore+"</span></li>"}).join(""):'<li><span></span><span></span><span class="sub">Plays show up here once the game starts.</span><span></span></li>'}
 $("tog").onclick=function(){onlyScoring=!onlyScoring;this.setAttribute("aria-pressed",onlyScoring);this.textContent=onlyScoring?"All plays":"Scoring plays only";if(DATA)drawPlays(DATA,GAMES.filter(function(x){return x.id===sel})[0])};
 
 document.addEventListener("visibilitychange",function(){if(document.hidden){clearTimeout(tBoard);clearTimeout(tGame);tGame=null}else loadBoard().then(function(){var g=GAMES.filter(function(x){return x.id===sel})[0];if(g&&g.state==="in")loadGame()})});
+// ---- Trade values tonight (livevalue.js) ----
+var lvAll=false;
+var mny=function(v,d){return(v<0?"−":"+")+"$"+Math.abs(v).toFixed(d==null?1:d)+"M"};
+function lvCell(name){var p=LiveValue.state&&LiveValue.state.players[LiveValue.norm(name)];if(!p||!p.played)return'<span style="color:var(--muted)">–</span>';
+ return'<b class="'+(p.tonight>=0?"up":"dn")+'">'+mny(p.tonight)+"</b>"}
+function arrow(m){return m>0?'<small class="up">▲'+m+"</small>":m<0?'<small class="dn">▼'+(-m)+"</small>":"<small>–</small>"}
+function mvRow(p){var me=myTeam();
+ return'<li'+(p.team===me?' class="me"':"")+'><span class="rk">#'+p.rank+arrow(p.rank0-p.rank)+'</span><img src="badges/'+p.team+'.svg" alt="'+p.team+'"><span><a href="index.html#player/'+encodeURIComponent(p.name)+'">'+esc(p.name)+'</a><span class="ln">'+esc(p.line)+" · "+Math.round(p.min)+" min · "+esc(p.final?"Final":p.status)+'</span></span><span class="d '+(p.tonight>=0?"up":"dn")+'">'+mny(p.tonight)+"<small>now "+mny(p.tv,0).replace("+","")+"</small></span></li>"}
+function drawValues(S){var P=S.list.filter(function(p){return p.played&&Math.abs(p.tonight)>=.05});
+ var up=P.filter(function(p){return p.tonight>0}).sort(function(a,b){return b.tonight-a.tonight}).slice(0,6),dn=P.filter(function(p){return p.tonight<0}).sort(function(a,b){return a.tonight-b.tonight}).slice(0,6);
+ var tip=S.games.filter(function(g){return g.state!=="pre"}).length,t=S.updated.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+ $("lvNote").textContent=!S.games.length&&!P.length?"No games today. Trade values move again at the next tip-off.":!tip&&!P.length?"No games have tipped yet. Values start moving at tip-off.":(S.live?"Live · updated "+t+" · ":"Updated "+t+" · ")+P.length+" players moved tonight, on top of this week's official values.";
+ var none='<li><span></span><span></span><span class="ln">Nobody yet.</span><span></span></li>';
+ $("lvUp").innerHTML=up.length?up.map(mvRow).join(""):none;$("lvDn").innerHTML=dn.length?dn.map(mvRow).join(""):none;
+ var me=myTeam(),T=S.teams.filter(function(x){return lvAll||x.playing||x.team===me});if(!T.length)T=S.teams;
+ $("lvTeams").innerHTML='<table><thead><tr><th>Rank</th><th style="text-align:left">Team</th><th>Value</th><th>Tonight</th></tr></thead><tbody>'+T.map(function(x){
+  return'<tr'+(x.team===me?' class="me"':"")+'><td><b>'+x.rank+"</b> "+arrow(x.rank0-x.rank)+'</td><td style="text-align:left"><img src="badges/'+x.team+'.svg" alt="">'+x.team+(x.playing?'<span class="tl">'+(x.playing==="in"?"live":x.playing==="post"?"final":"tonight")+"</span>":"")+"</td><td>"+(x.tv<0?"−":"")+"$"+Math.abs(Math.round(x.tv))+"M</td><td"+(x.tonight?' class="'+(x.tonight>0?"up":"dn")+'"':"")+">"+(Math.abs(x.tonight)>=.05?mny(x.tonight):"–")+"</td></tr>"}).join("")+"</tbody></table>";
+ if(DATA&&$("box").innerHTML){var g=GAMES.filter(function(x){return x.id===sel})[0];if(g)drawBox(DATA,g)}}
+$("lvAll").onclick=function(){lvAll=!lvAll;this.setAttribute("aria-pressed",lvAll);this.textContent=lvAll?"Teams playing today":"All 30 teams";if(LiveValue.state)drawValues(LiveValue.state)};
+if(window.LiveValue)LiveValue.start(drawValues).catch(function(){$("lvNote").textContent="Trade values aren't loading right now."});else $("lv").hidden=true;
 fetch("data/predictions.csv").then(function(r){return r.ok?r.text():""}).then(function(t){csv(t).forEach(function(r){PRED[r.date+"|"+r.away+"|"+r.home]=r})}).catch(function(){}).then(loadBoard);
 })();
 </script>

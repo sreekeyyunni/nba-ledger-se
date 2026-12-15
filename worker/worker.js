@@ -2,9 +2,21 @@
 // POST {userPrompt, teamContext, history = [], tradeReceipt?, capAudit?} -> {reply}.
 // POST /query {query, schemas} -> {plan} (a validated JSON filter/sort/chart spec; the page executes it). history is [{role: "user"|"model", text}], last 6 kept, 800 chars each. 429 when a visitor asks more than 10 times a minute
 // or Gemini's quota is hit. Deployed from the repo; see wrangler.toml.
+// /push/* and the cron trigger: opt-in phone alerts for a fan's team, see push.js.
+// Spend guard (paid Gemini since Dec 15, 2026; budget in docs/GEMINI_BUDGET.md): the GeminiBudget Durable
+// Object counts every Gemini call site-wide, per route, per UTC day and month. Past the cap the Worker answers
+// 503 {reply|error, limit: "day"|"month"} without calling Gemini. Chat uses Flash with low thinking; /query uses Flash-Lite.
+
+import { pushRoute, pushCron } from "./push.js";
+export { PushHub } from "./push.js";
 
 const ALLOWED_ORIGINS = ["https://sreekeyyunni.github.io"];
 const MODELS = ["gemini-3.8-flash", "gemini-3.6-flash"];
+const LITE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+// Site-wide Gemini calls allowed per UTC day / month. Chat is ~1 cent a question, /query ~0.2 cents,
+// so the worst case is about $2.20 + $0.40 a month.
+const LIMITS = { chat: { day: 25, month: 200 }, query: { day: 25, month: 200 } };
+const THINKING = { thinkingConfig: { thinkingLevel: "low" } };   // thinking bills as output tokens
 const MAX_PROMPT = 4000;
 const MAX_RECEIPT = 16000;   // a 3-move mock deadline is ~3-5 KB
 const MAX_TURNS = 6, MAX_TURN_CHARS = 800;   // keeps multi-turn token use bounded
@@ -20,7 +32,7 @@ function cors(request) {
   const origin = request.headers.get("Origin") || "";
   return {
     "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Expose-Headers": "Retry-After",
     "Vary": "Origin",
@@ -96,16 +108,17 @@ async function queryRoute(request, env, headers) {
   const payload = {
     system_instruction: { parts: [{ text: system }] },
     contents: [{ role: "user", parts: [{ text: query }] }],
-    generationConfig: { maxOutputTokens: 4096, responseMimeType: "application/json", responseJsonSchema: PLAN_SCHEMA },
+    generationConfig: { maxOutputTokens: 2048, responseMimeType: "application/json", responseJsonSchema: PLAN_SCHEMA, ...THINKING },
   };
-  for (const model of MODELS) {
+  const over = await spend(env, "query");
+  if (over) return json({ error: overMessage(over).replace("AI GM", "query helper").replace("questions", "queries"), limit: over }, 503, headers);
+  for (const model of LITE_MODELS) {
     let res;
     try {
-      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY }, body: JSON.stringify(payload),
-      });
+      res = await callGemini(env, model, payload);
     } catch { continue; }
     if (res.status === 429) return json({ error: "Busy, try again in a minute" }, 429, headers, { "Retry-After": "60" });
+    if (res.status === 402) return json({ error: overMessage("month").replace("AI GM", "query helper"), limit: "month" }, 503, headers);
     if (!res.ok) continue;
     const data = await res.json();
     const text = (data?.candidates?.[0]?.content?.parts || []).filter((p) => p.text && !p.thought).map((p) => p.text).join("");
@@ -118,10 +131,69 @@ async function queryRoute(request, env, headers) {
   return json({ error: "The query helper is unavailable. Try again shortly." }, 502, headers);
 }
 
+// One generateContent call. If a model rejects the thinking level (400), retry once without it.
+async function callGemini(env, model, payload) {
+  const send = (body) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY }, body: JSON.stringify(body),
+  });
+  const res = await send(payload);
+  if (res.status === 400 && payload.generationConfig && payload.generationConfig.thinkingConfig) {
+    const msg = await res.clone().text();
+    if (/thinking/i.test(msg)) {
+      const { thinkingConfig, ...gen } = payload.generationConfig;
+      return send({ ...payload, generationConfig: gen });
+    }
+  }
+  return res;
+}
+
+// One instance ("global") holds the counters, so every request worldwide sees the same numbers.
+export class GeminiBudget {
+  constructor(state) { this.state = state; }
+  async fetch(request) {
+    const { route, peek } = await request.json();
+    const lim = LIMITS[route] || LIMITS.chat;
+    const day = new Date().toISOString().slice(0, 10), month = day.slice(0, 7);
+    const s = this.state.storage;
+    let d = (await s.get(`${route}:day`)) || {}, m = (await s.get(`${route}:month`)) || {};
+    if (d.key !== day) d = { key: day, n: 0 };
+    if (m.key !== month) m = { key: month, n: 0 };
+    const over = d.n >= lim.day ? "day" : m.n >= lim.month ? "month" : null;
+    if (!over && !peek) {
+      d.n++; m.n++;
+      await s.put({ [`${route}:day`]: d, [`${route}:month`]: m });
+    }
+    return Response.json({ ok: !over, over, day: d.n, month: m.n, limits: lim });
+  }
+}
+
+// Spend one unit of today's Gemini budget for this route. Returns null if allowed, else "day" or "month".
+// Fails open only if the binding is missing (wrangler.toml defines it, so that means a config mistake).
+async function spend(env, route) {
+  if (!env.GEMINI_BUDGET) return null;
+  try {
+    const stub = env.GEMINI_BUDGET.get(env.GEMINI_BUDGET.idFromName("global"));
+    const r = await stub.fetch("https://budget/spend", { method: "POST", body: JSON.stringify({ route }) });
+    const b = await r.json();
+    return b.ok ? null : b.over;
+  } catch {
+    return "day";   // can't check the budget: don't spend
+  }
+}
+
+function overMessage(over) {
+  return over === "month"
+    ? "The AI GM has used up this month's question budget. It's back on the 1st."
+    : "The AI GM has answered its limit of questions for today. It's back after midnight UTC (7pm ET).";
+}
+
 export default {
   async fetch(request, env) {
     const headers = cors(request);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
+    // Opt-in phone alerts (push.js): their own routes, no Gemini involved.
+    const pushed = await pushRoute(request, env, headers);
+    if (pushed) return pushed;
     if (request.method !== "POST") return json({ reply: "Method not allowed" }, 405, headers);
 
     // Per-IP rate limit. Fails open if the binding is missing so the chat never goes dark over config.
@@ -178,25 +250,25 @@ export default {
       // teamContext goes in the system instruction so every turn stays grounded in it
       system_instruction: { parts: [{ text: `${SYSTEM}\n\nteamContext:\n${contextText}${receiptText}${auditText}` }] },
       contents: [...turns, { role: "user", parts: [{ text: userPrompt }] }],
-      // Newer Flash models think before answering and that counts against maxOutputTokens,
-      // so leave plenty of room; the 200-word answer itself is ~300 tokens.
-      generationConfig: { maxOutputTokens: 4096 },
+      // Flash thinks before answering and that counts against maxOutputTokens (and bills as output);
+      // low thinking keeps it to a few hundred tokens. The 200-word answer itself is ~300 tokens.
+      generationConfig: { maxOutputTokens: 2048, ...THINKING },
     };
+
+    const over = await spend(env, "chat");
+    if (over) return json({ reply: overMessage(over), limit: over }, 503, headers);
 
     let lastStatus = 502;
     for (const model of MODELS) {
       let res;
       try {
-        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-          body: JSON.stringify(payload),
-        });
+        res = await callGemini(env, model, payload);
       } catch {
         continue;
       }
       lastStatus = res.status;
       if (res.status === 429) return json({ reply: "Busy, try again in a minute" }, 429, headers, { "Retry-After": "60" });
+      if (res.status === 402) return json({ reply: overMessage("month"), limit: "month" }, 503, headers);   // prepaid credit used up
       if (!res.ok) continue; // 404 retired model, 5xx: try the next one
       const data = await res.json();
       const parts = data?.candidates?.[0]?.content?.parts || [];
@@ -204,5 +276,10 @@ export default {
       if (reply) return json({ reply, model }, 200, headers);
     }
     return json({ reply: "AI GM is temporarily unavailable. Try again shortly." }, lastStatus === 429 ? 429 : 502, headers);
+  },
+
+  // Every 10 minutes (wrangler.toml [triggers]): send new team alerts to phones that opted in.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(pushCron(env));
   },
 };

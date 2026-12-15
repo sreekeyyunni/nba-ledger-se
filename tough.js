@@ -5,7 +5,7 @@ var N=function(x){var v=parseFloat(x);return isNaN(v)?0:v};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 var m=function(v){return(v<0?"−":"+")+"$"+Math.abs(v).toFixed(1)+"M"};
 var NAMES={ATL:"Hawks",BOS:"Celtics",BRK:"Nets",CHO:"Hornets",CHI:"Bulls",CLE:"Cavaliers",DAL:"Mavericks",DEN:"Nuggets",DET:"Pistons",GSW:"Warriors",HOU:"Rockets",IND:"Pacers",LAC:"Clippers",LAL:"Lakers",MEM:"Grizzlies",MIA:"Heat",MIL:"Bucks",MIN:"Timberwolves",NOP:"Pelicans",NYK:"Knicks",OKC:"Thunder",ORL:"Magic",PHI:"76ers",PHO:"Suns",POR:"Trail Blazers",SAC:"Kings",SAS:"Spurs",TOR:"Raptors",UTA:"Jazz",WAS:"Wizards"};
-var logo=function(t){return '<img src="logos/'+t+'.png" alt="">'};
+var logo=function(t){return '<img src="badges/'+t+'.svg" alt="">'};
 var STATUS={"over 2nd apron":3,"over 1st apron":2,"over tax":1};
 window.toughData=function(){return Promise.all(["team_summary","cap_sheet","team_power","draft_picks","contract_value","contracts_clean","trade_values"].map(function(n){return get(n).catch(function(){return[]})})).then(function(d){
   var ts=d[0],cap=d[1],pw=d[2],picks=d[3],cv=d[4],cc=d[5],tv=d[6];

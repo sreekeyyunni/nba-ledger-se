@@ -91,7 +91,7 @@ th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color
 .sig{font:700 11px var(--body);text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;margin-left:auto}
 .sig.positive{background:rgba(62,224,143,.14);color:var(--good,#3EE08F)}.sig.negative{background:rgba(255,107,107,.14);color:var(--bad,#FF6B6B)}.sig.neutral{background:rgba(255,255,255,.08);color:var(--muted)}
 </style></head><body>
-<script src="nav.js?v=20261213e" data-page="sentiment"></script>
+<script src="nav.js?v=20261215e" data-page="sentiment"></script>
 <main class="wrap">
   <header>
     <p class="eyebrow" id="week">Weekly sentiment</p>
@@ -145,7 +145,7 @@ const TEAM_NAMES={ATL:"Atlanta Hawks",BOS:"Boston Celtics",BRK:"Brooklyn Nets",C
 const nick=a=>(TEAM_NAMES[a]||a).replace("Portland Trail Blazers","Trail Blazers").split(" ").slice(-1)[0];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sg=v=>v===""||v==null?"":(v>0?"+":v<0?"−":"")+Math.abs(v);
-const badge=(a,s)=>`<img class="badge" src="logos/${a}.png" alt="" width="${s}" height="${s}" onerror="this.style.visibility='hidden'">`;
+const badge=(a,s)=>`<img class="badge" src="badges/${a}.svg" alt="" width="${s}" height="${s}" onerror="this.style.visibility='hidden'">`;
 function parseCSV(t){
   const rows=t.trim().split("\n").map(l=>{const out=[];let cur="",q=false;for(const c of l.replace(/\r$/,"")){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out});
   const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])));

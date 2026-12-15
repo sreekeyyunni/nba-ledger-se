@@ -107,7 +107,7 @@ table.m th{font:500 11px var(--mono);letter-spacing:.05em;text-transform:upperca
 .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 .tip{position:fixed;z-index:50;max-width:280px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.18);pointer-events:none}
 </style></head><body>
-<script src="nav.js?v=20261213e" data-page="styles"></script>
+<script src="nav.js?v=20261215e" data-page="styles"></script>
 <main class="wrap">
   <header>
     <p class="eyebrow">Team play styles · 2026-27</p>
@@ -152,7 +152,7 @@ const TEAM_NAMES={ATL:"Atlanta Hawks",BOS:"Boston Celtics",BRK:"Brooklyn Nets",C
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nick=a=>(TEAM_NAMES[a]||a).replace("Portland Trail Blazers","Trail Blazers").split(" ").slice(-1)[0];
-const badge=(a,s)=>`<img class="badge" src="logos/${a}.png" alt="" width="${s}" height="${s}" onerror="this.style.visibility='hidden'">`;
+const badge=(a,s)=>`<img class="badge" src="badges/${a}.svg" alt="" width="${s}" height="${s}" onerror="this.style.visibility='hidden'">`;
 function parseCSV(t){
   const rows=t.trim().split("\n").map(l=>{const out=[];let cur="",q=false;for(const c of l.replace(/\r$/,"")){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out});
   const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,i?+r[i]:r[i]])));
@@ -269,7 +269,7 @@ function map(){
   const sz=26;
   [...T].sort((a,b)=>(a.Team===team)-(b.Team===team)).forEach(r=>{const cx=X(r[xk]),cy=Y(r[yk]);
     if(r.Team===team)s+=`<circle class="me" cx="${cx}" cy="${cy}" r="${sz/2+4}"/>`;
-    s+=`<image href="logos/${r.Team}.png" x="${cx-sz/2}" y="${cy-sz/2}" width="${sz}" height="${sz}" data-t="${r.Team}" tabindex="0" role="button" aria-label="${esc(TEAM_NAMES[r.Team])}: ${fx(r[xk])}, ${fy(r[yk])}"><title>${esc(TEAM_NAMES[r.Team])}: ${esc(lab(xk))} ${fx(r[xk])}, ${esc(lab(yk))} ${fy(r[yk])}</title></image>`});
+    s+=`<image href="badges/${r.Team}.svg" x="${cx-sz/2}" y="${cy-sz/2}" width="${sz}" height="${sz}" data-t="${r.Team}" tabindex="0" role="button" aria-label="${esc(TEAM_NAMES[r.Team])}: ${fx(r[xk])}, ${fy(r[yk])}"><title>${esc(TEAM_NAMES[r.Team])}: ${esc(lab(xk))} ${fx(r[xk])}, ${esc(lab(yk))} ${fy(r[yk])}</title></image>`});
   s+=`<text class="ax" x="${P.l+4}" y="${P.t+10}">↑ ${esc(lab(yk))}</text></svg>`;
   $("#map").innerHTML=s;
 }

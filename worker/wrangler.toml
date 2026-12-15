@@ -17,6 +17,29 @@ namespace_id = "1001"
 
 preview_urls = false
 
+# Site-wide Gemini spend guard: daily and monthly call counters (see LIMITS in worker.js).
+# SQLite-backed Durable Objects are on the Workers free plan.
+[[durable_objects.bindings]]
+name = "GEMINI_BUDGET"
+class_name = "GeminiBudget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GeminiBudget"]
+
+# Opt-in phone alerts (push.js): VAPID keys and the phones that turned alerts on.
+[[durable_objects.bindings]]
+name = "PUSH_HUB"
+class_name = "PushHub"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["PushHub"]
+
+# Send new alerts from data/push_alerts.json every 10 minutes (Workers free plan allows cron triggers).
+[triggers]
+crons = ["*/10 * * * *"]
+
 # Keep Cloudflare's request logs on (they were on in the dashboard)
 [observability]
 enabled = true

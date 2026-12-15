@@ -11,6 +11,7 @@ import os
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
@@ -151,6 +152,11 @@ def check_site_and_worker(problems):
         reply = json.loads(body).get("reply", "")
         if code != 200 or len(reply) < 40 or reply.startswith("No "):
             problems.append(f"AI GM Worker: HTTP {code}, reply looks empty: {reply[:120]!r}")
+    except urllib.error.HTTPError as e:
+        # 503 with "limit" = the Worker's Gemini spend guard is doing its job (daily or monthly cap reached)
+        body = e.read()
+        if not (e.code == 503 and b'"limit"' in body):
+            problems.append(f"AI GM Worker: HTTP {e.code} {body[:120]!r}")
     except Exception as e:
         problems.append(f"AI GM Worker: request failed ({e})")
 
