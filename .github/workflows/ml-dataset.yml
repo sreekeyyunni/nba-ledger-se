@@ -1,0 +1,52 @@
+# ML dataset and predictor retest (experiment; does not touch live picks).
+# Downloads ESPN box scores since 2021-22 once (only games not saved yet, so a stopped run resumes),
+# builds pipeline/ml/data/dataset.csv (results, closing lines, rest, form, who was missing)
+# and scores the line, the formula and simple models walk-forward by season (pipeline/ml/retest.py).
+# Runs on pushes to claude/ branches that change these files, or by hand.
+name: ML dataset
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["pipeline/ml/fetch_boxscores.py", "pipeline/ml/availability.py", "pipeline/ml/retest.py",
+            ".github/workflows/ml-dataset.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ml-dataset-${{ github.ref }}
+jobs:
+  dataset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      TZ: America/New_York
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r ml/requirements.txt
+      - name: ESPN box scores, one season at a time, each saved to this branch as soon as it's done
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for s in 2027 2026 2025 2024 2023 2022; do
+            python ml/fetch_boxscores.py --season $s --minutes 40
+            git add -A ml/data/espn_box
+            if git diff --cached --quiet; then continue; fi
+            git commit -m "ML dataset: ESPN box scores $s"
+            git pull --rebase origin ${GITHUB_REF_NAME}
+            git push origin HEAD:${GITHUB_REF_NAME}
+          done
+      - name: Build the dataset and retest
+        run: python ml/retest.py
+      - name: Save the dataset and results to this branch
+        run: |
+          cd ..
+          git add pipeline/ml/data/dataset.csv pipeline/ml/results
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "ML dataset: retest results"
+          git pull --rebase origin ${GITHUB_REF_NAME}
+          git push origin HEAD:${GITHUB_REF_NAME}

@@ -6,7 +6,8 @@ name: ML backtest
 on:
   push:
     branches: ["claude/**"]
-    paths: ["pipeline/ml/*.py", "pipeline/ml/requirements.txt", ".github/workflows/ml-backtest.yml"]
+    paths: ["pipeline/ml/backtest.py", "pipeline/ml/features.py", "pipeline/ml/rosters.py", "pipeline/ml/fetch_history.py",
+            "pipeline/ml/fetch_rosters.py", "pipeline/ml/requirements.txt", ".github/workflows/ml-backtest.yml"]
   workflow_dispatch:
 permissions:
   contents: write

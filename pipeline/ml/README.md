@@ -39,3 +39,17 @@ log loss 0.596, formula replay 65.3% / 0.619. This season (356 games): line 66.9
 formula picks 65.4% / 0.617. Adding the formula on top of the line barely helps, so the live
 predictor now leans almost fully on the line (`MARKET_BLEND` in `predict.py`). Caveat: live picks
 lock with the morning line, a bit less sharp than the closing line tested here.
+
+## Richer dataset and retest (Dec 15, 2026)
+
+- `fetch_boxscores.py`: ESPN box scores for every regular-season game since 2021-22 and this season, one row
+  per listed player including who did not play and why, in `data/espn_box/<season>.csv.gz`. Fetched once per
+  game; a stopped run resumes.
+- `availability.py`: who was missing, from earlier games only: value of rotation players who sat, their usual
+  minutes, star out, how many of the top 3 sat.
+- `retest.py`: builds `data/dataset.csv` (one row per game: result, closing line, rest, back-to-backs, form,
+  Elo, the formula's replayed margin, who was missing) and scores the line, the formula and logistic / boosting
+  models walk-forward by season, plus this season against the locked picks. Results in
+  `results/retest_summary.md` and `retest_metrics.csv`. Run by `.github/workflows/ml-dataset.yml`.
+- Going forward, `../injury_log.py` keeps the pregame injury list (`../data/injury_history.csv`), so a later
+  test can use what was known before tip-off instead of the box score.
