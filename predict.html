@@ -76,6 +76,9 @@ details{font-size:14px;color:var(--muted)}
 details summary{cursor:pointer;color:var(--ink);font-weight:500}
 details ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px;max-width:72ch}
 .err{color:var(--bad)}
+.tier{font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted);white-space:nowrap}
+.tier.t3,.tier.t4{color:var(--ink);border-color:var(--ink)}
+td .bar{min-width:80px}
 .vg{color:var(--muted)}.vg.dis{color:var(--warn,#FFC53D);font-weight:600}
 /* Where we disagree with Vegas (Gemini notes, data/edge_notes.json) */
 .edges{display:flex;flex-direction:column;gap:8px}
@@ -98,6 +101,12 @@ details ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
     <p class="sub" id="injAlert" hidden></p>
     <div class="games" id="games"></div>
     <p class="sub"><a href="live.html">Follow the games live: scores, play by play and win chances →</a></p>
+  </section>
+  <section class="card" id="trackCard" hidden>
+    <h2>Track record</h2>
+    <p class="sub" id="trackSub"></p>
+    <div class="tablewrap"><table id="trackTier"></table></div>
+    <div class="tablewrap"><table id="trackWeek"></table></div>
   </section>
   <section class="card" id="edgeCard" hidden>
     <h2>Where we disagree with Vegas</h2>
@@ -169,6 +178,32 @@ function vegasBox(){let us=0,them=0,n=0,dis=0,disW=0;
   GAMES.filter(r=>r.correct!==""&&r.status==="final").forEach(r=>{const v=vegas(r);if(!v)return;const vp=vegasPick(r,v);if(!vp)return;const win=+r.home_pts>+r.away_pts?r.home:r.away;
     n++;if(r.pick===win)us++;if(vp===win)them++;if(vp!==r.pick){dis++;if(r.pick===win)disW++}});
   return `<div class="stat"><div class="k">Us vs. Vegas</div><div class="v">${n?us+"–"+them:"–"}</div><div class="n">${n?`Games called right out of the same ${n}: us ${us}, Vegas favorites ${them}. When we disagreed, we won ${disW} of ${dis}.`:"Fills in as betting lines are saved"}</div></div>`}
+// Confidence tiers: how sure a pick is (the picked side's win chance), and how that tier has done on live picks
+const TIERS=[[.75,"Strong",4],[.65,"Confident",3],[.55,"Lean",2],[0,"Toss-up",1]];
+const tierOf=r=>TIERS.find(t=>Math.max(r.p,1-r.p)>=t[0]);
+const winner=r=>+r.home_pts>+r.away_pts?r.home:r.away;
+function graded(){return GAMES.filter(r=>r.mode==="live"&&r.status==="final"&&r.correct!=="")}
+function tierRec(t){return record(graded().filter(r=>tierOf(r)===t))}
+function tierTag(r){const t=tierOf(r),rec=tierRec(t);
+  return ` · <span class="tier t${t[2]}" title="${rec.w+rec.l>=10?`${t[1]} picks have won ${rec.w} of ${rec.w+rec.l} this season`:"Not enough graded picks in this tier yet"}">${t[1]}${rec.w+rec.l>=10?" · "+pctTxt(rec.pct)+" hit":""}</span>`}
+function trackRecord(){
+  const done=graded();if(!done.length)return;
+  const vg=rows=>{let w=0,n=0;rows.forEach(r=>{const v=vegas(r),vp=v&&vegasPick(r,v);if(!vp)return;n++;if(vp===winner(r))w++});return{w,n}};
+  const pc=(w,n)=>n?pctTxt(w/n):"–";
+  const first=done.reduce((m,r)=>r.date<m?r.date:m,"9999");
+  $("#trackSub").textContent=`Every live pick since ${fmtDay(first)}, locked before tip-off and never edited afterward. Vegas is the betting favorite in the same games.`;
+  $("#trackTier").innerHTML=`<thead><tr><th>How sure we were</th><th class="num">Picks</th><th class="num">Record</th><th class="num">We said</th><th class="num">Won</th><th class="num">Vegas favorites</th></tr></thead><tbody>`+
+    TIERS.slice().reverse().map(t=>{const rows=done.filter(r=>tierOf(r)===t);if(!rows.length)return"";const rec=record(rows),v=vg(rows);
+      const said=rows.reduce((s,r)=>s+Math.max(r.p,1-r.p),0)/rows.length,hi=TIERS[TIERS.indexOf(t)-1];
+      return `<tr><td><span class="tier t${t[2]}">${t[1]}</span> <span class="sub" style="white-space:nowrap">${Math.round(t[0]*100)||50}${hi?"–"+Math.round(hi[0]*100)+"%":"%+"}</span></td><td class="num">${rows.length}</td><td class="num">${rec.w}–${rec.l}</td><td class="num">${pctTxt(said)}</td><td class="num"><b>${pctTxt(rec.pct)}</b></td><td class="num">${v.n?`${v.w}–${v.n-v.w} · ${pc(v.w,v.n)}`:"–"}</td></tr>`}).join("")+"</tbody>";
+  // Week by week (weeks start Monday), newest first, with the season running total
+  const wk=d=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()-((x.getDay()+6)%7));return x.toISOString().slice(0,10)};
+  const weeks=[...new Set(done.map(r=>wk(r.date)))].sort();let cw=0,cl=0;
+  const out=weeks.map(k=>{const rows=done.filter(r=>wk(r.date)===k),rec=record(rows),v=vg(rows);cw+=rec.w;cl+=rec.l;return{k,rec,v,cw,cl}}).reverse();
+  $("#trackWeek").innerHTML=`<thead><tr><th>Week of</th><th class="num">Record</th><th>Hit rate</th><th class="num">Vegas favorites</th><th class="num">Season</th></tr></thead><tbody>`+
+    out.map(o=>`<tr><td>${new Date(o.k+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}</td><td class="num">${o.rec.w}–${o.rec.l}</td><td><div class="bar" role="img" aria-label="${pctTxt(o.rec.pct)} right"><span style="width:${o.rec.pct*100}%;background:var(--accent)"></span></div></td><td class="num">${o.v.n?`${o.v.w}–${o.v.n-o.v.w}`:"–"}</td><td class="num">${o.cw}–${o.cl} · ${pctTxt(o.cw/(o.cw+o.cl))}</td></tr>`).join("")+"</tbody>";
+  $("#trackCard").hidden=false;
+}
 function days(){
   const ds=[...new Set(GAMES.map(r=>r.date))].sort();
   if(!day||!ds.includes(day))day=ds[ds.length-1];
@@ -202,7 +237,7 @@ function card(r){
     <div class="ghead"><span>${esc(nick(r.away))} at ${esc(nick(r.home))}</span>${verdict}</div>
     <div class="teams">${row(r.away,pa,r.away_pts,false)}${row(r.home,ph,r.home_pts+(r.ot?" "+r.ot:""),true)}</div>
     <div class="bar" role="img" aria-label="${esc(nick(r.away))} ${pctTxt(pa)}, ${esc(nick(r.home))} ${pctTxt(ph)}"><span style="width:${pa*100}%;background:${teamColor(r.away)}"></span><span style="width:${ph*100}%;background:${teamColor(r.home)};opacity:.85"></span></div>
-    <div class="line">Pick <b>${esc(nick(r.pick))}</b> · line ${esc(line)}${vline(r)}${final?` · final ${esc(nick(aw?r.away:r.home))} by ${Math.abs(r.home_pts-r.away_pts)}`:""}</div>
+    <div class="line">Pick <b>${esc(nick(r.pick))}</b>${tierTag(r)} · line ${esc(line)}${vline(r)}${final?` · final ${esc(nick(aw?r.away:r.home))} by ${Math.abs(r.home_pts-r.away_pts)}`:""}</div>
     ${facts.length?`<ul class="facts">${facts.map(f=>`<li>${f}</li>`).join("")}</ul>`:""}
   </article>`;
 }
@@ -214,7 +249,7 @@ function power(){
   $("#power").innerHTML=`<thead><tr><th class="num">#</th><th>Team</th><th class="num">Rating</th><th class="num">Roster</th><th class="num">Form</th><th class="num">W–L</th><th>Missing tonight</th></tr></thead><tbody>`+
     POWER.map(t=>`<tr class="${t.team===mt?"mine":""}"><td class="num">${t.rank}</td><td><span class="tm">${logo(t.team,20)}<span class="nm">${esc(nick(t.team))}</span></span></td><td class="num ${cl(+t.rating)}"><b>${sg(+t.rating)}</b></td><td class="num">${sg(+t.roster_tonight)}</td><td class="num ${cl(+t.form)}">${sg(+t.form)}</td><td class="num">${t.wins}–${t.losses}</td><td class="out">${esc(t.out||"")}</td></tr>`).join("")+"</tbody>";
 }
-function draw(){stats();days();games();power()}
+function draw(){stats();days();games();trackRecord();power()}
 $("#days").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;day=b.dataset.d;days();games()});
 window.addEventListener("storage",e=>{if(e.key==="myTeam")draw()});
 Promise.all(["predictions","team_power"].map(n=>fetch(`data/${n}.csv`).then(r=>{if(!r.ok)throw new Error(n);return r.text()})).concat(fetch("data/odds.csv").then(r=>r.ok?r.text():"").catch(()=>""))).then(([pc,tc,oc])=>{
@@ -254,8 +289,7 @@ Promise.all(["predictions","team_power"].map(n=>fetch(`data/${n}.csv`).then(r=>{
       ["Closing line value",w=>w.clv&&w.clv.n?`${w.clv.avg_pts>0?"+":""}${w.clv.avg_pts} pts a pick, beat the close ${f(w.clv.beat_close_share,"pct")} (${w.clv.n} picks)`:"Not enough pregame lines yet"]];
     const cell=(w,g)=>typeof g==="function"?g(w):f(w[g]);
     document.getElementById("auditT").innerHTML=`<thead><tr><th></th>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>`+
-      rowsA.map(([l,g])=>`<tr><td>${esc(l)}</td>${cols.map(c=>`<td>${esc(cell(W[c[0]],g))}</td>`).join("")}</tr>`).join("")+
-      (d.calibration||[]).map(b=>`<tr><td>Picks at ${esc(b.bucket)}</td><td colspan="${cols.length}">won ${f(b.actual,"pct")} of ${esc(b.games)} (we said ${f(b.predicted,"pct")})</td></tr>`).join("")+"</tbody>";
+      rowsA.map(([l,g])=>`<tr><td>${esc(l)}</td>${cols.map(c=>`<td>${esc(cell(W[c[0]],g))}</td>`).join("")}</tr>`).join("")+"</tbody>";
     const dx=(d.diagnosis||[]).filter(Boolean);
     document.getElementById("auditDx").innerHTML=dx.map(x=>`<li class="sub">${esc(x)}</li>`).join("");
     if(dx.length)document.getElementById("auditDx").insertAdjacentHTML("beforebegin",`<p class="sub"><b>Calibration &amp; bias diagnosis</b> (written by Gemini from the numbers above; AI-generated)</p>`);

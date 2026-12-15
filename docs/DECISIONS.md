@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-15: Public prediction track record on `predict.html` to build trust before promoting the site: every
+  pick carries a confidence tier (Toss-up, Lean, Confident, Strong) with that tier's season hit rate, and a Track
+  record card shows live picks by tier and week by week next to the Vegas favorites in the same games. Live picks
+  only; the calibration rows moved out of Model accountability into it. Owner picked it from the upgrade list.
 - 2026-12-15: Trade values and team value ranks move during games, in the browser (`livevalue.js` on `live.html` and
   the Ledger), on top of the overnight numbers, which stay the official base. Owner asked for it from the idea list.
 - 2026-12-15: Gemini billing is on (prepaid credits); the owner's ceiling is $5-10 a month. Budget about $8 with
