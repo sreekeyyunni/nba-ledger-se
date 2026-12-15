@@ -6,6 +6,9 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-15: The site should look good and install like an app on iPhone, including the folding iPhone Duo (owner's ask).
+  Home-screen app with the black top bar running under the status bar, new "/SA" icon and launch screens, phone layouts
+  checked from 320px to the open Duo. No caching service worker, so data never goes stale.
 - 2026-12-15: Public prediction track record on `predict.html` to build trust before promoting the site: every
   pick carries a confidence tier (Toss-up, Lean, Confident, Strong) with that tier's season hit rate, and a Track
   record card shows live picks by tier and week by week next to the Vegas favorites in the same games. Live picks

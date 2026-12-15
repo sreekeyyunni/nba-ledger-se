@@ -15,7 +15,10 @@ This repo is the source of truth for The Second Apron (formerly NBA Asset Tracke
 5. Data: polite API requests only, no scraping or crawling. Contracts are pulled weekly (one Basketball Reference page, Mondays).
 6. Keep it static: plain HTML/JS/CSV, no build step, no frameworks, no new runtime dependencies.
 7. Keep CSV columns stable. Pages read columns by name; if you add one, add it at the end.
-8. Don't hand-edit the `<!--pwa-->` blocks; `scripts/pwa.py` writes them.
+8. Don't hand-edit the `<!--pwa-->` blocks; `scripts/pwa.py` writes them (manifest, icons, black-translucent iPhone status bar,
+   launch screens in `splash/`). `scripts/make_icons.py` draws the icons and launch screens. Pages run under the iPhone
+   status bar and notch, so anything sticky or fixed at the top uses `top:env(safe-area-inset-top,0px)`, and phone layouts
+   must work from 320px up to the open iPhone Duo (626px, 890px landscape).
 
 ## Working with multiple AI models
 
@@ -113,7 +116,8 @@ reviews other AIs' pull requests, and keeps the project's memory in the repo, no
 | `wrangler.jsonc`, `.assetsignore`, `404.html` | Cloudflare hosting, prepared but not live yet (see [docs/CLOUDFLARE_HOSTING.md](docs/CLOUDFLARE_HOSTING.md)): Cloudflare serves the repo root as static files, minus what `.assetsignore` lists. A new file a page fetches outside `data/` and `badges/` may need an exception there. Any `wrangler` command for the AI GM Worker must pass `-c worker/wrangler.toml` (or `-c wrangler.toml` inside `worker/`): wrangler otherwise finds the root `wrangler.jsonc` and would deploy the site instead |
 | `docs/` | `ROADMAP.md` (goals, now, next) and `DECISIONS.md` (dated decisions, newest first); the Lead AI keeps both current |
 | `pipeline/` | Python run by GitHub Actions (`.github/workflows/nightly-data.yml` twice daily, `weekly-data.yml` Mondays) |
-| `scripts/` | `to_ledger.sh` (repo to Claude app), `sync.sh` (old reverse direction), `pwa.py`, `movers.py`, `build_cap_sheet.py` |
+| `scripts/` | `to_ledger.sh` (repo to Claude app), `sync.sh` (old reverse direction), `pwa.py`, `make_icons.py`, `movers.py`, `build_cap_sheet.py` |
+| `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`, `splash/` | Home-screen app: install on iPhone with Share > Add to Home Screen. No service worker for caching (data must stay fresh) |
 
 ## Data files and who writes them
 
@@ -150,11 +154,8 @@ Mondays 9am ET (`pipeline/stats.py`, `contracts.py`, `contract_value.py`, `trade
 | `daily_recap.json` | headline, bullets (3), updated_at | Actions (`pipeline/briefing.py`, Gemini, 2am ET run; only when `GEMINI_API_KEY` is set) |
 | `video_intel.json` | updated_at, items: title, url, teams, published, injury_notes, rotation_shifts, sentiment_signal, sentiment_note | Actions (`pipeline/video_scout.py`, Gemini Flash-Lite, 1 clip a run) |
 | `film_room.json` | updated_at, plays: team, game, play_type (P&R, transition, iso, spot-up, post, putback), result, players_involved, why_it_worked_or_failed, video_url, video_title, published, tagged_at | Actions (`pipeline/film_room.py`, `film-room.yml`, daily, Gemini Flash-Lite) |
-<<<<<<< HEAD
 | `pipeline/data/injury_history.csv` | fetched_at (UTC), date_et, team, player, espn_id, status, type, injury_date, return_date, note; append only | Actions (`pipeline/injury_log.py`, `injury-log.yml`) |
-=======
 | `rumors.json` | updated_at, deadline, sources, gemini_calls, items: id, title, url, source, published, snippet, kind (rumor/talks/agreed), teams, players [{name, team}], deal {teams, moves [{player, from, to}], picks}, summary, by | Actions (`pipeline/rumors.py`, `rumors.yml`, every two hours; commits only when there are new items) |
->>>>>>> origin/main
 | `movers.csv`, `snapshots/` | kind, key, team, value, prev_value, rank, prev_rank, since | Weekly (`scripts/movers.py`) |
 
 Weekly alerts for the followed teams (`pipeline/follow.json`) are posted as a GitHub issue each Monday.
@@ -168,4 +169,4 @@ so it is safe to rerun. Change the rules there, not in the pages.
 ## Testing a change
 
 `python3 -m http.server 8000` from the repo root, then open http://localhost:8000/home.html.
-Check a phone width (about 390px) and dark mode. Pages must still work when a data file fails to load.
+Check phone widths (320px, about 390px, and the iPhone Duo at 466px folded and 626px open) and dark mode. Pages must still work when a data file fails to load.
