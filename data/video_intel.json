@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-15T03:13:09Z",
+  "updated_at": "2026-12-15T14:45:51Z",
   "items": [
+    {
+      "title": "Nets vs Pistons game highlights",
+      "url": "https://www.youtube.com/watch?v=8rRlcIpNPyQ",
+      "teams": [
+        "BRK",
+        "DET"
+      ],
+      "video_title": "EXTENDED: NETS at PISTONS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T06:18:51+00:00",
+      "injury_notes": [
+        "BKN out: Murphy, Traore, Wagner",
+        "DET out: Cunningham, Duren, Green, Reed"
+      ],
+      "rotation_shifts": [],
+      "sentiment_signal": "neutral",
+      "sentiment_note": "Ron Holland discussed needing to step up their defense and stay disciplined after holding a lead in the first quarter.",
+      "analyzed_at": "2026-12-15T14:45:51Z"
+    },
     {
       "title": "RAPTORS at HORNETS | FULL GAME HIGHLIGHTS | December 14, 2026",
       "url": "https://www.youtube.com/watch?v=8xT629voTIs",
