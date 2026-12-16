@@ -23,7 +23,9 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
 ## Now
 
 - Style lab (`stylelab.html`, beta) is live: tune how much each style role is worth once more of the season is in,
-  and check the swap list reads sensibly for every team.
+  and check the swap list reads sensibly for every team. Playbook animations and scouting report shipped Dec 16 (PR #62).
+  Next, separate tasks: fix the rim protection / points-allowed overlap in the winning formula; weight the scouting
+  report's player example by minutes so starters beat bench specialists.
 - Public launch before Christmas (target Mon Dec 21): pre-launch fixes in the launch PR; owner buys the domain and sets up
   the `second-apron` Worker (docs/CLOUDFLARE_HOSTING.md), then the cutover PR. After launch: Cloudflare Web Analytics.
 - Opt-in phone alerts for your team are built (My team card). Check that real phones receive them after the first
