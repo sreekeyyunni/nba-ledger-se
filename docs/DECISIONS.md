@@ -6,6 +6,8 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-16: Play styles (and so Style lab) refresh every night instead of only Mondays (owner said yes): `pbp.py` +
+  `play_styles.py` on the 2am ET nightly run, ESPN only, free, about a minute of Actions a day. Monday job stays as backup.
 - 2026-12-16: Style lab up front (owner's ask): its own item in the top menu and a strip at the top of Home; the first
   visit asks the fan to pick a team (30 badges, saved as the site's team), later visits open that team with a Change team button.
 - 2026-12-16: Style lab made easier to find and read (owner said it wasn't clear): a "New: Style lab" strip and team-card link on Home, a pointer on Play styles, and three plain steps at the top of the page.
