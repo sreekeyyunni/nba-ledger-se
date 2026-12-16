@@ -54,9 +54,9 @@ FRESH = {
     # Monday weekly refresh (these change every week; the rest may not)
     "data/movers.csv": (9 * DAY, "Monday weekly"),
     "pipeline/data/advanced_2026_27.csv": (9 * DAY, "Monday weekly"),
-    "data/player_styles.csv": (9 * DAY, "Monday weekly (ESPN play-by-play)"),
-    "data/team_styles.csv": (9 * DAY, "Monday weekly (ESPN play-by-play)"),
-    "data/team_styles_league.csv": (9 * DAY, "Monday weekly (ESPN play-by-play)"),
+    "data/player_styles.csv": (7 * DAY, "nightly 2am ET (ESPN play-by-play), Monday backup; no change on days without games"),
+    "data/team_styles.csv": (7 * DAY, "nightly 2am ET (ESPN play-by-play), Monday backup; no change on days without games"),
+    "data/team_styles_league.csv": (7 * DAY, "nightly 2am ET (ESPN play-by-play), Monday backup; no change on days without games"),
     "pipeline/data/pbp/2026-27/index.csv": (9 * DAY, "Monday weekly (ESPN play-by-play)"),
 }
 
