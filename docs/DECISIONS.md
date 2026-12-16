@@ -6,6 +6,9 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-16: Style lab playbook (Codex, PR #62; owner approved after Claude's review): a scouting report with style ranks
+  (ties and middle ranks worded honestly), nine illustrative half-court animations with pause, replay and half speed,
+  and plainer stats notes. The three steps stay. Model changes (rim protection overlaps points allowed) are a separate task.
 - 2026-12-16: Play styles (and so Style lab) refresh every night instead of only Mondays (owner said yes): `pbp.py` +
   `play_styles.py` on the 2am ET nightly run, ESPN only, free, about a minute of Actions a day. Monday job stays as backup.
 - 2026-12-16: Style lab up front (owner's ask): its own item in the top menu and a strip at the top of Home; the first
