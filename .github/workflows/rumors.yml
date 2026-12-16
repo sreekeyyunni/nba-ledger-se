@@ -4,8 +4,12 @@
 # On a pull request that changes the script it runs without the Gemini key and commits nothing (a feed test).
 name: Trade rumors
 on:
+  # GitHub's scheduler drops or delays runs, worst near the top of the hour, and this job's "20 */2" cron
+  # never fired in its first 14 hours (Dec 15, 2026). Odd minutes, plus a backup slot every four hours;
+  # an extra run costs nothing when there are no new headlines (no commit, Gemini only with new items).
   schedule:
-    - cron: "20 */2 * * *"
+    - cron: "17 */2 * * *"
+    - cron: "53 1-23/4 * * *"   # backup
   workflow_dispatch:
   pull_request:
     paths: ["pipeline/rumors.py", ".github/workflows/rumors.yml"]
