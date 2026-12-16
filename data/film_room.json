@@ -1,6 +1,191 @@
 {
-  "updated_at": "2026-12-15T03:04:19Z",
+  "updated_at": "2026-12-16T07:26:11Z",
   "plays": [
+    {
+      "team": "BRK",
+      "game": "Nets at Pistons, Dec 14, 2026",
+      "play_type": "transition",
+      "result": "dunk",
+      "players_involved": [
+        "Day'Ron Sharpe"
+      ],
+      "why_it_worked_or_failed": "Fast break transition led to an uncontested high-glass dunk on the run.",
+      "video_url": "https://www.youtube.com/watch?v=8rRlcIpNPyQ",
+      "video_title": "EXTENDED: NETS at PISTONS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T06:18:51+00:00",
+      "tagged_at": "2026-12-16T07:25:54Z"
+    },
+    {
+      "team": "DET",
+      "game": "Nets at Pistons, Dec 14, 2026",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Ron Holland",
+        "Isaiah Joe"
+      ],
+      "why_it_worked_or_failed": "Extra pass found an open shooter beyond the arc for a clean three-pointer.",
+      "video_url": "https://www.youtube.com/watch?v=8rRlcIpNPyQ",
+      "video_title": "EXTENDED: NETS at PISTONS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T06:18:51+00:00",
+      "tagged_at": "2026-12-16T07:25:54Z"
+    },
+    {
+      "team": "BRK",
+      "game": "Nets at Pistons, Dec 14, 2026",
+      "play_type": "putback",
+      "result": "dunk",
+      "players_involved": [
+        "Day'Ron Sharpe"
+      ],
+      "why_it_worked_or_failed": "Offensive rebound and putback dunk under the rim due to lack of box out.",
+      "video_url": "https://www.youtube.com/watch?v=8rRlcIpNPyQ",
+      "video_title": "EXTENDED: NETS at PISTONS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T06:18:51+00:00",
+      "tagged_at": "2026-12-16T07:25:54Z"
+    },
+    {
+      "team": "DET",
+      "game": "Nets at Pistons, Dec 14, 2026",
+      "play_type": "transition",
+      "result": "dunk",
+      "players_involved": [
+        "Ausar Thompson"
+      ],
+      "why_it_worked_or_failed": "Fast break floor spacing allowed an uncontested dunk at the rim.",
+      "video_url": "https://www.youtube.com/watch?v=8rRlcIpNPyQ",
+      "video_title": "EXTENDED: NETS at PISTONS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T06:18:51+00:00",
+      "tagged_at": "2026-12-16T07:25:54Z"
+    },
+    {
+      "team": "MEM",
+      "game": "Warriors at Grizzlies, Dec 14, 2026",
+      "play_type": "putback",
+      "result": "and-one",
+      "players_involved": [
+        "Cameron Boozer",
+        "Lawson Lovering"
+      ],
+      "why_it_worked_or_failed": "Offensive rebound and second-chance effort led to a foul and a successful putback conversion inside.",
+      "video_url": "https://www.youtube.com/watch?v=OXC-sOcZkY4",
+      "video_title": "EXTENDED: WARRIORS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T06:17:30+00:00",
+      "tagged_at": "2026-12-16T07:26:03Z"
+    },
+    {
+      "team": "GSW",
+      "game": "Warriors at Grizzlies, Dec 14, 2026",
+      "play_type": "transition",
+      "result": "dunk",
+      "players_involved": [
+        "Will Richard",
+        "Yaxel Lendeborg"
+      ],
+      "why_it_worked_or_failed": "Fast break sparked by a steal pushed the tempo, catching the defense unorganized for an easy dunk.",
+      "video_url": "https://www.youtube.com/watch?v=OXC-sOcZkY4",
+      "video_title": "EXTENDED: WARRIORS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T06:17:30+00:00",
+      "tagged_at": "2026-12-16T07:26:03Z"
+    },
+    {
+      "team": "MEM",
+      "game": "Warriors at Grizzlies, Dec 14, 2026",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Brendan Hausen"
+      ],
+      "why_it_worked_or_failed": "Kick-out pass found an open shooter beyond the arc who drained the three-pointer cleanly.",
+      "video_url": "https://www.youtube.com/watch?v=OXC-sOcZkY4",
+      "video_title": "EXTENDED: WARRIORS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T06:17:30+00:00",
+      "tagged_at": "2026-12-16T07:26:03Z"
+    },
+    {
+      "team": "GSW",
+      "game": "Warriors at Grizzlies, Dec 14, 2026",
+      "play_type": "transition",
+      "result": "dunk",
+      "players_involved": [
+        "Colby Jones"
+      ],
+      "why_it_worked_or_failed": "Great hustle in transition allowed the trailing player to easily finish at the rim.",
+      "video_url": "https://www.youtube.com/watch?v=OXC-sOcZkY4",
+      "video_title": "EXTENDED: WARRIORS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T06:17:30+00:00",
+      "tagged_at": "2026-12-16T07:26:03Z"
+    },
+    {
+      "team": "MEM",
+      "game": "Warriors at Grizzlies, Dec 14, 2026",
+      "play_type": "post",
+      "result": "layup",
+      "players_involved": [
+        "Taylor Hendricks"
+      ],
+      "why_it_worked_or_failed": "Post move in the paint exploited a mismatch for a smooth finish off the glass.",
+      "video_url": "https://www.youtube.com/watch?v=OXC-sOcZkY4",
+      "video_title": "EXTENDED: WARRIORS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T06:17:30+00:00",
+      "tagged_at": "2026-12-16T07:26:03Z"
+    },
+    {
+      "team": "LAL",
+      "game": "Pelicans at Lakers, Dec 14, 2026",
+      "play_type": "transition",
+      "result": "made 3",
+      "players_involved": [
+        "Austin Reaves"
+      ],
+      "why_it_worked_or_failed": "Transition open three created by quick ball movement down the floor.",
+      "video_url": "https://www.youtube.com/watch?v=oCJ2zlMeXH8",
+      "video_title": "PELICANS at LAKERS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T05:51:33+00:00",
+      "tagged_at": "2026-12-16T07:26:11Z"
+    },
+    {
+      "team": "NOP",
+      "game": "Pelicans at Lakers, Dec 14, 2026",
+      "play_type": "transition",
+      "result": "dunk",
+      "players_involved": [
+        "Zion Williamson"
+      ],
+      "why_it_worked_or_failed": "Overpowered the defense in transition for an easy slam.",
+      "video_url": "https://www.youtube.com/watch?v=oCJ2zlMeXH8",
+      "video_title": "PELICANS at LAKERS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T05:51:33+00:00",
+      "tagged_at": "2026-12-16T07:26:11Z"
+    },
+    {
+      "team": "LAL",
+      "game": "Pelicans at Lakers, Dec 14, 2026",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Max Christie"
+      ],
+      "why_it_worked_or_failed": "Good spacing and kick-out pass found the open shooter beyond the arc.",
+      "video_url": "https://www.youtube.com/watch?v=oCJ2zlMeXH8",
+      "video_title": "PELICANS at LAKERS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T05:51:33+00:00",
+      "tagged_at": "2026-12-16T07:26:11Z"
+    },
+    {
+      "team": "NOP",
+      "game": "Pelicans at Lakers, Dec 14, 2026",
+      "play_type": "P&R",
+      "result": "made layup",
+      "players_involved": [
+        "Trey Jemison"
+      ],
+      "why_it_worked_or_failed": "Solid screen angle created separation leading to a drive and score.",
+      "video_url": "https://www.youtube.com/watch?v=oCJ2zlMeXH8",
+      "video_title": "PELICANS at LAKERS | FULL GAME HIGHLIGHTS | December 14, 2026",
+      "published": "2026-12-15T05:51:33+00:00",
+      "tagged_at": "2026-12-16T07:26:11Z"
+    },
     {
       "team": "TOR",
       "game": "Raptors at Hornets, Dec 14",
