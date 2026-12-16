@@ -1,6 +1,148 @@
 {
-  "updated_at": "2026-12-16T07:26:11Z",
+  "updated_at": "2026-12-16T22:43:18Z",
   "plays": [
+    {
+      "team": "POR",
+      "game": "Nuggets at Trail Blazers, Dec 15",
+      "play_type": "transition",
+      "result": "dunk",
+      "players_involved": [
+        "Shaedon Sharpe"
+      ],
+      "why_it_worked_or_failed": "Sharpe pushed the pace in transition and scored easily at the rim.",
+      "video_url": "https://www.youtube.com/watch?v=pUZyUhQgXNI",
+      "video_title": "NUGGETS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+      "published": "2026-12-16T07:19:21+00:00",
+      "tagged_at": "2026-12-16T22:43:12Z"
+    },
+    {
+      "team": "DEN",
+      "game": "Nuggets at Trail Blazers, Dec 15",
+      "play_type": "post",
+      "result": "made layup",
+      "players_involved": [
+        "Aaron Gordon"
+      ],
+      "why_it_worked_or_failed": "Gordon operated out of the post and converted a fadeaway jumper.",
+      "video_url": "https://www.youtube.com/watch?v=pUZyUhQgXNI",
+      "video_title": "NUGGETS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+      "published": "2026-12-16T07:19:21+00:00",
+      "tagged_at": "2026-12-16T22:43:12Z"
+    },
+    {
+      "team": "POR",
+      "game": "Nuggets at Trail Blazers, Dec 15",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Deni Avdija"
+      ],
+      "why_it_worked_or_failed": "Avdija knocked down an open corner three-pointer off ball movement.",
+      "video_url": "https://www.youtube.com/watch?v=pUZyUhQgXNI",
+      "video_title": "NUGGETS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+      "published": "2026-12-16T07:19:21+00:00",
+      "tagged_at": "2026-12-16T22:43:12Z"
+    },
+    {
+      "team": "DEN",
+      "game": "Nuggets at Trail Blazers, Dec 15",
+      "play_type": "P&R",
+      "result": "made 3",
+      "players_involved": [
+        "Cam Johnson",
+        "Nikola Jokic"
+      ],
+      "why_it_worked_or_failed": "Jokic set the screen creating space for Johnson to hit the three.",
+      "video_url": "https://www.youtube.com/watch?v=pUZyUhQgXNI",
+      "video_title": "NUGGETS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+      "published": "2026-12-16T07:19:21+00:00",
+      "tagged_at": "2026-12-16T22:43:12Z"
+    },
+    {
+      "team": "POR",
+      "game": "Nuggets at Trail Blazers, Dec 15",
+      "play_type": "putback",
+      "result": "made layup",
+      "players_involved": [
+        "Scoot Henderson"
+      ],
+      "why_it_worked_or_failed": "Henderson followed up a missed shot and put it back in.",
+      "video_url": "https://www.youtube.com/watch?v=pUZyUhQgXNI",
+      "video_title": "NUGGETS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+      "published": "2026-12-16T07:19:21+00:00",
+      "tagged_at": "2026-12-16T22:43:12Z"
+    },
+    {
+      "team": "SAS",
+      "game": "Spurs at Cavaliers, Dec 15, 2026",
+      "play_type": "P&R",
+      "result": "alley-oop dunk",
+      "players_involved": [
+        "Victor Wembanyama",
+        "Stephon Castle"
+      ],
+      "why_it_worked_or_failed": "Castle used Wembanyama's screen to draw the defense and lobbed it perfectly for the dunk.",
+      "video_url": "https://www.youtube.com/watch?v=vRX9vIsr50w",
+      "video_title": "SPURS at CAVALIERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+      "published": "2026-12-16T04:15:04+00:00",
+      "tagged_at": "2026-12-16T22:43:18Z"
+    },
+    {
+      "team": "CLE",
+      "game": "Spurs at Cavaliers, Dec 15, 2026",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Donovan Mitchell"
+      ],
+      "why_it_worked_or_failed": "Mitchell found an open look on the perimeter and knocked down the jumper.",
+      "video_url": "https://www.youtube.com/watch?v=vRX9vIsr50w",
+      "video_title": "SPURS at CAVALIERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+      "published": "2026-12-16T04:15:04+00:00",
+      "tagged_at": "2026-12-16T22:43:18Z"
+    },
+    {
+      "team": "SAS",
+      "game": "Spurs at Cavaliers, Dec 15, 2026",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Devin Vassell"
+      ],
+      "why_it_worked_or_failed": "Vassell received the kick-out pass on the perimeter and hit the three-pointer.",
+      "video_url": "https://www.youtube.com/watch?v=vRX9vIsr50w",
+      "video_title": "SPURS at CAVALIERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+      "published": "2026-12-16T04:15:04+00:00",
+      "tagged_at": "2026-12-16T22:43:18Z"
+    },
+    {
+      "team": "CLE",
+      "game": "Spurs at Cavaliers, Dec 15, 2026",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Sam Merrill"
+      ],
+      "why_it_worked_or_failed": "Merrill drained a three-pointer off ball movement.",
+      "video_url": "https://www.youtube.com/watch?v=vRX9vIsr50w",
+      "video_title": "SPURS at CAVALIERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+      "published": "2026-12-16T04:15:04+00:00",
+      "tagged_at": "2026-12-16T22:43:18Z"
+    },
+    {
+      "team": "SAS",
+      "game": "Spurs at Cavaliers, Dec 15, 2026",
+      "play_type": "transition",
+      "result": "made layup",
+      "players_involved": [
+        "Stephon Castle"
+      ],
+      "why_it_worked_or_failed": "Castle pushed the pace in transition and finished strongly at the rim.",
+      "video_url": "https://www.youtube.com/watch?v=vRX9vIsr50w",
+      "video_title": "SPURS at CAVALIERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+      "published": "2026-12-16T04:15:04+00:00",
+      "tagged_at": "2026-12-16T22:43:18Z"
+    },
     {
       "team": "BRK",
       "game": "Nets at Pistons, Dec 14, 2026",
