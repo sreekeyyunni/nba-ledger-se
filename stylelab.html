@@ -68,6 +68,41 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 8px;border-radius:2px;opacity:0;transition:opacity .1s;max-width:240px;z-index:50}
 @media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dials{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:96px minmax(0,1fr) 64px}.pb{grid-template-columns:96px minmax(0,1fr)}.swaps .hide{display:none}.tile .v{font-size:21px}}
+
+.swipe{display:none}
+.scout,.transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scout .chg{margin-left:auto;min-height:44px}
+.scout h3{margin:0}
+.film{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0,1fr);gap:24px}
+#court{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+#court svg{display:block;width:100%}
+#beat{position:absolute;bottom:6px;left:8px;background:var(--surface);padding:3px 8px;font-size:13px;border-radius:3px}
+.transport{margin-top:8px}
+.film button{background:var(--surface);border:1px solid var(--line);border-radius:3px;min-height:44px;color:var(--ink);cursor:pointer}
+.film button{font-family:inherit;font-weight:600;font-size:14px}
+.transport button{flex:1}
+.film button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--bg);box-shadow:inset 0 0 0 1px var(--accent)}
+#roleList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 16px}
+#roleList button{display:flex;justify-content:space-between;align-items:center;gap:4px;text-align:left;padding:6px 10px}
+#roleList b{font-variant-numeric:tabular-nums;color:var(--muted)}
+#playText{margin:0 0 12px}
+.steps a{color:inherit;text-decoration:none;display:block}
+.steps[hidden]{display:none}
+#fp,#formula,#whatif{scroll-margin-top:110px}
+#whatif details{margin-bottom:14px;color:var(--muted);font-size:14px}
+#whatif summary{cursor:pointer;font-weight:600;color:var(--accent);padding:10px 0}
+#whatif input[type=range]{min-height:44px}
+@media(max-width:760px){.swipe{display:inline}.film{display:flex;flex-direction:column;gap:16px}
+#roleList{display:flex;overflow:auto;padding:3px;scroll-snap-type:x proximity}
+#roleList button{flex:none;scroll-snap-align:start}
+.film>div:last-child{display:contents}
+.film h2{order:-3;margin-bottom:-10px}
+#roleList{order:-2;margin:0}
+.film [aria-live]{order:-1}
+#playText{margin:0}
+#court{max-width:410px;margin:auto}
+.scout .chg{margin-left:0}
+}
 </style></head><body>
 <script src="nav.js?v=20261216b" data-page="stylelab"></script>
 <main>
@@ -75,12 +110,13 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <h1 id="title">How your team plays, and what would make it win more</h1>
 <p class="lede">Why does your team win or lose, and what would fix it? This page shows how your team plays, compares it with the teams winning the most this season, and lets you test changes.</p>
 <section class="card" id="pick" hidden></section>
-<ol class="steps">
-<li><b>See the style.</b> The shape shows what your team is good at. Past the gray dashed ring means better than an average team.</li>
-<li><b>Compare with the winners.</b> The thin outline is this season's top 8 teams. The gaps are what your team is missing.</li>
-<li><b>Try a fix.</b> Slide a dial or tap a swap under "What if" and watch wins, front-office rank and trade value change.</li>
+<ol class="steps" hidden>
+<li><a href="#fp"><b>See how they play.</b> Watch a role below. On the team chart, points outside the dashed ring are above average.</a></li>
+<li><a href="#formula"><b>Compare with the winners.</b> The thin outline shows how the top eight teams cover each role.</a></li>
+<li><a href="#whatif"><b>Try a change.</b> Move a dial or pick a swap to see how the win estimate changes.</a></li>
 </ol>
 <div id="lab">
+<section class="card" id="book" hidden></section>
 <div class="grid">
 <section class="card" id="fp"><p class="sub">Loading play styles…</p></section>
 <section class="card" id="formula"></section>
@@ -90,7 +126,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 <section class="card" id="player"></section>
 </div>
-<p class="note">Style lab is in beta. It uses this season's play styles, records and trade values. How much a style is worth comes from one season of 30 teams, so read the what-ifs as a direction, not a promise. Front-office rank blends asset value, projected wins and roster balance.</p>
+<p class="note">Style lab is in beta. It uses current records and trade values. Style estimates can include prior-season data. Estimates use games played so far this season. Front-office rank blends asset value, projected wins and roster balance.</p>
 </main>
 <div id="tip" role="tooltip"></div>
 <script src="fit.js"></script>
@@ -109,7 +145,7 @@ var ord=function(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||
 var tip=$("#tip");function showTip(e,h){tip.innerHTML=h;tip.style.opacity=1;var x=Math.min(e.clientX+12,innerWidth-250);tip.style.left=x+"px";tip.style.top=(e.clientY+14)+"px"}function hideTip(){tip.style.opacity=0}
 
 var team=(location.hash.match(/team=([A-Z]{3})/)||[])[1];try{team=team||localStorage.getItem("myTeam")}catch(e){}if(!NAMES[team])team=null;
-var ROLES,TV={},REC={},SUM={},NET={},FP={},BAL={},beta={},mu={},sd={},b0=0,R2=0,corr={},winShape={},sel=null,dial={},rosterPick=null;
+var sample,ROLES,TV={},REC={},SUM={},NET={},FP={},BAL={},beta={},mu={},sd={},b0=0,R2=0,corr={},winShape={},sel=null,dial={},rosterPick=null;
 
 Promise.all([StyleFit.ready,get("trade_values"),get("team_power"),get("team_summary"),get("team_styles"),get("contract_value")]).then(function(d){
   var SF=d[0];if(!SF){$("#fp").innerHTML='<p class="sub">Couldn\'t load play styles.</p>';return}
@@ -172,45 +208,188 @@ function radar(series){var W=440,H=400,cx=W/2,cy=H/2+4,Rr=138,K=ROLES.length,lo=
   var s='<svg class="radar" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Style fingerprint radar">';
   [-2.5,-1.25,0,1.25,2.5].forEach(function(v){var p=ROLES.map(function(_,i){return pt(i,v).join(",")}).join(" ");s+='<polygon points="'+p+'" fill="none" stroke="var(--line)" stroke-width="'+(v===0?1.5:1)+'"'+(v===0?' stroke-dasharray="3 3"':'')+'/>'});
   ROLES.forEach(function(R,i){var e=pt(i,2.5),l=pt(i,3.35);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="var(--line)"/>';
-    var anc=Math.abs(l[0]-cx)<10?"middle":l[0]>cx?"start":"end";s+='<text x="'+l[0]+'" y="'+(l[1]+4)+'" text-anchor="'+anc+'" font-size="12" font-weight="600" fill="var(--muted)">'+SHORT[R.k]+'</text>'});
+    var anc="middle";if(l[1]>340)l[0]+=l[0]<cx?-12:12;l[0]=Math.max(57,Math.min(383,l[0]));s+='<text x="'+l[0]+'" y="'+(l[1]+4)+'" text-anchor="'+anc+'" font-size="15" font-weight="600" fill="var(--muted)">'+SHORT[R.k]+'</text>'});
   series.forEach(function(S){var p=ROLES.map(function(R,i){return pt(i,S.v[R.k]).join(",")}).join(" ");
     s+='<polygon points="'+p+'" fill="'+(S.fill||"none")+'" fill-opacity="'+(S.fo||0)+'" stroke="'+S.c+'" stroke-width="2" stroke-linejoin="round"'+(S.dash?' stroke-dasharray="5 4"':'')+'/>';
-    if(S.dots)ROLES.forEach(function(R,i){var q=pt(i,S.v[R.k]);s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4" fill="'+S.c+'" stroke="var(--surface)" stroke-width="2"/><circle class="hit" data-k="'+R.k+'" cx="'+q[0]+'" cy="'+q[1]+'" r="13" fill="transparent"/>'})});
+    if(S.dots)ROLES.forEach(function(R,i){var q=pt(i,S.v[R.k]);s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4" fill="'+S.c+'" stroke="var(--surface)" stroke-width="2"/><circle class="hit" data-k="'+R.k+'" cx="'+q[0]+'" cy="'+q[1]+'" r="20" fill="transparent"/>'})});
   return s+'</svg>'}
-function hookRadar(el,lines){[].forEach.call(el.querySelectorAll(".hit"),function(c){c.onmousemove=function(e){showTip(e,lines(c.dataset.k))};c.onmouseleave=hideTip})}
+function hookRadar(el,lines){[].forEach.call(el.querySelectorAll(".hit"),function(c){c.onmousemove=function(e){showTip(e,lines(c.dataset.k))};c.onmouseleave=hideTip;c.onclick=function(e){showTip(e,lines(c.dataset.k))}})}
 
 // Team picker: shown first when no team is saved; afterwards "Change team" reopens it. Saves the same myTeam as Home.
-function start(){if(team)draw();else showPick(false)}
-function showPick(back){var P=$("#pick");$("#lab").hidden=true;$(".steps").hidden=true;$(".lede").hidden=true;P.hidden=false;$("#title").textContent="Pick your team to see how it plays";
+function start(){
+  document.querySelectorAll(".steps a").forEach(a=>a.onclick=function(e){
+    e.preventDefault();
+    const section=$(a.hash);
+    section.tabIndex=-1;
+    section.focus({preventScroll:true});
+    section.scrollIntoView();
+  });
+  if(team)draw();else showPick(false)}
+function showPick(back){stopPlay();var P=$("#pick");$("#lab").hidden=true;$(".steps").hidden=true;$(".lede").hidden=true;P.hidden=false;$("#title").textContent="Pick your team to see how it plays";
   P.innerHTML='<h2>Start here · Pick your team</h2><p class="sub">Tap a team. We\'ll remember it, here and on Home and My team.</p><div class="tgrid">'+Object.keys(NAMES).sort(function(a,b){return NAMES[a].localeCompare(NAMES[b])}).map(function(t){return '<button type="button" data-t="'+t+'"'+(t===team?' aria-pressed="true"':'')+'><img src="badges/'+t+'.svg" alt=""><span>'+NAMES[t]+'</span></button>'}).join("")+'</div>'+(back&&team?'<p style="margin:12px 0 0"><button type="button" class="chg" id="keep">Keep the '+NAMES[team]+'</button></p>':'');
   [].forEach.call(P.querySelectorAll(".tgrid button"),function(b){b.onclick=function(){pickTeam(b.dataset.t)}});
   var k=$("#keep");if(k)k.onclick=function(){P.hidden=true;$("#lab").hidden=false;$(".steps").hidden=false;$(".lede").hidden=false;draw()};
   if(back)P.scrollIntoView({block:"start"})}
 function pickTeam(t){team=t;try{localStorage.setItem("myTeam",t)}catch(e){}if(window.teamAccent)window.teamAccent();
-  if(location.hash)history.replaceState(null,"",location.pathname);
+  if(location.hash)history.replaceState(null,"",location.pathname+location.search);
   sel=null;window.__SW=null;rosterPick=null;ROLES.forEach(function(R){dial[R.k]=0});
   $("#pick").hidden=true;$("#lab").hidden=false;$(".steps").hidden=false;$(".lede").hidden=false;draw();scrollTo(0,0)}
+// Each track has four positions, one per beat. The first player is highlighted.
+const plays = {
+  creator:["A guard changes direction, steps back and shoots before the defender catches up.",
+    "Size up|Drive left|Step back|Shoot","180,260 125,202 100,254 100,254","180,214 141,163 120,206 112,222",null,"198,260 107,202 118,247 180,43"],
+  shooter:["The shooter curls tight around a screen toward the basket, catches the pass and shoots.",
+    "Start low|Use the screen|Catch|Shoot","60,72 60,144 138,102 138,102","92,81 63,112 79,175 117,159","89,144 89,144 89,144 89,144","251,246 251,246 156,102 180,43","268,244"],
+  rim:["A guard beats the first defender and draws a second one into the paint.",
+    "Face up|Beat the guard|Draw help|Finish","288,221 291,143 235,80 205,66","263,179 253,140 270,100 240,80","145,97 151,92 180,91 180,77","305,218 308,140 221,68 180,43"],
+  playmaker:["The drive pulls in a help defender. A pass back out finds the open shooter for a corner three.",
+    "Read the floor|Drive|Draw help|Kick out","217,270 243,182 223,109 223,109","85,91 126,109 184,113 151,110","12,69","235,270 261,182 205,109 12,87"],
+  roller:["A big sets a screen, turns toward the hoop and takes a pass for an easy finish.",
+    "Screen|Roll|Catch|Finish","153,217 159,157 183,96 200,69","187,211 128,204 102,175 108,139","193,256 87,222 72,177 72,177","211,256 69,222 166,90 180,43"],
+  rebounder:["The rebounder gets between the opponent and the hoop, holds position and grabs the miss.",
+    "Find a body|Box out|Track the miss|Secure it","116,113 150,118 150,118 124,82","163,160 161,153 161,153 156,131",null,"290,235 180,43 136,58 111,69"],
+  rimprot:["A help defender slides across the lane to block a layup at the rim.",
+    "Watch the drive|Rotate|Block|Deflect","129,105 162,87 183,64 183,64","302,159 249,104 218,78 218,78",null,"319,159 266,104 199,56 252,27"],
+  post:["A scorer backs down a defender, pivots away and shoots a turnaround jumper.",
+    "Seal|Back down|Pivot|Shoot","249,138 222,105 258,83 258,83","220,110 196,81 219,79 226,77",null,"266,138 239,105 275,83 180,43"],
+  disruptor:["A defender anticipates the pass, jumps into the passing lane and heads upcourt with the steal.",
+    "Read the passer|Break on the pass|Steal|Run","121,127 142,155 168,190 173,273","291,224 291,224 291,224 255,230","67,164 67,164 67,164 94,186","274,224 274,224 185,194 190,273"]
+};
+let stopPlay = function(){};
+function playbook(rankOf){
+  stopPlay();
+  const keys=Object.keys(plays).sort((a,b)=>rankOf(a)-rankOf(b));
+  const best=keys[0],last=keys[keys.length-1],panel=$("#book");
+  function reportLine(key,high){
+    const rank=rankOf(key);
+    const roles=keys.filter(k=>rankOf(k)===rank).map(k=>SHORT[k].toLowerCase());
+    const names=new Intl.ListFormat("en").format(roles);
+    const tied=roles.length>1 || window.__SL.teams.some(t=>t!==team && FP[t][key]===FP[team][key]);
+    const standing=(tied?"tied for ":"")+ord(rank);
+    const multiple=roles.length>1;
+    if((high && rank>10)||(!high && rank<21)){
+      return "Their "+(high?"best":"lowest")+" ranking is "+standing+" in <b>"+names+"</b>.";
+    }
+    const label=high ? (multiple?"strengths":"strength") : (multiple?"weaknesses":"weakness");
+    return "Their "+label+(multiple?" are ":" is ")+
+      "<b>"+names+"</b> ("+standing+").";
+  }
+  const leaders=StyleFit.roster(team).map(n=>StyleFit.profile(n)).filter(p=>p && p.mp>0)
+    .sort((a,b)=>b.scores[best]-a.scores[best]);
+  const player=leaders[0];
+  const example=player && player.scores[best]>0 ?
+    esc(player.name)+" has the highest "+SHORT[best].toLowerCase()+" score on this roster." :
+    "Pick a role to watch an example.";
+  const ballIcon='<circle r="7" fill="#ff902e" stroke="#813a08" stroke-width="1.5"/><path d="M-6 0H6M0 -6V6" stroke="#813a08"/>';
+  panel.hidden=false;
+  panel.innerHTML=`
+    <div class="scout"><img width="44" height="44" alt="" src="badges/${team}.svg">
+    <div><h2>Scouting report</h2><h3>${NAMES[team]} · ${REC[team].w}–${REC[team].l}</h3></div>
+    <button class="chg" id="switchTeam">Change team</button></div>
+    <p>${reportLine(best,true)} ${reportLine(last,false)} ${example}</p>
+    <div class="film">
+      <div><div id="court">
+        <svg viewBox="0 0 360 310" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-opacity=".32" stroke-width="1.5">
+            <path d="M0 6H360 M20 6V110 A173 173 0 0 0 340 110V6 M123 6V146H237V6" fill="currentColor" fill-opacity=".04"/>
+            <circle cx="180" cy="146" r="44"/><path d="M150 43a30 30 0 0 0 60 0 M158 33h44" />
+            <circle cx="180" cy="43" r="7" stroke="#f98931" stroke-opacity="1" stroke-width="3"/>
+          </g>
+          <path id="route" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 5"/>
+          <g id="markers"></g>
+        </svg>
+        <b id="beat"></b>
+      </div>
+      <div class="transport"><button id="pausePlay"></button><button id="restartPlay">Replay</button><button id="speedPlay" aria-pressed="false">0.5×</button></div></div>
+      <div><h2>Style ranks <span class="swipe"> · Swipe →</span></h2>
+      <div class="sub">Ranks show how well each roster covers a role, not how often it runs a play. Player profiles count for 65% and team stats for 35%.</div>
+      <div id="roleList">${keys.map(k=>`<button data-role="${k}">${SHORT[k]} <b>#${rankOf(k)}</b></button>`).join("")}</div>
+      <div aria-live="polite"><h3 id="playTitle"></h3><p id="playText"></p></div>
+      <div class="sub">● Highlighted role &nbsp; × Opponent &nbsp; <svg width="14" height="14" viewBox="-8 -8 16 16" aria-hidden="true">${ballIcon}</svg> Ball<br>Illustrative plays, not game footage.</div></div>
+    </div>`;
+  $("#switchTeam").onclick=()=>showPick(true);
+  let frame,elapsed=0,previous=0,slow=false,paused=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let tracks,beats,visible=true;
+  function paint(){
+    const phase=Math.max(0,Math.min(3,(elapsed-600)/1600)),i=Math.min(2,Math.floor(phase));
+    const t=phase-i,u=t*t*(3-2*t);
+    $("#beat").textContent=beats[Math.round(phase)];
+    tracks.forEach(({node,points,curl})=>{
+      if(curl){
+        const p=$("#route").getPointAtLength(curl*Math.min(1,phase/2));
+        node.setAttribute("transform","translate("+p.x+" "+p.y+")");
+        return;
+      }
+      const [x,y]=points[i]||points[0],[a,b]=points[i+1]||points[0];
+      node.setAttribute("transform","translate("+(x+(a-x)*u)+" "+(y+(b-y)*u)+")");
+    });
+  }
+  function tick(now){
+    elapsed=(elapsed+(previous?Math.min(now-previous,100)*(slow ? 0.5 : 1):0))%6800;
+    previous=now;paint();frame=requestAnimationFrame(tick);
+  }
+  function sync(){
+    cancelAnimationFrame(frame);previous=0;
+    $("#pausePlay").textContent=paused?"Play":"Pause";
+    if(!paused&&visible)frame=requestAnimationFrame(tick);
+  }
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()});
+  observer.observe(panel);
+  stopPlay=()=>{observer.disconnect();cancelAnimationFrame(frame)};
+  function select(k){
+    const [description,steps,star,opponent,third,ball,fourth]=plays[k];
+    beats=steps.split("|");elapsed=0;
+    $("#playTitle").textContent=SHORT[k];
+    $("#playText").textContent=description;
+    panel.querySelectorAll("[data-role]").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.role===k));
+    // Follow the same curve we draw, wrapping the screener at (89,144).
+    const route=$("#route");
+    route.setAttribute("d",k==="shooter" ? "M60 72 V144 A29 29 0 0 0 118 144 L138 102" : "M"+star.replaceAll(" "," L"));
+    const curlLength=k==="shooter" ? route.getTotalLength() : 0;
+    const cross='<path d="M-8 -8L8 8M8 -8L-8 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>';
+    const mate='<circle r="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>';
+    const symbols=['<circle r="17" fill="var(--t1,var(--accent))" stroke="var(--t2,var(--accent))" opacity=".45"/><circle r="12" fill="var(--accent)"/>',cross,
+      k==="disruptor"||k==="rim"?cross:mate,mate,ballIcon];
+    $("#markers").innerHTML=symbols.map(s=>"<g>"+s+"</g>").join("");
+    tracks=[star,opponent,third,fourth,ball].map((path,i)=>{
+      const node=$("#markers").children[i];
+      if(!path){node.style.display="none";return null}
+      return {node,curl:i===0?curlLength:0,points:path.split(" ").map(p=>p.split(",").map(Number))};
+    }).filter(Boolean);
+    paint();sync();
+  }
+  panel.querySelectorAll("[data-role]").forEach(btn=>btn.onclick=()=>select(btn.dataset.role));
+  $("#pausePlay").onclick=()=>{paused=!paused;sync()};
+  $("#restartPlay").onclick=()=>{elapsed=0;paused=false;paint();sync()};
+  $("#speedPlay").onclick=e=>{slow=!slow;e.currentTarget.setAttribute("aria-pressed",slow)};
+  select(best);
+}
+
 function draw(){
   var nm=NAMES[team],fp=FP[team],T=window.__SL.teams,rec=REC[team];
   var rankOf=function(k){var v=T.map(function(t){return FP[t][k]}).sort(function(a,b){return b-a});return v.indexOf(fp[k])+1};
   var strong=ROLES.filter(function(R){return fp[R.k]>0.6}).sort(function(a,b){return fp[b.k]-fp[a.k]}).slice(0,3),weak=ROLES.filter(function(R){return fp[R.k]<-0.6}).sort(function(a,b){return fp[a.k]-fp[b.k]}).slice(0,3);
-  $("#title").textContent="How the "+nm+" play, and what would make them win more";
-  $("#fp").innerHTML='<div class="head"><img src="badges/'+team+'.svg" alt=""><div><b>'+nm+'</b><div class="mut" style="font-size:13px">'+rec.w+'-'+rec.l+' · net rating '+sg(NET[team])+'</div></div><button type="button" class="chg" id="chg">Change team</button></div>'+
+  $("#title").textContent="How the "+nm+" play, and what could help them win more";
+  $(".steps").hidden=false;
+  $(".lede").hidden=false;
+  playbook(rankOf);
+  $("#fp").innerHTML='<div class="head"><img src="badges/'+team+'.svg" alt=""><div><b>'+nm+'</b><div class="mut" style="font-size:13px">'+rec.w+'-'+rec.l+' · point difference per 100 possessions '+sg(NET[team])+'</div></div></div>'+
     '<h2>1 · How they play</h2><p class="sub" style="margin:0">Each point is one part of the game. Farther out is better. Hover or tap a dot for the rank.</p>'+radar([{v:winShape,c:"var(--ink)"},{v:fp,c:"var(--accent)",fill:"var(--accent)",fo:.16,dots:1}])+
     '<div class="legend"><span><i style="background:var(--accent)"></i>'+nm+'</span><span><i style="background:var(--ink)"></i>This season\'s top 8</span><span><i style="height:0;border-top:2px dashed var(--line)"></i>League average</span></div>'+
     '<div class="tags">'+strong.map(function(R){return '<span class="tag g">▲ '+SHORT[R.k]+'</span>'}).join("")+weak.map(function(R){return '<span class="tag b">▼ '+SHORT[R.k]+'</span>'}).join("")+'</div>';
-  $("#chg").onclick=function(){showPick(true)};
   hookRadar($("#fp"),function(k){return '<b>'+SHORT[k]+'</b><br>'+nm+': '+sg(fp[k])+' ('+ord(rankOf(k))+' of 30)<br>Top 8 average: '+sg(winShape[k])});
 
   // winning formula
   var order=ROLES.slice().sort(function(a,b){return beta[b.k]*sd[b.k]-beta[a.k]*sd[a.k]}),mx=Math.max.apply(null,ROLES.map(function(R){return Math.abs(beta[R.k]*sd[R.k])}))||1;
-  var lead=order.slice(0,2).map(function(R){return SHORT[R.k].toLowerCase()});
-  var gaps=order.filter(function(R){return beta[R.k]>0}).map(function(R){return{R:R,g:(winShape[R.k]-fp[R.k])*beta[R.k]}}).sort(function(a,b){return b.g-a.g});
-  $("#formula").innerHTML='<h2>2 · What winning teams do</h2><h3>Winners lean on '+lead.join(" and ")+'.</h3><p class="sub">A longer bar means that part of the game matters more for winning this season. The small tick shows where the '+nm+' are: right of center is better than average.</p>'+
+  var games=Math.round(avg(T.map(t=>REC[t].w+REC[t].l)));
+  sample="Across "+T.length+" teams, we have about "+games+" games per team so far this season.";
+  var gaps=order.filter(function(R){return beta[R.k]>0&&winShape[R.k]>fp[R.k]}).map(function(R){return{R:R,g:(winShape[R.k]-fp[R.k])*beta[R.k]}}).sort(function(a,b){return b.g-a.g});
+  $("#formula").innerHTML='<h2>2 · League trends</h2><h3>What winning teams have in common this season</h3><p class="sub">'+sample+' These patterns can change. They don’t prove what caused a win.</p>'+
+    '<p class="sub">A bar to the right means teams that cover this role better tend to win by more or lose by less. A bar to the left means the opposite. The numbers show the difference per 100 possessions for a typical increase in that role (one standard deviation across teams). The tick shows where the '+nm+' stand. Right of center is above average.</p>'+
     '<div class="form">'+order.map(function(R){var v=beta[R.k]*sd[R.k],w=Math.abs(v)/mx*48,y=Math.max(-1,Math.min(1,fp[R.k]/2.5));
       return '<span>'+SHORT[R.k]+'</span><span class="bar" data-k="'+R.k+'"><i style="'+(v>=0?'left:50%':'right:50%')+';width:'+w+'%;background:'+(v>=0?'var(--accent)':'var(--bad)')+'"></i><span class="you" style="left:calc('+(50+y*48)+'% - 1px)"></span></span><span class="r">'+sg(v)+' pts</span>'}).join("")+'</div>'+
-    '<p class="sub" style="margin-top:12px">Biggest gap to the winners: <b style="color:var(--ink)">'+(gaps[0]?SHORT[gaps[0].R.k].toLowerCase():"none")+'</b>'+(gaps[1]?' then '+SHORT[gaps[1].R.k].toLowerCase():'')+'. That\'s the first thing to fix.</p>';
-  [].forEach.call($("#formula").querySelectorAll(".bar"),function(b){b.onmousemove=function(e){var k=b.dataset.k;showTip(e,'<b>'+SHORT[k]+'</b><br>Worth '+sg(beta[k]*sd[k])+' pts per step<br>'+nm+': '+sg(fp[k])+', top 8: '+sg(winShape[k]))};b.onmouseleave=hideTip});
+    '<p class="sub" style="margin-top:12px">Biggest gap to the winners: <b style="color:var(--ink)">'+(gaps[0]?SHORT[gaps[0].R.k].toLowerCase():"none")+'</b>'+(gaps[1]?' then '+SHORT[gaps[1].R.k].toLowerCase():'')+'. The comparison uses the top eight teams by win percentage.</p>';
+  [].forEach.call($("#formula").querySelectorAll(".bar"),function(b){b.onmousemove=function(e){var k=b.dataset.k;showTip(e,'<b>'+SHORT[k]+'</b><br>'+sg(beta[k]*sd[k])+' points per 100 possessions for a typical increase<br>'+nm+': '+sg(fp[k])+', top 8: '+sg(winShape[k]))};b.onmouseleave=hideTip});
 
   drawWhatIf();drawPlayer();
 }
@@ -223,11 +402,12 @@ function drawWhatIf(){
   var DIALS=["shooter","rim","creator","rimprot"];
   var tile=function(l,v,d,cls){return '<div class="tile"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="d '+(cls||"mut")+'">'+d+'</div></div>'};
   var cl=function(x){return x>0.05?"pos":x<-0.05?"neg":"mut"},clm=function(x){return x>=0.5?"pos":x<=-0.5?"neg":"mut"};
-  $("#whatif").innerHTML='<h2>3 · Try a fix</h2><h3>Reshape the '+nm+' and see what it\'s worth</h3><p class="sub">Turn a dial to say how the team would play (a coaching change, a new rotation), or tap a swap below. Both can stack.</p>'+
+  $("#whatif").innerHTML='<h2>3 · What if?</h2><h3>Reshape the '+nm+' and see what it\'s worth</h3><p class="sub">Turn a dial to say how the team would play (a coaching change, a new rotation), or tap a swap below. Both can stack. '+sample+' Treat the numbers as rough estimates.</p>'+
+    '<details><summary>How are these estimates calculated?</summary>We compare nine roles with how much teams outscore opponents. Points allowed count in both the rim protection score and the final margin, which can make rim protection look more important. Some player profiles use last season’s data.<p>Wins start with games already won. For remaining games we blend win rate and scoring margin equally. We use 60% of the estimated change in scoring margin, up to five points either way per 100 possessions. Raising one dial won’t lower another.</p>Front-office rank weights asset value and projected wins at 40% each and roster balance at 20%. Each fit point changes player value by 2.5%, up to ±25%. These weights are assumptions. Suggested swaps do not check trade rules.</details>'+
     '<div class="tiles">'+tile("Projected wins",w1.toFixed(1),(Math.abs(w1-w0)<0.05?"no change":sg(w1-w0)+" vs. now ("+w0.toFixed(1)+")"),cl(w1-w0))+
-      tile("Net rating",sg(NET[team]+dn),Math.abs(dn)<0.05?"no change":sg(dn)+" pts / 100",cl(dn))+
+      tile("Point margin per 100 possessions",sg(NET[team]+dn),Math.abs(dn)<0.05?"no change":sg(dn)+" pts / 100",cl(dn))+
       tile("Front-office rank","#"+r1,r1===r0?"no change":(r1<r0?"▲ up ":"▼ down ")+Math.abs(r0-r1)+" from #"+r0,r1<r0?"pos":r1>r0?"neg":"mut")+
-      tile(cur?"His trade value here":"Roster balance",cur?"$"+styleTV(cur.in,cur.pfit).toFixed(0)+"M":String(bal1),cur?mon(tvLine)+" style premium":"out of 100",cur?clm(tvLine):"mut")+'</div>'+
+      tile(cur?"His trade value here":"Roster balance",cur?"$"+styleTV(cur.in,cur.pfit).toFixed(0)+"M":String(bal1),cur?mon(tvLine)+" from fit":"out of 100",cur?clm(tvLine):"mut")+'</div>'+
     '<div class="grid"><div>'+radar([{v:fp0,c:"var(--muted)",dash:1},{v:fp1,c:"var(--accent)",fill:"var(--accent)",fo:.16,dots:1}])+
       '<div class="legend"><span><i style="height:0;border-top:2px dashed var(--muted)"></i>Now</span><span><i style="background:var(--accent)"></i>After the what-if</span></div></div>'+
     '<div><h2>Coach\'s dials</h2><div class="dials">'+DIALS.map(function(k){return '<div class="dial"><label for="d_'+k+'">'+SHORT[k]+' <span>'+(dial[k]?sg(dial[k],2):"as is")+'</span></label><input type="range" id="d_'+k+'" data-k="'+k+'" min="-1" max="1" step="0.25" value="'+dial[k]+'"></div>'}).join("")+'</div>'+
@@ -251,7 +431,7 @@ function drawPlayer(){
     '<div><h2>His trade value, by team</h2><ul class="fits"><li><img src="badges/'+team+'.svg" alt=""><span>Today with the '+NAMES[team]+'</span><b>$'+tv.toFixed(0)+'M</b></li>'+fits.map(function(f){var v=styleTV(rosterPick,f.fit);return '<li><img src="badges/'+f.t+'.svg" alt=""><span>'+NAMES[f.t]+' <span class="mut">fit '+sg(f.fit)+'</span></span><b class="'+(v>tv?"pos":"mut")+'">$'+v.toFixed(0)+'M</b></li>'}).join("")+'</ul></div></div>';
   [].forEach.call($("#player").querySelectorAll(".chips button"),function(b){b.onclick=function(){rosterPick=b.dataset.n;drawPlayer()}});
 }
-window.addEventListener("modechange",function(){if(ROLES)draw()});
+window.addEventListener("modechange",function(){if(ROLES&&team&&!$("#lab").hidden)draw()});
 })();
 </script>
 </body></html>
