@@ -1,28 +1,131 @@
 {
- "updated_at": "2026-12-16T03:07:48+00:00",
+ "updated_at": "2026-12-16T15:28:39+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
    "name": "ESPN",
    "ok": true,
-   "items": 1
+   "items": 0
   },
   {
    "name": "RealGM",
    "ok": true,
-   "items": 3
+   "items": 4
   },
   {
    "name": "CBS Sports",
    "ok": true,
-   "items": 4
+   "items": 1
   }
  ],
  "gemini_calls": {
   "2026-12-15": 1,
-  "2026-12-16": 1
+  "2026-12-16": 2
  },
  "items": [
+  {
+   "title": "Knicks Looking At Big Men Jamal Smith, Brook Lopez, Yves Missi",
+   "url": "https://basketball.realgm.com/wiretap/288863/Knicks-Looking-At-Big-Men-Jamal-Smith-Brook-Lopez-Yves-Missi",
+   "published": "2026-12-16T13:43:37+00:00",
+   "snippet": "The New York Knicks are looking for upgrades to their frontcourt. In those efforts, the Knicks have spoken with the Chicago Bulls, LA Clippers and New Orleans Pelicans. The targets for New York are reportedly Jalen Smith, Brook Lopez and Yves Missi. Smith and Lopez both make…",
+   "source": "RealGM",
+   "id": "898037771072",
+   "kind": "rumor",
+   "teams": [
+    "NYK",
+    "CHI",
+    "LAC",
+    "NOP"
+   ],
+   "players": [
+    {
+     "name": "Yves Missi",
+     "team": "NOP"
+    },
+    {
+     "name": "Jalen Smith",
+     "team": "CHI"
+    },
+    {
+     "name": "Brook Lopez",
+     "team": "LAC"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "NYK",
+     "CHI",
+     "LAC",
+     "NOP"
+    ],
+    "moves": [
+     {
+      "player": "Jalen Smith",
+      "from": "CHI",
+      "to": "NYK"
+     },
+     {
+      "player": "Brook Lopez",
+      "from": "LAC",
+      "to": "NYK"
+     },
+     {
+      "player": "Yves Missi",
+      "from": "NOP",
+      "to": "NYK"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "The Knicks are looking to upgrade their frontcourt by targeting Jalen Smith, Brook Lopez, and Yves Missi.",
+   "by": "gemini",
+   "seen_at": "2026-12-16T15:28:39+00:00"
+  },
+  {
+   "title": "Warriors Weighing Anthony Davis Path As They Shop Kristaps Porzingis",
+   "url": "https://basketball.realgm.com/wiretap/288859/Warriors-Weighing-Anthony-Davis-Path-As-They-Shop-Kristaps-Porzingis",
+   "published": "2026-12-16T04:08:58+00:00",
+   "snippet": "The Golden State Warriors are again exploring trade options for Kristaps Porzingis' $20 million contract now that players signed during the offseason can be traded, NBA insider Shams Charania reported. Golden State has prioritized getting an expiring contract back in any…",
+   "source": "RealGM",
+   "id": "8162969bd008",
+   "kind": "rumor",
+   "teams": [
+    "GSW",
+    "WAS"
+   ],
+   "players": [
+    {
+     "name": "Kristaps Porziņģis",
+     "team": "GSW"
+    },
+    {
+     "name": "Anthony Davis",
+     "team": "WAS"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "GSW",
+     "WAS"
+    ],
+    "moves": [
+     {
+      "player": "Kristaps Porziņģis",
+      "from": "GSW",
+      "to": "WAS"
+     },
+     {
+      "player": "Anthony Davis",
+      "from": "WAS",
+      "to": "GSW"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "The Warriors are exploring trade options for Kristaps Porzingis.",
+   "by": "gemini",
+   "seen_at": "2026-12-16T15:28:39+00:00"
+  },
   {
    "title": "Sources: Nikola Jokic is Nuggets' only untouchable in trade talks",
    "url": "https://www.espn.com/nba/story/_/id/50792077/sourcesjokic-nuggets-only-untouchable-trade-talks",
