@@ -1,27 +1,251 @@
 {
- "updated_at": "2026-12-15T13:14:00+00:00",
+ "updated_at": "2026-12-16T03:07:48+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
    "name": "ESPN",
    "ok": true,
-   "items": 0
+   "items": 1
   },
   {
    "name": "RealGM",
    "ok": true,
-   "items": 8
+   "items": 3
   },
   {
    "name": "CBS Sports",
    "ok": true,
-   "items": 8
+   "items": 4
   }
  ],
  "gemini_calls": {
-  "2026-12-15": 1
+  "2026-12-15": 1,
+  "2026-12-16": 1
  },
  "items": [
+  {
+   "title": "Sources: Nikola Jokic is Nuggets' only untouchable in trade talks",
+   "url": "https://www.espn.com/nba/story/_/id/50792077/sourcesjokic-nuggets-only-untouchable-trade-talks",
+   "published": "2026-12-15T21:37:32Z",
+   "snippet": "Nikola Jokic is the Nuggets' only untouchable player in trade talks ahead of the Feb. 11 trade deadline as Denver searches for ways to improve its roster.",
+   "source": "ESPN",
+   "id": "ae8b51b17927",
+   "kind": "talks",
+   "teams": [
+    "DEN"
+   ],
+   "players": [
+    {
+     "name": "Nikola Jokić",
+     "team": "DEN"
+    }
+   ],
+   "deal": null,
+   "summary": "Nikola Jokic is reported as the Denver Nuggets' only untouchable player in trade talks.",
+   "by": "gemini",
+   "seen_at": "2026-12-16T03:07:48+00:00"
+  },
+  {
+   "title": "Nuggets Could Listen To Jamal Murray Trade Offers",
+   "url": "https://basketball.realgm.com/wiretap/288856/Nuggets-Could-Listen-To-Jamal-Murray-Trade-Offers",
+   "published": "2026-12-15T21:01:59+00:00",
+   "snippet": "The Denver Nuggets have had a disappointing season and they could make major changes leading to the trade deadline. The Nuggets have made clear they will not trade Nikola Jokic, but the rest of the roster could be made available including Jamal Murray. \"There's a very good…",
+   "source": "RealGM",
+   "id": "189ed75d65aa",
+   "kind": "rumor",
+   "teams": [
+    "DEN"
+   ],
+   "players": [
+    {
+     "name": "Nikola Jokić",
+     "team": "DEN"
+    },
+    {
+     "name": "Jamal Murray",
+     "team": "DEN"
+    }
+   ],
+   "deal": null,
+   "summary": "The Denver Nuggets could listen to trade offers for Jamal Murray and others.",
+   "by": "gemini",
+   "seen_at": "2026-12-16T03:07:48+00:00"
+  },
+  {
+   "title": "NBA rumors: Knicks, Nuggets ready to move while Pacers bide their time, plus what's going on in Cleveland?",
+   "url": "https://www.cbssports.com/nba/news/nba-rumors-knicks-nuggets-pacers-cavaliers/",
+   "published": "2026-12-15T16:56:36+00:00",
+   "snippet": "Here's what's going on around the league on Tuesday, Dec. 15, as trade season unofficially opens",
+   "source": "CBS Sports",
+   "id": "58ef389362dc",
+   "kind": "rumor",
+   "teams": [
+    "NYK",
+    "DEN",
+    "IND",
+    "CLE"
+   ],
+   "players": [],
+   "deal": null,
+   "summary": "Various teams like the Knicks and Nuggets are ready to make moves as trade season opens.",
+   "by": "gemini",
+   "seen_at": "2026-12-16T03:07:48+00:00"
+  },
+  {
+   "title": "Sixers Linked To Jalen Smith, Moussa Cisse As Trade Season Opens",
+   "url": "https://basketball.realgm.com/wiretap/288851/Sixers-Linked-To-Jalen-Smith-Moussa-Cisse-As-Trade-Season-Opens",
+   "published": "2026-12-15T16:26:09+00:00",
+   "snippet": "The Philadelphia 76ers are monitoring Chicago Bulls big man Jalen Smith and Dallas Mavericks center Moussa Cisse in their search for a backup behind Joel Embiid, league sources told The Philadelphia Inquirer. Most players who signed new contracts became eligible to be traded on…",
+   "source": "RealGM",
+   "id": "9b665046d618",
+   "kind": "rumor",
+   "teams": [
+    "PHI",
+    "CHI",
+    "DAL"
+   ],
+   "players": [
+    {
+     "name": "Moussa Cissé",
+     "team": "DAL"
+    },
+    {
+     "name": "Jalen Smith",
+     "team": "CHI"
+    },
+    {
+     "name": "Joel Embiid",
+     "team": "PHI"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "PHI",
+     "CHI",
+     "DAL"
+    ],
+    "moves": [
+     {
+      "player": "Jalen Smith",
+      "from": "CHI",
+      "to": "PHI"
+     },
+     {
+      "player": "Moussa Cissé",
+      "from": "DAL",
+      "to": "PHI"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "The Philadelphia 76ers are monitoring Jalen Smith and Moussa Cisse as potential backup options.",
+   "by": "gemini",
+   "seen_at": "2026-12-16T03:07:48+00:00"
+  },
+  {
+   "title": "Top 50 NBA trade candidates of the 2027 deadline: Anthony Davis, Joel Embiid, Paul George and more",
+   "url": "https://www.cbssports.com/nba/news/2027-top-50-nba-trade-deadline-candidates/",
+   "published": "2026-12-15T15:21:49+00:00",
+   "snippet": "NBA trade season is unofficially open, so let's take a look at who could be on the move before mid-February",
+   "source": "CBS Sports",
+   "id": "7ec67f6f85be",
+   "kind": "rumor",
+   "teams": [
+    "WAS",
+    "BOS",
+    "PHI"
+   ],
+   "players": [
+    {
+     "name": "Anthony Davis",
+     "team": "WAS"
+    },
+    {
+     "name": "Paul George",
+     "team": "BOS"
+    },
+    {
+     "name": "Joel Embiid",
+     "team": "PHI"
+    }
+   ],
+   "deal": null,
+   "summary": "An analysis lists top NBA trade candidates including Anthony Davis and Joel Embiid.",
+   "by": "gemini",
+   "seen_at": "2026-12-16T03:07:48+00:00"
+  },
+  {
+   "title": "Kings Showing Interest In Aaron Gordon",
+   "url": "https://basketball.realgm.com/wiretap/288850/Kings-Showing-Interest-In-Aaron-Gordon",
+   "published": "2026-12-15T15:04:29+00:00",
+   "snippet": "The Denver Nuggets are widely expected to make moves to shake up their roster ahead of the trade deadline. Denver has been up-and-down to start the season and is currently the only team over the second apron. The Nuggets would like to get under the second apron. That could mean…",
+   "source": "RealGM",
+   "id": "280d37e0367f",
+   "kind": "rumor",
+   "teams": [
+    "SAC",
+    "DEN"
+   ],
+   "players": [
+    {
+     "name": "Aaron Gordon",
+     "team": "DEN"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "SAC",
+     "DEN"
+    ],
+    "moves": [
+     {
+      "player": "Aaron Gordon",
+      "from": "DEN",
+      "to": "SAC"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "The Sacramento Kings are showing interest in Denver Nuggets forward Aaron Gordon.",
+   "by": "gemini",
+   "seen_at": "2026-12-16T03:07:48+00:00"
+  },
+  {
+   "title": "Anthony Davis trade rumors: 76ers a 'team to watch' for star big, so how could they reunite him with LeBron?",
+   "url": "https://www.cbssports.com/nba/news/anthony-davis-trade-rumors-wizards-76ers-lebron-james/",
+   "published": "2026-12-15T14:50:45+00:00",
+   "snippet": "Does a Wizards-Sixers trade make sense for either side? Both? What could it look like?",
+   "source": "CBS Sports",
+   "id": "057b34c324f9",
+   "kind": "rumor",
+   "teams": [
+    "PHI",
+    "WAS"
+   ],
+   "players": [
+    {
+     "name": "Anthony Davis",
+     "team": "WAS"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "PHI",
+     "WAS"
+    ],
+    "moves": [
+     {
+      "player": "Anthony Davis",
+      "from": "WAS",
+      "to": "PHI"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "The Philadelphia 76ers emerge as a team to watch regarding Anthony Davis trade rumors.",
+   "by": "gemini",
+   "seen_at": "2026-12-16T03:07:48+00:00"
+  },
   {
    "title": "Pacers Make Jarace Walker, Ben Sheppard Available In Trade Talks",
    "url": "https://basketball.realgm.com/wiretap/288843/Pacers-Make-Jarace-Walker-Ben-Sheppard-Available-In-Trade-Talks",
