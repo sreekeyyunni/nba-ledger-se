@@ -1,55 +1,55 @@
 {
-  "updated_at": "2026-12-15T14:45:55Z",
+  "updated_at": "2026-12-16T09:39:52Z",
   "windows": {
     "season": {
-      "games": 345,
-      "record": "224-121",
-      "brier_model": 0.2173,
+      "games": 347,
+      "record": "226-121",
+      "brier_model": 0.217,
       "brier_market": 0.204,
-      "brier_market_games": 345,
-      "brier_model_same_games": 0.2173,
+      "brier_market_games": 347,
+      "brier_model_same_games": 0.217,
       "ats": {
-        "w": 182,
-        "l": 157,
+        "w": 183,
+        "l": 158,
         "p": 0
       },
       "clv": {
-        "n": 25,
-        "avg_pts": -4.07,
-        "beat_close_share": 0.36
+        "n": 27,
+        "avg_pts": -3.89,
+        "beat_close_share": 0.37
       }
     },
     "last_14_days": {
-      "games": 78,
-      "record": "43-35",
-      "brier_model": 0.2505,
-      "brier_market": 0.2102,
-      "brier_market_games": 78,
-      "brier_model_same_games": 0.2505,
+      "games": 72,
+      "record": "43-29",
+      "brier_model": 0.2387,
+      "brier_market": 0.1979,
+      "brier_market_games": 72,
+      "brier_model_same_games": 0.2387,
       "ats": {
-        "w": 36,
-        "l": 40,
+        "w": 34,
+        "l": 36,
         "p": 0
       },
       "clv": {
-        "n": 25,
-        "avg_pts": -4.07,
-        "beat_close_share": 0.36
+        "n": 27,
+        "avg_pts": -3.89,
+        "beat_close_share": 0.37
       }
     }
   },
   "calibration": [
     {
       "bucket": "50-60%",
-      "games": 102,
+      "games": 103,
       "predicted": 0.552,
-      "actual": 0.52
+      "actual": 0.524
     },
     {
       "bucket": "60-70%",
-      "games": 100,
+      "games": 101,
       "predicted": 0.645,
-      "actual": 0.63
+      "actual": 0.634
     },
     {
       "bucket": "70-80%",
@@ -65,9 +65,9 @@
     }
   ],
   "diagnosis": [
-    "The model is slightly too confident, especially in the 70-80% bucket where it predicted 0.748 but only achieved an actual win rate of 0.695 across 82 games.",
-    "The model lags the closing market with a worse Brier score of 0.2173 versus the market's 0.204 over 345 games, though its 25-sample CLV metrics are too small to judge definitively.",
-    "The model suffers from overvaluing favorites; a concrete fix is to apply shrinkage toward the market consensus for win probabilities above 70%."
+    "The model is too confident, especially in the 70-80% bucket where it predicted 0.748 but only achieved 0.695 actual win rate across 82 games.",
+    "It trails the closing line with a worse Brier score of 0.217 versus the market's 0.204 over 347 games, a 183-158 ATS record, and a -3.89 avg_pts CLV where samples of beat_close_share at 0.37 are too small to firmly judge.",
+    "The primary blind spot is overrating heavy favorites; a concrete fix is to dampen high-probability outputs by applying shrinkage toward 50% for predictions above 70%."
   ],
-  "diagnosis_at": "2026-12-15T14:45:55Z"
+  "diagnosis_at": "2026-12-16T09:39:52Z"
 }

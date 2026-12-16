@@ -1,6 +1,25 @@
 {
-  "updated_at": "2026-12-15T14:45:51Z",
+  "updated_at": "2026-12-16T09:39:52Z",
   "items": [
+    {
+      "title": "Nuggets at Trail Blazers game highlights",
+      "url": "https://www.youtube.com/watch?v=pUZyUhQgXNI",
+      "teams": [
+        "DEN",
+        "POR"
+      ],
+      "video_title": "NUGGETS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+      "published": "2026-12-16T07:19:21+00:00",
+      "injury_notes": [
+        "Julian Strawther is happy to be back from injury."
+      ],
+      "rotation_shifts": [
+        "Denver played all five non-starters in the second unit."
+      ],
+      "sentiment_signal": "neutral",
+      "sentiment_note": "The commentators analyze the game highlights and team stats objectively.",
+      "analyzed_at": "2026-12-16T09:39:52Z"
+    },
     {
       "title": "Nets vs Pistons game highlights",
       "url": "https://www.youtube.com/watch?v=8rRlcIpNPyQ",
