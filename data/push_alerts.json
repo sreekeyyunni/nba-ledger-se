@@ -1,6 +1,15 @@
 {
- "updated_at": "2026-12-15T14:45:56Z",
+ "updated_at": "2026-12-16T10:54:36Z",
  "alerts": [
+  {
+   "id": "injury:2026-12-16:SAS @ TOR:high",
+   "team": "SAS",
+   "kind": "injury",
+   "title": "Injury news moves SAS @ TOR (SAS @ TOR, 7:30p)",
+   "body": "SAS injury status changed, moving the spread 2.8 points toward TOR, impacting our SAS pick.",
+   "url": "predict.html",
+   "at": "2026-12-16T10:54:36Z"
+  },
   {
    "id": "vegas:2026-12-15:DEN @ POR:POR",
    "team": "POR",

@@ -1,6 +1,43 @@
 {
-  "updated_at": "2026-12-16T09:24:56Z",
+  "updated_at": "2026-12-16T10:54:36Z",
   "date": "2026-12-16",
-  "active": false,
-  "alerts": []
+  "active": true,
+  "alerts": [
+    {
+      "matchup": "SAS @ TOR",
+      "away": "SAS",
+      "home": "TOR",
+      "time_et": "7:30p",
+      "level": "high",
+      "spread_shift": 2.8,
+      "team_hurt": "SAS",
+      "new_out": [],
+      "pick": "SAS",
+      "note": "SAS injury status changed, moving the spread 2.8 points toward TOR, impacting our SAS pick."
+    },
+    {
+      "matchup": "SAC @ OKC",
+      "away": "SAC",
+      "home": "OKC",
+      "time_et": "8:00p",
+      "level": "watch",
+      "spread_shift": -2.4,
+      "team_hurt": "OKC",
+      "new_out": [],
+      "pick": "OKC",
+      "note": "OKC injury status changed, shifting the spread 2.4 points toward SAC, affecting our OKC pick."
+    },
+    {
+      "matchup": "LAL @ MIN",
+      "away": "LAL",
+      "home": "MIN",
+      "time_et": "9:30p",
+      "level": "watch",
+      "spread_shift": -1.0,
+      "team_hurt": "MIN",
+      "new_out": [],
+      "pick": "MIN",
+      "note": "MIN injury status changed, moving the spread 1.0 point toward LAL, impacting our MIN pick."
+    }
+  ]
 }
