@@ -77,9 +77,9 @@ _Written automatically by `scripts/readme_status.py` after each data run. Don't 
 | Live trade values | twice daily | Dec 16, 4:40AM ET |
 | Betting lines | twice daily | Dec 16, 4:40AM ET |
 | Transactions | twice daily | Dec 14, 4:50AM ET |
-| Trade rumors | every two hours | Dec 15, 10:07PM ET |
+| Trade rumors | every two hours | Dec 16, 11:20AM ET |
 | Daily briefing (Gemini) | twice daily | Dec 16, 4:40AM ET |
-| Injury alerts | hourly, evenings | Dec 16, 4:24AM ET |
+| Injury alerts | hourly, evenings | Dec 16, 5:54AM ET |
 | Contract and trade values | Mondays, adjusted nightly | Dec 16, 4:40AM ET |
 | Player stats | Mondays | Dec 14, 11:39AM ET |
 | Weekly digest | Sundays | Dec 13, 11:44PM ET |
