@@ -55,17 +55,25 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .pb .bar{position:relative;height:10px;background:var(--track,#E6E9EE)}.pb .bar i{position:absolute;top:0;bottom:0;left:0;background:var(--accent)}
 .fits{list-style:none;margin:6px 0 0;padding:0}.fits li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
 .fits img{width:22px;height:22px}.fits b{font-variant-numeric:tabular-nums}
+.steps{list-style:none;counter-reset:s;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps li{counter-increment:s;border:1px solid var(--line);background:var(--surface);padding:10px 12px 10px 44px;position:relative;font-size:13.5px;color:var(--muted)}
+.steps li b{display:block;color:var(--ink);font-size:14px}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font:800 12px/22px Inter,sans-serif;text-align:center}
 .note{color:var(--muted);font-size:12.5px;max-width:780px}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 8px;border-radius:2px;opacity:0;transition:opacity .1s;max-width:240px;z-index:50}
-@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dials{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:96px minmax(0,1fr) 64px}.pb{grid-template-columns:96px minmax(0,1fr)}.swaps .hide{display:none}.tile .v{font-size:21px}}
 </style></head><body>
 <script src="nav.js?v=20261216" data-page="stylelab"></script>
 <main>
 <p class="kick">Style lab <span class="badge">Beta</span></p>
 <h1 id="title">How your team plays, and what would make it win more</h1>
-<p class="lede">Every team has a style fingerprint: how much it creates, shoots, attacks the rim, protects it. Compare it with what this season's winners look like, then try a tweak or a single swap and watch projected wins, the front-office rank and trade values move.</p>
-
+<p class="lede">Why does your team win or lose, and what would fix it? This page shows how your team plays, compares it with the teams winning the most this season, and lets you test changes.</p>
+<ol class="steps">
+<li><b>See the style.</b> The shape shows what your team is good at. Past the gray dashed ring means better than an average team.</li>
+<li><b>Compare with the winners.</b> The thin outline is this season's top 8 teams. The gaps are what your team is missing.</li>
+<li><b>Try a fix.</b> Slide a dial or tap a swap under "What if" and watch wins, front-office rank and trade value change.</li>
+</ol>
 <div class="grid">
 <section class="card" id="fp"><p class="sub">Loading play styles…</p></section>
 <section class="card" id="formula"></section>
@@ -169,8 +177,8 @@ function draw(){
   var strong=ROLES.filter(function(R){return fp[R.k]>0.6}).sort(function(a,b){return fp[b.k]-fp[a.k]}).slice(0,3),weak=ROLES.filter(function(R){return fp[R.k]<-0.6}).sort(function(a,b){return fp[a.k]-fp[b.k]}).slice(0,3);
   $("#title").textContent="How the "+nm+" play, and what would make them win more";
   $("#fp").innerHTML='<div class="head"><img src="badges/'+team+'.svg" alt=""><div><b>'+nm+'</b><div class="mut" style="font-size:13px">'+rec.w+'-'+rec.l+' · net rating '+sg(NET[team])+'</div></div><a href="home.html">Change team on Home</a></div>'+
-    '<h2>Style fingerprint</h2>'+radar([{v:winShape,c:css("--ink")||"#888",dash:1},{v:fp,c:"var(--accent)",fill:"var(--accent)",fo:.16,dots:1}])+
-    '<div class="legend"><span><i style="background:var(--accent)"></i>'+nm+'</span><span><i style="background:var(--ink);height:0;border-top:2px dashed var(--ink)"></i>This season\'s top 8</span><span><i style="height:0;border-top:2px dashed var(--line)"></i>League average</span></div>'+
+    '<h2>1 · How they play</h2><p class="sub" style="margin:0">Each point is one part of the game. Farther out is better. Hover or tap a dot for the rank.</p>'+radar([{v:winShape,c:"var(--ink)"},{v:fp,c:"var(--accent)",fill:"var(--accent)",fo:.16,dots:1}])+
+    '<div class="legend"><span><i style="background:var(--accent)"></i>'+nm+'</span><span><i style="background:var(--ink)"></i>This season\'s top 8</span><span><i style="height:0;border-top:2px dashed var(--line)"></i>League average</span></div>'+
     '<div class="tags">'+strong.map(function(R){return '<span class="tag g">▲ '+SHORT[R.k]+'</span>'}).join("")+weak.map(function(R){return '<span class="tag b">▼ '+SHORT[R.k]+'</span>'}).join("")+'</div>';
   hookRadar($("#fp"),function(k){return '<b>'+SHORT[k]+'</b><br>'+nm+': '+sg(fp[k])+' ('+ord(rankOf(k))+' of 30)<br>Top 8 average: '+sg(winShape[k])});
 
@@ -178,10 +186,10 @@ function draw(){
   var order=ROLES.slice().sort(function(a,b){return beta[b.k]*sd[b.k]-beta[a.k]*sd[a.k]}),mx=Math.max.apply(null,ROLES.map(function(R){return Math.abs(beta[R.k]*sd[R.k])}))||1;
   var lead=order.slice(0,2).map(function(R){return SHORT[R.k].toLowerCase()});
   var gaps=order.filter(function(R){return beta[R.k]>0}).map(function(R){return{R:R,g:(winShape[R.k]-fp[R.k])*beta[R.k]}}).sort(function(a,b){return b.g-a.g});
-  $("#formula").innerHTML='<h2>This season\'s winning formula</h2><h3>Winners lean on '+lead.join(" and ")+'.</h3><p class="sub">How much each part of a team\'s style lines up with its net rating this season (points per 100 possessions for one step above average). The black tick is where the '+nm+' sit.</p>'+
+  $("#formula").innerHTML='<h2>2 · What winning teams do</h2><h3>Winners lean on '+lead.join(" and ")+'.</h3><p class="sub">A longer bar means that part of the game matters more for winning this season. The small tick shows where the '+nm+' are: right of center is better than average.</p>'+
     '<div class="form">'+order.map(function(R){var v=beta[R.k]*sd[R.k],w=Math.abs(v)/mx*48,y=Math.max(-1,Math.min(1,fp[R.k]/2.5));
       return '<span>'+SHORT[R.k]+'</span><span class="bar" data-k="'+R.k+'"><i style="'+(v>=0?'left:50%':'right:50%')+';width:'+w+'%;background:'+(v>=0?'var(--accent)':'var(--bad)')+'"></i><span class="you" style="left:calc('+(50+y*48)+'% - 1px)"></span></span><span class="r">'+sg(v)+' pts</span>'}).join("")+'</div>'+
-    '<p class="sub" style="margin-top:12px">Biggest gap to the winners: <b style="color:var(--ink)">'+(gaps[0]?SHORT[gaps[0].R.k].toLowerCase():"none")+'</b>'+(gaps[1]?' then '+SHORT[gaps[1].R.k].toLowerCase():'')+'. Style explains about '+Math.round(R2*100)+'% of the spread in net rating this season.</p>';
+    '<p class="sub" style="margin-top:12px">Biggest gap to the winners: <b style="color:var(--ink)">'+(gaps[0]?SHORT[gaps[0].R.k].toLowerCase():"none")+'</b>'+(gaps[1]?' then '+SHORT[gaps[1].R.k].toLowerCase():'')+'. That\'s the first thing to fix.</p>';
   [].forEach.call($("#formula").querySelectorAll(".bar"),function(b){b.onmousemove=function(e){var k=b.dataset.k;showTip(e,'<b>'+SHORT[k]+'</b><br>Worth '+sg(beta[k]*sd[k])+' pts per step<br>'+nm+': '+sg(fp[k])+', top 8: '+sg(winShape[k]))};b.onmouseleave=hideTip});
 
   drawWhatIf();drawPlayer();
@@ -195,7 +203,7 @@ function drawWhatIf(){
   var DIALS=["shooter","rim","creator","rimprot"];
   var tile=function(l,v,d,cls){return '<div class="tile"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="d '+(cls||"mut")+'">'+d+'</div></div>'};
   var cl=function(x){return x>0.05?"pos":x<-0.05?"neg":"mut"},clm=function(x){return x>=0.5?"pos":x<=-0.5?"neg":"mut"};
-  $("#whatif").innerHTML='<h2>What if</h2><h3>Reshape the '+nm+' and see what it\'s worth</h3><p class="sub">Turn a dial to say how the team would play (a coaching change, a new rotation), or tap a swap below. Both can stack.</p>'+
+  $("#whatif").innerHTML='<h2>3 · Try a fix</h2><h3>Reshape the '+nm+' and see what it\'s worth</h3><p class="sub">Turn a dial to say how the team would play (a coaching change, a new rotation), or tap a swap below. Both can stack.</p>'+
     '<div class="tiles">'+tile("Projected wins",w1.toFixed(1),(Math.abs(w1-w0)<0.05?"no change":sg(w1-w0)+" vs. now ("+w0.toFixed(1)+")"),cl(w1-w0))+
       tile("Net rating",sg(NET[team]+dn),Math.abs(dn)<0.05?"no change":sg(dn)+" pts / 100",cl(dn))+
       tile("Front-office rank","#"+r1,r1===r0?"no change":(r1<r0?"▲ up ":"▼ down ")+Math.abs(r0-r1)+" from #"+r0,r1<r0?"pos":r1>r0?"neg":"mut")+

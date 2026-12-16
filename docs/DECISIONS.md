@@ -6,6 +6,7 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-16: Style lab made easier to find and read (owner said it wasn't clear): a "New: Style lab" strip and team-card link on Home, a pointer on Play styles, and three plain steps at the top of the page.
 - 2026-12-15: Style lab (My team tab, `stylelab.html`): a team's play-style fingerprint next to this season's winners,
   a "winning formula" (how each style role lines up with net rating), and what-ifs (coach's dials, one-for-one swaps)
   that move projected wins, a front-office rank and style-adjusted trade value. Owner's idea; approved after the mockup.
