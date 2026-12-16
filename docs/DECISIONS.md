@@ -6,6 +6,8 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-16: Style lab up front (owner's ask): its own item in the top menu and a strip at the top of Home; the first
+  visit asks the fan to pick a team (30 badges, saved as the site's team), later visits open that team with a Change team button.
 - 2026-12-16: Style lab made easier to find and read (owner said it wasn't clear): a "New: Style lab" strip and team-card link on Home, a pointer on Play styles, and three plain steps at the top of the page.
 - 2026-12-15: Style lab (My team tab, `stylelab.html`): a team's play-style fingerprint next to this season's winners,
   a "winning formula" (how each style role lines up with net rating), and what-ifs (coach's dials, one-for-one swaps)
