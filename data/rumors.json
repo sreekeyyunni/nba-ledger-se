@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T15:28:39+00:00",
+ "updated_at": "2026-12-16T16:20:59+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
@@ -10,7 +10,7 @@
   {
    "name": "RealGM",
    "ok": true,
-   "items": 4
+   "items": 2
   },
   {
    "name": "CBS Sports",
@@ -20,9 +20,85 @@
  ],
  "gemini_calls": {
   "2026-12-15": 1,
-  "2026-12-16": 2
+  "2026-12-16": 3
  },
  "items": [
+  {
+   "title": "NBA rumors: Warriors would trade Draymond Green before Jimmy Butler; Knicks 'aggressive' in big-man pursuit",
+   "url": "https://www.cbssports.com/nba/news/nba-trade-rumors-warriors-draymond-green-jimmy-butler-knicks/",
+   "published": "2026-12-16T14:40:39+00:00",
+   "snippet": "Golden State is believed to have eyes on Anthony Davis, which would likely cost them Green",
+   "source": "CBS Sports",
+   "id": "b0a8f4126b2b",
+   "kind": "rumor",
+   "teams": [
+    "GSW",
+    "NYK",
+    "WAS"
+   ],
+   "players": [
+    {
+     "name": "Jimmy Butler",
+     "team": "GSW"
+    },
+    {
+     "name": "Draymond Green",
+     "team": "GSW"
+    },
+    {
+     "name": "Anthony Davis",
+     "team": "WAS"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "GSW",
+     "WAS"
+    ],
+    "moves": [
+     {
+      "player": "Draymond Green",
+      "from": "GSW",
+      "to": "WAS"
+     },
+     {
+      "player": "Anthony Davis",
+      "from": "WAS",
+      "to": "GSW"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "Rumors suggest the Warriors might trade Draymond Green in pursuit of Anthony Davis.",
+   "by": "gemini",
+   "seen_at": "2026-12-16T16:20:59+00:00"
+  },
+  {
+   "title": "Mavericks Likely To Keep Kyrie Irving; Looking To Trade For Draft Picks",
+   "url": "https://basketball.realgm.com/wiretap/288864/Mavericks-Likely-To-Keep-Kyrie-Irving;-Looking-To-Trade-For-Draft-Picks",
+   "published": "2026-12-16T14:24:18+00:00",
+   "snippet": "The Dallas Mavericks have played well when both Kyrie Irving and Cooper Flagg have been in the lineup. When Irving has had to miss games, Dallas has been below average and the Mavs offense has really struggled. Those things, combined with Irving's positive fit next to Flagg,…",
+   "source": "RealGM",
+   "id": "cd81dab77410",
+   "kind": "rumor",
+   "teams": [
+    "DAL"
+   ],
+   "players": [
+    {
+     "name": "Cooper Flagg",
+     "team": "DAL"
+    },
+    {
+     "name": "Kyrie Irving",
+     "team": "DAL"
+    }
+   ],
+   "deal": null,
+   "summary": "The Mavericks are likely to keep Kyrie Irving and are looking to trade for draft picks.",
+   "by": "gemini",
+   "seen_at": "2026-12-16T16:20:59+00:00"
+  },
   {
    "title": "Knicks Looking At Big Men Jamal Smith, Brook Lopez, Yves Missi",
    "url": "https://basketball.realgm.com/wiretap/288863/Knicks-Looking-At-Big-Men-Jamal-Smith-Brook-Lopez-Yves-Missi",
