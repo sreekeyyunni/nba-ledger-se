@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T13:24:58+00:00",
+ "updated_at": "2026-12-17T16:07:14+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
@@ -10,12 +10,12 @@
   {
    "name": "RealGM",
    "ok": true,
-   "items": 4
+   "items": 1
   },
   {
    "name": "CBS Sports",
    "ok": true,
-   "items": 0
+   "items": 1
   }
  ],
  "gemini_calls": {
@@ -24,6 +24,68 @@
   "2026-12-17": 3
  },
  "items": [
+  {
+   "title": "Brad Stevens, Celtics Sign Contract Extension",
+   "url": "https://basketball.realgm.com/wiretap/288880/Brad-Stevens-Celtics-Sign-Contract-Extension",
+   "published": "2026-12-17T14:44:04+00:00",
+   "snippet": "The Boston Celtics announced that they have signed president of basketball operations Brad Stevens to a contract extension. The terms of the deal were undisclosed, per team policy. Stevens has led the Celtics front office since June of 2001. The team has reached two NBA Finals…",
+   "source": "RealGM",
+   "id": "9db0da54f20f",
+   "kind": "rumor",
+   "teams": [
+    "BOS"
+   ],
+   "players": [],
+   "deal": null,
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-17T16:07:14+00:00"
+  },
+  {
+   "title": "NBA rumors: Nikola Jokić was frustrated by Nuggets' slow start before Aaron Gordon trade",
+   "url": "https://www.cbssports.com/nba/news/nba-rumors-nikola-jokic-nuggets-free-agency-slow-start/",
+   "published": "2026-12-17T13:51:00+00:00",
+   "snippet": "Jokić's looming free agency is the anvil hanging over the entire Denver front office and roster",
+   "source": "CBS Sports",
+   "id": "5a027d229ec6",
+   "kind": "rumor",
+   "teams": [
+    "DEN",
+    "LAC"
+   ],
+   "players": [
+    {
+     "name": "Nikola Jokić",
+     "team": "DEN"
+    },
+    {
+     "name": "Aaron Gordon",
+     "team": "LAC"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "DEN",
+     "LAC"
+    ],
+    "moves": [
+     {
+      "player": "Nikola Jokić",
+      "from": "DEN",
+      "to": "LAC"
+     },
+     {
+      "player": "Aaron Gordon",
+      "from": "LAC",
+      "to": "DEN"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-17T16:07:14+00:00"
+  },
   {
    "title": "NBA Built Broader Kawhi Leonard Case After ESPN's Disputed Report",
    "url": "https://basketball.realgm.com/wiretap/288878/NBA-Built-Broader-Kawhi-Leonard-Case-After-ESPNs-Disputed-Report",
