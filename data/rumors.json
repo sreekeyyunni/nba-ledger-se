@@ -1,16 +1,16 @@
 {
- "updated_at": "2026-12-16T23:07:22+00:00",
+ "updated_at": "2026-12-17T03:47:03+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
    "name": "ESPN",
    "ok": true,
-   "items": 3
+   "items": 2
   },
   {
    "name": "RealGM",
    "ok": true,
-   "items": 2
+   "items": 1
   },
   {
    "name": "CBS Sports",
@@ -20,9 +20,136 @@
  ],
  "gemini_calls": {
   "2026-12-15": 1,
-  "2026-12-16": 3
+  "2026-12-16": 3,
+  "2026-12-17": 1
  },
  "items": [
+  {
+   "title": "Sources: Nuggets trading Gordon to Clippers for Hachimura, Jones, Dunn",
+   "url": "https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players",
+   "published": "2026-12-17T03:43:20Z",
+   "snippet": "The Nuggets are trading Aaron Gordon, Zeke Nnaji, a 2031 first-round pick and one second-round pick to the Clippers for Rui Hachimura, Derrick Jones Jr. and Kris Dunn.",
+   "source": "ESPN",
+   "id": "ac6e4d3f2ff7",
+   "kind": "agreed",
+   "teams": [
+    "DEN",
+    "LAC"
+   ],
+   "players": [
+    {
+     "name": "Kris Dunn",
+     "team": "LAC"
+    },
+    {
+     "name": "Derrick Jones Jr.",
+     "team": "LAC"
+    },
+    {
+     "name": "Zeke Nnaji",
+     "team": "DEN"
+    },
+    {
+     "name": "Rui Hachimura",
+     "team": "LAC"
+    },
+    {
+     "name": "Aaron Gordon",
+     "team": "DEN"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "DEN",
+     "LAC"
+    ],
+    "moves": [
+     {
+      "player": "Aaron Gordon",
+      "from": "DEN",
+      "to": "LAC"
+     },
+     {
+      "player": "Zeke Nnaji",
+      "from": "DEN",
+      "to": "LAC"
+     },
+     {
+      "player": "Rui Hachimura",
+      "from": "LAC",
+      "to": "DEN"
+     },
+     {
+      "player": "Derrick Jones Jr.",
+      "from": "LAC",
+      "to": "DEN"
+     },
+     {
+      "player": "Kris Dunn",
+      "from": "LAC",
+      "to": "DEN"
+     }
+    ],
+    "picks": "a 2031 first-round pick and one second-round pick"
+   },
+   "summary": "The Nuggets are trading Aaron Gordon and Zeke Nnaji to the Clippers for Rui Hachimura, Derrick Jones Jr., and Kris Dunn.",
+   "by": "gemini",
+   "seen_at": "2026-12-17T03:47:03+00:00"
+  },
+  {
+   "title": "Nuggets Eyeing Derrick Jones Jr., Kris Dunn, Max Strus In Clippers Talks",
+   "url": "https://basketball.realgm.com/wiretap/288868/Nuggets-Eyeing-Derrick-Jones-Jr-Kris-Dunn-Max-Strus-In-Clippers-Talks",
+   "published": "2026-12-17T02:17:26+00:00",
+   "snippet": "The Denver Nuggets and Los Angeles Clippers have been discussing trade frameworks that could send at least two Clippers veterans to Denver, and possibly three, sources said. The number depends on which players and draft picks the Nuggets send back. Denver has shown interest at…",
+   "source": "RealGM",
+   "id": "004e89b9b809",
+   "kind": "talks",
+   "teams": [
+    "DEN",
+    "LAC"
+   ],
+   "players": [
+    {
+     "name": "Kris Dunn",
+     "team": "LAC"
+    },
+    {
+     "name": "Derrick Jones Jr.",
+     "team": "LAC"
+    },
+    {
+     "name": "Max Strus",
+     "team": "LAC"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "DEN",
+     "LAC"
+    ],
+    "moves": [
+     {
+      "player": "Kris Dunn",
+      "from": "LAC",
+      "to": "DEN"
+     },
+     {
+      "player": "Derrick Jones Jr.",
+      "from": "LAC",
+      "to": "DEN"
+     },
+     {
+      "player": "Max Strus",
+      "from": "LAC",
+      "to": "DEN"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "The Nuggets and Clippers are discussing trade frameworks involving Clippers veterans.",
+   "by": "gemini",
+   "seen_at": "2026-12-17T03:47:03+00:00"
+  },
   {
    "title": "Gayle Benson had talks about moving Pelicans to Louisville",
    "url": "https://www.espn.com/nba/story/_/id/50802802/gayle-benson-had-talks-moving-pelicans-louisville",
