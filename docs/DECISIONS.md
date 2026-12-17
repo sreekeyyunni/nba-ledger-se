@@ -10,6 +10,8 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
   than JS": 61% of the page files was inline JavaScript). Plain script files, still no build step or framework; React was
   considered and not chosen (rewrite of every page, build step, Gemini handoff can't run builds). Next: shared helpers
   (CSV reader in 11 pages, the CBA salary-matching math in four places) move into common files.
+- 2026-12-17: Breaking trades lead Home (owner: "why isn't this my headline"): a deal reported agreed or made official in
+  the last 48 hours replaces the briefing in the lead slot, with the briefing one tap away.
 - 2026-12-17: Deals reported as agreed move players on their own (owner: deals are announced before they're official
   and he wants the latest): `trades.py` reads agreed deals from the rumor feed and runs every two hours with it; a report
   that isn't official within 10 days, or is marked `off` in `agreed_trades.csv`, is undone. X's API isn't free, so
