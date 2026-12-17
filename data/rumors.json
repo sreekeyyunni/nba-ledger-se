@@ -1,21 +1,21 @@
 {
- "updated_at": "2026-12-17T07:49:17+00:00",
+ "updated_at": "2026-12-17T13:24:58+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
    "name": "ESPN",
    "ok": true,
-   "items": 2
+   "items": 0
   },
   {
    "name": "RealGM",
    "ok": true,
-   "items": 0
+   "items": 4
   },
   {
    "name": "CBS Sports",
    "ok": true,
-   "items": 1
+   "items": 0
   }
  ],
  "gemini_calls": {
@@ -24,6 +24,114 @@
   "2026-12-17": 3
  },
  "items": [
+  {
+   "title": "NBA Built Broader Kawhi Leonard Case After ESPN's Disputed Report",
+   "url": "https://basketball.realgm.com/wiretap/288878/NBA-Built-Broader-Kawhi-Leonard-Case-After-ESPNs-Disputed-Report",
+   "published": "2026-12-17T12:59:28+00:00",
+   "snippet": "The NBA and the Los Angeles Clippers' lawyers never spoke again after ESPN's Aug. 17 report on the Kawhi Leonard investigation, several sources with knowledge of the team's talks told ESPN. That report, citing three sources with knowledge of the discussions, said the league had…",
+   "source": "RealGM",
+   "id": "1817ef3eb54f",
+   "kind": "talks",
+   "teams": [
+    "TOR"
+   ],
+   "players": [
+    {
+     "name": "Kawhi Leonard",
+     "team": "TOR"
+    }
+   ],
+   "deal": null,
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-17T13:24:58+00:00"
+  },
+  {
+   "title": "NBPA Secured Player Sponsorship Protections In Kawhi Leonard Deal",
+   "url": "https://basketball.realgm.com/wiretap/288877/NBPA-Secured-Player-Sponsorship-Protections-In-Kawhi-Leonard-Deal",
+   "published": "2026-12-17T12:53:20+00:00",
+   "snippet": "The National Basketball Players Association protected a key player benefit in its agreement with the NBA over the Kawhi Leonard investigation. Sources with knowledge of the union's dealings told ESPN that the league gave assurances its rules on player sponsorships and…",
+   "source": "RealGM",
+   "id": "0d536ead6520",
+   "kind": "rumor",
+   "teams": [
+    "TOR"
+   ],
+   "players": [
+    {
+     "name": "Kawhi Leonard",
+     "team": "TOR"
+    }
+   ],
+   "deal": null,
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-17T13:24:58+00:00"
+  },
+  {
+   "title": "Rival Exec: Kawhi Leonard Is 'Costliest Player' In Pro Sports History",
+   "url": "https://basketball.realgm.com/wiretap/288876/Rival-Exec-Kawhi-Leonard-Is-Costliest-Player-In-Pro-Sports-History",
+   "published": "2026-12-17T12:48:56+00:00",
+   "snippet": "One rival executive put the Los Angeles Clippers' Kawhi Leonard era in blunt terms. \"He's the costliest player in the history of professional sports,\" said the executive. Before agreeing to sign with the Clippers in 2019, Leonard asked the team to acquire Paul George. The…",
+   "source": "RealGM",
+   "id": "4c82636cc4c3",
+   "kind": "rumor",
+   "teams": [
+    "LAC",
+    "TOR",
+    "BOS"
+   ],
+   "players": [
+    {
+     "name": "Kawhi Leonard",
+     "team": "TOR"
+    },
+    {
+     "name": "Paul George",
+     "team": "BOS"
+    }
+   ],
+   "deal": null,
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-17T13:24:58+00:00"
+  },
+  {
+   "title": "Kawhi Leonard Trade Cost Clippers Leverage, Opened Door To NBPA Deal",
+   "url": "https://basketball.realgm.com/wiretap/288875/Kawhi-Leonard-Trade-Cost-Clippers-Leverage-Opened-Door-To-NBPA-Deal",
+   "published": "2026-12-17T12:37:50+00:00",
+   "snippet": "Trading Kawhi Leonard to the Toronto Raptors cost the Los Angeles Clippers leverage in the NBA's salary cap investigation. The trade helped set the stage for an agreement that blocked the team from fighting its punishment. On June 30, the Clippers agreed to send Leonard to…",
+   "source": "RealGM",
+   "id": "705325c67e61",
+   "kind": "rumor",
+   "teams": [
+    "LAC",
+    "TOR"
+   ],
+   "players": [
+    {
+     "name": "Kawhi Leonard",
+     "team": "TOR"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "LAC",
+     "TOR"
+    ],
+    "moves": [
+     {
+      "player": "Kawhi Leonard",
+      "from": "TOR",
+      "to": "LAC"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-17T13:24:58+00:00"
+  },
   {
    "title": "Shams breaks down details of Aaron Gordon's trade from Nuggets to Clippers",
    "url": "https://www.espn.com/video/clip/_/id/50806895/shams-breaks-details-aaron-gordon-trade-nuggets-clippers",
