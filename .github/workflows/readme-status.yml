@@ -9,7 +9,7 @@ on:
     types: [completed]
   push:                     # and when pages or this script change
     branches: [main]
-    paths: ["*.html", "scripts/readme_status.py", ".github/workflows/readme-status.yml"]
+    paths: ["site/*.html", "scripts/readme_status.py", ".github/workflows/readme-status.yml"]
   workflow_dispatch:
   pull_request:
     paths: ["scripts/readme_status.py", ".github/workflows/readme-status.yml"]

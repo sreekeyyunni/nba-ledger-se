@@ -2,12 +2,12 @@
 Writes a <!--seo--> ... <!--/seo--> block after the <!--pwa--> block (description, Open Graph and X card tags,
 canonical link) and sets each page's <title> to "<name> · The Second Apron". Don't hand-edit the block; change
 PAGES here and rerun. When the site moves to its own domain, change SITE and rerun (link previews need full URLs).
-The share image is og.png (scripts/make_og.py)."""
+The share image is site/img/og.png (scripts/make_og.py)."""
 import html, os, re
 
 SITE = "https://sreekeyyunni.github.io/nba-ledger-se/"
 NAME = "The Second Apron"
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 # page -> (title, description). Title None = just the site name. Pages not listed (404) get no block.
 PAGES = {
     "home.html": (None, "Every NBA team as a balance sheet: who's winning this week and why, tonight's picks, contracts, trades and cap math."),
@@ -42,12 +42,12 @@ def block(page, title, desc):
             f'<meta name="description" content="{a(desc)}"><link rel="canonical" href="{a(url)}">'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">'
             f'<meta property="og:title" content="{a(full)}"><meta property="og:description" content="{a(desc)}">'
-            f'<meta property="og:url" content="{a(url)}"><meta property="og:image" content="{SITE}og.png">'
+            f'<meta property="og:url" content="{a(url)}"><meta property="og:image" content="{SITE}img/og.png">'
             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             f'<meta property="og:image:alt" content="{NAME}: every NBA team as a balance sheet">'
             '<meta name="twitter:card" content="summary_large_image">'
             f'<meta name="twitter:title" content="{a(full)}"><meta name="twitter:description" content="{a(desc)}">'
-            f'<meta name="twitter:image" content="{SITE}og.png">'
+            f'<meta name="twitter:image" content="{SITE}img/og.png">'
             "<!--/seo-->"), full
 
 

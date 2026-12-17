@@ -55,12 +55,13 @@ def when(dt):
 
 def pages():
     rows = []
-    for path in sorted(glob.glob("*.html")):
-        if path in SKIP_PAGES:
+    for path in sorted(glob.glob("site/*.html")):
+        name = os.path.basename(path)
+        if name in SKIP_PAGES or name == "404.html":
             continue
         with open(path, encoding="utf-8") as f:
             m = re.search(r"<title>([^<$]+)</title>", f.read())
-        title = "Home" if path == "home.html" else (m.group(1).split("·")[0].strip() if m else path)
+        title = "Home" if name == "home.html" else (m.group(1).split("·")[0].strip() if m else name)
         rows.append(f"[{title}]({path})")
     return rows
 

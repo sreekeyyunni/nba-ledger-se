@@ -1,14 +1,14 @@
 // The public site on Cloudflare (static assets only, no server code), replacing GitHub Pages so the repo
 // can go private. Cloudflare's Workers Builds deploys it on every push to main (set up once in the
 // Cloudflare dashboard, see docs/CLOUDFLARE_HOSTING.md); the files are served as they are, no build step.
-// What is NOT published is listed in .assetsignore (pipeline code, workflows, docs, the AI GM Worker).
+// What is NOT published is listed in site/.assetsignore; only site/ is published (pipeline code, workflows, docs and the AI GM Worker sit outside it).
 // The AI GM Worker is separate: worker/wrangler.toml, deployed by .github/workflows/deploy-worker.yml.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "second-apron",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": ".",
+    "directory": "./site",   // site/data links to ../data; wrangler follows the link when it uploads
     "not_found_handling": "404-page"
     // html_handling stays the default: /gm.html redirects to /gm (query and #hash kept), / serves index.html
   },

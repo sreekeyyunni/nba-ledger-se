@@ -8,7 +8,7 @@ every game-score point above or below it moves his trade value by $0.25M, capped
 $10M either way. The Monday refresh re-prices everyone from full-season stats, so this
 is only the nudge between refreshes.
 
-Box scores are kept in pipeline/data/game_lines.csv (three weeks), so each run asks
+Box scores are kept in data/game_lines.csv (three weeks), so each run asks
 ESPN only for games it hasn't seen: about ten small requests a run.
 Writes data/live_values.csv.
 """
@@ -22,7 +22,7 @@ from pathlib import Path
 import bref
 
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "../data")
-LINES = Path(__file__).parent / "data" / "game_lines.csv"
+LINES = DATA / "game_lines.csv"   # the site reads it too (js/livevalue.js)
 SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={ymd}"
 SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={id}"
 CODES = {"BKN": "BRK", "CHA": "CHO", "PHX": "PHO", "GS": "GSW", "NY": "NYK", "NO": "NOP",

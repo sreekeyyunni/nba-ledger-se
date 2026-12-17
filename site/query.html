@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" href="img/icon-192.png"><meta name="theme-color" content="#0A0B0E"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Second Apron"><link rel="apple-touch-startup-image" href="img/splash/375x667@2.png" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/414x896@2.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/375x812@3.png" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/390x844@3.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/393x852@3.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/402x874@3.png" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/414x896@3.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/420x912@3.png" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/428x926@3.png" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/430x932@3.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/440x956@3.png" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/466x678@3.png" media="(device-width:466px) and (device-height:678px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/626x890@3.png" media="(device-width:626px) and (device-height:890px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><!--/pwa--><!--seo--><meta name="description" content="Ask the NBA contract and cap data a question in plain English and get a table and chart back."><link rel="canonical" href="https://sreekeyyunni.github.io/nba-ledger-se/query.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Second Apron"><meta property="og:title" content="Ledger query · The Second Apron"><meta property="og:description" content="Ask the NBA contract and cap data a question in plain English and get a table and chart back."><meta property="og:url" content="https://sreekeyyunni.github.io/nba-ledger-se/query.html"><meta property="og:image" content="https://sreekeyyunni.github.io/nba-ledger-se/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Second Apron: every NBA team as a balance sheet"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ledger query · The Second Apron"><meta name="twitter:description" content="Ask the NBA contract and cap data a question in plain English and get a table and chart back."><meta name="twitter:image" content="https://sreekeyyunni.github.io/nba-ledger-se/img/og.png"><!--/seo--><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ledger query · The Second Apron</title>
+
+<style>
+
+/* Layout: same shell as Tough spots; table rules as on Predictions. A question box, example questions, then the result table and an inline SVG chart. */
+:root{--bg:#F2F4F9;--surface:#fff;--ink:#0B1B33;--muted:#4F5D78;--line:#D8DEEA;--accent:#D6177A;--good:#15803D;--bad:#B91C1C;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071226;--surface:#0E1E38;--ink:#E8EDF7;--muted:#98A6C2;--line:#213456;--accent:#FF4FA8;--good:#4ADE80;--bad:#F87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#071226;--surface:#0E1E38;--ink:#E8EDF7;--muted:#98A6C2;--line:#213456;--accent:#FF4FA8;--good:#4ADE80;--bad:#F87171;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,-apple-system,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+h1{font:700 clamp(30px,6vw,46px)/1.05 'Barlow Condensed','Arial Narrow',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:8px 0 10px}
+h2{font:700 14px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 4px}
+.lede{font-size:16px;color:var(--muted);max-width:680px;margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.card>p.sub{margin:0 0 10px;color:var(--muted);font-size:13px}
+ol{list-style:none;margin:0;padding:0;counter-reset:r}
+li{counter-increment:r;display:grid;grid-template-columns:28px 26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+li::before{content:counter(r);font:700 18px 'Barlow Condensed','Arial Narrow',sans-serif;color:var(--accent);text-align:center}
+li img{width:26px;height:26px;object-fit:contain}
+li b{display:block;font-size:15px}li span.why{display:block;color:var(--muted);font-size:13px}
+.btn{display:inline-block;font:600 12.5px system-ui,sans-serif;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:5px 9px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--accent);color:var(--bg)}.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:ui-monospace,Menlo,monospace;font-size:13px;white-space:nowrap}
+.neg{color:var(--bad)}.pos{color:var(--good)}
+.sublist h3{font:600 13px system-ui,sans-serif;margin:12px 0 2px}
+.note{color:var(--muted);font-size:12.5px;max-width:760px}
+#ex .btn{white-space:normal;text-align:left;max-width:100%;margin-bottom:4px}
+@media (max-width:520px){li{grid-template-columns:22px 22px minmax(0,1fr)}li .btn,li .num{grid-column:3}}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font:500 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+</style></head><body>
+<script src="js/nav.js?v=20261216b" data-page="query"></script>
+<main>
+<h1>Ledger query</h1>
+<p class="lede">Ask the contract, cap and picks data a question in plain English. AI turns it into a filter and sort, and you get a table and chart back.</p>
+<section class="card">
+<form id="qf"><h2><label for="q">Your question</label></h2>
+<p class="sub"><input id="q" maxlength="300" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)" placeholder="e.g. Best value contracts on teams over the second apron"></p>
+<p class="sub" id="ex"></p>
+<button class="btn" type="submit" id="go">Run query</button></form>
+</section>
+<section class="card" id="res" hidden><h2 id="sum"></h2><p class="sub" id="plan"></p><div id="chart"></div><div class="tablewrap"><table id="t"></table></div></section>
+<p class="note">Data: trade values and salaries (weekly, Basketball Reference contracts), team payroll against the cap, tax and aprons, and every game pick this season. AI-generated query plans can misread a question: the plan is shown under each answer so you can check it.</p>
+</main>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var EAST="ATL BOS BRK CHO CHI CLE DET IND MIA MIL NYK ORL PHI TOR WAS".split(" ");
+var COLS={trade_values:["Player","Team","Conf","Pos","Age","years_left","total_salary_m","salary_2026_27_m","trade_value_m","sv_y1","rookie_scale"],
+  team_cap:["Team","Conf","payroll_m","cap_m","tax_m","apron1_m","apron2_m","status","over_tax_m","over_apron1_m","over_apron2_m"],
+  predictions:["date","away","home","home_prob","home_margin","pick","status","correct","away_pts","home_pts"]};
+var OPS=["=","!=",">",">=","<","<=","contains","in"],DATA={},URL0="https://nba-gm-proxy.sreekar-e.workers.dev/query";
+var EX=["Wings under 26 making under $18M with positive surplus value","Top 10 teams by 2nd-apron exposure","Biggest positive surplus contracts in the East"];
+function csv(t){var r=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);r.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}var h=r.shift();return r.filter(function(x){return x.length>1}).map(function(x){var o={};h.forEach(function(k,i){o[k]=x[i]});return o})}
+function get(n){return fetch("data/"+n+".csv").then(function(r){if(!r.ok)throw 0;return r.text()}).then(csv)}
+var ready=Promise.all([get("trade_values"),get("team_cap"),get("predictions"),get("positions").catch(function(){return[]})]).then(function(d){
+  var pos={};d[3].forEach(function(r){pos[r.Player]=r.Pos});
+  var conf=function(t){return EAST.indexOf(t)>=0?"East":"West"};
+  DATA.trade_values=d[0].map(function(r){r.Conf=conf(r.Team);r.Pos=pos[r.Player]||"";return r});
+  DATA.team_cap=d[1].map(function(r){r.Conf=conf(r.Team);["tax","apron1","apron2"].forEach(function(k){r["over_"+k+"_m"]=(+r.payroll_m-+r[k+"_m"]).toFixed(2)});return r});
+  DATA.predictions=d[2].filter(function(r){return r.mode==="live"});
+});
+function schemas(){var o={};Object.keys(COLS).forEach(function(k){var s=DATA[k]&&DATA[k][0]||{};o[k]=COLS[k].map(function(c){var v=s[c];return c+":"+(v!==""&&!isNaN(+v)?"number":"text")+(v!=null?" e.g. "+String(v).slice(0,20):"")})});return o}
+function isNum(v){return v!==""&&v!=null&&!isNaN(+v)}
+function test(r,f){var a=r[f.col],b=f.val;
+  if(f.op==="contains")return String(a).toLowerCase().indexOf(String(b).toLowerCase())>=0;
+  if(f.op==="in")return String(b).split(",").map(function(x){return x.trim().toLowerCase()}).indexOf(String(a).toLowerCase())>=0;
+  if(isNum(a)&&isNum(b)){a=+a;b=+b}else{a=String(a).toLowerCase();b=String(b).toLowerCase()}
+  return f.op==="="?a==b:f.op==="!="?a!=b:f.op===">"?a>b:f.op===">="?a>=b:f.op==="<"?a<b:a<=b}
+// The plan is data: re-check it here against the same allow-list before running it
+function run(p){var cols=COLS[p.dataset];if(!cols)throw new Error("Unknown dataset");
+  (p.filters||[]).forEach(function(f){if(cols.indexOf(f.col)<0||OPS.indexOf(f.op)<0)throw new Error("Unsafe filter")});
+  var rows=DATA[p.dataset].filter(function(r){return (p.filters||[]).every(function(f){return test(r,f)})});
+  if(p.sortBy&&cols.indexOf(p.sortBy)>=0){var k=p.sortBy,d=p.sortDir==="asc"?1:-1;rows.sort(function(x,y){var a=x[k],b=y[k];return (isNum(a)&&isNum(b)?(+a-+b):String(a).localeCompare(String(b)))*d})}
+  return {cols:cols,rows:rows.slice(0,Math.max(1,Math.min(50,+p.limit||15))),total:rows.length}}
+function chart(p,rows){var el=$("#chart");el.innerHTML="";var x=p.xCol,y=p.yCol,cols=COLS[p.dataset];
+  if(p.chartType==="none"||cols.indexOf(x)<0||cols.indexOf(y)<0||!rows.length)return;
+  var W=Math.max(300,el.clientWidth||600),acc="var(--accent)",mut="var(--muted)";
+  if(p.chartType==="bar"){var v=rows.map(function(r){return +r[y]||0}),mx=Math.max.apply(null,v.map(Math.abs))||1,lw=Math.min(170,W*.35),h=22;
+    el.innerHTML='<svg role="img" aria-label="'+esc(y)+' by '+esc(x)+'" width="100%" height="'+(rows.length*h+8)+'" viewBox="0 0 '+W+' '+(rows.length*h+8)+'">'+rows.map(function(r,i){var w=(W-lw-70)*Math.abs(v[i])/mx;
+      return '<text x="'+(lw-6)+'" y="'+(i*h+15)+'" text-anchor="end" font-size="12" fill="currentColor">'+esc(String(r[x]).slice(0,24))+'</text><rect x="'+lw+'" y="'+(i*h+4)+'" width="'+w.toFixed(1)+'" height="14" rx="2" fill="'+(v[i]<0?"var(--bad)":acc)+'"/><text x="'+(lw+w+4)+'" y="'+(i*h+15)+'" font-size="11.5" fill="'+mut+'">'+v[i].toFixed(1)+'</text>'}).join("")+'</svg>'}
+  else{var pts=rows.filter(function(r){return isNum(r[x])&&isNum(r[y])});if(!pts.length)return;var xs=pts.map(function(r){return +r[x]}),ys=pts.map(function(r){return +r[y]}),H=300,m=36;
+    var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),sx=function(v){return m+(W-2*m)*(v-x0)/((x1-x0)||1)},sy=function(v){return H-m-(H-2*m)*(v-y0)/((y1-y0)||1)};
+    el.innerHTML='<svg role="img" aria-label="'+esc(y)+' against '+esc(x)+'" width="100%" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><line x1="'+m+'" y1="'+(H-m)+'" x2="'+(W-m)+'" y2="'+(H-m)+'" stroke="'+mut+'"/><line x1="'+m+'" y1="'+m+'" x2="'+m+'" y2="'+(H-m)+'" stroke="'+mut+'"/>'+
+      '<text x="'+(W-m)+'" y="'+(H-8)+'" text-anchor="end" font-size="11" fill="'+mut+'">'+esc(x)+' →</text><text x="'+(m+4)+'" y="'+(m-8)+'" font-size="11" fill="'+mut+'">↑ '+esc(y)+'</text>'+
+      pts.map(function(r){var lab=r.Player||r.Team||"";return '<circle cx="'+sx(+r[x]).toFixed(1)+'" cy="'+sy(+r[y]).toFixed(1)+'" r="4" fill="'+acc+'"><title>'+esc(lab+": "+x+" "+r[x]+", "+y+" "+r[y])+'</title></circle>'}).join("")+'</svg>'}}
+function show(p){var o=run(p),cols=o.cols.filter(function(c){return o.rows.some(function(r){return r[c]!==""&&r[c]!=null})});
+  $("#sum").textContent=p.summary||"Results";
+  $("#plan").textContent="Plan: "+p.dataset+(p.filters&&p.filters.length?" where "+p.filters.map(function(f){return f.col+" "+f.op+" "+f.val}).join(" and "):"")+(p.sortBy?", sorted by "+p.sortBy+" "+p.sortDir:"")+" · showing "+o.rows.length+" of "+o.total;
+  $("#t").innerHTML="<thead><tr>"+cols.map(function(c){return '<th'+(isNum(o.rows[0]&&o.rows[0][c])?' class="num"':"")+'>'+esc(c)+'</th>'}).join("")+"</tr></thead><tbody>"+
+    (o.rows.map(function(r){return "<tr>"+cols.map(function(c){return '<td'+(isNum(r[c])?' class="num"':"")+'>'+esc(r[c])+'</td>'}).join("")+"</tr>"}).join("")||'<tr><td>No rows match.</td></tr>')+"</tbody>";
+  $("#res").hidden=false;chart(p,o.rows)}
+function ask(q){q=String(q||"").trim();if(!q)return;$("#q").value=q;$("#go").disabled=true;$("#res").hidden=false;$("#sum").textContent="Thinking…";$("#plan").textContent="";$("#t").innerHTML="";$("#chart").innerHTML="";
+  ready.then(function(){return fetch(URL0,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q,schemas:schemas()})})}).then(function(r){
+    if(r.status===429)throw new Error("Lots of questions right now. Try again in a minute.");return r.json().then(function(d){if(!r.ok||!d.plan)throw new Error(d&&d.error||"The query helper didn't answer. Try again.");return d.plan})})
+  .then(show).catch(function(e){$("#sum").textContent=e&&e.message||"Couldn't run that query."}).then(function(){$("#go").disabled=false})}
+$("#ex").innerHTML="Try: "+EX.map(function(x,i){return '<button type="button" class="btn" data-i="'+i+'">'+esc(x)+'</button>'}).join(" ");
+$("#ex").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)ask(EX[+b.dataset.i])});
+$("#qf").addEventListener("submit",function(e){e.preventDefault();ask($("#q").value)});
+})();
+</script></body></html>

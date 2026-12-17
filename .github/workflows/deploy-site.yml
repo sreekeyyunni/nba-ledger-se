@@ -1,0 +1,43 @@
+# Publishes the public site to GitHub Pages: the site/ folder as it is (no build step), with
+# site/data -> ../data followed, so the URLs stay https://sreekeyyunni.github.io/nba-ledger-se/<page>.html.
+# Needs Settings > Pages > Source = "GitHub Actions" (set once by the owner).
+#
+# Data jobs push with the Actions token, and those pushes don't start other workflows, so this
+# also runs when each job that commits data/ finishes. Retire this file at the Cloudflare cutover
+# (docs/CLOUDFLARE_HOSTING.md): Cloudflare then deploys site/ on every push by itself.
+name: Deploy site
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "data/**", ".github/workflows/deploy-site.yml"]
+  workflow_run:
+    workflows: ["Nightly data", "Weekly data", "Trade rumors", "Injury watch", "Film room", "Sentiment", "Weekly digest"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-slim   # 1-CPU runner: a few seconds of tar and upload
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main   # a workflow_run should publish main as it is now, with the data just pushed
+      - name: Check the site folder
+        run: |
+          test -L site/data && test -f site/data/predictions.csv
+          test -f site/index.html && test -f site/home.html && test -f site/js/nav.js
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
