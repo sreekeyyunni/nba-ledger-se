@@ -22,6 +22,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import gemini_call
+from voice import VOICE
 
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "../data")
 OUT = DATA / "daily_recap.json"
@@ -40,6 +41,12 @@ def num(x):
         return float(x)
     except (TypeError, ValueError):
         return None
+
+
+def money(x):
+    """-96.36 -> '-$96.36M' (not '$-96.36M'); text that isn't a number passes through."""
+    v = num(x)
+    return f"{'-' if v < 0 else ''}${abs(v):g}M" if v is not None else f"${x}M"
 
 
 def context():
@@ -70,8 +77,8 @@ def context():
     for n in sorted(named):
         r = tv.get(n)
         if r:
-            contracts.append(f"{n} (team on file {r['Team']}, may predate a trade): ${r['salary_2026_27_m']}M this season, {r['years_left']} yrs, "
-                             f"${r['total_salary_m']}M total left, trade value ${r['trade_value_m']}M")
+            contracts.append(f"{n} (team on file {r['Team']}, may predate a trade): {money(r['salary_2026_27_m'])} this season, {r['years_left']} yrs, "
+                             f"{money(r['total_salary_m'])} total left, trade value {money(r['trade_value_m'])}")
 
     lines = ["TRADE VALUE MOVERS THIS WEEK (kind | player or team | team | value $M | last week $M | change $M | rank | last rank):"]
     lines += [f"{r['kind']} | {r['key']} | {r['team']} | {r['value']} | {r['prev_value']} | {r['change']:+} | {r['rank']} | {r['prev_rank']}"
@@ -95,19 +102,22 @@ def context():
 SCHEMA = {
     "type": "object",
     "properties": {
-        "headline": {"type": "string", "description": "One punchy line, under 90 characters."},
+        "headline": {"type": "string", "description": "One hooky line with a point of view, under 90 characters; not a list of stories."},
         "bullets": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"}},
     },
     "required": ["headline", "bullets"],
 }
 
-SYSTEM = """You host a sharp NBA front-office podcast segment called the Daily Front-Office Briefing.
-Write for busy fans who didn't watch. Use ONLY the data given: every number you cite (contract $M,
-trade value $M, change $M, win probability %, scores) must appear in it exactly. Always write money
-with a dollar sign and M, e.g. "+$17.7M to $37.17M of trade value", never a bare number. Never invent
-players, trades or stats. Each bullet is 1-2 sentences, under 45 words, opinionated like a cap
-analyst, and cites at least one exact number. Cover three different stories: e.g. a value mover,
-a transaction and its contract, and tonight's most interesting pick. Use plain text, no markdown."""
+SYSTEM = """You write the Daily Front-Office Briefing: three quick takes for busy fans who didn't watch.
+Use ONLY the data given: every number you cite (contract $M, trade value $M, change $M, win probability %,
+scores) must appear in it exactly. Always write money with a dollar sign and M, e.g. "+$17.7M to $37.17M
+of trade value", never a bare number. Never invent players, trades or stats. Each bullet is 1-2
+sentences, under 50 words: open with the take, back it with one or two exact numbers, end on what it
+means (the decision it forces, who wins the deal, why tonight's game matters). Cover three different
+stories: e.g. a value mover, a transaction and its contract, and tonight's most interesting pick.
+The headline is a hook a fan would click, not a list of three stories. Plain text, no markdown.
+
+""" + VOICE
 
 
 def main():

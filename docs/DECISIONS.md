@@ -6,6 +6,11 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-17: Gemini write-ups (briefing, edge notes, weekly digest, film room, injury lines, AI GM chat) get one
+  house voice, `VOICE` in `pipeline/voice.py` (mirrored in `worker/worker.js`): owner found them robotic and wants
+  the feel of top NBA columnists. Lead with a take, one or two numbers, say what they mean; no stat dumps or filler.
+  Style only: the fact rules stay, and no real writer is named or imitated on the site. Adds ~350 input tokens a call.
+
 - 2026-12-17: Page code moves out of the HTML into `site/js/pages/<page>.js` (owner asked why the repo was "more HTML
   than JS": 61% of the page files was inline JavaScript). Plain script files, still no build step or framework; React was
   considered and not chosen (rewrite of every page, build step, Gemini handoff can't run builds). Next: shared helpers

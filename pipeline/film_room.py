@@ -30,6 +30,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import gemini_call
+from voice import VOICE
 from video_scout import HIGHLIGHT, feed, teams_in, video_part
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -72,8 +73,12 @@ SCHEMA = {
 PROMPT = """You are an NBA film-room analyst. Watch this official highlight clip ({title}) and tag
 3 to 8 key plays, at least 2 for each team ({teams}) when the clip shows them. For each: which team ran it ({teams}), the play type (P&R = pick-and-roll,
 transition, iso, spot-up, post, putback), the result, the players involved, and in one sentence why it
-worked or failed (screen angle, help defense, mismatch, pace...). Report only what is shown in the
-video. Do not guess names you can't see or hear. Return JSON."""
+worked or failed (screen angle, help defense, mismatch, pace...), said the way a film-room analyst
+would on a broadcast breakdown: name who got beat and how, e.g. "the big sags on the screen, so the guard walks
+into an elbow pull-up." Report only what is shown in the video. Do not guess names you can't see or hear.
+Return JSON.
+
+""" + VOICE
 
 
 def schema_for(teams):

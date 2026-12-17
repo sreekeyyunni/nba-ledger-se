@@ -21,6 +21,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import gemini_call
+from voice import VOICE
 
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "../data")
 OUT = DATA / "edge_notes.json"
@@ -88,7 +89,7 @@ SCHEMA = {
     "type": "object",
     "properties": {"notes": {"type": "array", "items": {"type": "object", "properties": {
         "matchup": {"type": "string", "description": "Exactly as given, e.g. 'MIN @ PHO'."},
-        "why_model_disagrees": {"type": "string", "description": "One punchy analytical sentence, under 35 words."}},
+        "why_model_disagrees": {"type": "string", "description": "One sentence with a point of view, under 35 words."}},
         "required": ["matchup", "why_model_disagrees"]}}},
     "required": ["notes"],
 }
@@ -99,7 +100,10 @@ the facts given: team ratings and form, injuries the model counted, the spread, 
 number. Point to a concrete driver: the rating gap, the model's margin vs. the spread, an injury the model
 counted (or a film note it may be missing), or a star listed out whose value the model may under- or over-weight.
 Use the generic "market likely knows something the model doesn't" explanation for at most ONE game, and vary
-your wording across games. No markdown, no betting advice."""
+your wording across games: never open two notes the same way (not "The market..." every time). No markdown,
+no betting advice.
+
+""" + VOICE
 
 
 def main():
