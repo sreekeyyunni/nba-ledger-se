@@ -1,29 +1,74 @@
 {
- "updated_at": "2026-12-17T04:12:24+00:00",
+ "updated_at": "2026-12-17T06:05:26+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
    "name": "ESPN",
    "ok": true,
-   "items": 1
+   "items": 2
   },
   {
    "name": "RealGM",
    "ok": true,
-   "items": 0
+   "items": 1
   },
   {
    "name": "CBS Sports",
    "ok": true,
-   "items": 2
+   "items": 1
   }
  ],
  "gemini_calls": {
   "2026-12-15": 1,
   "2026-12-16": 3,
-  "2026-12-17": 2
+  "2026-12-17": 3
  },
  "items": [
+  {
+   "title": "2026-27 NBA trade grades: Aaron Gordon, Michael Porter Jr. and more deals",
+   "url": "https://www.espn.com/nba/story/_/id/50423627/2026-27-nba-trade-grades-contracts-new-deals-rosters-teams",
+   "published": "2026-12-17T05:32:09Z",
+   "snippet": "We're grading the biggest NBA trades of the season, including the deal that sent Gordon, Nnaji and picks to the Clippers for Hachimura, Jones Jr. and Dunn.",
+   "source": "ESPN",
+   "id": "01c5621f3061",
+   "kind": "agreed",
+   "teams": [
+    "LAC",
+    "NOP"
+   ],
+   "players": [
+    {
+     "name": "Michael Porter Jr.",
+     "team": "NOP"
+    },
+    {
+     "name": "Aaron Gordon",
+     "team": "LAC"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "LAC",
+     "NOP"
+    ],
+    "moves": [
+     {
+      "player": "Michael Porter Jr.",
+      "from": "NOP",
+      "to": "LAC"
+     },
+     {
+      "player": "Aaron Gordon",
+      "from": "LAC",
+      "to": "NOP"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "This article grades a completed trade involving Aaron Gordon, Michael Porter Jr. and other players.",
+   "by": "gemini",
+   "seen_at": "2026-12-17T06:05:26+00:00"
+  },
   {
    "title": "Sources: Nuggets trading Gordon to Clippers for Hachimura, Jones, Dunn",
    "url": "https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players",
@@ -158,6 +203,46 @@
    "summary": "The Nuggets traded Aaron Gordon and picks to the Clippers for Rui Hachimura, Derrick Jones Jr., and Kris Dunn.",
    "by": "gemini",
    "seen_at": "2026-12-17T04:12:24+00:00"
+  },
+  {
+   "title": "Nuggets Acquire Rui Hachimura, Derrick Jones Jr., Kris Dunn From Clippers For Aaron Gordon, 2031 FRP",
+   "url": "https://basketball.realgm.com/wiretap/288870/Nuggets-Acquire-Rui-Hachimura-Derrick-Jones-Jr-Kris-Dunn-From-Clippers-For-Aaron-Gordon-2031-FRP",
+   "published": "2026-12-17T03:18:56+00:00",
+   "snippet": "The Denver Nuggets are trading Aaron Gordon, Zeke Nnaji, a 2031 first-round pick via the Cleveland Cavaliers and a second-round pick to the Los Angeles Clippers for Rui Hachimura, Derrick Jones Jr. and Kris Dunn, sources told ESPN. The deal came together on the night of the…",
+   "source": "RealGM",
+   "id": "9452a75c34ec",
+   "kind": "agreed",
+   "teams": [
+    "DEN",
+    "LAC",
+    "CLE"
+   ],
+   "players": [
+    {
+     "name": "Kris Dunn",
+     "team": "DEN"
+    },
+    {
+     "name": "Derrick Jones Jr.",
+     "team": "DEN"
+    },
+    {
+     "name": "Zeke Nnaji",
+     "team": "LAC"
+    },
+    {
+     "name": "Rui Hachimura",
+     "team": "DEN"
+    },
+    {
+     "name": "Aaron Gordon",
+     "team": "LAC"
+    }
+   ],
+   "deal": null,
+   "summary": "The Nuggets traded Aaron Gordon and Zeke Nnaji to the Clippers in exchange for Rui Hachimura, Derrick Jones Jr. and Kris Dunn.",
+   "by": "gemini",
+   "seen_at": "2026-12-17T06:05:26+00:00"
   },
   {
    "title": "Nuggets Eyeing Derrick Jones Jr., Kris Dunn, Max Strus In Clippers Talks",

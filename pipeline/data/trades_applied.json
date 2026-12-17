@@ -1,9 +1,9 @@
 {
- "aaron gordon|LAC": {
-  "from": "DEN",
-  "move": "agreed 2026-12-16",
+ "aaron gordon|NOP": {
+  "from": "LAC",
+  "move": "reported 2026-12-17 (ESPN)",
   "salary_m": 33.658,
-  "to": "LAC"
+  "to": "NOP"
  },
  "derrick jones|DEN": {
   "from": "LAC",
@@ -22,6 +22,12 @@
   "move": "agreed 2026-12-16",
   "salary_m": 5.685,
   "to": "DEN"
+ },
+ "michael porter|LAC": {
+  "from": "NOP",
+  "move": "reported 2026-12-17 (ESPN)",
+  "salary_m": 40.806,
+  "to": "LAC"
  },
  "michael porter|NOP": {
   "from": "BRK",
