@@ -1,16 +1,16 @@
 {
- "updated_at": "2026-12-17T16:07:14+00:00",
+ "updated_at": "2026-12-17T19:07:27+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
    "name": "ESPN",
    "ok": true,
-   "items": 0
+   "items": 1
   },
   {
    "name": "RealGM",
    "ok": true,
-   "items": 1
+   "items": 0
   },
   {
    "name": "CBS Sports",
@@ -24,6 +24,96 @@
   "2026-12-17": 3
  },
  "items": [
+  {
+   "title": "Why Keaton Wagler could be the biggest fantasy winner of the Aaron Gordon trade",
+   "url": "https://www.espn.com/fantasy/basketball/story/_/id/50809277/fantasy-basketball-trade-aaron-gordon-nuggets",
+   "published": "2026-12-17T16:52:05Z",
+   "snippet": "Eric Moody outlines the fantasy impact on both the Nuggets and Clippers following their trade.",
+   "source": "ESPN",
+   "id": "5c0ead5fb7b2",
+   "kind": "rumor",
+   "teams": [
+    "DEN",
+    "LAC"
+   ],
+   "players": [
+    {
+     "name": "Keaton Wagler",
+     "team": "LAC"
+    },
+    {
+     "name": "Aaron Gordon",
+     "team": "LAC"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "DEN",
+     "LAC"
+    ],
+    "moves": [
+     {
+      "player": "Keaton Wagler",
+      "from": "LAC",
+      "to": "DEN"
+     },
+     {
+      "player": "Aaron Gordon",
+      "from": "LAC",
+      "to": "DEN"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-17T19:07:27+00:00"
+  },
+  {
+   "title": "NBA rumors: Latest on Anthony Davis trade speculation, plus what could be next for Aaron Gordon",
+   "url": "https://www.cbssports.com/nba/news/nba-trade-rumors-anthony-davis-wizards-sixers-celtics-aaron-gordon-clippers-kawhi-leonard/",
+   "published": "2026-12-17T15:59:41+00:00",
+   "snippet": "Here's what's going on around the league on Thursday, Dec. 17",
+   "source": "CBS Sports",
+   "id": "7ed2bd93567c",
+   "kind": "rumor",
+   "teams": [
+    "LAC",
+    "WAS"
+   ],
+   "players": [
+    {
+     "name": "Aaron Gordon",
+     "team": "LAC"
+    },
+    {
+     "name": "Anthony Davis",
+     "team": "WAS"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "LAC",
+     "WAS"
+    ],
+    "moves": [
+     {
+      "player": "Aaron Gordon",
+      "from": "LAC",
+      "to": "WAS"
+     },
+     {
+      "player": "Anthony Davis",
+      "from": "WAS",
+      "to": "LAC"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-17T19:07:27+00:00"
+  },
   {
    "title": "Brad Stevens, Celtics Sign Contract Extension",
    "url": "https://basketball.realgm.com/wiretap/288880/Brad-Stevens-Celtics-Sign-Contract-Extension",
