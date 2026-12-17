@@ -1,0 +1,56 @@
+{
+ "aaron gordon|LAC": {
+  "from": "DEN",
+  "move": "agreed 2026-12-16",
+  "salary_m": 33.658,
+  "to": "LAC"
+ },
+ "derrick jones|DEN": {
+  "from": "LAC",
+  "move": "agreed 2026-12-16",
+  "salary_m": 10.476,
+  "to": "DEN"
+ },
+ "jordan poole|BRK": {
+  "from": "NOP",
+  "move": "official 2026-12-11",
+  "salary_m": 34.045,
+  "to": "BRK"
+ },
+ "kris dunn|DEN": {
+  "from": "LAC",
+  "move": "agreed 2026-12-16",
+  "salary_m": 5.685,
+  "to": "DEN"
+ },
+ "michael porter|NOP": {
+  "from": "BRK",
+  "move": "official 2026-12-11",
+  "salary_m": 40.806,
+  "to": "NOP"
+ },
+ "rui hachimura|DEN": {
+  "from": "LAC",
+  "move": "agreed 2026-12-16",
+  "salary_m": 14.0,
+  "to": "DEN"
+ },
+ "terance mann|NOP": {
+  "from": "BRK",
+  "move": "official 2026-12-11",
+  "salary_m": 15.5,
+  "to": "NOP"
+ },
+ "trey murphy|BRK": {
+  "from": "NOP",
+  "move": "official 2026-12-11",
+  "salary_m": 27.0,
+  "to": "BRK"
+ },
+ "zeke nnaji|LAC": {
+  "from": "DEN",
+  "move": "agreed 2026-12-16",
+  "salary_m": 7.467,
+  "to": "LAC"
+ }
+}

@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-17T01:56:59Z",
+  "updated_at": "2026-12-17T04:02:18Z",
   "windows": {
     "season": {
-      "games": 347,
-      "record": "226-121",
-      "brier_model": 0.217,
+      "games": 358,
+      "record": "234-124",
+      "brier_model": 0.2165,
       "brier_market": 0.204,
       "brier_market_games": 347,
       "brier_model_same_games": 0.217,
@@ -20,9 +20,9 @@
       }
     },
     "last_14_days": {
-      "games": 72,
-      "record": "43-29",
-      "brier_model": 0.2387,
+      "games": 83,
+      "record": "51-32",
+      "brier_model": 0.2339,
       "brier_market": 0.1979,
       "brier_market_games": 72,
       "brier_model_same_games": 0.2387,
@@ -41,15 +41,15 @@
   "calibration": [
     {
       "bucket": "50-60%",
-      "games": 103,
+      "games": 110,
       "predicted": 0.552,
-      "actual": 0.524
+      "actual": 0.536
     },
     {
       "bucket": "60-70%",
-      "games": 101,
+      "games": 103,
       "predicted": 0.645,
-      "actual": 0.634
+      "actual": 0.631
     },
     {
       "bucket": "70-80%",
@@ -59,15 +59,15 @@
     },
     {
       "bucket": "80-100%",
-      "games": 61,
-      "predicted": 0.862,
-      "actual": 0.836
+      "games": 63,
+      "predicted": 0.861,
+      "actual": 0.841
     }
   ],
   "diagnosis": [
-    "The model is too confident in the 70-80% bucket, predicting 0.748 while actual win rate was only 0.695 across 82 games.",
-    "The model lags the closing line with a Brier score of 0.217 versus the market's 0.204, while CLV samples with an average of -3.89 pts are too small at n=27 to judge reliably.",
-    "A major blind spot is overvaluing favorites; a concrete fix is to dampen high-probability outputs by penalizing extreme logistic regression weights."
+    "In the 70-80% bucket, the model predicted 0.748 but actual win rate was only 0.695 across 82 games, showing overconfidence in higher-probability picks.",
+    "The model trails the market with a 0.2165 Brier score versus 0.204 for the market over 347 games, though CLV sample size of 27 is too small to judge definitively.",
+    "The primary blind spot is overvaluing favorites, evidenced by a poor -3.89 avg_pts CLV; a concrete fix is to penalize heavy home favorites in the power ratings."
   ],
-  "diagnosis_at": "2026-12-17T01:56:59Z"
+  "diagnosis_at": "2026-12-17T04:02:18Z"
 }

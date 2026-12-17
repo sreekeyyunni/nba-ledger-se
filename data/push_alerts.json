@@ -1,6 +1,15 @@
 {
- "updated_at": "2026-12-17T01:41:07Z",
+ "updated_at": "2026-12-17T04:02:21Z",
  "alerts": [
+  {
+   "id": "value:2026-12-16:Mikal Bridges",
+   "team": "NYK",
+   "kind": "value",
+   "title": "Mikal Bridges trade value down $4.1M",
+   "body": "5 pts, 1 reb, 3 ast vs NOP. Well below his recent norm.",
+   "url": "live.html",
+   "at": "2026-12-17T04:02:21Z"
+  },
   {
    "id": "injury:2026-12-16:GSW @ IND:Stephen Curry (out, 1.6 pts)",
    "team": "GSW",

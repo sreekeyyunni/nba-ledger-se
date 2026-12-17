@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-17T01:56:59Z",
+  "updated_at": "2026-12-17T04:02:15Z",
   "items": [
+    {
+      "title": "HEAT at GRIZZLIES | FULL GAME HIGHLIGHTS | December 16, 2026",
+      "url": "https://www.youtube.com/watch?v=YR0w7tu3xV4",
+      "teams": [
+        "MEM",
+        "MIA"
+      ],
+      "video_title": "HEAT at GRIZZLIES | FULL GAME HIGHLIGHTS | December 16, 2026",
+      "published": "2026-12-17T03:44:56+00:00",
+      "injury_notes": [
+        "Pippen returning from injury."
+      ],
+      "rotation_shifts": [],
+      "sentiment_signal": "neutral",
+      "sentiment_note": "Broadcasters provide a neutral game recap with play-by-play commentary.",
+      "analyzed_at": "2026-12-17T04:02:15Z"
+    },
     {
       "title": "Nuggets at Trail Blazers game highlights",
       "url": "https://www.youtube.com/watch?v=pUZyUhQgXNI",
@@ -202,20 +219,6 @@
       "sentiment_signal": "positive",
       "sentiment_note": "Cedric Coward was pleased with the blowout victory, praising Memphis's ball movement, spacing, and next-man-up mindset.",
       "analyzed_at": "2026-12-13T00:42:48Z"
-    },
-    {
-      "title": "Keyonte George hits game-winner vs Lakers",
-      "url": "https://www.youtube.com/watch?v=y_40LqyIcG4",
-      "teams": [
-        "UTA"
-      ],
-      "video_title": "The Jazz bench could not contain their excitement 🔥",
-      "published": "2026-12-12T18:55:33+00:00",
-      "injury_notes": [],
-      "rotation_shifts": [],
-      "sentiment_signal": "positive",
-      "sentiment_note": "The Jazz bench and Keyonte George erupt in ecstatic celebration after he hits a clutch step-back game-winning three-pointer.",
-      "analyzed_at": "2026-12-13T00:43:04Z"
     }
   ]
 }

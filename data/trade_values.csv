@@ -185,7 +185,7 @@ Kris Murray,MEM,26.0,1.0,5.32,5.32,9.07,9.07,,,,,,True,,0,0
 Jake LaRavia,LAL,25.0,1.0,6.0,6.0,9.06,9.06,,,,,,False,,0,0
 Fred VanVleet,HOU,32.0,1.0,25.0,25.0,8.91,8.91,,,,,,False,small sample,0,0
 Clint Capela,HOU,32.0,2.0,14.4,7.04,8.9,5.37,3.82,,,,,False,,0,0
-Kris Dunn,LAC,32.0,1.0,5.68,5.68,8.71,8.71,,,,,,False,,0,0
+Kris Dunn,DEN,32.0,1.0,5.68,5.68,8.71,8.71,,,,,,False,,0,0
 Pacôme Dadiet,NYK,21.0,2.0,8.36,2.98,8.42,4.73,3.99,,,,,True,small sample,0,0
 Tim Hardaway Jr.,MIA,34.0,1.0,6.5,6.5,8.38,8.38,,,,,,False,,0,0
 Miles Bridges,PHO,28.0,1.0,22.83,22.83,8.33,8.33,,,,,,False,,0,0
@@ -196,13 +196,13 @@ Jase Richardson,ORL,21.0,3.0,12.33,3.13,8.18,2.41,3.88,2.54,,,,True,,0,0
 Donte DiVincenzo,MIN,30.0,1.0,12.54,12.54,8.15,8.15,,,,,,False,,0,0
 Jordan McLaughlin,SAS,30.0,1.0,2.45,2.45,8.1,8.1,,,,,,False,small sample,0,0
 Myron Gardner,MIA,25.0,2.0,4.68,2.15,8.1,4.17,4.24,,,,,False,small sample,0,0
-Derrick Jones Jr.,LAC,29.0,1.0,10.48,10.48,8.09,8.09,,,,,,False,,0,0
+Derrick Jones Jr.,DEN,29.0,1.0,10.48,10.48,8.09,8.09,,,,,,False,,0,0
 Danny Wolf,BRK,22.0,3.0,11.58,2.94,8.05,2.01,3.63,3.13,,,,True,,0,0
 Anthony Gill,WAS,34.0,1.0,2.45,2.45,8.01,8.01,,,,,,False,,0,0
 Bogdan Bogdanović,HOU,34.0,1.0,2.45,2.45,7.94,7.94,,,,,,False,small sample,0,0
 Koa Peat,PHO,20.0,4.0,15.03,2.93,7.75,1.72,2.4,3.17,1.37,,,True,small sample,0,0
 Jabari Walker,PHI,24.0,1.0,2.58,2.58,7.65,7.65,,,,,,False,,0,0
-Trey Murphy III,NOP,26.0,3.0,87.0,27.0,7.59,3.36,3.48,1.18,,,,False,,0,0
+Trey Murphy III,BRK,26.0,3.0,87.0,27.0,7.59,3.36,3.48,1.18,,,,False,,0,0
 Precious Achiuwa,SAC,27.0,2.0,11.23,5.48,7.56,4.5,3.3,,,,,False,,0,0
 Jamaree Bouyea,PHO,27.0,1.0,2.58,2.58,7.56,7.56,,,,,,False,,0,0
 Jordan Clarkson,NYK,34.0,1.0,2.45,2.45,6.97,6.97,,,,,,False,,0,0.48
@@ -273,7 +273,7 @@ Jimmy Butler,GSW,37.0,1.0,56.83,56.83,-0.04,-0.04,,,,,,False,,0,0
 Dalton Knecht,LAL,25.0,1.0,4.2,4.2,-0.1,-0.1,,,,,,True,,0,0
 Gradey Dick,LAC,23.0,1.0,7.13,7.13,-0.11,-0.11,,,,,,True,,0,0
 Bennedict Mathurin,NOP,24.0,2.0,16.0,7.8,-0.34,-0.24,-0.1,,,,,False,,0,0
-Zeke Nnaji,DEN,26.0,2.0,14.93,7.47,-0.35,-0.42,0.07,,,,,False,,0,0
+Zeke Nnaji,LAC,26.0,2.0,14.93,7.47,-0.35,-0.42,0.07,,,,,False,,0,0
 Ryan Nembhard,CHO,23.0,1.0,2.15,2.15,-0.5,-0.5,,,,,,False,,0,0
 Gabe Vincent,SAC,30.0,1.0,1.97,1.97,-0.5,-0.5,,,,,,False,,0,0
 Georges Niang,GSW,33.0,1.0,2.45,2.45,-0.53,-0.53,,,,,,False,small sample,0,0
@@ -305,7 +305,7 @@ Cameron Johnson,DEN,30.0,1.0,23.06,23.06,-3.96,-3.96,,,,,,False,,0,0
 Marcus Smart,HOU,32.0,2.0,12.43,6.06,-4.23,-0.37,-4.17,,,,,False,,0,0
 Cole Anthony,MEM,26.0,2.0,7.4,3.7,-4.42,-2.34,-2.25,,,,,False,,0,0
 James Harden,CLE,37.0,3.0,96.54,30.65,2.97,5.44,-0.47,-2.38,,,,False,,7.4,0
-Rui Hachimura,LAC,28.0,2.0,28.0,14.0,-4.64,-1.89,-2.97,,,,,False,,0,0
+Rui Hachimura,DEN,28.0,2.0,28.0,14.0,-4.64,-1.89,-2.97,,,,,False,,0,0
 Luguentz Dort,ATL,27.0,1.0,18.22,18.22,-4.69,-4.69,,,,,,False,,0,0
 Caleb Wilson,CHI,20.0,4.0,48.52,10.68,-5.17,-5.96,-2.21,1.61,1.83,,,True,small sample,0,0.44
 Josh Green,UTA,26.0,1.0,14.68,14.68,-4.92,-4.92,,,,,,False,,0,0
@@ -355,14 +355,14 @@ Giannis Antetokounmpo,MIA,32.0,2.0,121.24,58.46,-3.94,-1.26,-2.9,,,,,False,,11.8
 Karl-Anthony Towns,NYK,31.0,2.0,118.09,57.08,-4.1,-1.35,-2.98,,,,,False,,12.34,0
 Kyle Kuzma,MIL,31.0,1.0,20.35,20.35,-16.79,-16.79,,,,,,False,,0,0
 Cade Cunningham,DET,25.0,4.0,222.69,50.11,-4.24,-0.93,-1.04,-1.1,-1.76,,,False,,12.71,0
-Terance Mann,BRK,30.0,2.0,31.5,15.5,-18.31,-7.94,-11.2,,,,,False,,0,0
+Terance Mann,NOP,30.0,2.0,31.5,15.5,-18.31,-7.94,-11.2,,,,,False,,0,0
 Andrew Nembhard,IND,27.0,2.0,40.55,19.55,-18.58,-8.31,-11.09,,,,,False,,0,0
 Damian Lillard,POR,36.0,4.0,117.57,35.92,-20.21,-4.47,-10.1,-1.22,-6.73,,,False,"split contract, small sample",0,0
 Jeremiah Fears,NOP,20.0,3.0,26.67,7.9,-20.53,-6.54,-6.82,-8.95,,,,True,,0,0
 De'Andre Hunter,SAC,29.0,1.0,24.91,24.91,-20.9,-20.9,,,,,,False,,0,0
 Darius Acuff Jr.,SAC,20.0,4.0,36.47,8.02,-22.25,-6.66,-6.97,-5.85,-5.19,,,True,small sample,0,0
 Tre Johnson,WAS,20.0,3.0,29.2,8.65,-22.86,-7.29,-7.61,-9.94,,,,True,,0,0
-Michael Porter Jr.,BRK,28.0,1.0,40.81,40.81,-23.23,-23.23,,,,,,False,,0,0
+Michael Porter Jr.,NOP,28.0,1.0,40.81,40.81,-23.23,-23.23,,,,,,False,,0,0
 Austin Reaves,LAL,28.0,4.0,184.76,41.24,-23.26,-1.74,-4.62,-7.63,-13.49,,,False,,0,0
 Draymond Green,GSW,36.0,1.0,27.68,27.68,-23.56,-23.56,,,,,,False,,0,0
 A.J. Green,MIL,27.0,4.0,45.0,10.04,-24.23,-3.36,-5.67,-8.22,-10.79,,,False,,0,0
@@ -372,7 +372,7 @@ Kyrie Irving,DAL,34.0,2.0,81.91,39.49,-25.7,-9.41,-17.59,,,,,False,small sample,
 Dennis Schröder,CHO,33.0,2.0,30.32,14.81,-25.8,-12.78,-14.06,,,,,False,,0,0
 Scottie Barnes,TOR,25.0,4.0,185.58,41.75,-6.49,-1.51,-1.66,-1.76,-2.47,,,False,,19.52,0
 Jrue Holiday,POR,36.0,2.0,72.0,34.8,-26.17,-10.02,-17.44,,,,,False,,0,0
-Jordan Poole,NOP,27.0,1.0,34.04,34.04,-26.85,-26.85,,,,,,False,,0,0
+Jordan Poole,BRK,27.0,1.0,34.04,34.04,-26.85,-26.85,,,,,,False,,0,0
 Josh Giddey,CHI,24.0,3.0,75.0,25.0,-26.99,-10.67,-9.67,-8.59,,,,False,,0,0
 Anthony Edwards,MIN,25.0,3.0,156.9,48.92,-7.27,-2.47,-2.63,-2.74,,,,False,,21.77,0
 Dorian Finney-Smith,ATL,33.0,3.0,40.01,13.34,-29.26,-8.47,-11.55,-11.78,,,,False,,0,0
@@ -388,7 +388,7 @@ Tyrese Haliburton,IND,26.0,3.0,156.9,48.92,-9.64,-3.13,-3.33,-4,,,,False,small s
 Aaron Nesmith,IND,27.0,3.0,51.39,11.0,-41.51,-8.23,-17.97,-19.42,,,,False,,0,0
 Dejounte Murray,PHO,30.0,2.0,63.54,32.79,-41.73,-21.14,-22.24,,,,,False,small sample,0,0
 Peyton Watson,CLE,24.0,4.0,88.0,20.47,-41.77,-11.19,-11.57,-11.9,-12.18,,,False,,0,0
-Aaron Gordon,DEN,31.0,3.0,109.05,33.66,-41.84,-9.65,-15.27,-21.06,,,,False,,0,0
+Aaron Gordon,LAC,31.0,3.0,109.05,33.66,-41.84,-9.65,-15.27,-21.06,,,,False,,0,0
 Patrick Williams,CHI,25.0,3.0,54.0,18.0,-46.06,-16.64,-16.55,-16.45,,,,False,,0,0
 Nikola Jović,MIA,23.0,4.0,62.4,16.2,-47.28,-14.84,-12.3,-12.31,-13.22,,,False,,0,0
 Shaedon Sharpe,POR,23.0,4.0,90.0,20.09,-50.06,-15.98,-12.34,-13.29,-14.19,,,False,,0,2.77

@@ -98,11 +98,11 @@ BRK,2026-27,Guaranteed,Nolan Traoré,4.002
 BRK,2026-27,Guaranteed,Keon Ellis,8.78
 BRK,2026-27,Guaranteed,Moritz Wagner,9.268
 BRK,2026-27,Guaranteed,Day'Ron Sharpe,10.0
-BRK,2026-27,Guaranteed,Michael Porter Jr.,40.806
 BRK,2026-27,Guaranteed,Egor Dëmin,7.234
 BRK,2026-27,Guaranteed,Mikel Brown Jr.,8.787
-BRK,2026-27,Guaranteed,Terance Mann,15.5
 BRK,2026-27,Guaranteed,Julius Randle,33.333
+BRK,2026-27,Guaranteed,Jordan Poole,34.045
+BRK,2026-27,Guaranteed,Trey Murphy III,27.0
 BRK,2027-28,Team option,Josh Minott,4.5
 BRK,2027-28,Cap hold,Noah Clowney,13.535
 BRK,2027-28,Team option,Danny Wolf,3.082
@@ -113,11 +113,11 @@ BRK,2027-28,Team option,Nolan Traoré,4.193
 BRK,2027-28,Guaranteed,Keon Ellis,9.22
 BRK,2027-28,Guaranteed,Moritz Wagner,9.732
 BRK,2027-28,Team option,Day'Ron Sharpe,10.0
-BRK,2027-28,Cap hold,Michael Porter Jr.,61.209
 BRK,2027-28,Team option,Egor Dëmin,7.578
 BRK,2027-28,Guaranteed,Mikel Brown Jr.,9.226
-BRK,2027-28,Guaranteed,Terance Mann,16.0
 BRK,2027-28,Player option,Julius Randle,35.802
+BRK,2027-28,Cap hold,Jordan Poole,51.067
+BRK,2027-28,Guaranteed,Trey Murphy III,29.0
 BRK,2027-28,Draft pick,"2027 1st (BRK, ~#4)",9.499
 BRK,2027-28,Draft pick,"2027 1st (BRK, ~#4)",9.499
 BRK,2027-28,Draft pick,"2027 1st (NYK, ~#23)",3.1
@@ -132,8 +132,8 @@ BRK,2028-29,Cap hold,Moritz Wagner,18.49
 BRK,2028-29,Cap hold,Day'Ron Sharpe,19.0
 BRK,2028-29,Team option,Egor Dëmin,9.64
 BRK,2028-29,Team option,Mikel Brown Jr.,9.666
-BRK,2028-29,Cap hold,Terance Mann,24.0
 BRK,2028-29,Cap hold,Julius Randle,53.704
+BRK,2028-29,Guaranteed,Trey Murphy III,31.0
 BRK,2028-29,Draft pick,"2028 1st (BRK, ~#7)",7.658
 CHI,2026-27,Team option,Leonard Miller,2.406
 CHI,2026-27,Guaranteed,Tre Jones,8.0
@@ -335,13 +335,14 @@ DEN,2026-27,Guaranteed,Tyus Jones,2.449
 DEN,2026-27,Guaranteed,DeMar DeRozan,2.449
 DEN,2026-27,Team option,DaRon Holmes,3.372
 DEN,2026-27,Team option,Julian Strawther,4.827
-DEN,2026-27,Guaranteed,Zeke Nnaji,7.467
+DEN,2026-27,Guaranteed,Derrick Jones Jr.,10.476
 DEN,2026-27,Guaranteed,Spencer Jones,6.0
+DEN,2026-27,Guaranteed,Rui Hachimura,14.0
 DEN,2026-27,Guaranteed,Cameron Johnson,23.062
 DEN,2026-27,Guaranteed,Nikola Jokić,59.033
-DEN,2026-27,Guaranteed,Aaron Gordon,33.658
 DEN,2026-27,Guaranteed,Christian Braun,21.552
 DEN,2026-27,Guaranteed,Jamal Murray,50.106
+DEN,2026-27,Guaranteed,Kris Dunn,5.685
 DEN,2026-27,Guaranteed,Alpha Diallo,1.358
 DEN,2026-27,Dead money,Waived / stretched salary,0.7
 DEN,2027-28,Cap hold,Trevon Brazile,2.58
@@ -350,20 +351,20 @@ DEN,2027-28,Cap hold,Tyus Jones,4.654
 DEN,2027-28,Cap hold,DeMar DeRozan,4.654
 DEN,2027-28,Team option,DaRon Holmes,5.547
 DEN,2027-28,Cap hold,Julian Strawther,12.067
-DEN,2027-28,Player option,Zeke Nnaji,7.467
+DEN,2027-28,Cap hold,Derrick Jones Jr.,19.905
 DEN,2027-28,Guaranteed,Spencer Jones,5.75
+DEN,2027-28,Team option,Rui Hachimura,14.0
 DEN,2027-28,Cap hold,Cameron Johnson,34.594
 DEN,2027-28,Player option,Nikola Jokić,62.842
-DEN,2027-28,Guaranteed,Aaron Gordon,36.351
 DEN,2027-28,Guaranteed,Christian Braun,23.276
 DEN,2027-28,Guaranteed,Jamal Murray,53.817
+DEN,2027-28,Cap hold,Kris Dunn,10.801
 DEN,2027-28,Cap hold,Alpha Diallo,2.58
 DEN,2027-28,Dead money,Waived / stretched salary,0.667
 DEN,2028-29,Cap hold,DaRon Holmes,10.54
-DEN,2028-29,Cap hold,Zeke Nnaji,14.187
 DEN,2028-29,Cap hold,Spencer Jones,10.925
+DEN,2028-29,Cap hold,Rui Hachimura,21.0
 DEN,2028-29,Cap hold,Nikola Jokić,65.912
-DEN,2028-29,Player option,Aaron Gordon,39.043
 DEN,2028-29,Guaranteed,Christian Braun,25.0
 DEN,2028-29,Guaranteed,Jamal Murray,57.529
 DET,2026-27,Guaranteed,Chaz Lanier,2.151
@@ -540,16 +541,15 @@ LAC,2026-27,Guaranteed,Kobe Sanders,2.622
 LAC,2026-27,Guaranteed,Yanic Konan Niederhäuser,2.881
 LAC,2026-27,Guaranteed,Bradley Beal,25.808
 LAC,2026-27,Team option,Gradey Dick,7.132
+LAC,2026-27,Guaranteed,Zeke Nnaji,7.467
 LAC,2026-27,Team option,Brook Lopez,9.188
-LAC,2026-27,Guaranteed,Derrick Jones Jr.,10.476
 LAC,2026-27,Guaranteed,Isaiah Jackson,7.0
-LAC,2026-27,Guaranteed,Rui Hachimura,14.0
 LAC,2026-27,Guaranteed,Max Strus,16.661
 LAC,2026-27,Guaranteed,Keaton Wagler,9.675
 LAC,2026-27,Guaranteed,Brandon Ingram,40.0
+LAC,2026-27,Guaranteed,Aaron Gordon,33.658
 LAC,2026-27,Guaranteed,Darius Garland,42.167
 LAC,2026-27,Team option,Nicolas Batum,5.882
-LAC,2026-27,Guaranteed,Kris Dunn,5.685
 LAC,2026-27,Dead money,Waived / stretched salary,2.2
 LAC,2027-28,Cap hold,Johni Broome,4.087
 LAC,2027-28,Guaranteed,Baba Miller,2.294
@@ -558,26 +558,26 @@ LAC,2027-28,Guaranteed,Kobe Sanders,2.753
 LAC,2027-28,Team option,Yanic Konan Niederhäuser,3.018
 LAC,2027-28,Player option,Bradley Beal,26.129
 LAC,2027-28,Cap hold,Gradey Dick,17.829
+LAC,2027-28,Player option,Zeke Nnaji,7.467
 LAC,2027-28,Cap hold,Brook Lopez,17.456
-LAC,2027-28,Cap hold,Derrick Jones Jr.,19.905
 LAC,2027-28,Guaranteed,Isaiah Jackson,6.4
-LAC,2027-28,Team option,Rui Hachimura,14.0
 LAC,2027-28,Cap hold,Max Strus,24.991
 LAC,2027-28,Guaranteed,Keaton Wagler,10.158
 LAC,2027-28,Player option,Brandon Ingram,41.905
+LAC,2027-28,Guaranteed,Aaron Gordon,36.351
 LAC,2027-28,Guaranteed,Darius Garland,44.887
 LAC,2027-28,Cap hold,Nicolas Batum,11.175
-LAC,2027-28,Cap hold,Kris Dunn,10.801
 LAC,2027-28,Draft pick,"2027 1st (OKC, ~#27)",2.797
 LAC,2028-29,Guaranteed,Baba Miller,2.694
 LAC,2028-29,Team option,Jordan Miller,5.0
 LAC,2028-29,Guaranteed,Kobe Sanders,2.884
 LAC,2028-29,Team option,Yanic Konan Niederhäuser,5.448
 LAC,2028-29,Guaranteed,Bradley Beal,19.383
+LAC,2028-29,Cap hold,Zeke Nnaji,14.187
 LAC,2028-29,Cap hold,Isaiah Jackson,12.16
-LAC,2028-29,Cap hold,Rui Hachimura,21.0
 LAC,2028-29,Team option,Keaton Wagler,10.642
 LAC,2028-29,Cap hold,Brandon Ingram,62.857
+LAC,2028-29,Player option,Aaron Gordon,39.043
 LAC,2028-29,Cap hold,Darius Garland,65.912
 LAL,2026-27,Guaranteed,Adou Thiero,2.151
 LAL,2026-27,Guaranteed,Kevon Looney,2.449
@@ -823,12 +823,12 @@ NOP,2026-27,Guaranteed,Bennedict Mathurin,7.805
 NOP,2026-27,Guaranteed,DeAndre Jordan,3.877
 NOP,2026-27,Team option,Yves Missi,3.513
 NOP,2026-27,Guaranteed,Derik Queen,5.416
+NOP,2026-27,Guaranteed,Michael Porter Jr.,40.806
 NOP,2026-27,Guaranteed,Jeremiah Fears,7.896
-NOP,2026-27,Guaranteed,Jordan Poole,34.045
+NOP,2026-27,Guaranteed,Terance Mann,15.5
 NOP,2026-27,Guaranteed,Jalen Green,36.251
 NOP,2026-27,Guaranteed,Herbert Jones,14.899
 NOP,2026-27,Guaranteed,Saddiq Bey,6.441
-NOP,2026-27,Guaranteed,Trey Murphy III,27.0
 NOP,2026-27,Guaranteed,Zion Williamson,42.167
 NOP,2026-27,Guaranteed,Trendon Watford,2.449
 NOP,2026-27,Dead money,Waived / stretched salary,0.1
@@ -839,12 +839,12 @@ NOP,2027-28,Player option,Bennedict Mathurin,8.195
 NOP,2027-28,Guaranteed,DeAndre Jordan,4.07
 NOP,2027-28,Team option,Yves Missi,5.596
 NOP,2027-28,Team option,Derik Queen,5.674
+NOP,2027-28,Cap hold,Michael Porter Jr.,61.209
 NOP,2027-28,Team option,Jeremiah Fears,8.272
-NOP,2027-28,Cap hold,Jordan Poole,51.067
+NOP,2027-28,Guaranteed,Terance Mann,16.0
 NOP,2027-28,Player option,Jalen Green,36.0
 NOP,2027-28,Guaranteed,Herbert Jones,20.858
 NOP,2027-28,Guaranteed,Saddiq Bey,17.13
-NOP,2027-28,Guaranteed,Trey Murphy III,29.0
 NOP,2027-28,Guaranteed,Zion Williamson,44.887
 NOP,2027-28,Cap hold,Trendon Watford,4.654
 NOP,2027-28,Draft pick,"2027 1st (NOP, ~#6)",7.84
@@ -855,10 +855,10 @@ NOP,2028-29,Cap hold,DeAndre Jordan,7.734
 NOP,2028-29,Cap hold,Yves Missi,13.99
 NOP,2028-29,Team option,Derik Queen,8.108
 NOP,2028-29,Team option,Jeremiah Fears,10.505
+NOP,2028-29,Cap hold,Terance Mann,24.0
 NOP,2028-29,Cap hold,Jalen Green,54.0
 NOP,2028-29,Guaranteed,Herbert Jones,22.527
 NOP,2028-29,Guaranteed,Saddiq Bey,18.5
-NOP,2028-29,Guaranteed,Trey Murphy III,31.0
 NOP,2028-29,Cap hold,Zion Williamson,65.912
 NOP,2028-29,Draft pick,"2028 1st (NOP, ~#9)",6.451
 NYK,2026-27,Guaranteed,Tyler Kolek,2.296
