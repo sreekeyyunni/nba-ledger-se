@@ -8,14 +8,16 @@ a season sim, play styles, media sentiment, film notes and a daily Guess the Pla
 
 ## How it's built
 
-Plain static files served by GitHub Pages from `main`, no build step, no frameworks:
+Plain static files, no build step, no frameworks. GitHub Pages serves the `site/` folder from `main`
+(`.github/workflows/deploy-site.yml` publishes it as it is):
 
-- One page per tool (`home.html`, `index.html`, `gm.html`, `predict.html` and the rest; the full list is in
-  the status block below), all sharing one menu and theme in `nav.js`
-- `data/*.csv` and `data/*.json`, read by the pages at load time
+- `site/`: the website. One page per tool (`home.html`, `index.html`, `gm.html`, `predict.html` and the rest; the
+  full list is in the status block below), all sharing one menu and theme in `site/js/nav.js`; page scripts in
+  `site/js/`, icons, share image and launch screens in `site/img/`
+- `data/*.csv` and `data/*.json`, read by the pages at load time (`site/data` is a link to this folder)
 - `pipeline/` (Python) writes the data on GitHub Actions; `scripts/` holds the helpers
 - `worker/` is a Cloudflare Worker that lets the public AI GM and Ledger query reach Gemini without a key in any page
-- `badges/*.svg` team-color code badges (no official logos; `scripts/make_badges.py` writes them from the colors in `nav.js`)
+- `site/img/badges/*.svg` team-color code badges (no official logos; `scripts/make_badges.py` writes them from the colors in `nav.js`)
 
 This repo is the source of truth. The Ledger app in Claude is an optional extra, republished from it with
 `scripts/to_ledger.sh`.

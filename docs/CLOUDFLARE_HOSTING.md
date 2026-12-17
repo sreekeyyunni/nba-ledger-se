@@ -18,7 +18,7 @@ The owner wants the repo private, so nothing public links the site to a personal
 ## Hosting choice: Cloudflare Workers static assets, built from the repo by Cloudflare
 
 Same static files, no build step, free. Cloudflare pulls the repo on every push to `main` and serves it
-(`wrangler.jsonc` + `.assetsignore` in the repo root).
+(`wrangler.jsonc` in the repo root serves the `site/` folder; `site/.assetsignore` lists the few exceptions).
 
 Why not a classic Cloudflare **Pages** project:
 
@@ -31,13 +31,13 @@ Why not a classic Cloudflare **Pages** project:
 | Uses GitHub Actions minutes | no | no |
 
 Cloudflare also recommends Workers over Pages for new projects. If the owner prefers Pages anyway, the same
-files work there (output directory `/`, no build command), but data-heavy months could hit the 500-build cap.
+files work there (output directory `site`, no build command), but data-heavy months could hit the 500-build cap.
 
-What gets published: the pages, `*.js`, `data/`, `badges/`, icons, the manifest and the one pipeline file
-the pages read (`pipeline/data/game_lines.csv`). **Not** published (`.assetsignore`): pipeline code and its working
-data, workflows, `docs/`, `scripts/`, `worker/`, markdown files. Today GitHub Pages serves all of those, so this
-also shrinks what's public. Checked with `wrangler deploy --dry-run` and `wrangler dev` (107 files; `/`, every
-page, `data/*.csv` and `game_lines.csv` load; `/pipeline/*.py`, `/AGENTS.md`, `/worker/*`, `/.github/*` are 404).
+What gets published: the `site/` folder only (pages, `js/`, `img/`, the manifest, `sw.js`, and `site/data`, a link to
+`data/` that wrangler follows on upload). **Not** published: everything outside `site/` (pipeline code and its working
+data, workflows, `docs/`, `scripts/`, `worker/`) and markdown files (`site/.assetsignore`). Today GitHub Pages serves all of those, so this
+also shrinks what's public. Checked before the `site/` move (Dec 17, 2026) with `wrangler deploy --dry-run` and `wrangler dev` (107 files; `/`, every
+page and `data/*.csv` load; `/pipeline/*.py`, `/AGENTS.md`, `/worker/*`, `/.github/*` are 404).
 
 One behaviour change: Cloudflare serves `gm.html` at `/gm` and redirects `/gm.html` there (query and `#hash`
 kept), so old links and the `#sim=` share links still work.
@@ -81,7 +81,8 @@ Check actual use at GitHub Settings > Billing and licensing > Usage after the fi
    same day as step 5 below, or tell the Lead AI first.
 3. **Create the site:** Workers & Pages > Create > Import a repository > connect GitHub and allow the Cloudflare
    app on **only** `nba-ledger-se` > Worker name `second-apron` (the same name as in `wrangler.jsonc`), production branch
-   `main`, root directory `/`, no build command, deploy command `npx wrangler deploy` (the default).
+   `main`, root directory `/` (the repo root, where `wrangler.jsonc` is; it points at `site/`), no build command,
+   deploy command `npx wrangler deploy` (the default).
    Then the Worker's Settings > Build > Branch control: uncheck **Enable Preview Builds**, so only `main` deploys.
 4. **Check it** at the `second-apron.<subdomain>.workers.dev` address Cloudflare shows.
 5. **Attach the domain:** the `second-apron` Worker > Settings > Domains & Routes > Add > Custom domain:
@@ -96,6 +97,8 @@ Check actual use at GitHub Settings > Billing and licensing > Usage after the fi
   AGENTS.md (hosting line, layout).
 - `scripts/seo.py` `SITE`, then rerun it (link-preview tags, canonical links, robots.txt, sitemap.xml need full URLs).
 - `wrangler.jsonc`: `workers_dev: false`, so only the domain serves the site.
+- Delete `.github/workflows/deploy-site.yml` (the GitHub Pages deploy) once Cloudflare serves the site, and its
+  entry in `WORKFLOWS` in `scripts/health_check.py`.
 - If the push-alerts Worker cron (PR #53) is merged: set `ALERTS_URL` in `worker/wrangler.toml` `[vars]` to
   `https://<domain>/data/push_alerts.json`, because raw.githubusercontent.com stops serving a private repo.
 - Check any other job or page that reads from raw.githubusercontent.com or github.io before the flip.

@@ -7,7 +7,7 @@ from templates filled with numbers from files the nightly job already keeps, so 
 network requests and needs no key. Runs Monday, Wednesday and Friday mornings.
 
 Reads  pipeline/data/schedule_2026_27.csv  results and next week's games (ESPN)
-       pipeline/data/game_lines.csv        three weeks of box scores (live.py, ESPN)
+       data/game_lines.csv                 three weeks of box scores (live.py, ESPN)
        pipeline/data/injuries.csv          injury notes
        data/team_power.csv                 team ratings, for opponent strength
 Writes data/recap.csv: Team, headline, verdict, line1..line3, schedule, l2_w, l2_l, l2_margin,
@@ -254,7 +254,7 @@ def short_note(note):
 def main(today=None):
     today = today or date.today()
     sched = rows(HERE / "schedule_2026_27.csv")
-    lines = rows(HERE / "game_lines.csv")
+    lines = rows(DATA / "game_lines.csv")
     inj = {r["player"]: short_note(r["note"]) for r in rows(HERE / "injuries.csv")}
     power = {r["team"]: r for r in rows(DATA / "team_power.csv")}
     teams = sorted(power or NAMES, key=lambda x: NAMES.get(x, x))

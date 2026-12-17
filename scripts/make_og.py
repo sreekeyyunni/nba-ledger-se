@@ -33,5 +33,5 @@ d.text((x, 400), "Who's winning this week and why, tonight's picks,", font=font(
 d.text((x, 446), "trade values, cap math and Be the GM.", font=font("Medium", 34), fill=MUTED)
 d.rectangle([0, H - 10, W, H], fill=BLUE)
 d.rectangle([W * 0.72, H - 10, W, H], fill=RED)
-im.save(os.path.join(ROOT, "og.png"))
+im.save(os.path.join(ROOT, "site", "img", "og.png"))
 print("og.png written")

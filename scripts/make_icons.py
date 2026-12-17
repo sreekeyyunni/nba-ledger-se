@@ -6,6 +6,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IMG = os.path.join(ROOT, "site", "img")
 BAR, BG, BLUE, RED, WHITE = "#0A0B0E", "#0D1015", "#1D428A", "#C8102E", "#FFFFFF"
 FONTS = ["/usr/share/fonts/opentype/inter/Inter-Black.otf", "/Library/Fonts/Inter-Black.otf",
          os.path.expanduser("~/Library/Fonts/Inter-Black.otf")]
@@ -59,8 +60,8 @@ def splash(w, h):
 if __name__ == "__main__":
     for name, size, safe in [("icon-192.png", 192, 1), ("icon-512.png", 512, 1), ("apple-touch-icon.png", 180, 1),
                              ("icon-maskable-512.png", 512, 0.8)]:
-        icon(size, safe).save(os.path.join(ROOT, name))
-    os.makedirs(os.path.join(ROOT, "splash"), exist_ok=True)
+        icon(size, safe).save(os.path.join(IMG, name))
+    os.makedirs(os.path.join(IMG, "splash"), exist_ok=True)
     for w, h, r in SPLASH:
-        splash(w * r, h * r).save(os.path.join(ROOT, "splash", f"{w}x{h}@{r}.png"))
+        splash(w * r, h * r).save(os.path.join(IMG, "splash", f"{w}x{h}@{r}.png"))
     print("icons and", len(SPLASH), "launch screens written")

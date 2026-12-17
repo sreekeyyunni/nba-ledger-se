@@ -2,25 +2,28 @@
 # Build the Contract Ledger artifact's files from this repo (the repo is the source of truth).
 # Usage: scripts/to_ledger.sh <out folder>
 # Writes: <out>/contract-ledger.html (the artifact's main page, from index.html) plus the
-# other pages, scripts, data/*.csv, data/*.json and badges/*.svg, with site-only tweaks undone.
+# other pages, js/*.js, data/*.csv, data/*.json and img/badges/*.svg (the site/ layout), with site-only tweaks undone.
 set -euo pipefail
 out="${1:?usage: scripts/to_ledger.sh <out folder>}"
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 LEDGER_URL="https://claude.ai/artifact/N3ebKmu62fS6TdqjXyLyNX"
-mkdir -p "$out/data" "$out/badges"
+site="$repo/site"
+mkdir -p "$out/data" "$out/js" "$out/img/badges"
 
-for f in "$repo"/*.html "$repo"/*.js; do cp "$f" "$out/"; done
+cp "$site"/*.html "$out/"
+rm -f "$out/404.html"
+cp "$site"/js/*.js "$out/js/"
 rm -f "$out/index.html"
 cp "$repo"/data/*.csv "$out/data/"
 cp "$repo"/data/*.json "$out/data/" 2>/dev/null || true
-cp "$repo"/badges/*.svg "$out/badges/"
+cp "$site"/img/badges/*.svg "$out/img/badges/"
 
 python3 - "$repo" "$out" "$LEDGER_URL" <<'PY'
 import re, sys, pathlib
 repo, out, url = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3]
 pwa = re.compile(r"<!--pwa-->.*?<!--/pwa-->", re.S)
 # The artifact wraps its main page itself: drop the site's skeleton line and closing tags.
-idx = (repo / "index.html").read_text().split("\n", 1)[1]
+idx = (repo / "site" / "index.html").read_text().split("\n", 1)[1]
 idx = re.sub(r"</body></html>\s*$", "", idx)
 (out / "contract-ledger.html").write_text(idx)
 for p in out.glob("*.html"):

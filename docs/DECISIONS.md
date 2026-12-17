@@ -6,6 +6,11 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-17: Repo tidied into folders (owner found the root cluttered and picked this layout): the public website
+  lives in `site/` (pages at its top so every URL stays the same, `js/` for page scripts, `img/` for icons, share
+  image, launch screens and badges; `site/data` links to `data/`). GitHub Pages now deploys `site/` with
+  `.github/workflows/deploy-site.yml` (Pages source = GitHub Actions); Cloudflare will serve `site/` too.
+  `game_lines.csv` moved from `pipeline/data/` to `data/` because a page reads it.
 - 2026-12-17: Breaking trades reach the site the same night (owner asked to refresh with breaking trade news):
   `pipeline/trades.py` moves traded players on rosters, trade values, team totals, payroll and the cap sheet from
   official transactions plus reported deals in `data/agreed_trades.csv`, instead of waiting for the weekly contract table.

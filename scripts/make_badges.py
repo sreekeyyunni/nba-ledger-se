@@ -1,6 +1,6 @@
-"""Write badges/<TEAM>.svg: a team-color code badge for each team (no official logos).
+"""Write site/img/badges/<TEAM>.svg: a team-color code badge for each team (no official logos).
 
-Colors come from nav.js (P = primary where nav.js swaps it, else C; S = second color), so the
+Colors come from site/js/nav.js (P = primary where nav.js swaps it, else C; S = second color), so the
 badges match the site's team colors. Run after changing those colors in nav.js:
     python3 scripts/make_badges.py
 """
@@ -36,9 +36,9 @@ SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="
 
 
 def main():
-    src = open(os.path.join(ROOT, "nav.js"), encoding="utf-8").read()
+    src = open(os.path.join(ROOT, "site", "js", "nav.js"), encoding="utf-8").read()
     C, S, P = table(src, "C"), table(src, "S"), table(src, "P")
-    out = os.path.join(ROOT, "badges")
+    out = os.path.join(ROOT, "site", "img", "badges")
     os.makedirs(out, exist_ok=True)
     for t in sorted(C):
         bg = P.get(t, C[t])
