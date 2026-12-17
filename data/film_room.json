@@ -1,6 +1,120 @@
 {
-  "updated_at": "2026-12-16T22:43:18Z",
+  "updated_at": "2026-12-17T19:52:31Z",
   "plays": [
+    {
+      "team": "BOS",
+      "game": "Wizards at Celtics, Dec 16, 2026",
+      "play_type": "spot-up",
+      "result": "made jumper",
+      "players_involved": [
+        "Jayson Tatum"
+      ],
+      "why_it_worked_or_failed": "Tatum used a screen and got open for a mid-range jumper.",
+      "video_url": "https://www.youtube.com/watch?v=yhtpbE_39yk",
+      "video_title": "EXTENDED: WIZARDS at CELTICS | FULL GAME HIGHLIGHTS | December 16, 2026",
+      "published": "2026-12-17T06:02:33+00:00",
+      "tagged_at": "2026-12-17T19:52:23Z"
+    },
+    {
+      "team": "WAS",
+      "game": "Wizards at Celtics, Dec 16, 2026",
+      "play_type": "iso",
+      "result": "made layup",
+      "players_involved": [
+        "Anthony Davis"
+      ],
+      "why_it_worked_or_failed": "Davis drove past his defender to convert inside.",
+      "video_url": "https://www.youtube.com/watch?v=yhtpbE_39yk",
+      "video_title": "EXTENDED: WIZARDS at CELTICS | FULL GAME HIGHLIGHTS | December 16, 2026",
+      "published": "2026-12-17T06:02:33+00:00",
+      "tagged_at": "2026-12-17T19:52:23Z"
+    },
+    {
+      "team": "BOS",
+      "game": "Wizards at Celtics, Dec 16, 2026",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Sam Hauser"
+      ],
+      "why_it_worked_or_failed": "Hauser received a clean hand-off and knocked down the three-pointer.",
+      "video_url": "https://www.youtube.com/watch?v=yhtpbE_39yk",
+      "video_title": "EXTENDED: WIZARDS at CELTICS | FULL GAME HIGHLIGHTS | December 16, 2026",
+      "published": "2026-12-17T06:02:33+00:00",
+      "tagged_at": "2026-12-17T19:52:23Z"
+    },
+    {
+      "team": "WAS",
+      "game": "Wizards at Celtics, Dec 16, 2026",
+      "play_type": "transition",
+      "result": "dunk",
+      "players_involved": [
+        "Bilal Coulibaly"
+      ],
+      "why_it_worked_or_failed": "Coulibaly leaked out in transition for an uncontested slam dunk.",
+      "video_url": "https://www.youtube.com/watch?v=yhtpbE_39yk",
+      "video_title": "EXTENDED: WIZARDS at CELTICS | FULL GAME HIGHLIGHTS | December 16, 2026",
+      "published": "2026-12-17T06:02:33+00:00",
+      "tagged_at": "2026-12-17T19:52:23Z"
+    },
+    {
+      "team": "LAL",
+      "game": "Lakers at Timberwolves, Dec 16, 2026",
+      "play_type": "iso",
+      "result": "made 3",
+      "players_involved": [
+        "Luka Doncic"
+      ],
+      "why_it_worked_or_failed": "Luka Doncic created separation with a step-back jumper against the defender.",
+      "video_url": "https://www.youtube.com/watch?v=1spaRRJSMa0",
+      "video_title": "LAKERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 16, 2026",
+      "published": "2026-12-17T05:33:24+00:00",
+      "tagged_at": "2026-12-17T19:52:31Z"
+    },
+    {
+      "team": "MIN",
+      "game": "Lakers at Timberwolves, Dec 16, 2026",
+      "play_type": "transition",
+      "result": "dunk",
+      "players_involved": [
+        "Rudy Gobert",
+        "LaMelo Ball"
+      ],
+      "why_it_worked_or_failed": "LaMelo Ball pushed the pace in transition and found Rudy Gobert rolling for a powerful slam.",
+      "video_url": "https://www.youtube.com/watch?v=1spaRRJSMa0",
+      "video_title": "LAKERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 16, 2026",
+      "published": "2026-12-17T05:33:24+00:00",
+      "tagged_at": "2026-12-17T19:52:31Z"
+    },
+    {
+      "team": "LAL",
+      "game": "Lakers at Timberwolves, Dec 16, 2026",
+      "play_type": "putback",
+      "result": "made layup",
+      "players_involved": [
+        "Luka Doncic"
+      ],
+      "why_it_worked_or_failed": "Luka Doncic followed his own missed shot to score off the offensive rebound.",
+      "video_url": "https://www.youtube.com/watch?v=1spaRRJSMa0",
+      "video_title": "LAKERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 16, 2026",
+      "published": "2026-12-17T05:33:24+00:00",
+      "tagged_at": "2026-12-17T19:52:31Z"
+    },
+    {
+      "team": "MIN",
+      "game": "Lakers at Timberwolves, Dec 16, 2026",
+      "play_type": "spot-up",
+      "result": "made 3",
+      "players_involved": [
+        "Jonathan Kuminga",
+        "LaMelo Ball"
+      ],
+      "why_it_worked_or_failed": "LaMelo Ball drove and kicked the ball out to Jonathan Kuminga for an open corner three.",
+      "video_url": "https://www.youtube.com/watch?v=1spaRRJSMa0",
+      "video_title": "LAKERS at TIMBERWOLVES | FULL GAME HIGHLIGHTS | December 16, 2026",
+      "published": "2026-12-17T05:33:24+00:00",
+      "tagged_at": "2026-12-17T19:52:31Z"
+    },
     {
       "team": "POR",
       "game": "Nuggets at Trail Blazers, Dec 15",
