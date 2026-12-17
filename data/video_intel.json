@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T09:39:52Z",
+  "updated_at": "2026-12-17T01:56:59Z",
   "items": [
     {
       "title": "Nuggets at Trail Blazers game highlights",
@@ -19,6 +19,21 @@
       "sentiment_signal": "neutral",
       "sentiment_note": "The commentators analyze the game highlights and team stats objectively.",
       "analyzed_at": "2026-12-16T09:39:52Z"
+    },
+    {
+      "title": "Spurs at Cavaliers full game highlights",
+      "url": "https://www.youtube.com/watch?v=vRX9vIsr50w",
+      "teams": [
+        "CLE",
+        "SAS"
+      ],
+      "video_title": "SPURS at CAVALIERS | FULL GAME HIGHLIGHTS | December 15, 2026",
+      "published": "2026-12-16T04:15:04+00:00",
+      "injury_notes": [],
+      "rotation_shifts": [],
+      "sentiment_signal": "neutral",
+      "sentiment_note": "The clip shows the standard broadcast and player intros for a regular-season matchup.",
+      "analyzed_at": "2026-12-17T01:56:59Z"
     },
     {
       "title": "Nets vs Pistons game highlights",
@@ -201,20 +216,6 @@
       "sentiment_signal": "positive",
       "sentiment_note": "The Jazz bench and Keyonte George erupt in ecstatic celebration after he hits a clutch step-back game-winning three-pointer.",
       "analyzed_at": "2026-12-13T00:43:04Z"
-    },
-    {
-      "title": "Celtics players celebrate championship victory with their families",
-      "url": "https://www.youtube.com/watch?v=QWLg_8IesXA",
-      "teams": [
-        "BOS"
-      ],
-      "video_title": "What a night for the Celtics and their families 🫶🏆",
-      "published": "2026-12-12T18:48:18+00:00",
-      "injury_notes": [],
-      "rotation_shifts": [],
-      "sentiment_signal": "positive",
-      "sentiment_note": "Celtics players and coaches are in joyful spirits celebrating their championship win on the court with their children and families.",
-      "analyzed_at": "2026-12-13T01:09:05Z"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T09:39:52Z",
+  "updated_at": "2026-12-17T01:56:59Z",
   "windows": {
     "season": {
       "games": 347,
@@ -65,9 +65,9 @@
     }
   ],
   "diagnosis": [
-    "The model is too confident, especially in the 70-80% bucket where it predicted 0.748 but only achieved 0.695 actual win rate across 82 games.",
-    "It trails the closing line with a worse Brier score of 0.217 versus the market's 0.204 over 347 games, a 183-158 ATS record, and a -3.89 avg_pts CLV where samples of beat_close_share at 0.37 are too small to firmly judge.",
-    "The primary blind spot is overrating heavy favorites; a concrete fix is to dampen high-probability outputs by applying shrinkage toward 50% for predictions above 70%."
+    "The model is too confident in the 70-80% bucket, predicting 0.748 while actual win rate was only 0.695 across 82 games.",
+    "The model lags the closing line with a Brier score of 0.217 versus the market's 0.204, while CLV samples with an average of -3.89 pts are too small at n=27 to judge reliably.",
+    "A major blind spot is overvaluing favorites; a concrete fix is to dampen high-probability outputs by penalizing extreme logistic regression weights."
   ],
-  "diagnosis_at": "2026-12-16T09:39:52Z"
+  "diagnosis_at": "2026-12-17T01:56:59Z"
 }
