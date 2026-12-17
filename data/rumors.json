@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T06:05:26+00:00",
+ "updated_at": "2026-12-17T07:49:17+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
@@ -10,7 +10,7 @@
   {
    "name": "RealGM",
    "ok": true,
-   "items": 1
+   "items": 0
   },
   {
    "name": "CBS Sports",
@@ -24,6 +24,24 @@
   "2026-12-17": 3
  },
  "items": [
+  {
+   "title": "Shams breaks down details of Aaron Gordon's trade from Nuggets to Clippers",
+   "url": "https://www.espn.com/video/clip/_/id/50806895/shams-breaks-details-aaron-gordon-trade-nuggets-clippers",
+   "published": "2026-12-17T06:11:44Z",
+   "snippet": "Shams breaks down details of Aaron Gordon's trade from Nuggets to Clippers",
+   "source": "ESPN",
+   "id": "1808c15962cc",
+   "kind": "rumor",
+   "teams": [
+    "DEN",
+    "LAC"
+   ],
+   "players": [],
+   "deal": null,
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-17T07:49:17+00:00"
+  },
   {
    "title": "2026-27 NBA trade grades: Aaron Gordon, Michael Porter Jr. and more deals",
    "url": "https://www.espn.com/nba/story/_/id/50423627/2026-27-nba-trade-grades-contracts-new-deals-rosters-teams",
@@ -299,6 +317,42 @@
    "seen_at": "2026-12-17T03:47:03+00:00"
   },
   {
+   "title": "Lakers upgrade Luka Doncic to available vs. Timberwolves",
+   "url": "https://www.espn.com/nba/story/_/id/50804058/lakers-upgrade-luka-doncic-available-2-game-absence",
+   "published": "2026-12-17T01:42:44Z",
+   "snippet": "Lakers upgrade Luka Doncic to available vs. Timberwolves on Wednesday after two-game absence because of calf bruise.",
+   "source": "ESPN",
+   "id": "65047f9d5a7a",
+   "kind": "rumor",
+   "teams": [
+    "LAL",
+    "MIN"
+   ],
+   "players": [
+    {
+     "name": "Luka Dončić",
+     "team": "LAL"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "LAL",
+     "MIN"
+    ],
+    "moves": [
+     {
+      "player": "Luka Dončić",
+      "from": "LAL",
+      "to": "MIN"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-17T07:49:17+00:00"
+  },
+  {
    "title": "Gayle Benson had talks about moving Pelicans to Louisville",
    "url": "https://www.espn.com/nba/story/_/id/50802802/gayle-benson-had-talks-moving-pelicans-louisville",
    "published": "2026-12-16T22:41:46Z",
@@ -314,6 +368,24 @@
    "summary": "",
    "by": "rules",
    "seen_at": "2026-12-16T23:07:22+00:00"
+  },
+  {
+   "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for South Alabama-Fresno State, Pistons-Suns, NBA picks",
+   "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-south-alabama-fresno-state-pistons-suns-nba-picks/",
+   "published": "2026-12-16T22:41:18+00:00",
+   "snippet": "New Kalshi users can get a $55 bonus after making $25+ in trades on Wednesday's top games",
+   "source": "CBS Sports",
+   "id": "e90a8071ce8e",
+   "kind": "rumor",
+   "teams": [
+    "DET",
+    "PHO"
+   ],
+   "players": [],
+   "deal": null,
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-17T07:49:17+00:00"
   },
   {
    "title": "Nick Nurse Dismisses Joel Embiid Trade Rumors Amid Anthony Davis Buzz",
