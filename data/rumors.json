@@ -1,27 +1,27 @@
 {
- "updated_at": "2026-12-17T03:47:03+00:00",
+ "updated_at": "2026-12-17T04:12:24+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
    "name": "ESPN",
    "ok": true,
-   "items": 2
+   "items": 1
   },
   {
    "name": "RealGM",
    "ok": true,
-   "items": 1
+   "items": 0
   },
   {
    "name": "CBS Sports",
    "ok": true,
-   "items": 1
+   "items": 2
   }
  ],
  "gemini_calls": {
   "2026-12-15": 1,
   "2026-12-16": 3,
-  "2026-12-17": 1
+  "2026-12-17": 2
  },
  "items": [
   {
@@ -95,6 +95,69 @@
    "summary": "The Nuggets are trading Aaron Gordon and Zeke Nnaji to the Clippers for Rui Hachimura, Derrick Jones Jr., and Kris Dunn.",
    "by": "gemini",
    "seen_at": "2026-12-17T03:47:03+00:00"
+  },
+  {
+   "title": "Nuggets trade Aaron Gordon, picks to Clippers for Rui Hachimura, Derrick Jones Jr. and Kris Dunn, per report",
+   "url": "https://www.cbssports.com/nba/news/aaron-gordon-trade-grades-nuggets-clippers-rui-hachimura-derrick-jones-kris-dunn/",
+   "published": "2026-12-17T03:37:46+00:00",
+   "snippet": "Denver shipped out a franchise mainstay as it looks to contend in a loaded West with Nikola Jokić's possible free agency looming",
+   "source": "CBS Sports",
+   "id": "e0874b64cd19",
+   "kind": "agreed",
+   "teams": [
+    "DEN",
+    "LAC"
+   ],
+   "players": [
+    {
+     "name": "Kris Dunn",
+     "team": "DEN"
+    },
+    {
+     "name": "Derrick Jones Jr.",
+     "team": "DEN"
+    },
+    {
+     "name": "Rui Hachimura",
+     "team": "DEN"
+    },
+    {
+     "name": "Aaron Gordon",
+     "team": "LAC"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "DEN",
+     "LAC"
+    ],
+    "moves": [
+     {
+      "player": "Kris Dunn",
+      "from": "DEN",
+      "to": "LAC"
+     },
+     {
+      "player": "Derrick Jones Jr.",
+      "from": "DEN",
+      "to": "LAC"
+     },
+     {
+      "player": "Rui Hachimura",
+      "from": "DEN",
+      "to": "LAC"
+     },
+     {
+      "player": "Aaron Gordon",
+      "from": "LAC",
+      "to": "DEN"
+     }
+    ],
+    "picks": "unspecified picks from DEN"
+   },
+   "summary": "The Nuggets traded Aaron Gordon and picks to the Clippers for Rui Hachimura, Derrick Jones Jr., and Kris Dunn.",
+   "by": "gemini",
+   "seen_at": "2026-12-17T04:12:24+00:00"
   },
   {
    "title": "Nuggets Eyeing Derrick Jones Jr., Kris Dunn, Max Strus In Clippers Talks",
