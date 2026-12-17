@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-17: Deals reported as agreed move players on their own (owner: deals are announced before they're official
+  and he wants the latest): `trades.py` reads agreed deals from the rumor feed and runs every two hours with it; a report
+  that isn't official within 10 days, or is marked `off` in `agreed_trades.csv`, is undone. X's API isn't free, so
+  insider scoops come through ESPN's news feed.
 - 2026-12-17: Repo tidied into folders (owner found the root cluttered and picked this layout): the public website
   lives in `site/` (pages at its top so every URL stays the same, `js/` for page scripts, `img/` for icons, share
   image, launch screens and badges; `site/data` links to `data/`). GitHub Pages now deploys `site/` with
