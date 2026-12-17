@@ -8,14 +8,16 @@ a season sim, play styles, media sentiment, film notes and a daily Guess the Pla
 
 ## How it's built
 
-Plain static files served by GitHub Pages from `main`, no build step, no frameworks:
+Plain static files, no build step, no frameworks. GitHub Pages serves the `site/` folder from `main`
+(`.github/workflows/deploy-site.yml` publishes it as it is):
 
-- One page per tool (`home.html`, `index.html`, `gm.html`, `predict.html` and the rest; the full list is in
-  the status block below), all sharing one menu and theme in `nav.js`
-- `data/*.csv` and `data/*.json`, read by the pages at load time
+- `site/`: the website. One page per tool (`home.html`, `index.html`, `gm.html`, `predict.html` and the rest; the
+  full list is in the status block below), all sharing one menu and theme in `site/js/nav.js`; page scripts in
+  `site/js/`, icons, share image and launch screens in `site/img/`
+- `data/*.csv` and `data/*.json`, read by the pages at load time (`site/data` is a link to this folder)
 - `pipeline/` (Python) writes the data on GitHub Actions; `scripts/` holds the helpers
 - `worker/` is a Cloudflare Worker that lets the public AI GM and Ledger query reach Gemini without a key in any page
-- `badges/*.svg` team-color code badges (no official logos; `scripts/make_badges.py` writes them from the colors in `nav.js`)
+- `site/img/badges/*.svg` team-color code badges (no official logos; `scripts/make_badges.py` writes them from the colors in `nav.js`)
 
 This repo is the source of truth. The Ledger app in Claude is an optional extra, republished from it with
 `scripts/to_ledger.sh`.
@@ -69,7 +71,7 @@ _Written automatically by `scripts/readme_status.py` after each data run. Don't 
 
 **Model record (live picks this season):** 234-124, 65.4% correct.
 
-**Pages (21):** [Page not found](404.html) · [About](about.html) · [Cap sheet](capsheet.html) · [AI GM](desk.html) · [Be the GM](gm.html) · [Transactions](grader.html) · [Guess the player](guess.html) · [Home](home.html) · [Live games](live.html) · [Offseason](offseason.html) · [Multi-year outlook](outlook.html) · [Tonight&#x27;s picks](predict.html) · [Ledger query](query.html) · [Who&#x27;s winning this week](recap.html) · [Sentiment](sentiment.html) · [Starting 5](series.html) · [Season sim](sim.html) · [Style lab](stylelab.html) · [Play styles](styles.html) · [Tough spots](tough.html) · [Deadline war room](warroom.html)
+**Pages (20):** [About](site/about.html) · [Cap sheet](site/capsheet.html) · [AI GM](site/desk.html) · [Be the GM](site/gm.html) · [Transactions](site/grader.html) · [Guess the player](site/guess.html) · [Home](site/home.html) · [Live games](site/live.html) · [Offseason](site/offseason.html) · [Multi-year outlook](site/outlook.html) · [Tonight&#x27;s picks](site/predict.html) · [Ledger query](site/query.html) · [Who&#x27;s winning this week](site/recap.html) · [Sentiment](site/sentiment.html) · [Starting 5](site/series.html) · [Season sim](site/sim.html) · [Style lab](site/stylelab.html) · [Play styles](site/styles.html) · [Tough spots](site/tough.html) · [Deadline war room](site/warroom.html)
 
 | Data | Updates | Last changed |
 |---|---|---|

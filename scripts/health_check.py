@@ -68,7 +68,7 @@ MIN_ROWS = {"data/team_power.csv": 30, "data/team_summary.csv": 30, "data/team_c
 WORKFLOWS = {"nightly-data.yml": 30, "injury-watch.yml": 30, "injury-log.yml": 30,
              "weekly-data.yml": 8 * 24, "weekly-digest.yml": 8 * 24,
              "film-room.yml": 30, "sentiment.yml": 8 * 24,
-             "rumors.yml": 8}
+             "rumors.yml": 8, "deploy-site.yml": 30}
 
 SITE = "https://sreekeyyunni.github.io/nba-ledger-se/"
 WORKER = "https://nba-gm-proxy.sreekar-e.workers.dev"

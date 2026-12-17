@@ -1,0 +1,5 @@
+# Files in site/ the Cloudflare deploy (wrangler.jsonc) must NOT publish. Same syntax as .gitignore.
+# site/ holds only the public website; pipeline code, docs, workflows and the AI GM Worker live
+# outside it, so they are never published. site/data is a link to ../data (followed on upload).
+.assetsignore
+*.md
