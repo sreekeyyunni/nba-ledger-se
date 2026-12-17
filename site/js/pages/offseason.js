@@ -4,10 +4,6 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const money=v=>v==null||isNaN(v)?"–":"$"+v.toFixed(1)+"M";
 const sgn=v=>v==null||isNaN(v)?"–":(v>=0?"+":"−")+"$"+Math.abs(v).toFixed(1)+"M";
 const cls=v=>v==null?"":v>=0?"pos":"neg";
-function parseCSV(t){
-  const rows=t.trim().split("\n").map(l=>{l=l.replace(/\r$/,"");const out=[];let cur="",q=false;for(const c of l){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out});
-  const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])));
-}
 const N=v=>v===""||v==null?null:+v;
 
 // ---- League constants (2027-28 projected; $M) -----------------------------

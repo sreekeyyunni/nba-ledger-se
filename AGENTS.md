@@ -16,7 +16,8 @@ from `main`. The Ledger app in Claude (the Second Apron artifact) is an optional
 6. Keep it static: plain HTML/JS/CSV, no build step, no frameworks, no new runtime dependencies.
    Page code lives in `site/js/pages/<page>.js` (a page with more than one script uses `<page>-<part>.js`), loaded with a
    plain `<script src="js/pages/<page>.js?v=YYYYMMDD">` where the inline script used to be; bump that date when you change the
-   file. Don't add new inline `<script>` blocks; the only ones left are the tiny theme snippet that must run before paint,
+   file. Read CSVs with the shared `parseCSV(text)` or `csv(text)` from `site/js/csv.js` (loaded right after `nav.js` on
+   every page); don't paste a new CSV reader into a page. Don't add new inline `<script>` blocks; the only ones left are the tiny theme snippet that must run before paint,
    `index.html`'s redirect and `404.html` (it must work at any depth). `live.html` and `recap.html` still have inline scripts
    until PR #51 lands.
 7. Keep CSV columns stable. Pages read columns by name; if you add one, add it at the end.
@@ -119,6 +120,7 @@ reviews other AIs' pull requests, and keeps the project's memory in the repo, no
 | `site/desk.html` public mode | Without the Claude app the AI GM chat posts to the Worker above, with a text snapshot of the team (roster, cap, picks, league table, page-checked legal trades); the trade finder stays below it |
 | `site/js/nav.js` | Shared top bar, section menu with tabs, and the theme: day/night modes (`localStorage.mode`, toggle in the bar), Inter everywhere, and team colors from `localStorage.myTeam` via `window.teamAccent()` (call it after changing the team). The team is picked on Home and My team. Use the CSS tokens (`--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--accent`, `--good`, `--bad`, `--warn`), not fixed colors, so both modes and team colors work |
 | `site/js/sim.js`, `simui.js`, `fit.js` | Season simulator, its UI helpers, play-style fit |
+| `site/js/csv.js` | The shared CSV readers: `parseCSV` (one row per line, missing cells `""`) and `csv` (full quoted fields). `fit.js`, `tradecheck.js`, `tough.js`, `livevalue.js` and the page scripts rely on it, so load it before them |
 | `data/` | Everything the pages read at load time (served as `site/data`, a link to this folder); a file a page reads belongs here, not in `pipeline/data/` |
 | `site/img/badges/` | Team-color code badges, `<TEAM>.svg`, written by `scripts/make_badges.py` from the team colors in `nav.js`. No official NBA or team logos anywhere on the site (trademark); use `badges/<TEAM>.svg` wherever a team mark is needed |
 | `wrangler.jsonc`, `site/.assetsignore`, `site/404.html` | Cloudflare hosting, prepared but not live yet (see [docs/CLOUDFLARE_HOSTING.md](docs/CLOUDFLARE_HOSTING.md)): Cloudflare serves the `site/` folder as static files (following the `site/data` link), minus what `site/.assetsignore` lists. Any `wrangler` command for the AI GM Worker must pass `-c worker/wrangler.toml` (or `-c wrangler.toml` inside `worker/`): wrangler otherwise finds the root `wrangler.jsonc` and would deploy the site instead |

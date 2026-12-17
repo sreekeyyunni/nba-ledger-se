@@ -9,7 +9,6 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&"
 const N=v=>v===""||v==null||isNaN(+v)?0:+v,r1=v=>Math.round(v*10)/10;
 const money=v=>"$"+Math.abs(v).toFixed(1)+"M",sgn=v=>(v>=0?"+":"−")+"$"+Math.abs(v).toFixed(1)+"M",cls=v=>v>=0?"pos":"neg";
 const badge=(a,s)=>`<img class="badge" src="img/badges/${a}.svg" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px">`;
-function parseCSV(t){const rows=t.trim().split("\n").map(l=>{const out=[];let cur="",q=false;for(const c of l.replace(/\r$/,"")){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out});const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])))}
 let CAPS={},ASSETS={},BASEOWN={};  // ASSETS[key]={key,name,team,sal,tv,y1,pick}
 const L={a:"WAS",b:"PHI",outA:new Set(),outB:new Set(),mock:false,moves:[],grade:null,busy:false,msg:""};
 // Ownership and payroll after the committed mock moves

@@ -9,7 +9,6 @@ const NICK={ATL:"Hawks",BOS:"Celtics",BRK:"Nets",CHO:"Hornets",CHI:"Bulls",CLE:"
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const N=v=>v===""||v==null||isNaN(+v)?0:+v,r1=v=>Math.round(v*10)/10,money=v=>(v<0?"−":"")+"$"+Math.abs(v).toFixed(1)+"M";
 const badge=(a,s)=>`<img class="badge" src="img/badges/${a}.svg" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px">`;
-function parseCSV(t){const rows=t.trim().split("\n").map(l=>{const out=[];let cur="",q=false;for(const c of l.replace(/\r$/,"")){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out});const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])))}
 let CAP0=null,CON=[],TV={},DEAD={},PICKS=[];
 const D={team:"WAS",growth:7,po:true,to:true,rook:true,vets:false,b:"PHI",sendP:new Set(),getP:new Set(),moves:[],audit:null,busy:false,msg:""};
 // ---- Cap lines: the cap rises by the growth setting, never more than 10% a year (CBA smoothing); tax and aprons move with it ----

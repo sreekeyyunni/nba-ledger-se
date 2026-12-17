@@ -18,10 +18,6 @@
   var P={},byTeam={},TS={},teamGapFixed={},sdS={},mS={},ready=false,res,rej;
   var readyP=new Promise(function(a,b){res=a;rej=b});
 
-  function parseCSV(t){
-    var rows=t.trim().split("\n").map(function(l){var out=[],cur="",q=false;l=l.replace(/\r$/,"");for(var i=0;i<l.length;i++){var c=l[i];if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out});
-    var h=rows.shift();return rows.map(function(r){var o={};h.forEach(function(k,i){o[k]=r[i]==null?"":r[i]});return o});
-  }
   function num(v){return v===""||v==null||isNaN(+v)?null:+v}
   function zfun(vals){var v=vals.filter(function(x){return x!=null}),m=v.reduce(function(a,b){return a+b},0)/v.length,sd=Math.sqrt(v.reduce(function(a,b){return a+(b-m)*(b-m)},0)/v.length)||1;return function(x){return x==null?0:(x-m)/sd}}
   function shrink(v,n,prior,k){return v==null?prior:(v*n+prior*k)/(n+k)}

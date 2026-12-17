@@ -32,7 +32,6 @@ const pickOne=a=>a[Math.floor(rnd()*a.length)];
 
 // ---- Data ----
 let P=[];let BASE={};let MEAN=0;
-function parseCSV(t){const rows=t.trim().split("\n").map(l=>{const out=[];let cur="",q=false;for(const c of l.replace(/\r$/,"")){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out});const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])))}
 function buildPlayers(tv,cv){
   const m=new Map(cv.map(r=>[r.Player+"|"+r.Team,r]));
   return tv.map((r,i)=>{const c=m.get(r.Player+"|"+r.Team)||{};const small=(r.flag||"").includes("small"),rookie=r.rookie_scale==="True";
