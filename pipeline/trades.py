@@ -9,22 +9,26 @@ moves each player to his new team in the site's data:
 - official trades: `trade` rows in data/transactions.csv ("X received <player> from Y"),
   used only when the trade is the player's latest transaction (a later waiver or
   signing wins);
-- agreed trades: data/agreed_trades.csv, one row per player in a deal reported as agreed
-  but not yet official (date, player, from_team, to_team, source, note). The Lead AI adds
-  rows when big news breaks; once the trade is official the transactions feed covers it
-  and the row can go.
+- reported trades: deals data/rumors.json marks as agreed (rumors.py reads ESPN's news
+  feed, where the insiders' scoops land, plus RealGM and CBS every two hours), from the
+  last 10 days. A deal that isn't official by then drops out and is undone;
+- data/agreed_trades.csv (date, player, from_team, to_team, source, note, status): deals
+  entered by hand, and status "off" to cancel a reported deal that fell through.
 
-For each move whose player still sits on his old team it changes `Team` in
+Official trades beat reports from the same day or earlier; a later report wins.
+
+For each move it puts the player on his new team in `Team` in
 contracts_clean.csv, contract_value.csv and trade_values.csv, recomputes those teams'
 totals in team_summary.csv (same sums as contract_value.py), and shifts each team's
 2026-27 payroll in team_cap.csv by his salary. team_cap.csv is carried forward week to
 week, so payroll shifts are applied once per player and new team, recorded in
-pipeline/data/trades_applied.json. Run it after adjust.py, then rebuild the cap sheet
+pipeline/data/trades_applied.json; a dropped report shifts it back. Run it after adjust.py, then rebuild the cap sheet
 (scripts/build_cap_sheet.py). Running it twice changes nothing. Standard library only,
 no network.
 """
 import csv
 import json
+from datetime import datetime, timedelta, timezone
 import re
 import sys
 import unicodedata
@@ -49,6 +53,7 @@ TEAM_NAMES = {"Atlanta Hawks": "ATL", "Boston Celtics": "BOS", "Brooklyn Nets": 
               "Oklahoma City Thunder": "OKC", "Orlando Magic": "ORL", "Philadelphia 76ers": "PHI",
               "Phoenix Suns": "PHO", "Portland Trail Blazers": "POR", "Sacramento Kings": "SAC",
               "San Antonio Spurs": "SAS", "Toronto Raptors": "TOR", "Utah Jazz": "UTA", "Washington Wizards": "WAS"}
+CODES = set(TEAM_NAMES.values())
 
 
 def key(name):
@@ -80,8 +85,12 @@ def num(x):
         return 0.0
 
 
-def moves():
-    """player key -> (to_team, from_team or "", date, label), latest first wins."""
+RUMOR_DAYS = 10   # a reported deal that isn't official after this long stops counting
+
+
+def moves(today=None):
+    """player key -> (to_team, from_team or "", date, label); the latest report wins,
+    and an official trade beats a report from the same day."""
     latest = {}
     _, tx = read("transactions.csv")
     for r in tx:
@@ -96,12 +105,37 @@ def moves():
             continue
         m = RECEIVED.search(r.get("description", ""))
         out[k] = (r["team"], TEAM_NAMES.get(m.group(1), "") if m else "", r["date"], f'official {r["date"]}')
+
+    def report(k, to, frm, day, label):
+        if to not in CODES or frm not in CODES or to == frm:
+            return
+        if k in latest and latest[k]["date"] >= day:
+            return   # a later (or same-day) official move covers him
+        if k in out and out[k][2] > day:
+            return
+        out[k] = (to, frm, day, label)
+
+    # deals the rumor feed (ESPN news, RealGM, CBS; see rumors.py) reports as agreed
+    today = today or datetime.now(timezone.utc).date()
+    cutoff = (today - timedelta(days=RUMOR_DAYS)).isoformat()
+    path = DATA / "rumors.json"
+    items = json.loads(path.read_text()).get("items", []) if path.exists() else []
+    for it in sorted(items, key=lambda x: x.get("published", "")):
+        day = it.get("published", "")[:10]
+        if it.get("kind") != "agreed" or day < cutoff:
+            continue
+        for mv in (it.get("deal") or {}).get("moves", []):
+            report(key(mv.get("player", "")), mv.get("to", ""), mv.get("from", ""), day,
+                   f'reported {day} ({it.get("source", "")})')
+    # hand-entered deals; status "off" cancels a reported deal that fell through
     _, agreed = read("agreed_trades.csv")
     for r in agreed:
         k = key(r["player"])
-        if k in latest and latest[k]["date"] > r["date"]:
-            continue   # a later official move already covers him
-        out[k] = (r["to_team"], r["from_team"], r["date"], f'agreed {r["date"]}')
+        if r.get("status", "").strip().lower() == "off":
+            if k in out and not out[k][3].startswith("official") and out[k][0] == r["to_team"]:
+                del out[k]
+            continue
+        report(k, r["to_team"], r["from_team"], r["date"], f'agreed {r["date"]}')
     return out
 
 
@@ -110,29 +144,42 @@ def status(p):
             if p <= APRON1_M else "over 1st apron" if p <= APRON2_M else "over 2nd apron")
 
 
+def relabel(rows, mv, undo):
+    """Put each moved player on his new team; put players from dropped reports back."""
+    changed = set()
+    for r in rows:
+        k = key(r["Player"])
+        if k in mv:
+            to, frm = mv[k][0], mv[k][1]
+            if r["Team"] != to and (r["Team"] == frm or not frm):
+                changed |= {r["Team"], to}
+                r["Team"] = to
+        elif k in undo and r["Team"] == undo[k][1]:
+            changed |= {undo[k][0], undo[k][1]}
+            r["Team"] = undo[k][0]
+    return changed
+
+
 def main():
     mv = moves()
+    applied = json.loads(APPLIED.read_text()) if APPLIED.exists() else {}
+    # reports that no longer stand (fell through, cancelled, or never went official): undo them
+    undo = {}
+    for tag, a in list(applied.items()):
+        k, new = tag.rsplit("|", 1)
+        if not a["move"].startswith("official") and (k not in mv or mv[k][0] != new):
+            undo[k] = (a["from"], new, a["salary_m"], tag)
+
     cfields, contracts = read("contracts_clean.csv")
-    moved = {}   # player key -> (from, to, salary)
-    for r in contracts:
-        k = key(r["Player"])
-        if k in mv and r["Team"] != mv[k][0] and (not mv[k][1] or r["Team"] == mv[k][1]):
-            moved[k] = (r["Team"], mv[k][0], num(r.get(SALARY)))
-            print(f'{r["Player"]}: {r["Team"]} -> {mv[k][0]} ({mv[k][3]})')
-            r["Team"] = mv[k][0]
-    if not moved:
-        print("trades.py: every traded player is already on his new team")
-        return
+    stale = {key(r["Player"]): r["Team"] for r in contracts}   # before this run's moves
+    salary = {key(r["Player"]): num(r.get(SALARY)) for r in contracts}
+    relabel(contracts, mv, undo)
     write("contracts_clean.csv", cfields, contracts)
 
     touched = set()
     for name in ("contract_value.csv", "trade_values.csv"):
         fields, rows = read(name)
-        for r in rows:
-            k = key(r["Player"])
-            if k in moved and r["Team"] == moved[k][0]:
-                r["Team"] = moved[k][1]
-                touched |= {moved[k][0], moved[k][1]}
+        touched |= relabel(rows, mv, undo)
         write(name, fields, rows)
 
     # team totals, the same sums contract_value.py makes (rows with a value only)
@@ -156,21 +203,33 @@ def main():
         t["net_m"] = f'{num(t["team_blended_surplus_m"]) - num(t["dead_m"]):.1f}'
     write("team_summary.csv", tfields, teams)
 
-    # payroll: once per player and new team (team_cap.csv carries forward)
-    applied = json.loads(APPLIED.read_text()) if APPLIED.exists() else {}
+    # payroll: team_cap.csv carries forward week to week, so each move shifts it once
+    # (recorded in trades_applied.json), and only for a player the contract table still
+    # had on his old team; an undone report shifts it back
     cfields2, caps = read("team_cap.csv")
     cap = {r["Team"]: r for r in caps}
-    for k, (old, new, sal) in moved.items():
+
+    def shift(old, new, sal):
+        if old in cap and new in cap:
+            for team, sign in ((old, -1), (new, 1)):
+                cap[team]["payroll_m"] = f'{num(cap[team]["payroll_m"]) + sign * sal:.2f}'
+                cap[team]["status"] = status(num(cap[team]["payroll_m"]))
+
+    for k, (old, new, sal, tag) in undo.items():
+        shift(new, old, sal)
+        del applied[tag]
+        print(f"{k}: back {new} -> {old} (report dropped)")
+    for k, (new, frm, _, label) in mv.items():
         tag = f"{k}|{new}"
-        if tag in applied or old not in cap or new not in cap:
+        old = stale.get(k)
+        if tag in applied or old is None or old == new or (frm and old != frm):
             continue
-        for team, sign in ((old, -1), (new, 1)):
-            cap[team]["payroll_m"] = f'{num(cap[team]["payroll_m"]) + sign * sal:.2f}'
-            cap[team]["status"] = status(num(cap[team]["payroll_m"]))
-        applied[tag] = {"from": old, "to": new, "salary_m": round(sal, 3), "move": mv[k][3]}
+        shift(old, new, salary[k])
+        applied[tag] = {"from": old, "to": new, "salary_m": round(salary[k], 3), "move": label}
+        print(f"{k}: {old} -> {new} ({label})")
     write("team_cap.csv", cfields2, caps)
     APPLIED.write_text(json.dumps(applied, indent=1, sort_keys=True) + "\n")
-    print(f"trades.py: moved {len(moved)} players")
+    print(f"trades.py: {len(mv)} trades on file, teams touched: {', '.join(sorted(touched)) or 'none'}")
 
 
 if __name__ == "__main__":

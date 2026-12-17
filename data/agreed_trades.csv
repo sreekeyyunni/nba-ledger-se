@@ -1,6 +1,6 @@
-date,player,from_team,to_team,source,note
-2026-12-16,Aaron Gordon,DEN,LAC,https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players,"Nuggets also send Zeke Nnaji, a 2031 first (via CLE) and a second"
-2026-12-16,Zeke Nnaji,DEN,LAC,https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players,
-2026-12-16,Rui Hachimura,LAC,DEN,https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players,
-2026-12-16,Derrick Jones Jr.,LAC,DEN,https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players,
-2026-12-16,Kris Dunn,LAC,DEN,https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players,
+date,player,from_team,to_team,source,note,status
+2026-12-16,Aaron Gordon,DEN,LAC,https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players,"Nuggets also send Zeke Nnaji, a 2031 first (via CLE) and a second",agreed
+2026-12-16,Zeke Nnaji,DEN,LAC,https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players,,agreed
+2026-12-16,Rui Hachimura,LAC,DEN,https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players,,agreed
+2026-12-16,Derrick Jones Jr.,LAC,DEN,https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players,,agreed
+2026-12-16,Kris Dunn,LAC,DEN,https://www.espn.com/nba/story/_/id/50805584/sources-nuggets-trading-gordon-clippers-three-players,,agreed

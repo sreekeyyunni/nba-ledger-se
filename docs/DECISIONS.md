@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-17: Deals reported as agreed move players on their own (owner: deals are announced before they're official
+  and he wants the latest): `trades.py` reads agreed deals from the rumor feed and runs every two hours with it; a report
+  that isn't official within 10 days, or is marked `off` in `agreed_trades.csv`, is undone. X's API isn't free, so
+  insider scoops come through ESPN's news feed.
 - 2026-12-17: Breaking trades reach the site the same night (owner asked to refresh with breaking trade news):
   `pipeline/trades.py` moves traded players on rosters, trade values, team totals, payroll and the cap sheet from
   official transactions plus reported deals in `data/agreed_trades.csv`, instead of waiting for the weekly contract table.
