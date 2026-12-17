@@ -1,6 +1,15 @@
 {
- "updated_at": "2026-12-16T10:54:36Z",
+ "updated_at": "2026-12-17T01:41:07Z",
  "alerts": [
+  {
+   "id": "injury:2026-12-16:GSW @ IND:Stephen Curry (out, 1.6 pts)",
+   "team": "GSW",
+   "kind": "injury",
+   "title": "Injury news: Stephen Curry (out, 1.6 pts) out (GSW @ IND, 7:00p)",
+   "body": "Stephen Curry is newly out, shifting the spread 3.1 points toward IND and hurting GSW.",
+   "url": "predict.html",
+   "at": "2026-12-17T01:41:07Z"
+  },
   {
    "id": "injury:2026-12-16:SAS @ TOR:high",
    "team": "SAS",
