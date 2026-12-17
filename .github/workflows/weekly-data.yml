@@ -83,6 +83,8 @@ jobs:
              dead_money.csv draft_picks.csv ../../data/
       - name: Star credit and injury time
         run: python adjust.py ../data
+      - name: Move traded players to their new teams (data/transactions.csv + data/agreed_trades.csv; no network)
+        run: python trades.py ../data
       - name: Alerts for the followed teams
         run: python alerts.py
       - name: Last week's games, play by play (ESPN)

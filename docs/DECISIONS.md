@@ -6,6 +6,9 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-17: Breaking trades reach the site the same night (owner asked to refresh with breaking trade news):
+  `pipeline/trades.py` moves traded players on rosters, trade values, team totals, payroll and the cap sheet from
+  official transactions plus reported deals in `data/agreed_trades.csv`, instead of waiting for the weekly contract table.
 - 2026-12-16: Style lab playbook (Codex, PR #62; owner approved after Claude's review): a scouting report with style ranks
   (ties and middle ranks worded honestly), nine illustrative half-court animations with pause, replay and half speed,
   and plainer stats notes. The three steps stay. Model changes (rim protection overlaps points allowed) are a separate task.
