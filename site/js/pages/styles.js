@@ -4,11 +4,11 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nick=a=>(TEAM_NAMES[a]||a).replace("Portland Trail Blazers","Trail Blazers").split(" ").slice(-1)[0];
 const badge=(a,s)=>`<img class="badge" src="img/badges/${a}.svg" alt="" width="${s}" height="${s}" onerror="this.style.visibility='hidden'">`;
-function parseCSV(t){
+function numCSV(t){
   const rows=t.trim().split("\n").map(l=>{const out=[];let cur="",q=false;for(const c of l.replace(/\r$/,"")){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out});
   const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,i?+r[i]:r[i]])));
 }
-const get=n=>fetch(`data/${n}.csv`).then(r=>{if(!r.ok)throw new Error(n);return r.text()}).then(parseCSV);
+const get=n=>fetch(`data/${n}.csv`).then(r=>{if(!r.ok)throw new Error(n);return r.text()}).then(numCSV);
 const myTeam=()=>{try{return(window.appNav&&appNav.team())||localStorage.getItem("myTeam")}catch(e){return null}};
 
 // Formats: pct = share shown as %, ppp = 2 decimals, pg = 1 decimal, rate = 3-decimal stat shown as %

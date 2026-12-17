@@ -6,10 +6,6 @@ const money=v=>v==null?"–":"$"+v.toFixed(1)+"M";
 const sgn=v=>v==null?"–":(v>=0?"+":"−")+"$"+Math.abs(v).toFixed(1)+"M";
 const cls=v=>v==null?"":v>=0?"pos":"neg";
 const r1=v=>v==null?null:Math.round(v*10)/10;
-function parseCSV(t){
-  const rows=t.trim().split("\n").map(l=>{const out=[];let cur="",q=false;for(const c of l.replace(/\r$/,"")){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out});
-  const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])));
-}
 const TEAM={ATL:["Atlanta Hawks","#C8102E","#FDB927","E"],BOS:["Boston Celtics","#007A33","#BA9653","E"],BRK:["Brooklyn Nets","#000000","#A1A1A4","E"],CHO:["Charlotte Hornets","#1D1160","#00788C","E"],CHI:["Chicago Bulls","#CE1141","#000000","E"],CLE:["Cleveland Cavaliers","#860038","#FDBB30","E"],DAL:["Dallas Mavericks","#00538C","#B8C4CA","W"],DEN:["Denver Nuggets","#0E2240","#FEC524","W"],DET:["Detroit Pistons","#C8102E","#1D42BA","E"],GSW:["Golden State Warriors","#1D428A","#FFC72C","W"],HOU:["Houston Rockets","#CE1141","#C4CED4","W"],IND:["Indiana Pacers","#002D62","#FDBB30","E"],LAC:["LA Clippers","#C8102E","#1D428A","W"],LAL:["Los Angeles Lakers","#552583","#FDB927","W"],MEM:["Memphis Grizzlies","#5D76A9","#12173F","W"],MIA:["Miami Heat","#98002E","#F9A01B","E"],MIL:["Milwaukee Bucks","#00471B","#EEE1C6","E"],MIN:["Minnesota Timberwolves","#0C2340","#78BE20","W"],NOP:["New Orleans Pelicans","#0C2340","#C8102E","W"],NYK:["New York Knicks","#006BB6","#F58426","E"],OKC:["Oklahoma City Thunder","#007AC1","#EF3B24","W"],ORL:["Orlando Magic","#0077C0","#C4CED4","E"],PHI:["Philadelphia 76ers","#006BB6","#ED174C","E"],PHO:["Phoenix Suns","#1D1160","#E56020","W"],POR:["Portland Trail Blazers","#E03A3E","#000000","W"],SAC:["Sacramento Kings","#5A2D81","#63727A","W"],SAS:["San Antonio Spurs","#000000","#C4CED4","W"],TOR:["Toronto Raptors","#CE1141","#000000","E"],UTA:["Utah Jazz","#002B5C","#F9A01B","W"],WAS:["Washington Wizards","#002B5C","#E31837","E"]};
 const tname=a=>(TEAM[a]||[a])[0];
 const nick=a=>tname(a).split(" ").slice(-1)[0].replace("76ers","Sixers").replace("Blazers","Trail Blazers");

@@ -1,4 +1,3 @@
-function csv(t){var r=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);r.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}var h=r.shift();return r.filter(function(x){return x.length>1}).map(function(x){var o={};h.forEach(function(k,j){o[k]=x[j]});return o})}
 function get(u,j){return fetch(u).then(function(r){if(!r.ok)throw 0;return j?r.json():r.text()})}
 get("data/predictions.csv").then(function(t){var r=csv(t).filter(function(x){return x.mode==="live"&&x.status==="final"});
  var w=r.filter(function(x){return x.correct==="1"}).length;document.getElementById("rec").textContent=r.length?w+"-"+(r.length-w):"Soon";

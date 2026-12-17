@@ -25,7 +25,6 @@ var etDate=function(d){return d.toLocaleDateString("en-CA",{timeZone:"America/Ne
 // same name key as pipeline/live.py norm()
 function norm(s){s=String(s||"").normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[^\x00-\x7f]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g,"");
  return s.replace(/ jr/g,"").replace(/ sr/g,"").replace(/ iii/g,"").replace(/ ii/g,"").trim()}
-function csv(t){var r=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);r.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}var h=r.shift()||[];return r.filter(function(x){return x.length>1}).map(function(x){var o={};h.forEach(function(k,i){o[k]=x[i]});return o})}
 function text(u){return fetch(u).then(function(r){return r.ok?r.text():""}).catch(function(){return""})}
 function json(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
 function pair(x){var p=String(x||"").split("-");return[num(p[0]),num(p[1])]}

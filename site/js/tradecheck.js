@@ -10,7 +10,6 @@ const money=v=>"$"+Math.abs(v).toFixed(1)+"M";
 const SCALE=[[40,"A+"],[25,"A"],[15,"A−"],[8,"B+"],[3,"B"],[-3,"B−"],[-8,"C+"],[-15,"C"],[-25,"C−"],[-40,"D"]];
 const letter=net=>{for(const [t,g] of SCALE)if(net>=t)return g;return"F"};
 const norm=s=>String(s||"").normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[.']/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\b(jr|sr|ii|iii|iv)\b/g,"").replace(/\s+/g," ").trim();
-function parseCSV(t){const rows=String(t||"").trim().split("\n").filter(Boolean).map(l=>{const out=[];let cur="",q=false;for(const c of l.replace(/\r$/,"")){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out});const h=rows.shift()||[];return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])))}
 const T={CAPS:{},PLAYERS:{},BYTEAM:{},ready:false,letter,money,norm,parseCSV};
 T.load=async function(){
   const get=n=>fetch(`data/${n}.csv`).then(r=>r.ok?r.text():"").catch(()=>"");

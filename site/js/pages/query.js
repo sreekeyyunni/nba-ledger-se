@@ -7,7 +7,6 @@ var COLS={trade_values:["Player","Team","Conf","Pos","Age","years_left","total_s
   predictions:["date","away","home","home_prob","home_margin","pick","status","correct","away_pts","home_pts"]};
 var OPS=["=","!=",">",">=","<","<=","contains","in"],DATA={},URL0="https://nba-gm-proxy.sreekar-e.workers.dev/query";
 var EX=["Wings under 26 making under $18M with positive surplus value","Top 10 teams by 2nd-apron exposure","Biggest positive surplus contracts in the East"];
-function csv(t){var r=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);r.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}var h=r.shift();return r.filter(function(x){return x.length>1}).map(function(x){var o={};h.forEach(function(k,i){o[k]=x[i]});return o})}
 function get(n){return fetch("data/"+n+".csv").then(function(r){if(!r.ok)throw 0;return r.text()}).then(csv)}
 var ready=Promise.all([get("trade_values"),get("team_cap"),get("predictions"),get("positions").catch(function(){return[]})]).then(function(d){
   var pos={};d[3].forEach(function(r){pos[r.Player]=r.Pos});

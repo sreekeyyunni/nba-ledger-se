@@ -1,10 +1,6 @@
 (function(){
 const $=s=>document.querySelector(s);
 const NS="http://www.w3.org/2000/svg";
-function parseCSV(t){
-  const rows=t.trim().split("\n").map(l=>{const out=[];let cur="",q=false;for(const c of l){if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out});
-  const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])));
-}
 const N=v=>v===""||v==null?null:+v;
 let players=[],teams=[];
 const mapPlayer=(r,i)=>({id:i,star:N(r.star_tier)||0,starm:N(r.star_m)||0,out:N(r.games_out)||0,injm:N(r.injury_m)||0,injnote:r.injury_note||"",name:r.Player,team:r.Team,prev:r["2025-26 team"],g:N(r.G),mp:N(r.MP),projmp:N(r.proj_MP),ws:N(r.WS),ws48:N(r["WS/48"]),vorp:N(r.VORP),sal:N(r.salary_m),actual:N(r.surplus_m),healthy:N(r.healthy_surplus_m),blended:N(r.blended_surplus_m),g27:N(r["G_26-27"]),ws48b:N(r["WS/48_26-27"]),rookie:r.rookie_scale==="True",small:(r.flag||"").includes("small"),split:(r.flag||"").includes("split")});
