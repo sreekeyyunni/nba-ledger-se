@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T19:07:27+00:00",
+ "updated_at": "2026-12-17T23:41:39+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
@@ -15,7 +15,7 @@
   {
    "name": "CBS Sports",
    "ok": true,
-   "items": 1
+   "items": 0
   }
  ],
  "gemini_calls": {
@@ -24,6 +24,23 @@
   "2026-12-17": 3
  },
  "items": [
+  {
+   "title": "Baxter Holmes details Kawhi Leonard's deal with the NBA that blindsided the Clippers",
+   "url": "https://www.espn.com/video/clip/_/id/50812648/baxter-holmes-details-kawhi-leonard-deal-nba-blindsided-clippers",
+   "published": "2026-12-17T22:38:13Z",
+   "snippet": "Baxter Holmes details Kawhi Leonard's deal with the NBA that blindsided the Clippers",
+   "source": "ESPN",
+   "id": "6736d039784a",
+   "kind": "rumor",
+   "teams": [
+    "LAC"
+   ],
+   "players": [],
+   "deal": null,
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-17T23:41:39+00:00"
+  },
   {
    "title": "Why Keaton Wagler could be the biggest fantasy winner of the Aaron Gordon trade",
    "url": "https://www.espn.com/fantasy/basketball/story/_/id/50809277/fantasy-basketball-trade-aaron-gordon-nuggets",
