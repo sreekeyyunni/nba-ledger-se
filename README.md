@@ -67,24 +67,24 @@ Small tasks can be handed to Gemini by opening an issue that mentions `@gemini-c
 
 _Written automatically by `scripts/readme_status.py` after each data run. Don't edit inside this block._
 
-**Model record (live picks this season):** 226-121, 65.1% correct.
+**Model record (live picks this season):** 234-124, 65.4% correct.
 
 **Pages (21):** [Page not found](404.html) · [About](about.html) · [Cap sheet](capsheet.html) · [AI GM](desk.html) · [Be the GM](gm.html) · [Transactions](grader.html) · [Guess the player](guess.html) · [Home](home.html) · [Live games](live.html) · [Offseason](offseason.html) · [Multi-year outlook](outlook.html) · [Tonight&#x27;s picks](predict.html) · [Ledger query](query.html) · [Who&#x27;s winning this week](recap.html) · [Sentiment](sentiment.html) · [Starting 5](series.html) · [Season sim](sim.html) · [Style lab](stylelab.html) · [Play styles](styles.html) · [Tough spots](tough.html) · [Deadline war room](warroom.html)
 
 | Data | Updates | Last changed |
 |---|---|---|
-| Predictions | twice daily | Dec 16, 8:57PM ET |
-| Live trade values | twice daily | Dec 16, 8:57PM ET |
+| Predictions | twice daily | Dec 16, 11:02PM ET |
+| Live trade values | twice daily | Dec 16, 11:02PM ET |
 | Betting lines | twice daily | Dec 16, 4:40AM ET |
 | Transactions | twice daily | Dec 14, 4:50AM ET |
 | Trade rumors | every two hours | Dec 16, 10:47PM ET |
-| Daily briefing (Gemini) | twice daily | Dec 16, 8:57PM ET |
+| Daily briefing (Gemini) | twice daily | Dec 16, 11:02PM ET |
 | Injury alerts | hourly, evenings | Dec 16, 8:41PM ET |
-| Contract and trade values | Mondays, adjusted nightly | Dec 16, 8:57PM ET |
+| Contract and trade values | Mondays, adjusted nightly | Dec 16, 11:02PM ET |
 | Player stats | Mondays | Dec 14, 11:39AM ET |
 | Weekly digest | Sundays | Dec 13, 11:44PM ET |
 | Film room (Gemini) | Sundays | Dec 16, 5:43PM ET |
 | Media sentiment (Gemini) | Mondays | Dec 14, 3:45PM ET |
-| Play styles | Mondays | Dec 16, 4:40AM ET |
+| Play styles | Mondays | Dec 16, 11:02PM ET |
 
 <!-- status:end -->
