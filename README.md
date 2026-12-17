@@ -69,20 +69,20 @@ Small tasks can be handed to Gemini by opening an issue that mentions `@gemini-c
 
 _Written automatically by `scripts/readme_status.py` after each data run. Don't edit inside this block._
 
-**Model record (live picks this season):** 234-124, 65.4% correct.
+**Model record (live picks this season):** 235-125, 65.3% correct.
 
 **Pages (20):** [About](site/about.html) · [Cap sheet](site/capsheet.html) · [AI GM](site/desk.html) · [Be the GM](site/gm.html) · [Transactions](site/grader.html) · [Guess the player](site/guess.html) · [Home](site/home.html) · [Live games](site/live.html) · [Offseason](site/offseason.html) · [Multi-year outlook](site/outlook.html) · [Tonight&#x27;s picks](site/predict.html) · [Ledger query](site/query.html) · [Who&#x27;s winning this week](site/recap.html) · [Sentiment](site/sentiment.html) · [Starting 5](site/series.html) · [Season sim](site/sim.html) · [Style lab](site/stylelab.html) · [Play styles](site/styles.html) · [Tough spots](site/tough.html) · [Deadline war room](site/warroom.html)
 
 | Data | Updates | Last changed |
 |---|---|---|
-| Predictions | twice daily | Dec 16, 11:02PM ET |
-| Live trade values | twice daily | Dec 16, 11:02PM ET |
-| Betting lines | twice daily | Dec 16, 4:40AM ET |
-| Transactions | twice daily | Dec 14, 4:50AM ET |
-| Trade rumors | every two hours | Dec 16, 11:12PM ET |
+| Predictions | twice daily | Dec 17, 9:23AM ET |
+| Live trade values | twice daily | Dec 17, 9:23AM ET |
+| Betting lines | twice daily | Dec 17, 9:23AM ET |
+| Transactions | twice daily | Dec 17, 9:23AM ET |
+| Trade rumors | every two hours | Dec 17, 8:24AM ET |
 | Daily briefing (Gemini) | twice daily | Dec 16, 11:02PM ET |
 | Injury alerts | hourly, evenings | Dec 16, 11:30PM ET |
-| Contract and trade values | Mondays, adjusted nightly | Dec 16, 11:02PM ET |
+| Contract and trade values | Mondays, adjusted nightly | Dec 17, 9:23AM ET |
 | Player stats | Mondays | Dec 14, 11:39AM ET |
 | Weekly digest | Sundays | Dec 13, 11:44PM ET |
 | Film room (Gemini) | Sundays | Dec 16, 5:43PM ET |
