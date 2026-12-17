@@ -14,6 +14,11 @@ from `main`. The Ledger app in Claude (the Second Apron artifact) is an optional
 4. No secrets in the repo. Keys live in GitHub secrets (`BALLDONTLIE_API_KEY`, `ODDS_API_KEY`, `GEMINI_API_KEY2`) or on the Mac in `.env`. The public AI GM chat reaches Gemini only through the project's Cloudflare Worker (`https://nba-gm-proxy.sreekar-e.workers.dev`, POST `{userPrompt, teamContext, history}` returns `{reply}`; history is the chat session's last 6 turns `[{role: user|model, text}]`, 800 characters each; an optional top-level `tradeReceipt` (from the page's CBA validator: `{asOf, legal, verdict, sides:[{team, sends, receives, salaryOut, salaryIn, payrollBefore, payrollAfter, statusBefore, statusAfter, tier, salaryWorks, ruleText, hardCap, stepien, valueDelta, thisSeasonDelta}]}`, $M) is passed to Gemini as already-verified cap math, so it grades only fit, timeline and asset strategy; likewise an optional `capAudit` (gm.html 5-year sandbox: seasons, firstRoundPicks, assumptions) is treated as verified and graded for title-window vs. apron/repeater lockouts); never put a Gemini key in a page. The Worker's code is in `worker/` (`worker.js`, `wrangler.toml`: 10 questions a minute per IP via the Rate Limiting binding, plus the `GeminiBudget` Durable Object: site-wide caps of 25 chat and 25 query calls a UTC day and 200 each a month, `LIMITS` in `worker.js`; past a cap it answers 503 `{reply|error, limit}` without calling Gemini) and `.github/workflows/deploy-worker.yml` deploys it on pushes to `worker/**` with repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then smoke-tests it. The Worker's `GEMINI_API_KEY` is an encrypted Cloudflare secret that each deploy copies from the repo secret `GEMINI_API_KEY2` (rotated Dec 13, 2026; to rotate again, update that secret and rerun the deploy). Never keep the key as a plain-text Worker variable: wrangler prints those in public deploy logs. Edit the Worker here, not in the Cloudflare dashboard, or the next deploy overwrites it.
 5. Data: polite API requests only, no scraping or crawling. Contracts are pulled weekly (one Basketball Reference page, Mondays).
 6. Keep it static: plain HTML/JS/CSV, no build step, no frameworks, no new runtime dependencies.
+   Page code lives in `site/js/pages/<page>.js` (a page with more than one script uses `<page>-<part>.js`), loaded with a
+   plain `<script src="js/pages/<page>.js?v=YYYYMMDD">` where the inline script used to be; bump that date when you change the
+   file. Don't add new inline `<script>` blocks; the only ones left are the tiny theme snippet that must run before paint,
+   `index.html`'s redirect and `404.html` (it must work at any depth). `live.html` and `recap.html` still have inline scripts
+   until PR #51 lands.
 7. Keep CSV columns stable. Pages read columns by name; if you add one, add it at the end.
 8. Don't hand-edit the `<!--pwa-->` blocks; `scripts/pwa.py` writes them (manifest, icons, black-translucent iPhone status bar,
    launch screens in `site/img/splash/`). `scripts/make_icons.py` draws the icons and launch screens. Pages run under the iPhone
@@ -46,7 +51,7 @@ reviews other AIs' pull requests, and keeps the project's memory in the repo, no
    | Area | Owner |
    |---|---|
    | Data pipeline: `pipeline/`, `scripts/`, `.github/workflows/`, `data/` files the jobs write | Lead AI (Claude as of Dec 2026) |
-   | Pages: everything in `site/` except `site/data` (`*.html`, `js/nav.js`, page JS in `js/`, `sw.js`, `img/`), styling and copy | Any AI |
+   | Pages: everything in `site/` except `site/data` (`*.html`, `js/nav.js`, shared JS in `js/`, page JS in `js/pages/`, `sw.js`, `img/`), styling and copy | Any AI |
    | `worker/` (Cloudflare Worker) | Any AI, through a pull request here only; never edit it in the Cloudflare dashboard (the next deploy overwrites it) |
    | Secrets | Nobody in code. Keys live in GitHub secrets or the Mac's `.env` (see rule 4) |
 
@@ -83,7 +88,7 @@ reviews other AIs' pull requests, and keeps the project's memory in the repo, no
 
 | Path | What it is |
 |---|---|
-| `site/` | The public website, published as it is (no build step) by `.github/workflows/deploy-site.yml` to GitHub Pages (Settings > Pages > Source = GitHub Actions), and later by Cloudflare (`wrangler.jsonc`). Pages sit at the top of `site/`, so every URL stays `/<page>.html`; page scripts in `site/js/`, images in `site/img/`. `manifest.webmanifest`, `sw.js` (its scope must be the whole site), `robots.txt`, `sitemap.xml` and `404.html` must stay at the top of `site/`. `site/data` is a link to `data/` (the deploy follows it), so pages fetch `data/...` and the jobs keep writing `data/`. Nothing outside `site/` is published |
+| `site/` | The public website, published as it is (no build step) by `.github/workflows/deploy-site.yml` to GitHub Pages (Settings > Pages > Source = GitHub Actions), and later by Cloudflare (`wrangler.jsonc`). Pages sit at the top of `site/`, so every URL stays `/<page>.html`; shared scripts in `site/js/`, each page's own script in `site/js/pages/`, images in `site/img/`. `manifest.webmanifest`, `sw.js` (its scope must be the whole site), `robots.txt`, `sitemap.xml` and `404.html` must stay at the top of `site/`. `site/data` is a link to `data/` (the deploy follows it), so pages fetch `data/...` and the jobs keep writing `data/`. Nothing outside `site/` is published |
 | `site/home.html` | Landing page |
 | `site/about.html` | About: what the site is for and what it does, no backend details (Home section tab, linked from the Home footer) |
 | `site/index.html` | Main app: Home, My team, Players, Teams, Trade machine (hash routes) |
