@@ -1,6 +1,42 @@
 {
- "updated_at": "2026-12-17T04:02:21Z",
+ "updated_at": "2026-12-17T14:23:45Z",
  "alerts": [
+  {
+   "id": "vegas:2026-12-17:POR @ IND:POR",
+   "team": "POR",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on POR @ IND (7:00p)",
+   "body": "Our model likes POR 6 points more than the line. The market expects a tighter game than the model's 3.6-point rating gap suggests, likely pricing Tyrese Haliburton as more likely t",
+   "url": "predict.html",
+   "at": "2026-12-17T14:23:45Z"
+  },
+  {
+   "id": "vegas:2026-12-17:POR @ IND:IND",
+   "team": "IND",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on POR @ IND (7:00p)",
+   "body": "Our model likes POR 6 points more than the line. The market expects a tighter game than the model's 3.6-point rating gap suggests, likely pricing Tyrese Haliburton as more likely t",
+   "url": "predict.html",
+   "at": "2026-12-17T14:23:45Z"
+  },
+  {
+   "id": "vegas:2026-12-17:DAL @ PHI:PHI",
+   "team": "PHI",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on DAL @ PHI (7:00p)",
+   "body": "Our model likes DAL 14 points more than the line. The market is heavily shading toward Philadelphia at -7.5 because the model likely undervalues the impact of Dallas missing P.J. W",
+   "url": "predict.html",
+   "at": "2026-12-17T14:23:45Z"
+  },
+  {
+   "id": "vegas:2026-12-17:DAL @ PHI:DAL",
+   "team": "DAL",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on DAL @ PHI (7:00p)",
+   "body": "Our model likes DAL 14 points more than the line. The market is heavily shading toward Philadelphia at -7.5 because the model likely undervalues the impact of Dallas missing P.J. W",
+   "url": "predict.html",
+   "at": "2026-12-17T14:23:45Z"
+  },
   {
    "id": "value:2026-12-16:Mikal Bridges",
    "team": "NYK",

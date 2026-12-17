@@ -1,4 +1,10 @@
 id,date,type,team,player,description,group_id,source,years,total_m
+nba-2026021-0-1610612743,2026-12-17,trade,LAC,,LA Clippers received draft consideration from Denver Nuggets.,2026021,nba,,
+nba-2026021-1627739-1610612746,2026-12-17,trade,DEN,Kris Dunn,Denver Nuggets received guard Kris Dunn from LA Clippers.,2026021,nba,,
+nba-2026021-1627884-1610612746,2026-12-17,trade,DEN,Derrick Jones Jr.,Denver Nuggets received forward Derrick Jones Jr. from LA Clippers.,2026021,nba,,
+nba-2026021-1629060-1610612746,2026-12-17,trade,DEN,Rui Hachimura,Denver Nuggets received forward Rui Hachimura from LA Clippers.,2026021,nba,,
+nba-2026021-1630192-1610612743,2026-12-17,trade,LAC,Zeke Nnaji,LA Clippers received forward Zeke Nnaji from Denver Nuggets.,2026021,nba,,
+nba-2026021-203932-1610612743,2026-12-17,trade,LAC,Aaron Gordon,LA Clippers received forward Aaron Gordon from Denver Nuggets.,2026021,nba,,
 nba-1159783-1641809-0,2026-12-13,signing,CHI,Drew Peterson,Chicago Bulls signed forward Drew Peterson to a Rest-of-Season Contract.,,nba,,
 nba-2026020-0-1610612751,2026-12-11,trade,NOP,,New Orleans Pelicans received draft consideration from Brooklyn Nets.,2026020,nba,,
 nba-2026020-1629008-1610612751,2026-12-11,trade,NOP,Michael Porter Jr.,New Orleans Pelicans received forward Michael Porter Jr. from Brooklyn Nets.,2026020,nba,,

@@ -1,32 +1,45 @@
 {
-  "updated_at": "2026-12-17T04:02:18Z",
-  "date": "2026-12-16",
+  "updated_at": "2026-12-17T14:23:45Z",
+  "date": "2026-12-17",
   "games": [
     {
-      "matchup": "LAL @ MIN",
-      "away": "LAL",
-      "home": "MIN",
-      "time_et": "9:30p",
-      "model_prob": 0.564,
-      "market_prob": 0.571,
-      "model_edge": -0.7,
-      "model_margin": 1.9,
-      "market_spread": -2.5,
-      "pick": "MIN",
-      "why_model_disagrees": "The model likely underweights star Anthony Edwards being ruled out, docking Minnesota only 0.4 points despite the market setting the spread higher at MIN -2.5."
+      "matchup": "DAL @ PHI",
+      "away": "DAL",
+      "home": "PHI",
+      "time_et": "7:00p",
+      "model_prob": 0.581,
+      "market_prob": 0.72,
+      "model_edge": -13.9,
+      "model_margin": 6.7,
+      "market_spread": -7.5,
+      "pick": "PHI",
+      "why_model_disagrees": "The market is heavily shading toward Philadelphia at -7.5 because the model likely undervalues the impact of Dallas missing P.J. Washington and potentially Kyrie Irving."
     },
     {
-      "matchup": "MIL @ HOU",
-      "away": "MIL",
-      "home": "HOU",
-      "time_et": "8:30p",
-      "model_prob": 0.869,
-      "market_prob": 0.868,
-      "model_edge": 0.1,
-      "model_margin": 12.9,
-      "market_spread": -14.5,
-      "pick": "HOU",
-      "why_model_disagrees": "The market prices Houston 1.6 points higher than the model's +12.9 margin, likely reflecting Kyle Kuzma's recent absence that forced Pete Nance into Milwaukee's starting lineup."
+      "matchup": "POR @ IND",
+      "away": "POR",
+      "home": "IND",
+      "time_et": "7:00p",
+      "model_prob": 0.402,
+      "market_prob": 0.457,
+      "model_edge": -5.5,
+      "model_margin": -1.5,
+      "market_spread": 2.0,
+      "pick": "POR",
+      "why_model_disagrees": "The market expects a tighter game than the model's 3.6-point rating gap suggests, likely pricing Tyrese Haliburton as more likely to play despite his questionable 1.6-point tag."
+    },
+    {
+      "matchup": "ATL @ DEN",
+      "away": "ATL",
+      "home": "DEN",
+      "time_et": "9:00p",
+      "model_prob": 0.575,
+      "market_prob": 0.616,
+      "model_edge": -4.1,
+      "model_margin": 3.3,
+      "market_spread": -4.5,
+      "pick": "DEN",
+      "why_model_disagrees": "The market favors Denver at -4.5 because the model is likely underestimating the real-world loss of Jalen Johnson after his sudden in-game lower leg exit against Portland."
     }
   ]
 }

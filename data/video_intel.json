@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-17T04:02:15Z",
+  "updated_at": "2026-12-17T14:23:41Z",
   "items": [
+    {
+      "title": "Wizards at Celtics highlights",
+      "url": "https://www.youtube.com/watch?v=yhtpbE_39yk",
+      "teams": [
+        "BOS",
+        "WAS"
+      ],
+      "video_title": "EXTENDED: WIZARDS at CELTICS | FULL GAME HIGHLIGHTS | December 16, 2026",
+      "published": "2026-12-17T06:02:33+00:00",
+      "injury_notes": [],
+      "rotation_shifts": [
+        "Devin Carter makes his 14th different starting lineup of the season for the Celtics."
+      ],
+      "sentiment_signal": "positive",
+      "sentiment_note": "The team and players are performing well and maintaining a strong lead with high energy throughout the first half.",
+      "analyzed_at": "2026-12-17T14:23:41Z"
+    },
     {
       "title": "HEAT at GRIZZLIES | FULL GAME HIGHLIGHTS | December 16, 2026",
       "url": "https://www.youtube.com/watch?v=YR0w7tu3xV4",
@@ -197,28 +214,6 @@
       "sentiment_signal": "positive",
       "sentiment_note": "The Heat celebrated their 10th straight home win, with Erik Spoelstra and Bam Adebayo praising their defensive stops and crucial bench spark.",
       "analyzed_at": "2026-12-13T09:18:30Z"
-    },
-    {
-      "title": "Grizzlies dominate Bucks behind Coward and Spencer",
-      "url": "https://www.youtube.com/watch?v=8TdsQeZZRo4",
-      "teams": [
-        "MEM",
-        "MIL"
-      ],
-      "video_title": "BUCKS at GRIZZLIES | FULL GAME HIGHLIGHTS | December 12, 2026",
-      "published": "2026-12-13T00:35:07+00:00",
-      "injury_notes": [
-        "Kyle Kuzma was unavailable for Milwaukee.",
-        "Jerami Grant returned for Memphis after missing nine games.",
-        "Memphis guard Ty was out of the lineup."
-      ],
-      "rotation_shifts": [
-        "Pete Nance started for the Bucks with Kyle Kuzma out.",
-        "Cam Spencer started in place of the injured Ty for Memphis."
-      ],
-      "sentiment_signal": "positive",
-      "sentiment_note": "Cedric Coward was pleased with the blowout victory, praising Memphis's ball movement, spacing, and next-man-up mindset.",
-      "analyzed_at": "2026-12-13T00:42:48Z"
     }
   ]
 }

@@ -44,7 +44,7 @@ Baylor Scheierman,BOS,BOS,77.0,1429.0,1521.792,3.8,0.128,0.9,2.744,17.504,14.76,
 Gary Payton II,GSW,GSW,73.0,1142.0,1282.795,3.5,0.147,1.1,2.449,17.127,14.678,16.164,16.692,14.242,14.983,18.09,21.0,0.049,13.516,14.091,False,,0,0,0,0,
 Luke Kennard,PHO,2TM,78.0,1681.0,1767.205,4.5,0.128,0.9,6.064,20.536,14.472,15.507,18.675,12.611,13.048,12.683,21.0,0.093,13.962,12.591,False,,0,0,0,0,
 Julian Champagnie,SAS,SAS,82.0,2266.0,2266.0,6.2,0.131,1.9,13.889,28.039,14.15,13.294,21.55,7.661,7.445,12.45,26.0,0.126,12.993,7.368,False,,0,0,0,0,
-Keldon Johnson,SAS,SAS,82.0,1911.0,1911.0,6.4,0.161,1.4,17.5,31.108,13.608,12.021,21.858,4.358,3.962,5.421,25.0,0.115,7.017,1.323,False,,0,0,8,2.65,"Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
+Keldon Johnson,SAS,SAS,82.0,1911.0,1911.0,6.4,0.161,1.4,17.5,31.108,13.608,12.021,21.858,4.358,3.962,5.421,25.0,0.115,7.348,1.577,False,,0,0,7,2.32,"Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
 Andre Drummond,NYK,PHI,63.0,1231.0,1602.254,3.4,0.133,0.4,2.449,16.05,13.6,13,16.477,14.027,14.479,10.512,21.0,0.102,12.942,14.46,False,,0,0,0,0,
 Dominick Barlow,PHI,PHI,71.0,1689.0,1950.676,3.9,0.111,0.4,3.415,16.782,13.367,15.711,17.518,14.103,15.254,9.547,8.0,0.218,17.615,15.815,False,,0,0,0,0,
 Jaylon Tyson,CLE,CLE,66.0,1777.0,2207.788,4.0,0.108,0.9,3.659,16.947,13.288,17.887,17.718,14.059,16.094,15.088,15.0,-0.039,11.049,14.054,True,,0,0,0,0,
@@ -138,7 +138,7 @@ Kevin Porter Jr.,ORL,MIL,38.0,1261.0,2721.105,2.8,0.107,1.3,7.822,12.182,4.359,1
 Jaylen Clark,MIN,MIN,68.0,888.0,1070.824,1.7,0.092,-0.1,3.086,7.298,4.212,6.805,12.089,9.002,10.673,-3.086,12.0,0.147,7.623,11.025,False,,0,0,0,0,
 Dyson Daniels,ATL,ATL,76.0,2520.0,2718.947,6.6,0.126,2.1,25.0,29.205,4.205,5.444,22.16,-2.84,-2.299,2.566,24.0,0.161,8.294,-1.64,False,,0,0,0,0,
 Spencer Jones,DEN,DEN,64.0,1417.0,1815.531,2.6,0.088,-0.1,6.0,10.14,4.14,7.839,14.616,8.616,10.755,-6,11.0,0.025,6.154,10.165,False,,0,0,0,0,
-Jordan Clarkson,NYK,NYK,72.0,1279.0,1456.639,1.9,0.071,-0.4,2.449,6.52,4.07,7.025,12.705,10.255,11.978,-2.449,13.0,0.115,6.966,11.439,False,,0,0,4,0.48,"Clarkson (foot) will be re-evaluated in one week, Stefan Bondy of The New York Post reports."
+Jordan Clarkson,NYK,NYK,72.0,1279.0,1456.639,1.9,0.071,-0.4,2.449,6.52,4.07,7.025,12.705,10.255,11.978,-2.449,13.0,0.115,7.087,11.617,False,,0,0,3,0.36,"Clarkson (foot) will be re-evaluated in one week, Stefan Bondy of The New York Post reports."
 Tyler Kolek,NYK,NYK,62.0,727.0,961.516,1.4,0.092,0.3,2.296,6.272,3.976,6.089,11.084,8.788,10.518,9.075,20.0,0.173,7.968,11.379,False,,0,0,0,0,
 Brandon Miller,CHO,CHO,65.0,1968.0,2482.708,4.5,0.11,1.8,15.105,19.056,3.951,8.691,18.675,3.57,5.642,10.594,21.0,0.0,0.287,3.265,True,,0,0,0,0,
 Mikal Bridges,NYK,NYK,82.0,2692.0,2692.0,8.0,0.143,3.2,33.482,36.981,3.499,2.015,27.882,-5.6,-5.795,-0.055,25.0,0.08,-1.163,-6.334,False,,1,0,0,0,
@@ -149,7 +149,7 @@ John Collins,DET,LAC,69.0,1872.0,2224.696,4.6,0.118,0.7,17.0,20.17,3.17,6.331,18
 Trendon Watford,NOP,PHI,53.0,864.0,1336.755,1.4,0.078,0.0,2.449,5.566,3.116,6.848,11.084,8.635,11.645,-2.449,13.0,0.103,7.378,11.868,False,,0,0,0,0,
 Jock Landale,ATL,2TM,68.0,1506.0,1816.059,3.8,0.121,0.7,14.1,17.107,3.007,2.009,17.316,3.216,3.413,2.621,11.0,0.145,3.064,3.751,False,,0,0,0,0,
 Alperen Şengün,HOU,HOU,72.0,2398.0,2731.056,8.0,0.16,3.7,35.642,38.497,2.855,5.097,28.746,-6.896,-6.389,0.028,23.0,0.244,12.722,-5.469,False,,1,0,0,0,
-Asa Newell,ATL,ATL,44.0,500.0,931.818,1.2,0.115,0.1,3.399,6.205,2.806,6.624,10.347,6.947,10.101,3.498,5.0,0.087,0.928,2.495,True,,0,0,46,5.53,"Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports."
+Asa Newell,ATL,ATL,44.0,500.0,931.818,1.2,0.115,0.1,3.399,6.205,2.806,6.624,10.347,6.947,10.101,3.498,5.0,0.087,1.048,2.659,True,,0,0,45,5.41,"Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports."
 Kris Murray,MEM,POR,57.0,1333.0,1917.649,2.2,0.079,0.2,5.315,8.098,2.783,7.517,13.565,8.25,11.275,4.14,22.0,0.12,9.065,11.801,True,,0,0,0,0,
 Ayo Dosunmu,MIN,2TM,69.0,1881.0,2235.391,4.9,0.125,1.4,19.31,21.98,2.67,6.568,19.399,0.089,1.647,3.611,26.0,0.158,8.527,2.149,False,,0,0,0,0,
 Cedric Coward,MEM,MEM,62.0,1598.0,2113.484,2.5,0.075,0.7,6.001,8.588,2.587,7.344,14.362,8.361,11.107,10.72,25.0,0.165,12.735,12.802,True,,0,0,0,0,
@@ -223,7 +223,7 @@ Will Riley,WAS,WAS,74.0,1633.0,1809.541,0.4,0.012,-1.0,3.688,1.358,-2.331,-2.331
 Cole Anthony,MEM,MIL,35.0,527.0,1234.686,-0.5,-0.046,-0.4,3.7,1.358,-2.342,-2.342,0,-3.7,1.335,-3.7,,,-2.342,1.335,False,,0,0,0,0,
 Steven Adams,HOU,HOU,32.0,730.0,1870.625,2.1,0.138,0.3,13.0,10.588,-2.412,4.007,13.286,0.286,4.89,-1.629,9.0,0.161,5.012,5.204,False,,0,0,0,0,
 Immanuel Quickley,TOR,TOR,70.0,2231.0,2613.457,6.5,0.14,2.5,32.5,30.076,-2.424,1.038,22.01,-10.49,-9.208,-2.658,21.0,0.14,1.283,-9.153,False,,0,0,0,0,
-Taurean Prince,DET,MIL,26.0,611.0,1927.0,0.5,0.039,-0.2,3.816,1.358,-2.458,3.446,6.997,3.181,10.699,-3.816,3.0,0.0,2.845,10.03,False,,0,0,3,0.25,"Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports."
+Taurean Prince,DET,MIL,26.0,611.0,1927.0,0.5,0.039,-0.2,3.816,1.358,-2.458,3.446,6.997,3.181,10.699,-3.816,3.0,0.0,2.929,10.205,False,,0,0,2,0.17,"Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports."
 Anthony Black,ORL,ORL,64.0,1910.0,2447.188,2.6,0.065,0.7,10.106,7.598,-2.509,0.993,14.616,4.509,6.825,6.614,19.0,0.089,1.998,7.161,True,,0,0,0,0,
 Gradey Dick,LAC,TOR,76.0,1067.0,1151.237,1.4,0.063,-0.4,7.132,4.519,-2.613,-0.072,11.084,3.953,5.515,-7.132,17.0,0.076,-0.106,5.499,True,,0,0,0,0,
 Nolan Traoré,BRK,BRK,56.0,1243.0,1820.107,-1.6,-0.062,-1.5,4.002,1.358,-2.644,-2.644,0,-4.002,-4.002,-4.002,14.0,0.092,-2.644,-4.002,True,,0,0,0,0,
@@ -304,19 +304,19 @@ Austin Reaves,LAL,LAL,51.0,1762.0,2833.02,5.6,0.153,2.1,41.24,26.925,-14.315,-0.
 Dillon Brooks,PHO,PHO,56.0,1702.0,2492.214,2.1,0.059,-0.1,19.993,5.576,-14.417,-9.723,13.286,-6.707,-3.265,-19.993,24.0,0.06,-10.826,-3.649,False,,0,0,0,0,
 Nikola Jović,MIA,MIA,47.0,808.0,1409.702,0.0,0.0,-0.3,16.2,1.358,-14.842,-14.842,0,-16.2,-7.23,-16.2,15.0,0.094,-14.842,-5.96,False,,0,0,0,0,
 Coby White,CHO,2TM,50.0,1249.0,2048.36,2.0,0.077,0.2,22.84,7.293,-15.546,-8.823,12.999,-9.84,-5.62,-13.384,16.0,0.083,-9.227,-5.755,False,,0,0,0,0,
-Myles Turner,MIL,MIL,71.0,1912.0,2208.225,3.0,0.075,0.5,26.584,10.063,-16.522,-16.769,15.581,-11.003,-10.532,-12.237,19.0,0.01,-19.556,-13.531,False,,0,0,13,1.32,"The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and Turner will undergo treatment before being re-evaluated in six weeks."
+Myles Turner,MIL,MIL,71.0,1912.0,2208.225,3.0,0.075,0.5,26.584,10.063,-16.522,-16.769,15.581,-11.003,-10.532,-12.237,19.0,0.01,-19.454,-13.342,False,,0,0,12,1.22,"The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and Turner will undergo treatment before being re-evaluated in six weeks."
 Kyle Kuzma,MIL,MIL,69.0,1806.0,2146.261,1.9,0.05,-0.1,20.345,3.802,-16.543,-13.784,12.705,-7.641,-5.656,-20.345,23.0,0.015,-16.794,-6.939,False,,0,0,0,0,
 Patrick Williams,CHI,CHI,72.0,1474.0,1678.722,-0.1,-0.003,-0.9,18.0,1.358,-16.642,-16.642,0,-18,-10.641,-18,17.0,0.0,-16.642,-11.236,False,,0,0,0,0,
 Jerami Grant,MEM,POR,57.0,1695.0,2438.421,4.0,0.113,0.9,34.207,17.37,-16.837,-9.988,17.718,-16.489,-13.409,-15.46,16.0,0.109,-10.267,-13.482,False,,0,0,0,0,
-P.J. Washington,DAL,DAL,56.0,1736.0,2542.0,1.7,0.047,0.2,19.813,2.925,-16.888,-13.15,12.089,-7.724,-4.289,-10.358,21.0,0.09,-11.232,-4.229,False,,0,0,4,0.44,"Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports."
-Aaron Gordon,NOP,DEN,36.0,1005.0,2289.167,3.2,0.153,0.9,33.658,15.977,-17.681,-1.867,16.037,-17.622,-11.163,-14.911,22.0,0.062,-9.646,-13.118,False,,0,0,0,0,
-Shaedon Sharpe,POR,POR,50.0,1471.0,2412.44,1.3,0.042,0.2,20.089,1.817,-18.273,-13.208,10.723,-9.366,-4.736,-10.634,,,-15.977,-10.915,False,,0,0,33,2.77,"Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
+P.J. Washington,DAL,DAL,56.0,1736.0,2542.0,1.7,0.047,0.2,19.813,2.925,-16.888,-13.15,12.089,-7.724,-4.289,-10.358,21.0,0.09,-11.122,-4.029,False,,0,0,3,0.33,"Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports."
+Aaron Gordon,LAC,DEN,36.0,1005.0,2289.167,3.2,0.153,0.9,33.658,15.977,-17.681,-1.867,16.037,-17.622,-11.163,-14.911,22.0,0.062,-9.646,-13.118,False,,0,0,0,0,
+Shaedon Sharpe,POR,POR,50.0,1471.0,2412.44,1.3,0.042,0.2,20.089,1.817,-18.273,-13.208,10.723,-9.366,-4.736,-10.634,,,-15.893,-10.727,False,,0,0,32,2.69,"Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
 Anthony Edwards,MIN,MIN,61.0,2137.0,2872.689,6.5,0.146,3.5,48.925,44.334,-4.591,-2.409,42.196,-6.729,-6.02,-3.536,4.0,0.142,-2.471,-6.034,False,,2,7.23,0,0,
 Malik Monk,SAC,SAC,62.0,1364.0,1804.0,1.0,0.035,0.2,20.19,1.358,-18.832,-15.818,9.537,-10.653,-7.219,-10.735,20.0,-0.015,-18.502,-8.567,False,,0,0,0,0,
 Kentavious Caldwell-Pope,PHI,MEM,51.0,1088.0,1749.333,0.7,0.031,-0.1,20.194,1.358,-18.837,-15.892,8.132,-12.062,-7.39,-20.194,26.0,0.076,-14.404,-6.702,False,split contract,0,0,0,0,
 Jrue Holiday,POR,POR,53.0,1560.0,2413.585,3.6,0.111,1.6,34.8,15.591,-19.209,-11.562,16.903,-17.897,-14.295,-10.443,22.0,0.132,-10.018,-13.888,False,,0,0,0,0,
 Evan Mobley,CLE,CLE,65.0,2074.0,2616.431,6.5,0.15,2.6,50.106,45.301,-4.805,-3.345,43.082,-7.024,-6.524,-4.931,14.0,0.13,-3.602,-6.581,False,,2,10.04,0,0,
-De'Aaron Fox,SAS,SAS,72.0,2231.0,2540.861,6.4,0.138,2.4,49.8,29.457,-20.343,-17.777,21.858,-27.942,-26.944,-20.507,22.0,0.125,-22.269,-29.869,False,,0,0,10,3.82,"Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
+De'Aaron Fox,SAS,SAS,72.0,2231.0,2540.861,6.4,0.138,2.4,49.8,29.457,-20.343,-17.777,21.858,-27.942,-26.944,-20.507,22.0,0.125,-21.886,-29.592,False,,0,0,9,3.44,"Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
 Bam Adebayo,MIA,MIA,73.0,2365.0,2656.575,6.4,0.13,2.4,49.8,28.766,-21.034,-19.53,21.858,-27.942,-27.216,-20.507,24.0,0.194,-13.532,-25.847,False,,0,0,0,0,
 Paolo Banchero,ORL,ORL,72.0,2502.0,2849.5,5.0,0.096,2.1,41.5,19.396,-22.104,-19.438,19.575,-21.925,-20.712,-13.934,2.0,0.282,-17.819,-20.292,False,,0,0,0,0,
 Tyler Herro,MIL,MIA,33.0,1033.0,2566.848,2.4,0.112,1.1,33.0,10.882,-22.118,-6.374,14.102,-18.898,-11.416,-12.461,24.0,0.075,-11.607,-12.779,False,,0,0,0,0,
@@ -329,8 +329,8 @@ Jaylen Brown,PHI,BOS,71.0,2443.0,2821.493,6.9,0.136,3.3,57.079,50.674,-6.405,-5.
 Jimmy Butler,GSW,GSW,38.0,1182.0,2550.632,5.7,0.231,2.3,56.833,30.535,-26.298,-0.04,20.755,-36.078,-28.897,-28.102,,,-0.04,-28.897,False,,0,0,0,0,
 Jalen Williams,OKC,OKC,33.0,936.0,2325.818,3.0,0.154,1.0,41.5,34.899,-6.601,-1.901,35.02,-6.48,-4.617,-5.458,3.0,0.051,-2.406,-4.735,False,,2,5.7,0,0,
 Devin Booker,PHO,PHO,64.0,2146.0,2749.562,6.5,0.145,2.3,57.079,30.515,-26.564,-19.618,22.01,-35.069,-32.761,-28.348,24.0,0.114,-22.68,-33.434,False,,0,0,0,0,
-Franz Wagner,ORL,ORL,34.0,1019.0,2457.588,2.8,0.132,1.2,41.755,13.43,-28.325,-12.296,15.108,-26.647,-19.611,-20.386,23.0,0.135,-13.155,-20.551,False,,0,0,4,1.47,"Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major injury, Shams Charania of ESPN reports."
-Michael Porter Jr.,LAC,BRK,52.0,1689.0,2663.423,2.9,0.082,2.1,40.806,10.594,-30.212,-23.135,15.347,-25.46,-21.486,-13.24,23.0,0.092,-23.228,-21.512,False,,0,0,0,0,
+Franz Wagner,ORL,ORL,34.0,1019.0,2457.588,2.8,0.132,1.2,41.755,13.43,-28.325,-12.296,15.108,-26.647,-19.611,-20.386,23.0,0.135,-12.788,-20.28,False,,0,0,3,1.1,"Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major injury, Shams Charania of ESPN reports."
+Michael Porter Jr.,BRK,BRK,52.0,1689.0,2663.423,2.9,0.082,2.1,40.806,10.594,-30.212,-23.135,15.347,-25.46,-21.486,-13.24,23.0,0.092,-23.228,-21.512,False,,0,0,0,0,
 Lauri Markkanen,UTA,UTA,42.0,1443.0,2817.286,3.5,0.116,1.6,46.113,15.575,-30.538,-17.353,16.692,-29.422,-23.691,-21.756,10.0,0.08,-19.301,-24.163,False,,0,0,0,0,
 Giannis Antetokounmpo,MIA,MIL,36.0,1039.0,2366.611,5.0,0.231,3.0,58.457,50.578,-7.879,-1.763,48.736,-9.72,-7.926,-6.508,22.0,0.224,-1.259,-7.83,False,,2,5.29,0,0,
 Darius Garland,LAC,2TM,45.0,1344.0,2449.067,2.6,0.093,0.6,42.167,10.516,-31.65,-23.221,14.616,-27.551,-22.797,-26.579,24.0,0.037,-29.385,-24.674,False,,0,0,0,0,
@@ -356,7 +356,7 @@ Fred VanVleet,HOU,,,,2440.476,,,,25.0,0,0,0,0,0,0,0,21.0,0.161,8.913,-1.827,Fals
 Brayden Burries,MIL,,,,1920.692,,,,6.417,0,0,0,0,0,0,0,26.0,0.079,8.334,10.827,True,small sample,0,0,0,0,
 Kyrie Irving,DAL,,,,2572.211,,,,39.491,0,0,0,0,0,0,0,19.0,0.137,-9.409,-17.055,False,small sample,0,0,0,0,
 Matisse Thybulle,LAL,,,,1978.25,,,,2.449,0,0,0,0,0,0,0,24.0,0.099,15.267,15.835,False,small sample,0,0,0,0,
-Ty Jerome,MEM,,,,2390.947,,,,9.22,0,0,0,0,0,0,0,19.0,0.139,16.239,10.411,False,small sample,0,0,8,2.75,"Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports."
+Ty Jerome,MEM,,,,2390.947,,,,9.22,0,0,0,0,0,0,0,19.0,0.139,16.583,10.676,False,small sample,0,0,7,2.41,"Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports."
 Trey Lyles,MIN,,,,1699.923,,,,2.449,0,0,0,0,0,0,0,26.0,0.142,18.622,16.414,False,small sample,0,0,0,0,
 Damian Lillard,POR,,,,2450.889,,,,35.915,0,0,0,0,0,0,0,18.0,0.152,-4.468,-13.304,False,"split contract, small sample",0,0,0,0,
 Mikel Brown Jr.,BRK,,,,2078.7,,,,8.787,0,0,0,0,0,0,0,20.0,0.019,-4.451,4.815,True,small sample,0,0,0,0,
@@ -373,7 +373,7 @@ Georges Niang,GSW,,,,1520.417,,,,2.449,0,0,0,0,0,0,0,24.0,0.0,-0.531,8.484,False
 Obi Toppin,IND,,,,1651.182,,,,15.0,0,0,0,0,0,0,0,22.0,0.098,-0.634,1.645,False,small sample,0,0,0,0,
 Max Strus,LAC,,,,1995.333,,,,16.661,0,0,0,0,0,0,0,18.0,0.033,-9.001,-1.843,False,small sample,0,0,0,0,
 Ryan Conwell,MIA,,,,1621.364,,,,1.358,0,0,0,0,0,0,0,22.0,0.077,11.396,14.662,False,small sample,0,0,0,0,
-Joan Beringer,MIN,,,,1465.75,,,,4.411,0,0,0,0,0,0,0,24.0,0.235,17.794,13.677,True,small sample,0,0,5,1.44,Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days.
+Joan Beringer,MIN,,,,1465.75,,,,4.411,0,0,0,0,0,0,0,24.0,0.235,18.082,13.912,True,small sample,0,0,4,1.15,Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days.
 Emanuel Sharp,SAC,,,,1411.083,,,,1.358,0,0,0,0,0,0,0,24.0,0.0,1.815,9.968,False,small sample,0,0,0,0,
 Mario Hezonja,CLE,,,,1451.043,,,,2.449,0,0,0,0,0,0,0,23.0,0.059,6.19,11.616,False,small sample,0,0,0,0,
 Zach Edey,MEM,,,,1648.2,,,,6.333,0,0,0,0,0,0,0,20.0,0.191,14.355,12.337,True,small sample,0,0,0,0,
@@ -384,7 +384,7 @@ Christian Anderson Jr.,CHO,,,,1289.636,,,,4.257,0,0,0,0,0,0,0,22.0,0.055,3.425,9
 Mo Bamba,UTA,,,,1512.444,,,,3.286,0,0,0,0,0,0,0,18.0,0.173,13.386,13.897,False,small sample,0,0,0,0,
 Dejounte Murray,PHO,,,,2385.455,,,,32.785,0,0,0,0,0,0,0,11.0,0.045,-21.141,-15.777,False,small sample,0,0,0,0,
 Noa Essengue,CHI,,,,1105.217,,,,5.701,0,0,0,0,0,0,0,23.0,0.046,0.663,6.483,True,small sample,0,0,0,0,
-Caleb Wilson,CHI,,,,2525.6,,,,10.684,0,0,0,0,0,0,0,10.0,0.0,-5.962,2.956,True,small sample,0,0,7,0.44,"Wilson (hand) has been cleared for controlled contact and will be re-evaluated in approximately two weeks, Brett Siegel of ClutchPoints.com reports."
+Caleb Wilson,CHI,,,,2525.6,,,,10.684,0,0,0,0,0,0,0,10.0,0.0,-5.899,3.138,True,small sample,0,0,6,0.38,"Wilson (hand) has been cleared for controlled contact and will be re-evaluated in approximately two weeks, Brett Siegel of ClutchPoints.com reports."
 Moritz Wagner,BRK,,,,1398.824,,,,9.268,0,0,0,0,0,0,0,17.0,0.149,3.799,6.446,False,small sample,0,0,0,0,
 Larry Nance Jr.,IND,,,,1023.217,,,,2.449,0,0,0,0,0,0,0,23.0,0.117,8.226,11.543,False,small sample,0,0,0,0,
 Alijah Martin,TOR,,,,1047.364,,,,2.185,0,0,0,0,0,0,0,22.0,0.085,7.268,11.327,False,small sample,0,0,0,0,
