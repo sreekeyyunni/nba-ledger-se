@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T07:20:27+00:00",
+ "updated_at": "2026-12-18T12:58:31+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
@@ -10,7 +10,7 @@
   {
    "name": "RealGM",
    "ok": true,
-   "items": 1
+   "items": 0
   },
   {
    "name": "CBS Sports",
@@ -22,9 +22,45 @@
   "2026-12-15": 1,
   "2026-12-16": 3,
   "2026-12-17": 3,
-  "2026-12-18": 2
+  "2026-12-18": 3
  },
  "items": [
+  {
+   "title": "NBA trade intel: Execs dissect Nuggets-Clippers deal, struggling Cavs' options",
+   "url": "https://www.espn.com/nba/story/_/id/50810719/trade-deadline-nuggets-clippers-gordon-cavaliers",
+   "published": "2026-12-18T12:51:41Z",
+   "snippet": "Brian Windhorst and Tim MacMahon canvass the league on Aaron Gordon trade aftermath and Cleveland's options before the deadline.",
+   "source": "ESPN",
+   "id": "3cdb690b954e",
+   "kind": "rumor",
+   "teams": [
+    "DEN",
+    "LAC"
+   ],
+   "players": [
+    {
+     "name": "Aaron Gordon",
+     "team": "LAC"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "DEN",
+     "LAC"
+    ],
+    "moves": [
+     {
+      "player": "Aaron Gordon",
+      "from": "LAC",
+      "to": "DEN"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "Executives discuss the aftermath of the Aaron Gordon trade and options for the Cavaliers.",
+   "by": "gemini",
+   "seen_at": "2026-12-18T12:58:31+00:00"
+  },
   {
    "title": "Joel Embiid After Scoring 30 Points In Sixers' Win: 'I'm Not Getting Traded'",
    "url": "https://basketball.realgm.com/wiretap/288885/Joel-Embiid-After-Scoring-30-Points-In-Sixers-Win-Im-Not-Getting-Traded",
