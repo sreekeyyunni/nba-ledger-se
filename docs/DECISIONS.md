@@ -6,6 +6,9 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-18: Franchise mode (`franchise.html`, Front office tab): owner said "all of it" to five new feature ideas; this is
+  the multi-year offseason sim. Built on the shared `cba.js` rules and Preact; runs entirely in the browser with today's data,
+  no server, saved only in the visitor's browser. Later classes of draft prospects are made-up names (no real minors).
 - 2026-12-18: Lineup lab (`lineup.html`, Style lab tab), one of five new features the owner asked for ("all of it", "go crazy"):
   any five players on one floor, projected net rating from blended box plus-minus plus capped fit terms (spacing, usage,
   creation, rim protection, rebounding, size, style pairs) and pairwise play-style chemistry. Built with Preact.
