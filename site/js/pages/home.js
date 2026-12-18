@@ -17,25 +17,45 @@ var briefP=get("data/daily_recap.json",1).then(function(d){var b=(d&&d.bullets||
 // 48 hours leads Home instead of the briefing; the briefing is one tap away. Same classes as the briefing.
 var breakP=Promise.all([get("data/rumors.json",1).catch(function(){return{}}),get("data/transactions.csv").catch(function(){return""}),
  get("data/trade_values.csv").catch(function(){return""})]).then(function(a){
- var now=Date.now(),H48=48*3600e3,tv={},deal=null;
- csv(a[2]||"").forEach(function(r){tv[r.Player]=+r.trade_value_m||0});
- ((a[0]&&a[0].items)||[]).forEach(function(it){var t=Date.parse(it.published),m=(it.deal||{}).moves||[];
-  if(it.kind==="agreed"&&m.length&&now-t<H48&&(!deal||t>deal.t))deal={tv:tv,t:t,title:it.title.replace(/^(sources|report|breaking)\s*:\s*/i,""),moves:m,picks:(it.deal||{}).picks||"",src:it.source,url:it.url,label:"Breaking"}});
- var g={};csv(a[1]||"").forEach(function(r){if(r.type==="trade"&&r.player&&r.group_id){(g[r.group_id]=g[r.group_id]||[]).push(r)}});
- Object.keys(g).forEach(function(id){var r=g[id],t=Date.parse(r[0].date+"T12:00:00");if(now-t>H48||(deal&&deal.t>=t))return;
+ var now=Date.now(),H48=48*3600e3,tv={},salary={},deal=null;
+ csv(a[2]||"").forEach(function(r){if(r.trade_value_m&&Number.isFinite(+r.trade_value_m))tv[r.Player]=+r.trade_value_m;salary[r.Player]=+r.salary_2026_27_m||0});
+ var g={};csv(a[1]||"").forEach(function(r){if(r.type==="trade"&&r.player&&r.group_id&&r.team){(g[r.group_id]=g[r.group_id]||[]).push(r)}});
+ // A grades roundup can be tagged "agreed" even when it combines two unrelated transactions.
+ // Prefer the transaction log when a later report recaps the same players and teams.
+ ((a[0]&&a[0].items)||[]).forEach(function(it){
+  var t=Date.parse(it.published),m=(it.deal||{}).moves||[];
+  if(it.kind!=="agreed"||!m.length||!Number.isFinite(t)||t>now||now-t>=H48||(deal&&t<=deal.t))return;
+  if(!it.title||/\b(?:trade grades?|grading|roundup|trade tracker|rumors?)\b/i.test(it.title))return;
+  var logged=Object.values(g).some(function(rows){
+   if(Math.abs(t-Date.parse(rows[0].date+"T12:00:00"))>7*86400000)return false;
+   return m.every(function(move){return rows.some(function(row){
+    return row.player===move.player&&(row.team===move.to||(m.length>1&&row.team===move.from))
+   })})
+  });
+  if(!logged)deal={tv:tv,t:t,title:it.title.replace(/^(sources|report|breaking)\s*:\s*/i,""),moves:m,picks:(it.deal||{}).picks||"",src:it.source,url:it.url,label:"Reported trade"}
+ });
+ Object.keys(g).forEach(function(id){var r=g[id],t=Date.parse(r[0].date+"T12:00:00");if(!Number.isFinite(t)||t>now+12*3600e3||now-t>H48||(deal&&deal.t>=t))return;
   var tm={};r.forEach(function(x){tm[x.team]=1});var ts=Object.keys(tm).map(function(k){return NM0[k]||k});
-  deal={tv:tv,t:t,title:ts.join(" and ")+" make it official",moves:r.map(function(x){return{player:x.player,to:x.team}}),picks:"",src:"NBA.com",url:"grader.html",label:"Trade official"}});
+  deal={officialId:id,tv:tv,t:t,title:ts.join(" and ")+" make it official",moves:r.map(function(x){return{player:x.player,to:x.team}}),picks:"",src:"NBA.com",url:"grader.html",label:"Trade official"}});
+ if(deal&&deal.officialId){deal.groups=g;deal.salary=salary}
  return deal});
 Promise.all([briefP,breakP.catch(function(){return null})]).then(function(a){var bh=a[0],d=a[1],box=document.getElementById("brief");
- if(!d){box.innerHTML=bh;return}
+ function showBrief(){box.innerHTML=bh;if(window.homeCover)window.homeCover(box)}
+ if(!d){showBrief();return}
  var to={};d.moves.forEach(function(m){(to[m.to]=to[m.to]||[]).push(m.player)});
- box.innerHTML='<h3>'+esc0(d.title)+'</h3><ol>'+Object.keys(to).map(function(k){return (function(){var v=to[k].reduce(function(s,p){return s+(d.tv[p]||0)},0);return '<li><span><b>'+esc0(NM0[k]||k)+'</b> get '+esc0(to[k].join(", "))+'. Trade value in: '+(v<0?"−":"+")+"$"+Math.abs(v).toFixed(1)+'M.</span></li>'})()}).join("")+
+ box.innerHTML='<h3>'+esc0(d.title)+'</h3><ol>'+Object.keys(to).map(function(k){
+  var known=to[k].every(function(p){return Number.isFinite(d.tv[p])});
+  var v=to[k].reduce(function(s,p){return s+(d.tv[p]||0)},0);
+  var value=known?' Trade value in: '+(v<0?"−":"+")+"$"+Math.abs(v).toFixed(1)+'M.':'';
+  return '<li><span><b>'+esc0(NM0[k]||k)+'</b> get '+esc0(to[k].join(", "))+'.'+value+'</span></li>'
+ }).join("")+
   (d.picks?'<li><span>Picks: '+esc0(d.picks)+'.</span></li>':'')+'</ol>'+
   '<p class="ft">'+esc0(d.src)+' · '+esc0(new Date(d.t).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))+
-  '. Rosters and trade values already show the new teams. <a href="warroom.html">Grade it in the war room →</a> · <a href="#" id="showBrief">Today\'s briefing</a></p>';
+  '. <a href="warroom.html">Grade it in the war room →</a> · <a href="#" id="showBrief">Today\'s briefing</a></p>';
  document.getElementById("briefK").textContent=d.label;
  var tx=document.getElementById("trx");tx.textContent=d.title.slice(0,60);tx.href="warroom.html";tx.dataset.lock=1;
- document.getElementById("showBrief").onclick=function(e){e.preventDefault();box.innerHTML=bh;document.getElementById("briefK").textContent="The briefing"};
+ document.getElementById("showBrief").onclick=function(e){e.preventDefault();showBrief();document.getElementById("briefK").textContent="The briefing"};
+ if(window.homeCover)window.homeCover(box,d,NM0);
 });
 var esc0=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 // All-30 board: trend, last two weeks, season, the one-line why, and next game with our pick (and Vegas when saved)
