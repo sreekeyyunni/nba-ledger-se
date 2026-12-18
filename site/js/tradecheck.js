@@ -1,11 +1,10 @@
 // TradeCheck: deterministic NBA trade check for any number of teams (used by warroom.html).
-// Same salary-matching math as the Trade lab (gm.html) and the Trade grader (grader.html): 2023 CBA Art. VII 6(j)
-// and 2(e), amounts in $M of 2026-27 salary, payrolls from data/team_cap.csv, values from data/trade_values.csv.
+// Salary matching and apron rules come from cba.js (shared with the Trade lab, Trade grader, AI GM and Trade machine); amounts in $M of 2026-27 salary, payrolls from data/team_cap.csv, values from data/trade_values.csv.
 // TradeCheck.load() fetches the data; TradeCheck.evaluate(moves) grades a deal; TradeCheck.fill(moves) adds salary filler.
 (function(){
 "use strict";
-const CAP2324=136.021,N=v=>v===""||v==null||isNaN(+v)?0:+v,r1=v=>Math.round(v*10)/10;
-const money=v=>"$"+Math.abs(v).toFixed(1)+"M";
+const N=v=>v===""||v==null||isNaN(+v)?0:+v,r1=v=>Math.round(v*10)/10;
+const money=CBA.money;
 // Same letter scale as the Trade grader: net trade value in minus out, $M
 const SCALE=[[40,"A+"],[25,"A"],[15,"A−"],[8,"B+"],[3,"B"],[-3,"B−"],[-8,"C+"],[-15,"C"],[-25,"C−"],[-40,"D"]];
 const letter=net=>{for(const [t,g] of SCALE)if(net>=t)return g;return"F"};
@@ -19,22 +18,9 @@ T.load=async function(){
     T.PLAYERS[norm(r.Player)]=T.PLAYERS[norm(r.Player)]||p;(T.BYTEAM[r.Team]=T.BYTEAM[r.Team]||[]).push(p)});
   T.ready=Object.keys(T.CAPS).length>0&&Object.keys(T.PLAYERS).length>0;return T.ready};
 T.player=name=>T.PLAYERS[norm(name)]||null;
-T.status=(c,p)=>p>c.apron2?"over 2nd apron":p>c.apron1?"over 1st apron":p>c.tax?"over tax":p>c.cap?"over cap":"under cap";
-// Matching tier is set by where the team lands after the trade
-function tier(c,post,pay){return pay<c.cap&&post<=c.cap+0.25?"cap room":post>c.apron2?"2nd apron: 100% match, no aggregation":post>c.apron1?"1st apron: 100% match":"below 1st apron: up to 200% + $250K"}
-// Can `team`, sending player salaries `outs` ($M list) and taking back `I`, make the trade work?
-T.rule=function(team,outs,I,pay){
-  const c=T.CAPS[team];pay=pay==null?c.payroll:pay;const O=outs.reduce((s,v)=>s+v,0),n=outs.length,post=pay-O+I,res={team,O,I,n,pay,post,ok:false,how:"",hard:"",tier:tier(c,post,pay)};
-  if(I<=1e-9){res.ok=true;res.how="Only sends salary out, so no matching is needed.";return res}
-  const cush=post<=c.apron1?0.25:0,opts=[];
-  if(n){opts.push({max:Math.max(...outs)+cush,how:"standard trade exception (one outgoing salary"+(cush?" + $250K)":", 100% match)"),hard:""});
-    if(n>=2&&post<=c.apron2)opts.push({max:O+cush,how:"aggregated salaries"+(cush?" + $250K":", 100% match"),hard:"Hard-capped at the 2nd apron for the season."});
-    if(post<=c.apron1)opts.push({max:Math.max(Math.min(2*O+0.25,O+7.5*c.cap/CAP2324),1.25*O+0.25),how:"expanded trade exception",hard:"Hard-capped at the 1st apron for the season."})}
-  if(pay<c.cap)opts.push({max:c.cap+0.25-(pay-O),how:"cap room",hard:""});
-  if(!opts.length){res.how="Over the cap after the trade and sends no salary back.";return res}
-  const ok=opts.filter(o=>I<=o.max+1e-9).sort((x,y)=>x.max-y.max)[0],best=opts.sort((x,y)=>y.max-x.max)[0];res.max=best.max;
-  if(ok){res.ok=true;res.how=`Fits the ${ok.how}: can take back up to ${money(ok.max)}.`;res.hard=ok.hard;return res}
-  res.how=`Takes back ${money(I)}; the most allowed is ${money(best.max)} (${best.how})${post>c.apron2&&n>=2?". Over the 2nd apron after the trade, so salaries can't be combined":post>c.apron1?". Over the 1st apron after the trade, so no expanded exception":""}.`;return res};
+T.status=CBA.status;
+// Can `team`, sending player salaries `outs` ($M list) and taking back `I`, make the trade work? (rules in cba.js)
+T.rule=function(team,outs,I,pay){const c=T.CAPS[team];return Object.assign({team},CBA.match(c,pay==null?c.payroll:pay,outs,I))};
 // Smallest extra outgoing salary (one more player) that makes the side legal, or null if none up to $60M
 function shortfall(team,outs,I,pay){if(T.rule(team,outs,I,pay).ok)return 0;let lo=0,hi=60;if(!T.rule(team,outs.concat([hi]),I,pay).ok)return null;
   for(let k=0;k<30;k++){const m=(lo+hi)/2;T.rule(team,outs.concat([m]),I,pay).ok?hi=m:lo=m}return hi}

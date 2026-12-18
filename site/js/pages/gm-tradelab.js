@@ -1,9 +1,9 @@
 // ---- Trade lab: deterministic CBA trade validator, AI GM grading, and Mock Deadline Mode (up to 3 chained moves) ----
 // Independent of the Be the GM season. Reads data/team_cap.csv, data/trade_values.csv and data/draft_picks.csv.
-// Salary matching: 2023 CBA Art. VII 6(j) and 2(e), same math as the Trade machine. Amounts are $M of 2026-27 salary.
+// Salary matching: 2023 CBA Art. VII 6(j) and 2(e), from the shared cba.js. Amounts are $M of 2026-27 salary.
 (function(){
 "use strict";
-const PROXY="https://nba-gm-proxy.sreekar-e.workers.dev",MAXMOVES=3,CAP2324=136.021;
+const PROXY="https://nba-gm-proxy.sreekar-e.workers.dev",MAXMOVES=3;
 const NICK={ATL:"Hawks",BOS:"Celtics",BRK:"Nets",CHO:"Hornets",CHI:"Bulls",CLE:"Cavaliers",DAL:"Mavericks",DEN:"Nuggets",DET:"Pistons",GSW:"Warriors",HOU:"Rockets",IND:"Pacers",LAC:"Clippers",LAL:"Lakers",MEM:"Grizzlies",MIA:"Heat",MIL:"Bucks",MIN:"Timberwolves",NOP:"Pelicans",NYK:"Knicks",OKC:"Thunder",ORL:"Magic",PHI:"76ers",PHO:"Suns",POR:"Trail Blazers",SAC:"Kings",SAS:"Spurs",TOR:"Raptors",UTA:"Jazz",WAS:"Wizards"};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const N=v=>v===""||v==null||isNaN(+v)?0:+v,r1=v=>Math.round(v*10)/10;
@@ -16,21 +16,9 @@ function world(){const own=Object.assign({},BASEOWN),pay={};for(const t in CAPS)
   for(const m of L.moves){for(const k of m.outA){own[k]=m.b;if(!ASSETS[k].pick){pay[m.a]-=ASSETS[k].sal;pay[m.b]+=ASSETS[k].sal}}
     for(const k of m.outB){own[k]=m.a;if(!ASSETS[k].pick){pay[m.b]-=ASSETS[k].sal;pay[m.a]+=ASSETS[k].sal}}}
   return{own,pay}}
-const status=(c,p)=>p>c.apron2?"over 2nd apron":p>c.apron1?"over 1st apron":p>c.tax?"over tax":p>c.cap?"over cap":"under cap";
-// Matching tier is set by where the team lands after the trade
-function tier(c,post,pay){return pay<c.cap&&post<=c.cap+0.25?"cap room":post>c.apron2?"2nd apron: 100% match, no aggregation":post>c.apron1?"1st apron: 100% match":"below 1st apron: up to 200% + $250K"}
-function rule(team,outs,I,pay){
-  const c=CAPS[team],ps=outs.filter(a=>!a.pick),O=ps.reduce((s,a)=>s+a.sal,0),n=ps.length,post=pay-O+I,res={team,O,I,n,pay,post,ok:false,how:"",hard:"",tier:tier(c,post,pay)};
-  if(I<=1e-9){res.ok=true;res.how="Only sends salary out, so no matching is needed.";return res}
-  const cush=post<=c.apron1?0.25:0,opts=[];
-  if(n){opts.push({max:Math.max(...ps.map(a=>a.sal))+cush,how:"standard trade exception (one outgoing salary"+(cush?" + $250K)":", 100% match)"),hard:""});
-    if(n>=2&&post<=c.apron2)opts.push({max:O+cush,how:"aggregated salaries"+(cush?" + $250K":", 100% match"),hard:"Hard-capped at the 2nd apron for the season."});
-    if(post<=c.apron1)opts.push({max:Math.max(Math.min(2*O+0.25,O+7.5*c.cap/CAP2324),1.25*O+0.25),how:"expanded trade exception",hard:"Hard-capped at the 1st apron for the season."})}
-  if(pay<c.cap)opts.push({max:c.cap+0.25-(pay-O),how:"cap room",hard:""});
-  if(!opts.length){res.how="Over the cap after the trade and sends no salary back.";return res}
-  const ok=opts.filter(o=>I<=o.max+1e-9).sort((x,y)=>x.max-y.max)[0],best=opts.sort((x,y)=>y.max-x.max)[0];res.max=best.max;
-  if(ok){res.ok=true;res.how=`Fits the ${ok.how}: can take back up to ${money(ok.max)}.`;res.hard=ok.hard;return res}
-  res.how=`Takes back ${money(I)}; the most allowed is ${money(best.max)} (${best.how})${post>c.apron2&&n>=2?". Over the 2nd apron after the trade, so salaries can't be combined":post>c.apron1?". Over the 1st apron after the trade, so no expanded exception":""}.`;return res}
+const status=CBA.status;
+// Salary matching from cba.js; picks carry no salary
+function rule(team,outs,I,pay){return Object.assign({team},CBA.match(CAPS[team],pay,outs.filter(a=>!a.pick).map(a=>a.sal),I))}
 // The deterministic receipt: everything Gemini needs, with the cap math already done
 function receipt(a,b,outA,outB,pay){
   const oa=[...outA].map(k=>ASSETS[k]),ob=[...outB].map(k=>ASSETS[k]),sum=(x,f)=>x.reduce((s,v)=>s+(v[f]||0),0);
