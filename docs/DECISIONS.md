@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-18: The Trade machine and the Trade grader's deal table and grades are drawn by Preact views (`index-trade.js`,
+  `grader-view.js`); the rules, grading and data stay in `index.js` and `grader.js`. Same text and links, checked side by side
+  against the live pages. Follows the Be the GM rebuild (owner said go).
+
 - 2026-12-18: Every trade and sim result can be shared as a card (owner: "all of it", "go crazy"): an image plus a link
   that reopens the same state, on the Trade machine, war room, Trade grader, Season sim and Starting 5, then the
   rebuilt Be the GM (Trade lab and season result) in a follow-up. Link previews come from the Worker (`/s/<id>`), since GitHub Pages can't vary its tags by hash; cards are
