@@ -319,9 +319,6 @@ let DB=null,DL=null,UID=null,board=[],lastTrade=null,saveMsg="";
       db.collection("trades").orderBy("at","desc").limit(60).onSnapshot(q=>{board=q.docs.map(d=>({id:d.id,...d.data()}));if(st.tab==="trade")drawTrade()},()=>{DB=null;if(st.tab==="trade")drawTrade()})}}catch(e){}
   if(st.tab==="trade")drawTrade()})();
 const label=p=>p.pick?p.name+" pick":p.name;
-function boardHTML(){
-  const rows=board.filter(t=>caps[t.a]&&caps[t.b]).map(t=>`<div class="idea"><span>${badge(t.a,22)} ${t.a} send <b>${(t.labelA||[]).map(esc).join(", ")||"nothing"}</b> · ${badge(t.b,22)} ${t.b} send <b>${(t.labelB||[]).map(esc).join(", ")||"nothing"}</b> <span class="sub">· ${t.legal?"legal":"not legal"}, ${esc(t.verdict||"")}</span></span><span style="display:flex;gap:6px"><button class="btn" data-open="${esc(t.id)}">Open</button>${UID&&t.by===UID?`<button class="btn" data-del="${esc(t.id)}">Delete</button>`:""}</span></div>`).join("");
-  return `<div class="hcard"><h4>Trade board</h4><p class="sub">Trades saved by anyone with this page, newest first. Values are re-scored with today's data when you open one.</p>${rows||"<p class='sub'>Nothing saved yet.</p>"}</div>`}
 async function saveTrade(){
   const t=lastTrade;if(!DB||!t)return;saveMsg="Saving…";drawTrade();
   try{await DB.collection("trades").add({a:t.A,b:t.B,outA:t.oa.map(key),outB:t.ob.map(key),labelA:t.oa.map(label),labelB:t.ob.map(label),legal:t.legal,verdict:t.win,dv:Math.round(t.sa.dv*10)/10,by:UID,at:Date.now()});saveMsg="Saved to the trade board."}
@@ -405,14 +402,6 @@ function suggest(){
   drawTrade();
 }
 const status=CBA.status;
-function sideHTML(side){
-  const team=tr[side],other=tr[side==="a"?"b":"a"],out=tr.out[team]||(tr.out[team]=new Set());
-  const opts=Object.keys(caps).sort((x,y)=>tinfo(x)[0].localeCompare(tinfo(y)[0])).map(k=>`<option value="${k}"${k===team?" selected":""}${k===other?" disabled":""}>${tinfo(k)[0]}</option>`).join("");
-  const prow=p=>`<label class="trow${out.has(p.id)?" on":""}" title="${esc(p.notes||"")}"><input type="checkbox" data-side="${side}" data-name="${esc(p.id)}"${out.has(p.id)?" checked":""}><span class="tn">${esc(p.name)}${p.p<0.995?` <span class="chip">${Math.round(p.p*100)}% conveys</span>`:""}</span><span class="num">pick</span><span class="num ${cls(p.tv)}">${sgn(p.tv)}</span></label>`;
-  const pa=pickAssets(team);
-  const rows=roster(team).map(p=>`<label class="trow${out.has(p.name)?" on":""}"><input type="checkbox" data-side="${side}" data-name="${esc(p.name)}"${out.has(p.name)?" checked":""}><span class="tn">${esc(p.name)}${p.rookie?" <span class='chip'>rookie</span>":""}${p.small?" <span class='chip warn'>small</span>":""}</span><span class="num">${money(p.sal)}</span><span class="num ${cls(p.tv)}">${sgn(p.tv)}</span></label>`).join("");
-  return `<div class="tside"><div class="thead">${badge(team,36)}<select data-side="${side}" aria-label="Team ${side.toUpperCase()}">${opts}</select></div><p class="sub">${status(caps[team],caps[team].payroll)} · payroll ${money(caps[team].payroll)}</p><div class="tcols"><span>Sends out</span><span class="num">2026-27</span><span class="num">Trade value</span></div><div class="tlist">${rows}${pa.length?`<div class="tcols" style="margin-top:8px"><span>Draft picks</span><span></span><span class="num">Value</span></div>${pa.map(prow).join("")}`:""}</div></div>`;
-}
 function drawTrade(){
   const A=tr.a,B=tr.b,oa=[...tr.out[A]||[]].map(n=>pick(A,n)).filter(Boolean),ob=[...tr.out[B]||[]].map(n=>pick(B,n)).filter(Boolean);
   const sum=(ps,k)=>ps.reduce((s,p)=>s+(p[k]||0),0);
@@ -423,23 +412,15 @@ function drawTrade(){
   const empty=!oa.length&&!ob.length,legal=sa.r.ok&&sb.r.ok&&!sa.stp&&!sb.stp;
   const win=Math.abs(sa.dv)<1?"About even on trade value.":`${tinfo(sa.dv>0?A:B)[0]} come out ahead by ${money(Math.abs(sa.dv))} of trade value.`;
   lastTrade={A,B,oa,ob,sa,sb,legal,win};
-  const card=s=>`<div class="tres"><div class="thead">${badge(s.team,28)}<b>${tinfo(s.team)[0]}</b></div>
-    <p class="sub">Gets: ${s.ins.length?s.ins.map(p=>esc(p.pick?p.name+" pick":p.name)).join(", "):"nothing"}</p>
-    <dl class="kv"><dt>Trade value change</dt><dd class="${cls(s.dv)}">${sgn(s.dv)}</dd><dt>This season's surplus change</dt><dd class="${cls(s.dyr)}">${sgn(s.dyr)}</dd><dt>Salary out / in</dt><dd>${money(s.O)} / ${money(s.I)}</dd><dt>Payroll after</dt><dd>${money(s.r.post)}</dd><dt>Cap position</dt><dd>${s.before}${s.after!==s.before?" → "+s.after:""}</dd>${s.fit?`<dt>Play-style fit</dt><dd class="${fitCls(s.fit.score)}">${fitTxt(s.fit)}</dd>`:""}${so==="wait"?`<dt>Season odds</dt><dd class="sub">simulating…</dd>`:so?SimUI.rows(so,s.team):""}</dl>
-    ${s.fit&&s.fit.reasons.length?`<ul class="fitwhy">${s.fit.reasons.map(x=>`<li class="${x.good?"pos":"neg"}">${x.good?"+":"−"} ${esc(x.text)}</li>`).join("")}</ul>`:""}
-    <p class="verdict ${s.r.ok?"pos":"neg"}">${s.r.ok?"✓ Salary works":"✗ Salary doesn't work"}</p><p class="sub">${s.r.how}${s.r.hard?" "+s.r.hard:""}</p>${s.stp?`<p class="verdict neg">✗ ${s.stp}</p>`:""}</div>`;
-  $("#trade-view").innerHTML=`<div class="sectionhead"><h3>Trade machine</h3><p>Tick players each team sends out, or let it find one. Values use the contracts' full remaining years.</p></div>
-  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" id="suggest">${sugg&&sugg.key===tr.a+"|"+tr.b&&sugg.i>=0?"Suggest another":"Suggest a trade"}</button>${sugg&&sugg.msg&&sugg.key===tr.a+"|"+tr.b?`<span class="sub">${sugg.msg}</span>`:`<span class="sub">Finds legal trades where each team gains something. Tick a player first to build around him.</span>`}</div>
-  <div class="tgrid">${sideHTML("a")}${sideHTML("b")}</div>
-  ${empty?`<div class="card"><p class="sub">Tick at least one player to build a trade.</p></div>`:`<div class="tverdict ${legal?"ok":"bad"}"><b>${legal?"Legal under the CBA salary and pick rules.":"Not legal as built."}</b> ${win}</div><div class="tgrid">${card(sa)}${card(sb)}</div>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${DB?`<button class="btn" id="saveTrade">Save to trade board</button>`:""}${DL?`<button class="btn" id="tradeImg">Download verdict image</button>`:""}<span class="sub" id="saveMsg">${saveMsg}</span></div>`}
-  ${DB?boardHTML():""}
-  <p class="sub" style="max-width:80ch">Trade value adds up each remaining contract year: projected Win Shares (with an aging curve) × a price per Win Share that grows 7% a year with the cap, minus salary, with later years discounted 8% a year. Salary rules: 2023 CBA Article VII 6(j) and 2(e), using 2026-27 cap $164.96M, tax $200.43M, aprons $209.02M / $221.69M. Payroll is Spotrac total cash, so teams near an apron can differ from the official figure. Picks are valued from a slot curve fit on recent drafts, with each team’s finish simulated 5,000 times. The Stepien rule (no first-round pick in two straight future drafts) is checked. Play-style fit (−10 to +10) asks whether incoming players fill roles the team is short on, such as shooting, shot creation or rim protection, without doubling up on what it already has, and nets out the roles the outgoing players were filling. It comes from NBA.com play-type and tracking data and is separate from trade value; suggestions weigh both. Playoff odds, title odds and projected wins come from the <a href="sim.html">Season sim</a>: the rest of the season played 2,000 times with and without the trade, same luck both ways, so the change is the trade. Not modeled: frozen picks for teams over the second apron, cash, trade exceptions, options, and the 2-month re-trade rule.</p>`;
+  // Drawn by the Preact view in index-trade.js (loaded as a module, so it can arrive after the first draw)
+  const m={tr,caps,teams:Object.keys(caps).sort((x,y)=>tinfo(x)[0].localeCompare(tinfo(y)[0])),tname:k=>tinfo(k)[0],status,roster,pickAssets,
+    empty,legal,win,sa,sb,so,sugg,DB,DL,saveMsg,board,UID,act:TM_ACT};
+  if(window.TradeMachineView)TradeMachineView.render(m);else window.__tmPending=m;
 }
-document.addEventListener("change",e=>{
-  const cb=e.target.closest("#trade-view input[type=checkbox]");if(cb){sugg=null;saveMsg="";const t=tr[cb.dataset.side],s=tr.out[t];cb.checked?s.add(cb.dataset.name):s.delete(cb.dataset.name);drawTrade();return}
-  const ts=e.target.closest("#trade-view select");if(ts){sugg=null;tr[ts.dataset.side]=ts.value;tr.out[ts.value]=tr.out[ts.value]||new Set();drawTrade()}
-});
+// What the view's checkboxes and team pickers do
+const TM_ACT={
+  toggle(side,name,on){sugg=null;saveMsg="";const s=tr.out[tr[side]]||(tr.out[tr[side]]=new Set());on?s.add(name):s.delete(name);drawTrade()},
+  team(side,v){sugg=null;tr[side]=v;tr.out[v]=tr.out[v]||new Set();drawTrade()}};
 
 async function boot(){
   try{
