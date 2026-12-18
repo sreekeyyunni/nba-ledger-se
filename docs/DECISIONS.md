@@ -6,6 +6,9 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-18: Smarter AI GM (owner said "all of it" to the five new features): AI front offices pitch CBA-legal
+  trades and haggle on `desk.html`. The haggling runs in the browser with no Gemini call, so it costs nothing and keeps
+  working when the Worker's daily cap is hit; only "Get the AI GM's take" on a finished deal uses the existing chat cap.
 - 2026-12-18: Preact for new interactive features (owner: five new features "make the case to do React"). Preact
   + hooks + htm, vendored as one 13 KB ES module (`site/js/vendor/preact-htm.js`), so there is still no build step, no
   CDN at runtime, and GitHub Pages, Cloudflare and the Gemini handoff keep working. New features (offseason sim,

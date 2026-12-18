@@ -22,6 +22,8 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
 
 ## Now
 
+- AI GM haggling (`desk.html` "Make a deal") shipped Dec 18: tune each GM's asking price and patience once fans use it;
+  the site's surplus model rates many young players as liabilities, which makes some pitches odd.
 - Style lab (`stylelab.html`, beta) is live: tune how much each style role is worth once more of the season is in,
   and check the swap list reads sensibly for every team. Playbook animations and scouting report shipped Dec 16 (PR #62).
   Next, separate tasks: fix the rim protection / points-allowed overlap in the winning formula; weight the scouting
