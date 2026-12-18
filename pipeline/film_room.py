@@ -14,7 +14,9 @@ last 7 days first, then teams with one, so every team gets 1 or 2 clips a week. 
 all have 2 already are left alone to save quota.
 
 Writes data/film_room.json: {"updated_at", "plays": [{team, game, play_type, result,
-       players_involved, why_it_worked_or_failed, video_url, video_title, published, tagged_at}]},
+       players_involved, why_it_worked_or_failed, video_url, video_title, published, tagged_at,
+       and, when Gemini gives them, action, ts, coverage, screener, shooter, outcome, def_team, confidence}]}
+       (the last group is Style lab's film_tags format: site/js/filmtags.js),
 newest first, plays from the last KEEP_DAYS days, at most KEEP_PLAYS. Shown per team on recap.html.
 
 Cost guardrails (paid tier, see docs/GEMINI_BUDGET.md): a clip is sent at most once, at most
@@ -45,6 +47,10 @@ FILM_MAX_SECONDS = 300
 MODELS = gemini_call.LITE + gemini_call.FLASH[:1]
 gemini_call.MAX_CALLS = max(gemini_call.MAX_CALLS, MAX_VIDEOS + 4)
 PLAY_TYPES = ["P&R", "transition", "iso", "spot-up", "post", "putback"]
+# Finer tags for Style lab, in the data/film_tags.json format agreed with Codex (site/js/filmtags.js reads them).
+ACTIONS = ["pnr_ball", "pnr_roll", "iso", "post_up", "spot_up", "handoff", "off_screen", "cut", "transition", "putback"]
+COVERAGES = ["drop", "switch", "hedge", "blitz", "zone", "none", "unclear"]
+OUTCOMES = ["make", "miss", "foul", "turnover"]
 
 SCHEMA = {
     "type": "object",
@@ -62,8 +68,18 @@ SCHEMA = {
                     "players_involved": {"type": "array", "items": {"type": "string"},
                                          "description": "Full names of the players in the action, scorer first."},
                     "why_it_worked_or_failed": {"type": "string", "description": "One sentence, under 25 words, on what made it work or fail."},
+                    "action": {"type": "string", "enum": ACTIONS,
+                               "description": "Finer play type: pnr_ball (pick-and-roll ball handler scores or shoots), pnr_roll (the screener rolls or pops and scores), iso, post_up, spot_up, handoff, off_screen, cut, transition, putback."},
+                    "ts": {"type": "number", "description": "Seconds from the start of this clip where the play begins (when the ball crosses half court or the action starts)."},
+                    "coverage": {"type": "string", "enum": COVERAGES,
+                                 "description": "Defense's pick-and-roll coverage or scheme on the play; none if no screen; unclear if you can't tell."},
+                    "screener": {"type": "string", "description": "Full name of the screener, or empty if none."},
+                    "shooter": {"type": "string", "description": "Full name of the player who shot or turned it over, or empty."},
+                    "outcome": {"type": "string", "enum": OUTCOMES},
+                    "confidence": {"type": "number", "description": "0 to 1: how sure you are of the play type, players and time."},
                 },
-                "required": ["team", "play_type", "result", "players_involved", "why_it_worked_or_failed"],
+                "required": ["team", "play_type", "result", "players_involved", "why_it_worked_or_failed",
+                             "action", "ts", "coverage", "outcome", "confidence"],
             },
         },
     },
@@ -75,7 +91,9 @@ PROMPT = """You are an NBA film-room analyst. Watch this official highlight clip
 transition, iso, spot-up, post, putback), the result, the players involved, and in one sentence why it
 worked or failed (screen angle, help defense, mismatch, pace...), said the way a film-room analyst
 would on a broadcast breakdown: name who got beat and how, e.g. "the big sags on the screen, so the guard walks
-into an elbow pull-up." Report only what is shown in the video. Do not guess names you can't see or hear.
+into an elbow pull-up." Also give the finer action, the second in the clip where the play starts, the defense's
+coverage (drop, switch, hedge, blitz, zone, none, or unclear), the screener and shooter if any, the outcome, and your
+confidence from 0 to 1; use a lower confidence rather than guessing. Report only what is shown in the video. Do not guess names you can't see or hear.
 Return JSON.
 
 """ + VOICE
@@ -101,8 +119,39 @@ def clean(raw, v, now):
                     "result": str(p.get("result", "")).strip(),
                     "players_involved": [str(x).strip() for x in p.get("players_involved", []) if str(x).strip()][:4],
                     "why_it_worked_or_failed": why,
-                    "video_url": v["url"], "video_title": v["title"], "published": v["published"], "tagged_at": now})
+                    "video_url": v["url"], "video_title": v["title"], "published": v["published"], "tagged_at": now,
+                    **extra(p, v, team)})
     return out[:8]
+
+
+def extra(p, v, team):
+    """The Style lab fields (film_tags format), added after the original keys; left out when Gemini didn't give them."""
+    o = {}
+    if p.get("action") in ACTIONS:
+        o["action"] = p["action"]
+    try:
+        ts = float(p.get("ts"))
+        if 0 <= ts <= FILM_MAX_SECONDS + 5:
+            o["ts"] = round(ts, 1)
+    except (TypeError, ValueError):
+        pass
+    cov = p.get("coverage")
+    if cov in COVERAGES and cov != "unclear":
+        o["coverage"] = cov
+    for k in ("screener", "shooter"):
+        name = str(p.get(k) or "").strip()
+        if name:
+            o[k] = name
+    if p.get("outcome") in OUTCOMES:
+        o["outcome"] = p["outcome"]
+    others = [t for t in v.get("teams", []) if t != team]
+    if len(others) == 1:
+        o["def_team"] = others[0]
+    try:
+        o["confidence"] = round(min(1.0, max(0.0, float(p.get("confidence")))), 2)
+    except (TypeError, ValueError):
+        pass
+    return o
 
 
 def now_iso():

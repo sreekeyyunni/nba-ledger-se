@@ -70,8 +70,10 @@
   function supply(names){var W=0,s={usage:0};ROLES.forEach(function(R){s[R.k]=0});
     names.forEach(function(n){var o=P[n];if(!o)return;var w=Math.max(o.w,150);W+=w;ROLES.forEach(function(R){s[R.k]+=w*o.s[R.k]});s.usage+=w*o.u});
     if(W)for(var k in s)s[k]/=W;return s}
-  function gaps(team,names){var s=supply(names),fx=teamGapFixed[team]||{},g={};
-    ROLES.forEach(function(R){g[R.k]=clamp(0.65*(-(s[R.k]-mS[R.k])/sdS[R.k])+0.35*(fx[R.k]||0),-2.5,2.5)});
+  // opt.noTeamDefense: rim protection from the players only. The team term uses defensive rating, which is half of
+  // net rating, so anything that regresses net rating on the roles (Style lab's winning formula) must leave it out.
+  function gaps(team,names,opt){var s=supply(names),fx=teamGapFixed[team]||{},g={},pure=opt&&opt.noTeamDefense;
+    ROLES.forEach(function(R){var own=-(s[R.k]-mS[R.k])/sdS[R.k];g[R.k]=clamp(pure&&R.k==="rimprot"?own:0.65*own+0.35*(fx[R.k]||0),-2.5,2.5)});
     g.usage=(s.usage-mS.usage)/sdS.usage;return g}
   function cost(g){var c=0;ROLES.forEach(function(R){var x=g[R.k];c+=R.w*(x>0?HOLE*x*x:DUP*x*x)});if(g.usage>0)c+=USAGE_W*g.usage*g.usage;return c}
   function rosterOf(team,opt){return (opt&&opt.roster)||byTeam[team]||[]}
@@ -100,11 +102,11 @@
   }
   function topRoles(n){var o=P[n];if(!o)return[];return ROLES.map(function(R){return{k:R.k,name:R.name,v:o.s[R.k]}}).filter(function(x){return x.v>=0.8}).sort(function(a,b){return b.v-a.v}).slice(0,3).map(function(x){return x.name})}
   // Roster balance for team grades: 100 means no holes and no big pile-ups.
-  function balance(team,opt){if(!ready)return null;var g=gaps(team,rosterOf(team,opt)),c=cost(g);
+  function balance(team,opt){if(!ready)return null;var g=gaps(team,rosterOf(team,opt),opt),c=cost(g);
     var needs=ROLES.filter(function(R){return g[R.k]>0.6}).sort(function(a,b){return g[b.k]-g[a.k]}).map(function(R){return R.name});
     var strengths=ROLES.filter(function(R){return g[R.k]<-0.6}).sort(function(a,b){return g[a.k]-g[b.k]}).map(function(R){return R.name});
     return{score:Math.round(clamp(100-9*c,0,100)),needs:needs,strengths:strengths,gaps:g}}
-  function profile(n){var o=P[n];if(!o)return null;return{name:n,team:o.team,season:o.season,mp:o.mp,roles:topRoles(n),scores:o.s}}
+  function profile(n){var o=P[n];if(!o)return null;return{name:n,team:o.team,season:o.season,mp:o.mp,projMp:o.w,roles:topRoles(n),scores:o.s}}
 
   window.StyleFit={ready:readyP,trade:trade,balance:balance,profile:profile,label:label,roles:ROLES,has:function(n){return !!P[n]},roster:function(t){return (byTeam[t]||[]).slice()},teams:function(){return Object.keys(byTeam)}};
   Promise.all(["player_styles","contract_value","team_styles","team_styles_league"].map(function(n){return fetch("data/"+n+".csv").then(function(r){if(!r.ok)throw new Error(n);return r.text()})}))

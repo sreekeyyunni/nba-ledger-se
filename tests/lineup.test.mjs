@@ -1,4 +1,4 @@
-// Unit tests for site/js/lineup-model.js (Lineup lab). Run: node --test tests/
+// Unit tests for site/js/lineup-model.js (Lineup lab). Run: node --test (repo root)
 // Standard library only. Loads the real data/ files through a fetch stand-in, plus csv.js and fit.js.
 import test from "node:test";
 import assert from "node:assert/strict";

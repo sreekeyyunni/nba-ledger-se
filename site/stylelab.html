@@ -103,33 +103,30 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 #court{max-width:410px;margin:auto}
 .scout .chg{margin-left:0}
 }
+
+/* film clips beside traits */
+.clips{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.clip{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:10px;align-items:start}
+.clipv{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:1px solid var(--line);border-radius:3px;background:var(--bg);overflow:hidden;cursor:pointer}
+.clipv img,.clipv iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.clip:has(iframe){grid-template-columns:minmax(0,1fr)}
+.playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;line-height:34px;text-align:center;opacity:.85}
+.ts{position:absolute;right:4px;bottom:4px;background:var(--ink);color:var(--bg);font:600 11px Inter,sans-serif;padding:1px 4px;border-radius:2px}
+.clipt{font-size:13px;min-width:0}.clipt small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.clipt a,.lnk{color:var(--accent)}.lnk{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
+.film .clipv{min-height:0;background:var(--bg);border-radius:3px}.film .lnk{min-height:0;border:0;background:none;font-weight:400;font-size:12px;color:var(--accent)}
+.swaps tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:380px){.clip{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <script src="js/nav.js?v=20261218f" data-page="stylelab"></script>
 <script src="js/csv.js?v=20261217"></script>
-<main>
+<main id="app">
 <p class="kick">Style lab <span class="badge">Beta</span></p>
 <h1 id="title">How your team plays, and what would make it win more</h1>
-<p class="lede">Why does your team win or lose, and what would fix it? This page shows how your team plays, compares it with the teams winning the most this season, and lets you test changes.</p>
-<section class="card" id="pick" hidden></section>
-<ol class="steps" hidden>
-<li><a href="#fp"><b>See how they play.</b> Watch a role below. On the team chart, points outside the dashed ring are above average.</a></li>
-<li><a href="#formula"><b>Compare with the winners.</b> The thin outline shows how the top eight teams cover each role.</a></li>
-<li><a href="#whatif"><b>Try a change.</b> Move a dial or pick a swap to see how the win estimate changes.</a></li>
-</ol>
-<div id="lab">
-<section class="card" id="book" hidden></section>
-<div class="grid">
-<section class="card" id="fp"><p class="sub">Loading play styles…</p></section>
-<section class="card" id="formula"></section>
-</div>
-
-<section class="card" id="whatif"></section>
-
-<section class="card" id="player"></section>
-</div>
-<p class="note">Style lab is in beta. It uses current records and trade values. Style estimates can include prior-season data. Estimates use games played so far this season. Front-office rank blends asset value, projected wins and roster balance.</p>
+<p class="sub">Loading play styles…</p>
+<noscript><p class="sub">Style lab needs JavaScript.</p></noscript>
 </main>
 <div id="tip" role="tooltip"></div>
-<script src="js/fit.js?v=20261217"></script>
-<script src="js/pages/stylelab.js?v=20261217b"></script>
+<script src="js/fit.js?v=20261218"></script>
+<script type="module" src="js/pages/stylelab.js?v=20261218b"></script>
 </body></html>
