@@ -69,20 +69,20 @@ Small tasks can be handed to Gemini by opening an issue that mentions `@gemini-c
 
 _Written automatically by `scripts/readme_status.py` after each data run. Don't edit inside this block._
 
-**Model record (live picks this season):** 235-125, 65.3% correct.
+**Model record (live picks this season):** 237-126, 65.3% correct.
 
 **Pages (22):** [About](site/about.html) · [Cap sheet](site/capsheet.html) · [AI GM](site/desk.html) · [Franchise mode](site/franchise.html) · [Be the GM](site/gm.html) · [Transactions](site/grader.html) · [Guess the player](site/guess.html) · [Home](site/home.html) · [Lineup lab](site/lineup.html) · [Live games](site/live.html) · [Offseason](site/offseason.html) · [Multi-year outlook](site/outlook.html) · [Tonight&#x27;s picks](site/predict.html) · [Ledger query](site/query.html) · [Who&#x27;s winning this week](site/recap.html) · [Sentiment](site/sentiment.html) · [Starting 5](site/series.html) · [Season sim](site/sim.html) · [Style lab](site/stylelab.html) · [Play styles](site/styles.html) · [Tough spots](site/tough.html) · [Deadline war room](site/warroom.html)
 
 | Data | Updates | Last changed |
 |---|---|---|
-| Predictions | twice daily | Dec 17, 8:00PM ET |
-| Live trade values | twice daily | Dec 17, 8:00PM ET |
-| Betting lines | twice daily | Dec 17, 9:23AM ET |
+| Predictions | twice daily | Dec 18, 8:53AM ET |
+| Live trade values | twice daily | Dec 18, 8:53AM ET |
+| Betting lines | twice daily | Dec 18, 8:53AM ET |
 | Transactions | twice daily | Dec 17, 8:00PM ET |
 | Trade rumors | every two hours | Dec 18, 7:58AM ET |
 | Daily briefing (Gemini) | twice daily | Dec 17, 8:00PM ET |
 | Injury alerts | hourly, evenings | Dec 17, 10:47PM ET |
-| Contract and trade values | Mondays, adjusted nightly | Dec 18, 12:35AM ET |
+| Contract and trade values | Mondays, adjusted nightly | Dec 18, 8:53AM ET |
 | Player stats | Mondays | Dec 14, 11:39AM ET |
 | Weekly digest | Sundays | Dec 13, 11:44PM ET |
 | Film room (Gemini) | Sundays | Dec 17, 2:52PM ET |
