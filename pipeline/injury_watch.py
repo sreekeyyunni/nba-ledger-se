@@ -25,6 +25,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import gemini_call
+from voice import VOICE
 import predict
 
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "../data")
@@ -129,6 +130,7 @@ def main():
     if alerts and gemini_call.has_key():
         prompt = ("Injury news since our locked NBA picks. For each game write ONE line under 25 words for fans: who is "
                   "newly out and what it does to the game, citing the spread shift in points. Use only these facts.\n" +
+                  VOICE + "\n\n" +
                   "\n".join(f"{x['matchup']}: {x['team_hurt']} hurt, spread moves {abs(x['spread_shift'])} pts toward "
                             f"{x['home'] if x['spread_shift'] > 0 else x['away']}; newly out: {', '.join(x['new_out']) or 'injury statuses changed'}; our pick {x['pick']}"
                             for x in alerts))

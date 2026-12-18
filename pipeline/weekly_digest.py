@@ -18,6 +18,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import gemini_call
+from voice import VOICE
 
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "../data")
 OUT = DATA / "weekly_digest.md"
@@ -88,7 +89,12 @@ SCHEMA = {
 SYSTEM = """You write "The Second Apron", a weekly NBA front-office newsletter for busy fans, in the voice of a sharp
 cap analyst. Use ONLY the data given; quote numbers exactly, money always as $X.XM. Never invent stats, quotes,
 injuries or trades. Be opinionated but fair, and own the model's misses. The X thread is 5 posts: a hook, risers,
-fallers, the model's week, and the move that matters most, each standing on its own."""
+fallers, the model's week, and the move that matters most, each standing on its own.
+In each section pick the two or three stories that matter and tell them; a fan should finish
+the section knowing why, not holding a list of numbers. Don't run through every mover. Open the
+newsletter with a hook about this week, not a greeting.
+
+""" + VOICE
 
 
 def main():
