@@ -40,24 +40,10 @@ function findAsset(name,team){
 }
 const label=p=>p.pick?p.label:p.name;
 
-// --- Salary matching: Art. VII 6(j)(1), 6(j)(3), 2(e)(4) rows E and H (same logic as the Ledger's trade machine)
-const CAP2324=136.021;
-const status=(c,pay)=>pay>c.apron2?"over 2nd apron":pay>c.apron1?"over 1st apron":pay>c.tax?"over tax":pay>c.cap?"over cap":"under cap";
+// --- Salary matching: Art. VII 6(j)(1), 6(j)(3), 2(e)(4) rows E and H, from the shared cba.js
+const status=CBA.status;
 const pillCls=s=>s==="over 2nd apron"?"s2":s==="over 1st apron"?"s1":s==="over tax"?"tax":s==="over cap"?"cap":"room";
-function rule(team,outs,I){
-  const c=caps[team],O=outs.reduce((s,p)=>s+p.sal,0),n=outs.length,P=c.payroll,post=P-O+I,res={post,ok:false,how:"",hard:"",max:0};
-  if(I===0){res.ok=true;res.how="Only sends salary out, so no matching is needed.";return res}
-  const cush=post<=c.apron1?0.25:0,opts=[];
-  if(n){opts.push({max:Math.max(...outs.map(p=>p.sal))+cush,how:"standard trade exception (one outgoing salary"+(cush?" + $250K)":", no $250K cushion over the first apron)"),hard:""});
-    if(n>=2&&post<=c.apron2)opts.push({max:O+cush,how:"aggregated trade exception (combined outgoing salary"+(cush?" + $250K)":")"),hard:"Hard-capped at the second apron for the rest of the season."});
-    if(post<=c.apron1)opts.push({max:Math.max(Math.min(2*O+0.25,O+7.5*c.cap/CAP2324),1.25*O+0.25),how:"expanded trade exception",hard:"Hard-capped at the first apron for the rest of the season."})}
-  if(P<c.cap)opts.push({max:c.cap+0.25-(P-O),how:"cap room",hard:""});
-  if(!opts.length){res.how="Over the cap after the trade and sends no salary back.";return res}
-  const ok=opts.filter(o=>I<=o.max+1e-9).sort((a,b)=>a.max-b.max)[0],best=opts.sort((a,b)=>b.max-a.max)[0];
-  res.max=best.max;
-  if(ok){res.ok=true;res.how=`Fits the ${ok.how}: can take back up to $${ok.max.toFixed(1)}M.`;res.hard=ok.hard;return res}
-  res.how=`Takes back $${I.toFixed(1)}M but the most it can take is $${best.max.toFixed(1)}M (${best.how})${post>c.apron2&&n>=2?". Over the second apron after the trade, so it can't combine salaries":post>c.apron1?". Over the first apron after the trade, so the expanded exception is off the table":""}.`;return res;
-}
+function rule(team,outs,I){const c=caps[team];return CBA.match(c,c.payroll,outs.map(p=>p.sal),I)}
 const sum=(ps,k)=>ps.reduce((s,p)=>s+(p[k]||0),0);
 const SFok=()=>window.StyleFit&&StyleFit.has&&StyleFit.teams().length;
 const fitOf=(team,outs,ins)=>SFok()?StyleFit.trade(team,outs.filter(p=>!p.pick).map(p=>p.name),ins.filter(p=>!p.pick).map(p=>p.name)):null;
@@ -70,7 +56,7 @@ function evaluate(A,outA,B,outB){
 function firstYears(team,out,inn){const ys=new Set();for(const p of picks){if(p.round!==1||/SWAP/.test(p.name)||(p.p_conveys??1)<0.5)continue;let own=p.team===team;if(out.has(p.name))own=false;if(inn.has(p.name))own=true;if(own)ys.add(p.year)}return ys}
 function stepien(team,outs,ins){const o=new Set(outs.filter(p=>p.pick).map(p=>p.name)),i=new Set(ins.filter(p=>p.pick).map(p=>p.name));if(!o.size)return null;
   const b=firstYears(team,new Set(),new Set()),a=firstYears(team,o,i);
-  for(let y=2027;y<2033;y++)if(!a.has(y)&&!a.has(y+1)&&(b.has(y)||b.has(y+1)))return `Breaks the Stepien rule: no first-round pick in ${y} or ${y+1}.`;return null
+  return CBA.stepien(b,a)
 }
 function evalSummary(e){
   const s=x=>({team:x.team,sends:x.outs.map(label),receives:x.ins.map(label),salary_out_m:r1(x.O),salary_in_m:r1(x.I),payroll_after_m:r1(x.r.post),cap_position:x.before===x.after?x.after:`${x.before} -> ${x.after}`,salary_works:x.r.ok,salary_rule:x.r.how+(x.r.hard?" "+x.r.hard:""),stepien_rule:x.stp||"ok",trade_value_change_m:r1(x.dv),this_season_surplus_change_m:r1(x.dy),style_fit:x.fit?{score:x.fit.score,label:x.fit.label,why:x.fit.reasons.map(q=>(q.good?"+ ":"- ")+q.text)}:null});

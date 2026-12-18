@@ -356,7 +356,6 @@ async function downloadImage(){
 // ---- Trade machine -------------------------------------------------------
 // Salary matching follows the 2023 CBA, Article VII 6(j) and 2(e); amounts in $M of 2026-27 salary.
 let tvals=[],caps={},contracts={},picks=[];
-const CAP2324=136.021;
 const tr={a:"SAC",b:"MEM",out:{SAC:new Set(["Zach LaVine"]),MEM:new Set(["Jerami Grant","Cole Anthony","Kris Murray"])}};
 const roster=team=>tvals.filter(p=>p.team===team).sort((a,b)=>b.sal-a.sal);
 const pick=(team,name)=>tvals.find(p=>p.team===team&&p.name===name)||picks.find(p=>p.team===team&&p.id===name);
@@ -367,23 +366,9 @@ const key=p=>p.pick?p.id:p.name;
 function firstYears(team,out,inn){const ys=new Set();for(const p of picks){if(p.round!==1||p.swap||p.p<0.5)continue;let own=p.team===team;if(out.has(p.id))own=false;if(inn.has(p.id))own=true;if(own)ys.add(p.year)}return ys}
 function stepien(team,outs,ins){const o=new Set(outs.filter(p=>p.pick).map(p=>p.id)),i=new Set(ins.filter(p=>p.pick).map(p=>p.id));if(!o.size)return null;
   const b=firstYears(team,new Set(),new Set()),a=firstYears(team,o,i);
-  for(let y=2027;y<2033;y++)if(!a.has(y)&&!a.has(y+1)&&(b.has(y)||b.has(y+1)))return `Breaks the Stepien rule: no first-round pick in ${y} or ${y+1}.`;return null}
-function rule(team,outs,I){
-  // Max incoming = best exception the team is eligible for after the trade (Art. VII 6(j)(1), 6(j)(3), 2(e)(4) rows E and H).
-  outs=outs.filter(p=>!p.pick);
-  const c=caps[team],O=outs.reduce((s,p)=>s+p.sal,0),n=outs.length,P=c.payroll,post=P-O+I,res={post,ok:false,how:"",hard:"",max:0};
-  if(I===0){res.ok=true;res.how="Only sends salary out, so no matching is needed.";return res}
-  const cush=post<=c.apron1?0.25:0,opts=[];
-  if(n){opts.push({max:Math.max(...outs.map(p=>p.sal))+cush,how:"standard trade exception (one outgoing salary"+(cush?" + $250K)":", no $250K cushion over the first apron)"),hard:""});
-    if(n>=2&&post<=c.apron2)opts.push({max:O+cush,how:"aggregated trade exception (combined outgoing salary"+(cush?" + $250K)":")"),hard:"Hard-capped at the second apron for the rest of the season."});
-    if(post<=c.apron1)opts.push({max:Math.max(Math.min(2*O+0.25,O+7.5*c.cap/CAP2324),1.25*O+0.25),how:"expanded trade exception",hard:"Hard-capped at the first apron for the rest of the season."})}
-  if(P<c.cap)opts.push({max:c.cap+0.25-(P-O),how:"cap room",hard:""});
-  if(!opts.length){res.how="Over the cap after the trade and sends no salary back.";return res}
-  const ok=opts.filter(o=>I<=o.max+1e-9).sort((a,b)=>a.max-b.max)[0],best=opts.sort((a,b)=>b.max-a.max)[0];
-  res.max=best.max;
-  if(ok){res.ok=true;res.how=`Fits the ${ok.how}: can take back up to $${ok.max.toFixed(1)}M.`;res.hard=ok.hard;return res}
-  res.how=`Takes back $${I.toFixed(1)}M but the most it can take is $${best.max.toFixed(1)}M (${best.how})${post>c.apron2&&n>=2?". Over the second apron after the trade, so it can't combine salaries":post>c.apron1?". Over the first apron after the trade, so the expanded exception is off the table":""}.`;return res;
-}
+  return CBA.stepien(b,a)}
+// Max incoming = best exception the team is eligible for after the trade (shared cba.js; picks carry no salary).
+function rule(team,outs,I){const c=caps[team];return CBA.match(c,c.payroll,outs.filter(p=>!p.pick).map(p=>p.sal),I)}
 // Suggest: search 1-3 player packages per side (plus anything already ticked), keep legal trades,
 // and rank the ones where each team gains on at least one axis (now vs. long term).
 let sugg=null;
@@ -419,7 +404,7 @@ function suggest(){
   sugg.msg=`Suggestion ${sugg.i+1} of ${sugg.list.length}. `+(nowW!==lateW?`${tinfo(nowW)[0]} get more value this season; ${tinfo(lateW)[0]} get more over the long run.`:`${tinfo(nowW)[0]} gain on both counts, so the other side would need a sweetener like a pick.`)+(r.fA&&r.fB?` Style fit: ${tinfo(A)[0]} ${r.fA.label.toLowerCase()}, ${tinfo(B)[0]} ${r.fB.label.toLowerCase()}.`:"");
   drawTrade();
 }
-const status=(c,pay)=>pay>c.apron2?"over 2nd apron":pay>c.apron1?"over 1st apron":pay>c.tax?"over tax":pay>c.cap?"over cap":"under cap";
+const status=CBA.status;
 function sideHTML(side){
   const team=tr[side],other=tr[side==="a"?"b":"a"],out=tr.out[team]||(tr.out[team]=new Set());
   const opts=Object.keys(caps).sort((x,y)=>tinfo(x)[0].localeCompare(tinfo(y)[0])).map(k=>`<option value="${k}"${k===team?" selected":""}${k===other?" disabled":""}>${tinfo(k)[0]}</option>`).join("");
