@@ -20,6 +20,7 @@ PAGES = {
     "index.html": ("Contracts and trade values", "Every NBA contract valued against production: player trade values, team rankings and a trade machine with real cap rules."),
     "capsheet.html": ("Cap sheet", "Every NBA team's salary cap sheet by season: payroll, tax line, aprons, dead money and room."),
     "styles.html": ("Play styles", "How every NBA team and player plays: shot zones, play types, pace and how styles fit together."),
+    "franchise.html": ("Franchise mode", "Run an NBA team for several seasons: the lottery and draft, re-signing, free agency and trades under the real cap and apron rules, against 29 AI front offices."),
     "stylelab.html": ("Style lab", "See how your NBA team plays, what this season's winners look like, and which style changes or swaps would add wins and trade value."),
     "lineup.html": ("Lineup lab", "Put any five NBA players on one floor and see their projected net rating, positional fit and play-style chemistry."),
     "outlook.html": ("Multi-year outlook", "Every NBA team's contract value, payroll and draft picks projected over the next four seasons."),
