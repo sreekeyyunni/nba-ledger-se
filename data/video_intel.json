@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-17T14:23:41Z",
+  "updated_at": "2026-12-18T01:00:13Z",
   "items": [
+    {
+      "title": "Philadelphia 76ers: Sixth Sense promotional hype video",
+      "url": "https://www.youtube.com/watch?v=pBaj9nE8_EU",
+      "teams": [
+        "PHI"
+      ],
+      "video_title": "Seeing the game differently has always been part of Philadelphia basketball 👀",
+      "published": "2026-12-17T18:30:01+00:00",
+      "injury_notes": [],
+      "rotation_shifts": [],
+      "sentiment_signal": "positive",
+      "sentiment_note": "The hype video displays an energetic and confident mood surrounding Philadelphia basketball.",
+      "analyzed_at": "2026-12-18T01:00:13Z"
+    },
     {
       "title": "Wizards at Celtics highlights",
       "url": "https://www.youtube.com/watch?v=yhtpbE_39yk",
@@ -192,28 +206,6 @@
       "sentiment_signal": "positive",
       "sentiment_note": "Alexander-Walker and Flemings praised the team's next-man-up mentality and bench mob resilience after overcoming a 16-point deficit to win.",
       "analyzed_at": "2026-12-13T09:18:02Z"
-    },
-    {
-      "title": "Heat Defeat Knicks 104-98: Highlights and Postgame Reaction",
-      "url": "https://www.youtube.com/watch?v=0onY8rj6ZmQ",
-      "teams": [
-        "MIA",
-        "NYK"
-      ],
-      "video_title": "EXTENDED: KNICKS at HEAT | FULL GAME HIGHLIGHTS | December 12, 2026",
-      "published": "2026-12-13T05:28:43+00:00",
-      "injury_notes": [
-        "Pelle Larsson missed the game with a sprained ankle for the Heat.",
-        "OG Anunoby, Josh Hart, and Karl-Anthony Towns were available and returned to start for the Knicks."
-      ],
-      "rotation_shifts": [
-        "Myron Gardner made his fourth start of the season for Miami in place of the injured Pelle Larsson.",
-        "Andrew Wiggins came off the bench for Miami after serving as a starter earlier in the season.",
-        "Rookie Ryan Conwell played the entire fourth quarter as a key closing piece for the Heat."
-      ],
-      "sentiment_signal": "positive",
-      "sentiment_note": "The Heat celebrated their 10th straight home win, with Erik Spoelstra and Bam Adebayo praising their defensive stops and crucial bench spark.",
-      "analyzed_at": "2026-12-13T09:18:30Z"
     }
   ]
 }
