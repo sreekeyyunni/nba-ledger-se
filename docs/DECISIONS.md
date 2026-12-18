@@ -6,6 +6,12 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-18: Style lab rebuilt in Preact around film (owner: "style lab is so basic", said yes to the film plan). Clips from
+  tagged official NBA highlights sit beside each trait, the scouting role and a swap's incoming player; six film-visible roles
+  (shot creation, shooting, rim pressure, rim running, rebounding, post) blend tagged plays into the stat fingerprint, at most
+  half the weight, growing with the number of plays. Reads `data/film_tags.json` (format agreed with Codex, PR #81) and falls
+  back to Film room's tags. Rim protection in Style lab now comes from the players only (the team term used defensive rating,
+  half of the net rating it is regressed on), and the scouting example weights by minutes.
 - 2026-12-18: Franchise mode (`franchise.html`, Front office tab): owner said "all of it" to five new feature ideas; this is
   the multi-year offseason sim. Built on the shared `cba.js` rules and Preact; runs entirely in the browser with today's data,
   no server, saved only in the visitor's browser. Later classes of draft prospects are made-up names (no real minors).
