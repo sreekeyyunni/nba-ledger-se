@@ -10,7 +10,6 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
   the Preact decision; trade machine and grader next). Same rules, text, URLs, share links and look: the old and new pages were
   played side by side on seeded seasons and matched element for element before the switch.
 
-
 - 2026-12-18: Franchise mode (`franchise.html`, Front office tab): owner said "all of it" to five new feature ideas; this is
   the multi-year offseason sim. Built on the shared `cba.js` rules and Preact; runs entirely in the browser with today's data,
   no server, saved only in the visitor's browser. Later classes of draft prospects are made-up names (no real minors).
