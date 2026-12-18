@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T23:41:39+00:00",
+ "updated_at": "2026-12-18T05:35:56+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
@@ -21,9 +21,46 @@
  "gemini_calls": {
   "2026-12-15": 1,
   "2026-12-16": 3,
-  "2026-12-17": 3
+  "2026-12-17": 3,
+  "2026-12-18": 1
  },
  "items": [
+  {
+   "title": "Nuggets' David Adelman feels sting of trading away 'friend' Aaron Gordon",
+   "url": "https://www.espn.com/nba/story/_/id/50814303/nuggets-david-adelman-feels-sting-trading-away-aaron-gordon",
+   "published": "2026-12-18T02:24:40Z",
+   "snippet": "Nuggets coach David Adelman was still a little shaken a day after Aaron Gordon, who helped Denver win its first and only NBA title, was traded to the LA Clippers on Wednesday night.",
+   "source": "ESPN",
+   "id": "d7e8d1ce5697",
+   "kind": "agreed",
+   "teams": [
+    "DEN",
+    "LAC"
+   ],
+   "players": [
+    {
+     "name": "Aaron Gordon",
+     "team": "DEN"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "DEN",
+     "LAC"
+    ],
+    "moves": [
+     {
+      "player": "Aaron Gordon",
+      "from": "DEN",
+      "to": "LAC"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "Aaron Gordon was traded from the Nuggets to the Clippers.",
+   "by": "gemini",
+   "seen_at": "2026-12-18T05:35:56+00:00"
+  },
   {
    "title": "Baxter Holmes details Kawhi Leonard's deal with the NBA that blindsided the Clippers",
    "url": "https://www.espn.com/video/clip/_/id/50812648/baxter-holmes-details-kawhi-leonard-deal-nba-blindsided-clippers",
