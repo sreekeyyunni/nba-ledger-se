@@ -348,6 +348,17 @@ async function verdictImage(){
   g.fillStyle=ink;g.font="500 26px 'IBM Plex Sans',sans-serif";wrap(t.win,60,524,1080,34,2);
   g.fillStyle=muted;g.font="400 16px 'IBM Plex Sans',sans-serif";g.fillText("Trade value = projected Win Shares × price per win − salary, every remaining year, discounted. Data: Basketball Reference, Spotrac. As of "+new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+".",60,600);
   return await new Promise(r=>c.toBlob(r,"image/png"))}
+// Share card (sharecard.js): the image plus a #trade= link that reopens this exact trade
+const tradeHash=()=>"#trade="+ShareCard.enc({a:tr.a,b:tr.b,oa:[...tr.out[tr.a]||[]],ob:[...tr.out[tr.b]||[]]});
+function shareTrade(){const t=lastTrade;if(!t||!window.ShareCard)return;
+  const nick=x=>tinfo(x)[0].split(" ").pop(),lead=Math.abs(t.sa.dv)<1?null:t.sa.dv>0?t.A:t.B;
+  const url=location.origin+location.pathname+tradeHash();history.replaceState(null,"",tradeHash());
+  const title=`${nick(t.A)} send ${t.oa.map(label).join(", ")||"nothing"} to the ${nick(t.B)} for ${t.ob.map(label).join(", ")||"nothing"}`;
+  ShareCard.open({kind:"Trade machine verdict",what:"trade",title,teams:lead===t.B?[t.B,t.A]:[t.A,t.B],
+    sides:[t.sa,t.sb].map(s=>({team:s.team,head:"Gets",items:s.ins.map(label),value:sgn(s.dv),good:s.dv>=0})),
+    verdict:(t.legal?"Legal under the CBA salary and pick rules. ":"Not legal as built. ")+t.win,verdictGood:t.legal,
+    note:"Trade value: projected Win Shares × price per win − salary, every remaining year, discounted",
+    url,text:`${title}. ${t.win} Checked on The Second Apron:`,filename:`trade-${t.A}-${t.B}`})}
 async function downloadImage(){
   if(!DL||!lastTrade)return;try{const blob=await verdictImage();await DL.save({filename:`trade-${lastTrade.A}-${lastTrade.B}.png`,data:blob});saveMsg="Image saved."}
   catch(e){saveMsg=e&&e.code==="declined"?"":e&&(e.code==="unavailable"||e.code==="not_granted")?"Downloads aren't available here.":"Couldn't make the image."}
@@ -432,11 +443,12 @@ function drawTrade(){
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" id="suggest">${sugg&&sugg.key===tr.a+"|"+tr.b&&sugg.i>=0?"Suggest another":"Suggest a trade"}</button>${sugg&&sugg.msg&&sugg.key===tr.a+"|"+tr.b?`<span class="sub">${sugg.msg}</span>`:`<span class="sub">Finds legal trades where each team gains something. Tick a player first to build around him.</span>`}</div>
   <div class="tgrid">${sideHTML("a")}${sideHTML("b")}</div>
   ${empty?`<div class="card"><p class="sub">Tick at least one player to build a trade.</p></div>`:`<div class="tverdict ${legal?"ok":"bad"}"><b>${legal?"Legal under the CBA salary and pick rules.":"Not legal as built."}</b> ${win}</div><div class="tgrid">${card(sa)}${card(sb)}</div>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${DB?`<button class="btn" id="saveTrade">Save to trade board</button>`:""}${DL?`<button class="btn" id="tradeImg">Download verdict image</button>`:""}<span class="sub" id="saveMsg">${saveMsg}</span></div>`}
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn primary" id="shareTrade">Share card</button>${DB?`<button class="btn" id="saveTrade">Save to trade board</button>`:""}${DL?`<button class="btn" id="tradeImg">Download verdict image</button>`:""}<span class="sub" id="saveMsg">${saveMsg}</span></div>`}
   ${DB?boardHTML():""}
   <p class="sub" style="max-width:80ch">Trade value adds up each remaining contract year: projected Win Shares (with an aging curve) × a price per Win Share that grows 7% a year with the cap, minus salary, with later years discounted 8% a year. Salary rules: 2023 CBA Article VII 6(j) and 2(e), using 2026-27 cap $164.96M, tax $200.43M, aprons $209.02M / $221.69M. Payroll is Spotrac total cash, so teams near an apron can differ from the official figure. Picks are valued from a slot curve fit on recent drafts, with each team’s finish simulated 5,000 times. The Stepien rule (no first-round pick in two straight future drafts) is checked. Play-style fit (−10 to +10) asks whether incoming players fill roles the team is short on, such as shooting, shot creation or rim protection, without doubling up on what it already has, and nets out the roles the outgoing players were filling. It comes from NBA.com play-type and tracking data and is separate from trade value; suggestions weigh both. Playoff odds, title odds and projected wins come from the <a href="sim.html">Season sim</a>: the rest of the season played 2,000 times with and without the trade, same luck both ways, so the change is the trade. Not modeled: frozen picks for teams over the second apron, cash, trade exceptions, options, and the 2-month re-trade rule.</p>`;
 }
 document.addEventListener("change",e=>{
+  if(e.target.closest("#trade-view")&&location.hash.startsWith("#trade="))history.replaceState(null,"","#trade");
   const cb=e.target.closest("#trade-view input[type=checkbox]");if(cb){sugg=null;saveMsg="";const t=tr[cb.dataset.side],s=tr.out[t];cb.checked?s.add(cb.dataset.name):s.delete(cb.dataset.name);drawTrade();return}
   const ts=e.target.closest("#trade-view select");if(ts){sugg=null;tr[ts.dataset.side]=ts.value;tr.out[ts.value]=tr.out[ts.value]||new Set();drawTrade()}
 });
@@ -477,6 +489,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#suggest")){suggest();return}
   if(e.target.closest("#saveTrade")){saveTrade();return}
   if(e.target.closest("#tradeImg")){downloadImage();return}
+  if(e.target.closest("#shareTrade")){shareTrade();return}
   const so=e.target.closest("[data-open]");if(so){openSaved(so.dataset.open);return}
   const sd=e.target.closest("[data-del]");if(sd&&DB){DB.collection("trades").doc(sd.dataset.del).delete().catch(()=>{});return}
   const pl=e.target.closest("[data-player]");if(pl){e.preventDefault();openPlayer(pl.dataset.player,pl.dataset.pt);return}
@@ -490,7 +503,11 @@ new MutationObserver(render).observe(document.documentElement,{attributes:true,a
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h.startsWith("player/")){const n=decodeURIComponent(h.slice(7));if(st.tab!=="player"||st.pname!==n)openPlayer(n)}else if(["home","players","teams","trade"].includes(h)&&h!==st.tab){setTab(h);scrollTo(0,0)}});
 // A trade handed over from another page (the AI GM's trade finder): {a,b,outA,outB}
 try{const L=JSON.parse(localStorage.getItem("tmLoad")||"null");localStorage.removeItem("tmLoad");if(L&&caps[L.a]&&caps[L.b]&&location.hash==="#trade"){tr.a=L.a;tr.b=L.b;tr.out={[L.a]:new Set(L.outA||[]),[L.b]:new Set(L.outB||[])};sugg=null}}catch(e){}
-if(location.hash.startsWith("#player/")){st.pfrom="players";openPlayer(decodeURIComponent(location.hash.slice(8)))}else setTab(["#home","#players","#teams","#trade"].includes(location.hash)?location.hash.slice(1):"home");
+// A shared trade link: #trade={a,b,oa,ob} (sharecard.js encoding)
+if(location.hash.startsWith("#trade=")){try{const T=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7).replace(/-/g,"+").replace(/_/g,"/")))));
+  if(caps[T.a]&&caps[T.b]&&T.a!==T.b){tr.a=T.a;tr.b=T.b;tr.out={[T.a]:new Set((T.oa||[]).filter(n=>pick(T.a,n))),[T.b]:new Set((T.ob||[]).filter(n=>pick(T.b,n)))};sugg=null}}catch(e){}
+  setTab("trade")}
+else if(location.hash.startsWith("#player/")){st.pfrom="players";openPlayer(decodeURIComponent(location.hash.slice(8)))}else setTab(["#home","#players","#teams","#trade"].includes(location.hash)?location.hash.slice(1):"home");
 // Tonight's games move trade values live (livevalue.js, ESPN box scores); redraw when a value changes
 if(window.LiveValue)LiveValue.start(S=>{let ch=false;tvals.forEach(t=>{const p=S.players[LiveValue.norm(t.name)],n=p&&p.played&&p.team===t.team?p:null,w=n?n.tonight:0;
   if(Math.abs(((t.night&&t.night.w)||0)-w)>.001)ch=true;t.night=n&&Math.abs(w)>=.05?{w,line:n.line,min:n.min,status:n.final?"Final":n.status}:null;t.tv=t.tv0+w});
