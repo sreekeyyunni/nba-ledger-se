@@ -21,6 +21,7 @@ PAGES = {
     "capsheet.html": ("Cap sheet", "Every NBA team's salary cap sheet by season: payroll, tax line, aprons, dead money and room."),
     "styles.html": ("Play styles", "How every NBA team and player plays: shot zones, play types, pace and how styles fit together."),
     "stylelab.html": ("Style lab", "See how your NBA team plays, what this season's winners look like, and which style changes or swaps would add wins and trade value."),
+    "lineup.html": ("Lineup lab", "Put any five NBA players on one floor and see their projected net rating, positional fit and play-style chemistry."),
     "outlook.html": ("Multi-year outlook", "Every NBA team's contract value, payroll and draft picks projected over the next four seasons."),
     "tough.html": ("Tough spots", "Which NBA teams and players are in the worst spots: cap trouble, contract disputes coming, and players stuck where they are."),
     "query.html": ("Ledger query", "Ask the NBA contract and cap data a question in plain English and get a table and chart back."),

@@ -22,6 +22,8 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
 
 ## Now
 
+- Lineup lab (`lineup.html`) shipped Dec 18: watch whether the fit terms read sensibly for real lineups; once
+  free lineup data exists (or our own ESPN play-by-play gives five-man stints), fit the term sizes instead of setting them by hand.
 - Live games (`live.html`) now flags swing plays on the win-probability chart, Dec 18. Check the wording on a few real
   nights and tune the thresholds in `site/js/swings.js` if it flags too much or too little.
 - AI GM haggling (`desk.html` "Make a deal") shipped Dec 18: tune each GM's asking price and patience once fans use it;

@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-18: Lineup lab (`lineup.html`, Style lab tab), one of five new features the owner asked for ("all of it", "go crazy"):
+  any five players on one floor, projected net rating from blended box plus-minus plus capped fit terms (spacing, usage,
+  creation, rim protection, rebounding, size, style pairs) and pairwise play-style chemistry. Built with Preact.
+  Fit sizes are set by hand from public lineup research, not fitted on lineup data (none is free); retune later.
 - 2026-12-18: Smarter AI GM (owner said "all of it" to the five new features): AI front offices pitch CBA-legal
   trades and haggle on `desk.html`. The haggling runs in the browser with no Gemini call, so it costs nothing and keeps
   working when the Worker's daily cap is hit; only "Get the AI GM's take" on a finished deal uses the existing chat cap.
