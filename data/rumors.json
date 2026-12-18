@@ -1,21 +1,21 @@
 {
- "updated_at": "2026-12-18T12:58:31+00:00",
+ "updated_at": "2026-12-18T19:00:04+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
    "name": "ESPN",
    "ok": true,
-   "items": 1
+   "items": 0
   },
   {
    "name": "RealGM",
    "ok": true,
-   "items": 0
+   "items": 2
   },
   {
    "name": "CBS Sports",
    "ok": true,
-   "items": 0
+   "items": 3
   }
  ],
  "gemini_calls": {
@@ -25,6 +25,199 @@
   "2026-12-18": 3
  },
  "items": [
+  {
+   "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Indiana vs. BYU, College Football Playoff predictions",
+   "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-indiana-byu-college-football-playoff-predictions/",
+   "published": "2026-12-18T18:00:57+00:00",
+   "snippet": "New Kalshi users can get a $55 bonus after making $25+ in trades on Friday's top games",
+   "source": "CBS Sports",
+   "id": "ad03b21d6405",
+   "kind": "rumor",
+   "teams": [
+    "IND"
+   ],
+   "players": [],
+   "deal": null,
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-18T19:00:04+00:00"
+  },
+  {
+   "title": "NBA rumors: Joel Embiid dismisses trade rumblings; Cavs insist they won't move Donovan Mitchell, Evan Mobley",
+   "url": "https://www.cbssports.com/nba/news/nba-rumors-joel-embiid-trade-cavaliers-donovan-mitchell-evan-mobley/",
+   "published": "2026-12-18T16:05:33+00:00",
+   "snippet": "We're just under two months from the deadline, but the trade market is already heating up",
+   "source": "CBS Sports",
+   "id": "a43294d37b6c",
+   "kind": "rumor",
+   "teams": [
+    "CLE",
+    "PHI"
+   ],
+   "players": [
+    {
+     "name": "Evan Mobley",
+     "team": "CLE"
+    },
+    {
+     "name": "Joel Embiid",
+     "team": "PHI"
+    },
+    {
+     "name": "Donovan Mitchell",
+     "team": "CLE"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "CLE",
+     "PHI"
+    ],
+    "moves": [
+     {
+      "player": "Evan Mobley",
+      "from": "CLE",
+      "to": "PHI"
+     },
+     {
+      "player": "Joel Embiid",
+      "from": "PHI",
+      "to": "CLE"
+     },
+     {
+      "player": "Donovan Mitchell",
+      "from": "CLE",
+      "to": "PHI"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-18T19:00:04+00:00"
+  },
+  {
+   "title": "Nuggets View Aaron Gordon Trade As Extension Of Peyton Watson Deal",
+   "url": "https://basketball.realgm.com/wiretap/288895/Nuggets-View-Aaron-Gordon-Trade-As-Extension-Of-Peyton-Watson-Deal",
+   "published": "2026-12-18T16:04:13+00:00",
+   "snippet": "The Denver Nuggets view their trade of Aaron Gordon to the Los Angeles Clippers as an extension of last summer's Peyton Watson sign-and-trade, turning one quality role player into three. Denver sent Gordon, Zeke Nnaji, the Cleveland Cavaliers' 2031 first-round pick and the…",
+   "source": "RealGM",
+   "id": "6a3a57c5a62c",
+   "kind": "rumor",
+   "teams": [
+    "DEN",
+    "LAC",
+    "CLE"
+   ],
+   "players": [
+    {
+     "name": "Zeke Nnaji",
+     "team": "LAC"
+    },
+    {
+     "name": "Peyton Watson",
+     "team": "CLE"
+    },
+    {
+     "name": "Aaron Gordon",
+     "team": "LAC"
+    }
+   ],
+   "deal": null,
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-18T19:00:04+00:00"
+  },
+  {
+   "title": "NBA Execs: Aprons, Lottery Changes Forcing Early Trade Action",
+   "url": "https://basketball.realgm.com/wiretap/288894/NBA-Execs-Aprons-Lottery-Changes-Forcing-Early-Trade-Action",
+   "published": "2026-12-18T15:53:36+00:00",
+   "snippet": "NBA executives say the apron system and the new draft lottery are behind an unusually active December trade market. The flurry was headlined by Wednesday's five-player trade that sent Aaron Gordon from the Denver Nuggets to the Los Angeles Clippers for Rui Hachimura, Derrick…",
+   "source": "RealGM",
+   "id": "702c6151de0b",
+   "kind": "rumor",
+   "teams": [
+    "DEN",
+    "LAC"
+   ],
+   "players": [
+    {
+     "name": "Rui Hachimura",
+     "team": "DEN"
+    },
+    {
+     "name": "Aaron Gordon",
+     "team": "LAC"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "DEN",
+     "LAC"
+    ],
+    "moves": [
+     {
+      "player": "Rui Hachimura",
+      "from": "DEN",
+      "to": "LAC"
+     },
+     {
+      "player": "Aaron Gordon",
+      "from": "LAC",
+      "to": "DEN"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-18T19:00:04+00:00"
+  },
+  {
+   "title": "What's next for Nuggets, Clippers after Aaron Gordon trade? Why several more deals could be on the horizon",
+   "url": "https://www.cbssports.com/nba/news/nuggets-clippers-aaron-gordon-trade-whats-next/",
+   "published": "2026-12-18T15:28:59+00:00",
+   "snippet": "Denver is in position to further reshape its roster around Nikola Jokić while the Clippers work to rebuild",
+   "source": "CBS Sports",
+   "id": "f0fa2a09187b",
+   "kind": "rumor",
+   "teams": [
+    "DEN",
+    "LAC"
+   ],
+   "players": [
+    {
+     "name": "Nikola Jokić",
+     "team": "DEN"
+    },
+    {
+     "name": "Aaron Gordon",
+     "team": "LAC"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "DEN",
+     "LAC"
+    ],
+    "moves": [
+     {
+      "player": "Nikola Jokić",
+      "from": "DEN",
+      "to": "LAC"
+     },
+     {
+      "player": "Aaron Gordon",
+      "from": "LAC",
+      "to": "DEN"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "",
+   "by": "rules",
+   "seen_at": "2026-12-18T19:00:04+00:00"
+  },
   {
    "title": "NBA trade intel: Execs dissect Nuggets-Clippers deal, struggling Cavs' options",
    "url": "https://www.espn.com/nba/story/_/id/50810719/trade-deadline-nuggets-clippers-gordon-cavaliers",
