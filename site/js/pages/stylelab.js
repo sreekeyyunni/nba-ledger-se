@@ -100,31 +100,10 @@ function pickTeam(t){team=t;try{localStorage.setItem("myTeam",t)}catch(e){}if(wi
   if(location.hash)history.replaceState(null,"",location.pathname+location.search);
   sel=null;window.__SW=null;rosterPick=null;ROLES.forEach(function(R){dial[R.k]=0});
   $("#pick").hidden=true;$("#lab").hidden=false;$(".steps").hidden=false;$(".lede").hidden=false;draw();scrollTo(0,0)}
-// Each track has four positions, one per beat. The first player is highlighted.
-const plays = {
-  creator:["A guard changes direction, steps back and shoots before the defender catches up.",
-    "Size up|Drive left|Step back|Shoot","180,260 125,202 100,254 100,254","180,214 141,163 120,206 112,222",null,"198,260 107,202 118,247 180,43"],
-  shooter:["The shooter curls tight around a screen toward the basket, catches the pass and shoots.",
-    "Start low|Use the screen|Catch|Shoot","60,72 60,144 138,102 138,102","92,81 63,112 79,175 117,159","89,144 89,144 89,144 89,144","251,246 251,246 156,102 180,43","268,244"],
-  rim:["A guard beats the first defender and draws a second one into the paint.",
-    "Face up|Beat the guard|Draw help|Finish","288,221 291,143 235,80 205,66","263,179 253,140 270,100 240,80","145,97 151,92 180,91 180,77","305,218 308,140 221,68 180,43"],
-  playmaker:["The drive pulls in a help defender. A pass back out finds the open shooter for a corner three.",
-    "Read the floor|Drive|Draw help|Kick out","217,270 243,182 223,109 223,109","85,91 126,109 184,113 151,110","12,69","235,270 261,182 205,109 12,87"],
-  roller:["A big sets a screen, turns toward the hoop and takes a pass for an easy finish.",
-    "Screen|Roll|Catch|Finish","153,217 159,157 183,96 200,69","187,211 128,204 102,175 108,139","193,256 87,222 72,177 72,177","211,256 69,222 166,90 180,43"],
-  rebounder:["The rebounder gets between the opponent and the hoop, holds position and grabs the miss.",
-    "Find a body|Box out|Track the miss|Secure it","116,113 150,118 150,118 124,82","163,160 161,153 161,153 156,131",null,"290,235 180,43 136,58 111,69"],
-  rimprot:["A help defender slides across the lane to block a layup at the rim.",
-    "Watch the drive|Rotate|Block|Deflect","129,105 162,87 183,64 183,64","302,159 249,104 218,78 218,78",null,"319,159 266,104 199,56 252,27"],
-  post:["A scorer backs down a defender, pivots away and shoots a turnaround jumper.",
-    "Seal|Back down|Pivot|Shoot","249,138 222,105 258,83 258,83","220,110 196,81 219,79 226,77",null,"266,138 239,105 275,83 180,43"],
-  disruptor:["A defender anticipates the pass, jumps into the passing lane and heads upcourt with the steal.",
-    "Read the passer|Break on the pass|Steal|Run","121,127 142,155 168,190 173,273","291,224 291,224 291,224 255,230","67,164 67,164 67,164 94,186","274,224 274,224 185,194 190,273"]
-};
 let stopPlay = function(){};
 function playbook(rankOf){
   stopPlay();
-  const keys=Object.keys(plays).sort((a,b)=>rankOf(a)-rankOf(b));
+  const keys=ROLES.map(r=>r.k).sort((a,b)=>rankOf(a)-rankOf(b));
   const best=keys[0],last=keys[keys.length-1],panel=$("#book");
   function reportLine(key,high){
     const rank=rankOf(key);
@@ -146,7 +125,6 @@ function playbook(rankOf){
   const example=player && player.scores[best]>0 ?
     esc(player.name)+" has the highest "+SHORT[best].toLowerCase()+" score on this roster." :
     "Pick a role to watch an example.";
-  const ballIcon='<circle r="7" fill="#ff902e" stroke="#813a08" stroke-width="1.5"/><path d="M-6 0H6M0 -6V6" stroke="#813a08"/>';
   panel.hidden=false;
   panel.innerHTML=`
     <div class="scout"><img width="44" height="44" alt="" src="img/badges/${team}.svg">
@@ -154,81 +132,32 @@ function playbook(rankOf){
     <button class="chg" id="switchTeam">Change team</button></div>
     <p>${reportLine(best,true)} ${reportLine(last,false)} ${example}</p>
     <div class="film">
-      <div><div id="court">
-        <svg viewBox="0 0 360 310" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-opacity=".32" stroke-width="1.5">
-            <path d="M0 6H360 M20 6V110 A173 173 0 0 0 340 110V6 M123 6V146H237V6" fill="currentColor" fill-opacity=".04"/>
-            <circle cx="180" cy="146" r="44"/><path d="M150 43a30 30 0 0 0 60 0 M158 33h44" />
-            <circle cx="180" cy="43" r="7" stroke="#f98931" stroke-opacity="1" stroke-width="3"/>
-          </g>
-          <path id="route" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 5"/>
-          <g id="markers"></g>
-        </svg>
-        <b id="beat"></b>
-      </div>
-      <div class="transport"><button id="pausePlay"></button><button id="restartPlay">Replay</button><button id="speedPlay" aria-pressed="false">0.5×</button></div></div>
+      <div id="playDemo"></div>
       <div><h2>Style ranks <span class="swipe"> · Swipe →</span></h2>
       <div class="sub">Ranks show how well each roster covers a role, not how often it runs a play. Player profiles count for 65% and team stats for 35%.</div>
       <div id="roleList">${keys.map(k=>`<button data-role="${k}">${SHORT[k]} <b>#${rankOf(k)}</b></button>`).join("")}</div>
       <div aria-live="polite"><h3 id="playTitle"></h3><p id="playText"></p></div>
-      <div class="sub">● Highlighted role &nbsp; × Opponent &nbsp; <svg width="14" height="14" viewBox="-8 -8 16 16" aria-hidden="true">${ballIcon}</svg> Ball<br>Illustrative plays, not game footage.</div></div>
+      <div class="sub">● Highlighted role &nbsp; × Opponent &nbsp; ◉ Ball<br>Illustrative plays, not game footage.</div></div>
     </div>`;
   $("#switchTeam").onclick=()=>showPick(true);
-  let frame,elapsed=0,previous=0,slow=false,paused=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let tracks,beats,visible=true;
-  function paint(){
-    const phase=Math.max(0,Math.min(3,(elapsed-600)/1600)),i=Math.min(2,Math.floor(phase));
-    const t=phase-i,u=t*t*(3-2*t);
-    $("#beat").textContent=beats[Math.round(phase)];
-    tracks.forEach(({node,points,curl})=>{
-      if(curl){
-        const p=$("#route").getPointAtLength(curl*Math.min(1,phase/2));
-        node.setAttribute("transform","translate("+p.x+" "+p.y+")");
-        return;
-      }
-      const [x,y]=points[i]||points[0],[a,b]=points[i+1]||points[0];
-      node.setAttribute("transform","translate("+(x+(a-x)*u)+" "+(y+(b-y)*u)+")");
-    });
-  }
-  function tick(now){
-    elapsed=(elapsed+(previous?Math.min(now-previous,100)*(slow ? 0.5 : 1):0))%6800;
-    previous=now;paint();frame=requestAnimationFrame(tick);
-  }
-  function sync(){
-    cancelAnimationFrame(frame);previous=0;
-    $("#pausePlay").textContent=paused?"Play":"Pause";
-    if(!paused&&visible)frame=requestAnimationFrame(tick);
-  }
-  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()});
-  observer.observe(panel);
-  stopPlay=()=>{observer.disconnect();cancelAnimationFrame(frame)};
-  function select(k){
-    const [description,steps,star,opponent,third,ball,fourth]=plays[k];
-    beats=steps.split("|");elapsed=0;
-    $("#playTitle").textContent=SHORT[k];
-    $("#playText").textContent=description;
-    panel.querySelectorAll("[data-role]").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.role===k));
-    // Follow the same curve we draw, wrapping the screener at (89,144).
-    const route=$("#route");
-    route.setAttribute("d",k==="shooter" ? "M60 72 V144 A29 29 0 0 0 118 144 L138 102" : "M"+star.replaceAll(" "," L"));
-    const curlLength=k==="shooter" ? route.getTotalLength() : 0;
-    const cross='<path d="M-8 -8L8 8M8 -8L-8 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>';
-    const mate='<circle r="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>';
-    const symbols=['<circle r="17" fill="var(--t1,var(--accent))" stroke="var(--t2,var(--accent))" opacity=".45"/><circle r="12" fill="var(--accent)"/>',cross,
-      k==="disruptor"||k==="rim"?cross:mate,mate,ballIcon];
-    $("#markers").innerHTML=symbols.map(s=>"<g>"+s+"</g>").join("");
-    tracks=[star,opponent,third,fourth,ball].map((path,i)=>{
-      const node=$("#markers").children[i];
-      if(!path){node.style.display="none";return null}
-      return {node,curl:i===0?curlLength:0,points:path.split(" ").map(p=>p.split(",").map(Number))};
-    }).filter(Boolean);
-    paint();sync();
-  }
-  panel.querySelectorAll("[data-role]").forEach(btn=>btn.onclick=()=>select(btn.dataset.role));
-  $("#pausePlay").onclick=()=>{paused=!paused;sync()};
-  $("#restartPlay").onclick=()=>{elapsed=0;paused=false;paint();sync()};
-  $("#speedPlay").onclick=e=>{slow=!slow;e.currentTarget.setAttribute("aria-pressed",slow)};
-  select(best);
+  const host=$("#playDemo");
+  let active=true, court;
+  stopPlay=()=>{active=false;court?.destroy()};
+  import("../court-anim.js?v=20261218").then(({createPlaybook})=>{
+    if(!active)return;
+    court=createPlaybook(host);
+    function select(k){
+      $("#playTitle").textContent=SHORT[k];
+      $("#playText").textContent=court.select(k);
+      panel.querySelectorAll("[data-role]").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.role===k));
+    }
+    panel.querySelectorAll("[data-role]").forEach(btn=>btn.onclick=()=>select(btn.dataset.role));
+    select(best);
+  }).catch(()=>{
+    if(!active)return;
+    host.textContent="The animation is unavailable. You can still compare the ranks.";
+    panel.querySelectorAll("[data-role]").forEach(btn=>btn.disabled=true);
+  });
 }
 
 function draw(){
