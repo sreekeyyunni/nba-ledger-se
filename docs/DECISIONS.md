@@ -10,6 +10,9 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
   that reopens the same state, on the Trade machine, Trade lab, Be the GM, war room, Trade grader, Season sim and
   Starting 5. Link previews come from the Worker (`/s/<id>`), since GitHub Pages can't vary its tags by hash; cards are
   kept 45 days, 300 a day site-wide. For the Reddit and X push around the deadline and the launch.
+- 2026-12-18: Smarter AI GM (owner said "all of it" to the five new features): AI front offices pitch CBA-legal
+  trades and haggle on `desk.html`. The haggling runs in the browser with no Gemini call, so it costs nothing and keeps
+  working when the Worker's daily cap is hit; only "Get the AI GM's take" on a finished deal uses the existing chat cap.
 - 2026-12-18: Preact for new interactive features (owner: five new features "make the case to do React"). Preact
   + hooks + htm, vendored as one 13 KB ES module (`site/js/vendor/preact-htm.js`), so there is still no build step, no
   CDN at runtime, and GitHub Pages, Cloudflare and the Gemini handoff keep working. New features (offseason sim,
@@ -19,6 +22,9 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
   `site/js/cba.js`, with unit tests in `tests/cba.test.js` (owner said yes to the next cleanup). Same results on every
   page; the rule sentences now read the same everywhere (the Trade lab and war room take the AI GM desk's wording).
   A reactive store, JSDoc type checks and tests in Actions were scoped and dropped for now (owner wants new features).
+- 2026-12-18: Live win probability explains itself (owner picked all five "set the site apart" ideas, "go crazy"): `live.html`
+  numbers the swing plays on the chart and says why each mattered, plus a "tune in?" meter for live games. Rule-based
+  from ESPN's play text, no Gemini, so it costs nothing and works for every game in real time.
 - 2026-12-17: Gemini write-ups (briefing, edge notes, weekly digest, film room, injury lines, AI GM chat) get one
   house voice, `VOICE` in `pipeline/voice.py` (mirrored in `worker/worker.js`): owner found them robotic and wants
   the feel of top NBA columnists. Lead with a take, one or two numbers, say what they mean; no stat dumps or filler.

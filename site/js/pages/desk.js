@@ -127,6 +127,7 @@ function chooseTeam(t){
 function show(){
   const picked=!!st.team&&!!caps[st.team];
   $("#picker").hidden=picked;$("#main").hidden=!picked;
+  document.dispatchEvent(new CustomEvent("deskteam",{detail:picked?st.team:null}));
   if(!picked){$("#h1").textContent="AI GM Desk";$("#eyebrow").textContent="Front office · 2026-27";return}
   setAccent(st.team);
   $("#eyebrow").textContent=`Front office · ${tname(st.team)}`;
@@ -317,11 +318,12 @@ function tools(work,bub){
 document.addEventListener("stylefit",()=>{try{if(st.team&&Object.keys(caps).length)drawBoard()}catch(e){}});
 let sample=null,canTools=false,ctl=null;
 const errCopy={not_granted:"Claude isn't allowed on this page for you. You can still use the trade board.",sampling_disabled:"Claude isn't available on this account.",rate_limited:"That's a lot of questions at once. Give it a minute and ask again.",session_expired:"Sign in to Claude again, then ask.",refused:"Claude declined that one. Try asking another way.",prompt_too_large:"That conversation got too long. Reload the page to start fresh.",empty_completion:"Claude came back empty. Try rephrasing."};
-async function ask(q){
+async function ask(q,receipt){
   q=String(q||"").trim();if(!q||st.busy)return;
-  if(!sample)return askProxy(q);
+  if(!sample)return askProxy(q,receipt);
+  const shown=q;if(receipt)q+="\n\nVerified trade receipt (cap math already checked by the page; amounts in $M):\n"+JSON.stringify(receipt);
   st.busy=true;$("#q").value="";$("#send").disabled=true;$("#stop").hidden=false;$("#starters").hidden=true;
-  bubble("me",q);const b=bubble("ai"),body=b.querySelector(".body"),work=b.querySelector(".work");
+  bubble("me",shown);const b=bubble("ai"),body=b.querySelector(".body"),work=b.querySelector(".work");
   body.innerHTML=`<p class="sub">Thinking…</p>`;work.hidden=true;
   st.turns.push({role:"user",content:q});
   const recent=st.turns.slice(-12);while(recent.length&&recent[0].role!=="user")recent.shift();
@@ -374,7 +376,7 @@ ${legalIdeas(t)}
 Best trade value among players making $15M-$22M this season (name | team | position | salary | trade value):
 ${tvals.filter(p=>p.sal>=15&&p.sal<=22&&!p.small).sort((a,b)=>b.tv-a.tv).slice(0,15).map(p=>`${p.name} | ${p.team} | ${pos[p.name]||"?"} | ${money(p.sal)} | ${sgn(p.tv)}`).join("\n")}`;
 }
-async function askProxy(q){
+async function askProxy(q,tradeReceipt){
   st.busy=true;$("#q").value="";$("#send").disabled=true;$("#stop").hidden=false;$("#starters").hidden=true;
   bubble("me",q);const b=bubble("ai"),body=b.querySelector(".body");
   body.innerHTML=`<p class="sub">Thinking… (usually 5-15 seconds)</p>`;
@@ -383,7 +385,7 @@ async function askProxy(q){
   const history=st.turns.slice(-6).map(x=>({role:x.role==="user"?"user":"model",text:String(x.content).slice(0,800)}));
   ctl=new AbortController();const timer=setTimeout(()=>ctl.abort("timeout"),60000);
   try{
-    const r=await fetch(PROXY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userPrompt,teamContext:proxyContext(),history}),signal:ctl.signal});
+    const r=await fetch(PROXY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userPrompt,teamContext:proxyContext(),history,...(tradeReceipt?{tradeReceipt}:{})}),signal:ctl.signal});
     if(r.status===429){const wait=parseInt(r.headers.get("Retry-After")||"",10);
       throw Object.assign(new Error("rate"),{ui:`The AI GM is getting a lot of questions right now. ${wait>0?`Try again in about ${wait<120?wait+" seconds":Math.round(wait/60)+" minutes"}.`:"Give it a minute and ask again."} The trade finder below still works.`})}
     let data=null;try{data=await r.json()}catch(e){}
@@ -427,6 +429,10 @@ $("#finds").addEventListener("click",e=>{
   if(b){const tr=addTrade({a:st.team,b:c.partner,sendsA:c.team_sends,sendsB:c.team_gets,title:"Trade finder pick"});flash(tr.id);return}
   try{localStorage.setItem("tmLoad",JSON.stringify({a:st.team,b:c.partner,outA:c.team_sends,outB:c.team_gets}))}catch(_){}location.href="index.html#trade";
 });
+// The "Make a deal" panel (js/pages/desk-haggle.js) puts finished deals on the board and asks the chat for a take.
+window.deskTeam=()=>st.team&&caps[st.team]?st.team:null;
+window.deskBoard={add(o){const tr=addTrade(o);flash(tr.id);return tr.id}};
+window.deskAsk=(q,receipt)=>{$("#log").scrollIntoView({block:"nearest"});return ask(q,receipt)};
 async function boot(){
   try{
     const [vc,cc,sc]=await Promise.all(["trade_values","team_cap","team_summary"].map(n=>fetch(`data/${n}.csv`).then(r=>{if(!r.ok)throw new Error(n);return r.text()})));
