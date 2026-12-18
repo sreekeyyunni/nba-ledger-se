@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-18: The Trade machine and the Trade grader's deal table and grades are drawn by Preact views (`index-trade.js`,
+  `grader-view.js`); the rules, grading and data stay in `index.js` and `grader.js`. Same text and links, checked side by side
+  against the live pages. Follows the Be the GM rebuild (owner said go).
+
 - 2026-12-18: Be the GM (`gm.html`: season game, Trade lab, 5-year sandbox) rebuilt as Preact components (owner said go after
   the Preact decision; trade machine and grader next). Same rules, text, URLs, share links and look: the old and new pages were
   played side by side on seeded seasons and matched element for element before the switch.

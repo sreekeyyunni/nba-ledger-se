@@ -216,19 +216,10 @@ The trade:
 
 // ---- Rendering ------------------------------------------------------------
 function setStatus(t,warn){const s=$("#status");s.textContent=t;s.classList.toggle("warn",!!warn)}
-const teamSel=(id,field,val)=>`<select data-id="${id}" data-f="${field}" aria-label="${field==="from"?"From team":field==="to"?"To team":"Original team"}"><option value="">?</option>${CODES.map(c=>`<option value="${c}"${c===val?" selected":""}>${c}</option>`).join("")}</select>`;
-function drawDeal(){
-  const rows=deal.assets.map(a=>{
-    const missing=!a.from||!a.to||a.from===a.to;
-    let what;
-    if(a.kind==="pick"){what=`<div class="pickedit"><select data-id="${a.id}" data-f="ptype" aria-label="Pick type"><option value="1"${a.round===1&&!a.swap?" selected":""}>1st</option><option value="2"${a.round===2?" selected":""}>2nd</option><option value="s"${a.swap?" selected":""}>1st swap</option></select><select data-id="${a.id}" data-f="year" aria-label="Draft year"><option value="">Year?</option>${[2027,2028,2029,2030,2031,2032,2033].map(y=>`<option${a.year===y?" selected":""}>${y}</option>`).join("")}</select><input data-id="${a.id}" data-f="protection" value="${esc(a.protection||"")}" placeholder="Protection" aria-label="Protection"><label class="sub" style="display:inline-flex;gap:4px;align-items:center">Orig.${teamSel(a.id,"orig",a.orig||a.from)}</label>${(a.count||1)>1?`<span class="tag">×${a.count}</span>`:""}</div>${(()=>{const pv=pickValue(a);return`<div class="sub">${pv.src==="ledger"?'<span class="tag" style="margin:0 4px 0 0">Ledger</span>':'<span class="tag" style="margin:0 4px 0 0">estimate</span>'}${esc(pv.note)}</div>`})()}`}
-    else if(a.p)what=`<b>${esc(a.p.name)}</b>${a.p.rookie?'<span class="tag">rookie deal</span>':""}${a.p.small?'<span class="tag">small sample</span>':""}<div class="sub">${a.p.yrs} yr${a.p.yrs===1?"":"s"} left · ${money(a.p.tot)} total</div>`;
-    else what=`<b>${esc(a.name)}</b><span class="tag">not in tracker</span>`;
-    const sal=a.kind==="pick"?"–":a.p?money(a.p.sal):`<input data-id="${a.id}" data-f="sal" inputmode="decimal" style="width:70px;text-align:right" value="${a.sal??""}" placeholder="$M" aria-label="Salary in millions">`;
-    return`<tr class="${missing?"missing":""}"><td>${what}</td><td>${teamSel(a.id,"from",a.from)}</td><td>${teamSel(a.id,"to",a.to)}</td><td class="num">${sal}</td><td class="num ${cls(assetVal(a))}">${sgn(assetVal(a))}</td><td><button class="x" data-del="${a.id}" aria-label="Remove">×</button></td></tr>`}).join("");
-  $("#dealtable").innerHTML=`<thead><tr><th>Player or pick</th><th>From</th><th>To</th><th class="num">2026-27</th><th class="num">Trade value</th><th></th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="sub">Nothing found yet. Paste a trade above, or add players and picks here.</td></tr>`}</tbody>`;
-}
-function li(a){return`<li><span>${esc(assetName(a))}</span><span class="${cls(assetVal(a))}">${sgn(assetVal(a))}</span></li>`}
+// The deal table and results are drawn by the Preact view in grader-view.js (a module, so it can load after the first draw)
+const GV=(k,m)=>{if(window.GraderView)GraderView[k](m);else{(window.__gvPending=window.__gvPending||{})[k]=m}};
+const VIEW={CODES,pickValue,assetVal,assetName,nick,gclass:g=>gclass(g)};
+function drawDeal(){GV("deal",{...VIEW,assets:deal.assets.slice()})}
 // Season-sim odds for the deal's players, computed a beat after the cards draw.
 // A trade that already happened is compared against the rosters without it.
 let simOdds={key:"",res:null};
@@ -244,19 +235,12 @@ function simFor(){
 }
 function drawResults(G){
   const so=simFor();
-  const T=G.teams,el=$("#results");
-  if(T.length<2){el.innerHTML=deal.assets.length?`<div class="card"><p class="sub">Every player and pick needs a From and a To team before the deal can be graded. The rows marked in orange are missing one.</p></div>`:"";$("#sharecard").hidden=true;return}
+  const T=G.teams;
+  if(T.length<2){GV("results",{...VIEW,assets:deal.assets.slice(),G});$("#sharecard").hidden=true;return}
   const legal=T.every(t=>t.r.ok),top=T[0],bot=T[T.length-1];
   const headline=top.net-bot.net<4?"Close to even":`${nick(top.team)} win this one`;
   const vt=verdictText(G);
-  el.innerHTML=`<div class="verdict"><p class="line">${esc(headline)}${top.net-bot.net<4?"":` by ${money(top.net)}`}</p>
-    <p class="legal ${legal?"ok":"bad"}"><b>${legal?"Legal under the CBA salary rules.":"Not legal as reported."}</b> ${legal?(T.some(t=>t.r.hard)?"It does hard-cap "+T.filter(t=>t.r.hard).map(t=>nick(t.team)).join(" and ")+".":"No team needs more than the standard rules."):"Salary doesn't match for "+T.filter(t=>!t.r.ok).map(t=>nick(t.team)).join(" and ")+"; a real version would need more salary or a trade exception."}${G.skipped?` ${G.skipped} item${G.skipped>1?"s":""} still need${G.skipped>1?"":"s"} a team and ${G.skipped>1?"aren't":"isn't"} counted.`:""}</p>
-    <div class="shareline" id="vline">${esc(vt)}</div></div>
-  <div class="grades">${T.map(t=>`<article class="card team"><div class="top">${badge(t.team,44)}<div><div class="name">${esc(nick(t.team))}</div><div class="sub">${t.team} · ${t.net>=0?"gains":"loses"} ${money(Math.abs(t.net))} of trade value</div></div><div class="letter ${gclass(t.g)}" aria-label="Grade ${t.g}">${t.g}</div></div>
-    <div class="moves"><div><h3>Gets</h3><ul>${t.gets.map(li).join("")||'<li class="sub">Nothing</li>'}</ul></div><div><h3>Gives</h3><ul>${t.gives.map(li).join("")||'<li class="sub">Nothing</li>'}</ul></div></div>
-    <dl class="kv"><dt>This season's surplus change</dt><dd class="${cls(t.y1)}">${sgn(t.y1)}</dd><dt>Salary out / in</dt><dd>${money(t.O)} / ${money(t.I)}</dd><dt>Payroll after</dt><dd>${t.r.post==null?"–":money(t.r.post)}</dd>${t.fit?`<dt>Play-style fit</dt><dd class="${t.fit.score>=1.5?"pos":t.fit.score<=-1.5?"neg":""}">${t.fit.label} (${t.fit.score>0?"+":""}${t.fit.score.toFixed(1)})</dd>`:""}${so==="wait"?`<dt>Season odds</dt><dd class="sub">simulating…</dd>`:so?SimUI.rows(so,t.team):""}</dl>
-    ${t.fit&&t.fit.reasons.length?`<ul class="fitwhy">${t.fit.reasons.map(x=>`<li class="${x.good?"pos":"neg"}">${x.good?"+":"−"} ${esc(x.text)}</li>`).join("")}</ul>`:""}
-    <p class="rule ${t.r.ok?"ok":"bad"}"><b>${t.r.ok?"Works":"Doesn't work"}.</b> ${esc(t.r.how)}${t.r.hard?" "+esc(t.r.hard):""}</p></article>`).join("")}</div>`;
+  GV("results",{...VIEW,assets:deal.assets.slice(),G,so,legal,headline,vt});
   $("#sharecard").hidden=false;drawCard(G,headline,vt);
 }
 function render(){drawDeal();const G=grade();drawResults(G);save()}
