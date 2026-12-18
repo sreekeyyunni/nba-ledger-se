@@ -50,15 +50,19 @@ export function cleanPlay(p) {
   };
 }
 
-// Film room plays (Gemini, film_room.json) in the film_tags shape. No timestamps or coverages there.
+// Film room plays (Gemini, film_room.json) in the film_tags shape.
 export function fromFilmRoom(fr) {
   return ((fr && fr.plays) || []).map(p => {
-    const names = p.players_involved || [], t = FR_TYPE[p.play_type];
+    // Since Dec 18, 2026 film_room.py also asks Gemini for the film_tags fields (action, ts, coverage, screener,
+    // shooter, outcome, def_team, confidence); older plays only have the coarse play type.
+    const names = p.players_involved || [], t = PLAY_TYPES.includes(p.action) ? p.action : FR_TYPE[p.play_type];
     if (!t) return null;
     return cleanPlay({
-      clip_url: p.video_url, game_id: ytId(p.video_url) || "", date: String(p.published || "").slice(0, 10), ts: 0,
-      off_team: p.team, def_team: "", play_type: t, coverage: null, player: names[0] || "", screener: t === "pnr_ball" ? names[1] || null : null,
-      shooter: names[0] || null, result: frResult(p.result), confidence: 1, note: p.why_it_worked_or_failed || "", game: p.game || "", source: "film_room"
+      clip_url: p.video_url, game_id: ytId(p.video_url) || "", date: String(p.published || "").slice(0, 10), ts: p.ts || 0,
+      off_team: p.team, def_team: p.def_team || "", play_type: t, coverage: p.coverage || null, player: names[0] || "",
+      screener: p.screener || (t === "pnr_ball" ? names[1] || null : null), shooter: p.shooter || names[0] || null,
+      result: RESULTS.includes(p.outcome) ? p.outcome : frResult(p.result), confidence: p.confidence == null ? 1 : p.confidence,
+      note: p.why_it_worked_or_failed || "", game: p.game || "", source: "film_room"
     });
   }).filter(Boolean);
 }
