@@ -10,6 +10,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
   that reopens the same state, on the Trade machine, war room, Trade grader, Season sim and Starting 5, then the
   rebuilt Be the GM (Trade lab and season result) in a follow-up. Link previews come from the Worker (`/s/<id>`), since GitHub Pages can't vary its tags by hash; cards are
   kept 45 days, 300 a day site-wide. For the Reddit and X push around the deadline and the launch.
+- 2026-12-18: Be the GM (`gm.html`: season game, Trade lab, 5-year sandbox) rebuilt as Preact components (owner said go after
+  the Preact decision; trade machine and grader next). Same rules, text, URLs, share links and look: the old and new pages were
+  played side by side on seeded seasons and matched element for element before the switch.
+
 - 2026-12-18: Style lab rebuilt in Preact around film (owner: "style lab is so basic", said yes to the film plan). Clips from
   tagged official NBA highlights sit beside each trait, the scouting role and a swap's incoming player; six film-visible roles
   (shot creation, shooting, rim pressure, rim running, rebounding, post) blend tagged plays into the stat fingerprint, at most
