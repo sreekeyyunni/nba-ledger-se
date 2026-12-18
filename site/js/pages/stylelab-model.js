@@ -1,6 +1,6 @@
 // Style lab math, no DOM: fingerprints (stats nudged by film), the winning formula, what-ifs, swaps.
 // Used by js/pages/stylelab.js; tested in tests/stylelab.test.mjs.
-import { filmProfile, blend } from "../filmtags.js?v=20261218";
+import { filmProfile, blend } from "../filmtags.js?v=20261218b";
 
 export const avg = a => a.reduce((s, x) => s + x, 0) / (a.length || 1);
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));

@@ -82,3 +82,10 @@ test("model: rim protection without team defense, minutes-weighted leader", () =
   assert.equal(m.roleLeader("AAA", "creator").name, "Star Guard", "starter's minutes beat a bench player's higher score");
   assert.ok(Math.abs(m.dNet(m.FP.AAA, { ...m.FP.AAA, shooter: m.FP.AAA.shooter + 100 })) <= 5, "capped at 5");
 });
+
+test("Film room's richer fields carry over", () => {
+  const [p] = fromFilmRoom({ plays: [{ team: "DEN", play_type: "P&R", result: "dunk", players_involved: ["Jamal Murray", "Nikola Jokic"], video_url: "https://www.youtube.com/watch?v=yhtpbE_39yk",
+    action: "pnr_roll", ts: 41.5, coverage: "drop", screener: "Nikola Jokic", shooter: "Nikola Jokic", outcome: "make", def_team: "LAL", confidence: 0.9 }] });
+  assert.equal(p.play_type, "pnr_roll"); assert.equal(p.ts, 41.5); assert.equal(p.coverage, "drop"); assert.equal(p.def_team, "LAL");
+  assert.equal(fromFilmRoom({ plays: [{ team: "DEN", play_type: "iso", result: "made", players_involved: ["A"], video_url: "https://www.youtube.com/watch?v=yhtpbE_39yk", action: "iso", confidence: 0.3 }] }).length, 0, "low confidence dropped");
+});

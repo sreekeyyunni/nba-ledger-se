@@ -2,8 +2,8 @@
 // season's winners look like, and what-ifs (coach's dials or one swap) that move projected wins, the front-office
 // rank and a player's style-adjusted trade value. Clips from the film tags sit beside each trait.
 import { html, render, useEffect, useMemo, useState } from "../vendor/preact-htm.js?v=20261218";
-import { buildModel, avg } from "./stylelab-model.js?v=20261218";
-import { loadFilm, clipsFor, filmLeaders, embedUrl, watchUrl, thumbUrl, PLAY_NAMES, ROLE_OF, FILM_ROLES } from "../filmtags.js?v=20261218";
+import { buildModel, avg } from "./stylelab-model.js?v=20261218b";
+import { loadFilm, clipsFor, filmLeaders, embedUrl, watchUrl, thumbUrl, PLAY_NAMES, ROLE_OF, FILM_ROLES } from "../filmtags.js?v=20261218b";
 import { Court, PLAYS, BallIcon } from "./stylelab-playbook.js?v=20261218";
 
 const NAMES = { ATL: "Hawks", BOS: "Celtics", BRK: "Nets", CHO: "Hornets", CHI: "Bulls", CLE: "Cavaliers", DAL: "Mavericks", DEN: "Nuggets", DET: "Pistons", GSW: "Warriors", HOU: "Rockets", IND: "Pacers", LAC: "Clippers", LAL: "Lakers", MEM: "Grizzlies", MIA: "Heat", MIL: "Bucks", MIN: "Timberwolves", NOP: "Pelicans", NYK: "Knicks", OKC: "Thunder", ORL: "Magic", PHI: "76ers", PHO: "Suns", POR: "Trail Blazers", SAC: "Kings", SAS: "Spurs", TOR: "Raptors", UTA: "Jazz", WAS: "Wizards" };
