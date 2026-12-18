@@ -10,7 +10,7 @@ const cls=v=>v>=0?"pos":"neg";
 const PLAY_URL="https://sreekeyyunni.github.io/nba-ledger-se/gm.html";
 
 // ---- League constants (2026-27, official) ----
-const CAP=164.961,TAX=200.428,APRON1=209.015,APRON2=221.686,CAP2324=136.021,MINSAL=2.3;
+const CAP=164.961,TAX=200.428,APRON1=209.015,APRON2=221.686,MINSAL=2.3;
 const SEASON_MIN=19680,K=0.85,CHUNKS=24;
 const TEAM={ATL:["Atlanta Hawks","#C8102E","E"],BOS:["Boston Celtics","#007A33","E"],BRK:["Brooklyn Nets","#555555","E"],CHO:["Charlotte Hornets","#00788C","E"],CHI:["Chicago Bulls","#CE1141","E"],CLE:["Cleveland Cavaliers","#860038","E"],DAL:["Dallas Mavericks","#00538C","W"],DEN:["Denver Nuggets","#0E2240","W"],DET:["Detroit Pistons","#C8102E","E"],GSW:["Golden State Warriors","#1D428A","W"],HOU:["Houston Rockets","#CE1141","W"],IND:["Indiana Pacers","#002D62","E"],LAC:["LA Clippers","#C8102E","W"],LAL:["Los Angeles Lakers","#552583","W"],MEM:["Memphis Grizzlies","#5D76A9","W"],MIA:["Miami Heat","#98002E","E"],MIL:["Milwaukee Bucks","#00471B","E"],MIN:["Minnesota Timberwolves","#236192","W"],NOP:["New Orleans Pelicans","#0C2340","W"],NYK:["New York Knicks","#006BB6","E"],OKC:["Oklahoma City Thunder","#007AC1","W"],ORL:["Orlando Magic","#0077C0","E"],PHI:["Philadelphia 76ers","#006BB6","E"],PHO:["Phoenix Suns","#E56020","W"],POR:["Portland Trail Blazers","#E03A3E","W"],SAC:["Sacramento Kings","#5A2D81","W"],SAS:["San Antonio Spurs","#8A8D8F","W"],TOR:["Toronto Raptors","#CE1141","E"],UTA:["Utah Jazz","#002B5C","W"],WAS:["Washington Wizards","#E31837","E"]};
 const ABBRS=Object.keys(TEAM);
@@ -73,24 +73,13 @@ function pickVal(pk,exp){const s=slotOf(pk.orig,exp);return pk.yr===2027?slotVal
 function pickLabel(pk){return `${pk.yr} ${nick(pk.orig)} 1st`}
 function tvEff(id){const p=pl(id),m=S.mods[id];return p.tv+((m&&m.tvAdj)||0)}
 function assets(team,exp){exp=exp||allExp();let a=0;for(const id of rosterNow(team))a+=tvEff(id);for(const pk of S.picks)if(pk.owner===team)a+=pickVal(pk,exp);return a}
-function taxBill(pay){let over=pay-TAX;if(over<=0)return 0;let bill=0,rate=1.5,i=0;const step=5.7;while(over>0){const b=Math.min(step,over);bill+=b*rate;over-=b;i++;rate=i===1?1.75:i===2?2.5:i===3?3.25:rate+0.5}return bill}
+const taxBill=pay=>CBA.taxBill(pay-TAX,5.7);
 const spend=team=>S.pay[team]+taxBill(S.pay[team]);
 function status(pay){return pay>APRON2?"Over 2nd apron":pay>APRON1?"Over 1st apron":pay>TAX?"Over tax":pay>CAP?"Over cap":"Under cap"}
 
-// ---- CBA salary matching (2023 CBA Art. VII 6(j), 2(e)); same rules as the Second Apron trade machine ----
-function rule(team,outs,I){
-  const O=outs.reduce((s,id)=>s+pl(id).sal,0),n=outs.length,Pay=S.pay[team],post=Pay-O+I;
-  if(I<=1e-9)return{ok:true,post,how:"Only sends salary out."};
-  const cush=post<=APRON1?0.25:0,opts=[];
-  if(n){opts.push({max:Math.max(...outs.map(id=>pl(id).sal))+cush,how:"standard trade exception"});
-    if(n>=2&&post<=APRON2)opts.push({max:O+cush,how:"aggregated salaries"});
-    if(post<=APRON1)opts.push({max:Math.max(Math.min(2*O+0.25,O+7.5*CAP/CAP2324),1.25*O+0.25),how:"expanded trade exception"})}
-  if(Pay<CAP)opts.push({max:CAP+0.25-(Pay-O),how:"cap room"});
-  if(!opts.length)return{ok:false,post,how:"Over the cap and sends no salary back."};
-  const ok=opts.filter(o=>I<=o.max+1e-9).sort((a,b)=>a.max-b.max)[0];if(ok)return{ok:true,post,how:`Fits the ${ok.how}.`};
-  const best=opts.sort((a,b)=>b.max-a.max)[0];
-  return{ok:false,post,how:`Takes in ${money(I)}; the most allowed is ${money(best.max)}${post>APRON2&&n>=2?" (over the 2nd apron, so salaries can't be combined)":post>APRON1?" (over the 1st apron, so the expanded exception is off)":""}.`};
-}
+// ---- CBA salary matching (2023 CBA Art. VII 6(j), 2(e)) from the shared cba.js, on this run's payrolls ----
+const LINES={cap:CAP,tax:TAX,apron1:APRON1,apron2:APRON2};
+function rule(team,outs,I){return CBA.match(LINES,S.pay[team],outs.map(id=>pl(id).sal),I)}
 
 // ---- How a front office values a trade ----
 function posture(team,exp){if(team===S.me)return MANDATES[S.mandate].posture;const w=exp[team];return w>=47?"win":w<=34?"rebuild":"mid"}

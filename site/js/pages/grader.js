@@ -17,7 +17,6 @@ const ABBR={ATL:"ATL",BOS:"BOS",BKN:"BRK",BRK:"BRK",CHA:"CHO",CHO:"CHO",CHI:"CHI
 const WORDS={hawks:"ATL",atlanta:"ATL",celtics:"BOS",boston:"BOS",nets:"BRK",brooklyn:"BRK",hornets:"CHO",charlotte:"CHO",bulls:"CHI",chicago:"CHI",cavaliers:"CLE",cavs:"CLE",cleveland:"CLE",mavericks:"DAL",mavs:"DAL",dallas:"DAL",nuggets:"DEN",denver:"DEN",pistons:"DET",detroit:"DET",warriors:"GSW","golden state":"GSW",dubs:"GSW",rockets:"HOU",houston:"HOU",pacers:"IND",indiana:"IND",clippers:"LAC",clips:"LAC",lakers:"LAL",grizzlies:"MEM",grizz:"MEM",memphis:"MEM",heat:"MIA",miami:"MIA",bucks:"MIL",milwaukee:"MIL",timberwolves:"MIN",wolves:"MIN",minnesota:"MIN",pelicans:"NOP",pels:"NOP","new orleans":"NOP",knicks:"NYK","new york":"NYK",thunder:"OKC","oklahoma city":"OKC",magic:"ORL",orlando:"ORL","76ers":"PHI",sixers:"PHI",philadelphia:"PHI",philly:"PHI",suns:"PHO",phoenix:"PHO","trail blazers":"POR",blazers:"POR",portland:"POR",kings:"SAC",sacramento:"SAC",spurs:"SAS","san antonio":"SAS",raptors:"TOR",raps:"TOR",toronto:"TOR",jazz:"UTA",utah:"UTA",wizards:"WAS",wiz:"WAS",washington:"WAS"};
 const NICKS={sga:"Shai Gilgeous-Alexander",wemby:"Victor Wembanyama",giannis:"Giannis Antetokounmpo",luka:"Luka Dončić",jokic:"Nikola Jokić",kat:"Karl-Anthony Towns",lebron:"LeBron James",zion:"Zion Williamson",ant:"Anthony Edwards","ant-man":"Anthony Edwards",bam:"Bam Adebayo",kd:"Kevin Durant",steph:"Stephen Curry",jjj:"Jaren Jackson Jr.",dame:"Damian Lillard",kawhi:"Kawhi Leonard",trae:"Trae Young",cade:"Cade Cunningham",ad:"Anthony Davis",melo:"LaMelo Ball",jimmy:"Jimmy Butler",draymond:"Draymond Green",klay:"Klay Thompson",mikal:"Mikal Bridges",og:"OG Anunoby"};
 
-const CAP2324=136.021;
 let tvals=[],caps={},byKey={},PICKS=[],deal={assets:[],note:""},seq=0,lastSource="";
 const fold=s=>[...String(s)].map(c=>c.normalize("NFKD")[0]).join("").toLowerCase();
 const normName=s=>fold(s).replace(/[.'’]/g,"").replace(/\b(jr|sr|ii|iii|iv)\b/g,"").replace(/[\s-]+/g," ").trim();
@@ -61,17 +60,7 @@ const assetName=a=>a.kind==="pick"?pickLabel(a):(a.p?a.p.name:a.name);
 // ---- Salary matching (CBA Article VII 6(j) and 2(e); $M of 2026-27 salary) --
 function rule(team,outs,I){
   const c=caps[team];if(!c)return{ok:true,how:"No payroll on file for this team.",hard:"",post:null};
-  const O=outs.reduce((s,v)=>s+v,0),n=outs.length,P=c.payroll,post=P-O+I,res={post,ok:false,how:"",hard:""};
-  if(I<=0){res.ok=true;res.how="Only sends salary out, so no matching is needed.";return res}
-  const cush=post<=c.apron1?0.25:0,opts=[];
-  if(n){opts.push({max:Math.max(...outs)+cush,how:"standard trade exception (one outgoing salary"+(cush?" + $250K)":", no $250K cushion over the first apron)"),hard:""});
-    if(n>=2&&post<=c.apron2)opts.push({max:O+cush,how:"aggregated trade exception (combined outgoing salary"+(cush?" + $250K)":")"),hard:"Hard-capped at the second apron for the rest of the season."});
-    if(post<=c.apron1)opts.push({max:Math.max(Math.min(2*O+0.25,O+7.5*c.cap/CAP2324),1.25*O+0.25),how:"expanded trade exception",hard:"Hard-capped at the first apron for the rest of the season."})}
-  if(P-O<c.cap)opts.push({max:c.cap+0.25-(P-O),how:"cap room",hard:""});
-  if(!opts.length){res.how="Over the cap after the trade and sends no salary back.";return res}
-  const ok=opts.filter(o=>I<=o.max+1e-9).sort((a,b)=>a.max-b.max)[0],best=opts.slice().sort((a,b)=>b.max-a.max)[0];
-  if(ok){res.ok=true;res.how=`Fits the ${ok.how}: can take back up to ${money(ok.max)}.`;res.hard=ok.hard;return res}
-  res.how=`Takes back ${money(I)} but the most it can take is ${money(best.max)} (${best.how})${post>c.apron2&&n>=2?". Over the second apron after the trade, so it can't combine salaries":post>c.apron1?". Over the first apron after the trade, so the expanded exception is off the table":""}.`;return res;
+  return CBA.match(c,c.payroll,outs,I);
 }
 
 // ---- Grades ---------------------------------------------------------------

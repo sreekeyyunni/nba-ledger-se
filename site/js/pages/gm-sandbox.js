@@ -14,7 +14,7 @@ const D={team:"WAS",growth:7,po:true,to:true,rook:true,vets:false,b:"PHI",sendP:
 // ---- Cap lines: the cap rises by the growth setting, never more than 10% a year (CBA smoothing); tax and aprons move with it ----
 function lines(){const g=Math.min(Math.max(D.growth,0),10)/100;return SEASONS.map((s,i)=>{const k=Math.pow(1+g,i);return{s,cap:CAP0.cap*k,tax:CAP0.tax*k,a1:CAP0.apron1*k,a2:CAP0.apron2*k,min:2.0*k}})}
 // Luxury tax (CBA Art. VII 12): brackets of ~$5.7M (scaled with the cap); repeaters pay $1 more per bracket
-function taxBill(over,step,rep){if(over<=0)return 0;const base=rep?[2.5,2.75,3.5,4.25]:[1.5,1.75,2.5,3.25];let bill=0,i=0;while(over>0){const b=Math.min(step,over);bill+=b*(i<4?base[i]:base[3]+0.5*(i-3));over-=b;i++}return bill}
+const taxBill=CBA.taxBill;
 // ---- Payroll per season with option and re-signing assumptions ----
 function project(team){
   const L=lines(),rows=CON.filter(c=>c.team===team),per=SEASONS.map(()=>({sal:0,n:0,holds:0,nh:0,names:[]}));
