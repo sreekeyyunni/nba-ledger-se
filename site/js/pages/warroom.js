@@ -86,7 +86,7 @@ function drawDesk(){
   <div class="sides">${e.sides.map(s=>sideHTML(s,e)).join("")}</div>`:S.deal.length?`<p class="small muted">Say where each player goes to grade it.</p>`:""}
   ${e.unknown.length?`<p class="small muted">Not counted (not on a team's books or already there): ${esc(e.unknown.join(", "))}.</p>`:""}
   <div class="row">${anyBad&&ready?`<button class="btn" id="autofill">Add salary filler</button>`:""}<button class="btn primary" id="ask"${!ready||S.busy?" disabled":""}>${S.busy?"Asking…":"Ask the AI GM"}</button>
-  <button class="btn" id="share"${ready?"":" disabled"}>Copy link</button><a class="btn" id="grader" href="${graderLink()}">Edit with picks in Trade grader</a>${S.deal.length?`<button class="btn" id="clear">Clear</button>`:""}</div>
+  <button class="btn" id="share"${ready?"":" disabled"}>Share card</button><a class="btn" id="grader" href="${graderLink()}">Edit with picks in Trade grader</a>${S.deal.length?`<button class="btn" id="clear">Clear</button>`:""}</div>
   ${S.msg?`<p class="small muted">${esc(S.msg)}</p>`:""}${S.grade?`<div class="outcome">${S.grade}</div>`:""}`}
 function graderLink(){const by={};S.deal.filter(m=>m.to).forEach(m=>(by[m.to]=by[m.to]||[]).push(m.player));
   const txt=Object.keys(by).map(t=>`${NICK[t]} get ${by[t].join(", ")}`).join("; ");return "grader.html"+(txt?"#paste="+encodeURIComponent(txt):"")}
@@ -105,7 +105,15 @@ const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").repla
 function share(){const e=evalDeal(),url=location.origin+location.pathname+"#deal="+enc({m:S.deal.filter(m=>m.to).map(m=>[m.player,m.to]),s:S.source.slice(0,160)});
   const txt=`${S.source?S.source+"\n":""}${e.sides.map(s=>`${NICK[s.team]} ${s.grade} (${sgn(s.valueDelta)})`).join(" · ")}\n${e.legal?"Works under the CBA salary rules.":"Doesn't work under the salary rules as reported."}\n${url}`;
   const done=()=>{S.msg="Copied. Paste it anywhere.";drawDesk()},fail=()=>{S.msg="";drawDesk();$("#deskbody").insertAdjacentHTML("beforeend",`<pre class="sharebox">${esc(txt)}</pre>`)};
-  history.replaceState(null,"",url);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fail);else fail()}
+  history.replaceState(null,"",url);
+  // Share card (sharecard.js): each side's grade, haul and value, plus the #deal= link
+  if(window.ShareCard&&e.sides.length>=2){const sides=e.sides.slice(0,3);
+    ShareCard.open({kind:S.source?"Deadline war room · rumor check":"Deadline war room · instant grade",what:"deal",
+      title:S.source?S.source.slice(0,150):sides.map(s=>`${NICK[s.team]} get ${s.gets.map(p=>p.name).join(", ")||"nothing"}`).join(" · "),
+      teams:sides.map(s=>s.team),sides:sides.map(s=>({team:s.team,head:"Get",items:s.gets.map(p=>p.name),grade:s.grade,value:sgn(s.valueDelta),good:s.valueDelta>=0})),
+      verdict:(e.legal?"Works under the CBA salary rules. ":"Doesn't work under the salary rules as reported. ")+verdict(e),verdictGood:e.legal,
+      note:"Grades on trade value"+(e.sides.length>3?` · ${e.sides.length}-team deal, top 3 shown`:""),url,text:txt.replace(/\n[^\n]*$/,""),filename:"deal-"+sides.map(s=>s.team).join("-")});return}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fail);else fail()}
 
 // ---- Events ----------------------------------------------------------------
 document.addEventListener("click",ev=>{const b=ev.target.closest("button,[data-check]");if(!b)return;

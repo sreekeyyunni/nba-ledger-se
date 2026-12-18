@@ -9,6 +9,8 @@
 
 import { pushRoute, pushCron } from "./push.js";
 export { PushHub } from "./push.js";
+export { ShareCards } from "./share.js";
+import { shareRoute } from "./share.js";
 
 // Site origins the browser may call from. The Cloudflare-hosted site's origins (custom domain, workers.dev while
 // testing) come from SITE_ORIGINS in wrangler.toml [vars], comma-separated, so the move off GitHub Pages is config only.
@@ -202,6 +204,9 @@ export default {
     const headers = cors(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     // Opt-in phone alerts (push.js): their own routes, no Gemini involved.
+    // Share-card short links with previews (share.js): GET /s/<id>, POST /s.
+    const shared = await shareRoute(request, env, headers);
+    if (shared) return shared;
     const pushed = await pushRoute(request, env, headers);
     if (pushed) return pushed;
     if (request.method !== "POST") return json({ reply: "Method not allowed" }, 405, headers);

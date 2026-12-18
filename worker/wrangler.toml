@@ -36,6 +36,15 @@ class_name = "PushHub"
 tag = "v2"
 new_sqlite_classes = ["PushHub"]
 
+# Share cards (share.js): the card images behind short links like /s/<id>, kept 45 days.
+[[durable_objects.bindings]]
+name = "SHARE_CARDS"
+class_name = "ShareCards"
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["ShareCards"]
+
 # Send new alerts from data/push_alerts.json every 10 minutes (Workers free plan allows cron triggers).
 [triggers]
 crons = ["*/10 * * * *"]

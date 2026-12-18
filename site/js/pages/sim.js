@@ -25,7 +25,8 @@ function mine(){
   <h3>Where they finish in the ${o.conf==="E"?"East":"West"}</h3>
   <div class="seedbars" role="img" aria-label="Seed distribution: ${o.seeds.map((p,i)=>ord(i+1)+" "+pct(p)).join(", ")}">${o.seeds.map((p,i)=>`<div class="${i<6?"po":i<10?"pi":""}" style="height:${Math.max(2,p/mx*100)}%" title="${ord(i+1)} seed: ${pct(p)}"></div>`).join("")}</div>
   <div class="seedlab">${o.seeds.map((p,i)=>`<span>${i+1}</span>`).join("")}</div>
-  <div class="legend"><span><i style="background:var(--team)"></i>Top 6</span><span><i style="background:var(--z2)"></i>Play-in</span><span><i style="background:var(--track)"></i>Lottery</span></div>`;
+  <div class="legend"><span><i style="background:var(--team)"></i>Top 6</span><span><i style="background:var(--z2)"></i>Play-in</span><span><i style="background:var(--track)"></i>Lottery</span></div>
+  ${window.ShareCard?`<p style="margin:14px 0 0"><button type="button" class="btn" id="shareSim">Share card</button></p>`:""}`;
 }
 function table(c){
   const pctW=o=>o.w+o.l?o.w/(o.w+o.l):0.5,byNow=$("#order").value==="now";
@@ -38,6 +39,17 @@ function table(c){
     ${["playin","playoffs","semis","confFinals","finals","title"].map(k=>`<td><span class="pc" ${shade(o[k])}>${pct(o[k])}</span></td>`).join("")}</tr>${open.has(t)?`<tr class="det"><td colspan="11">Seed odds: ${o.seeds.map((p,k)=>p>=0.005?`<b>${ord(k+1)}</b> ${pct(p)}`:"").filter(Boolean).join(" · ")}. Rating ${o.rating>0?"+":""}${o.rating.toFixed(1)} points vs an average team.</td></tr>`:""}`}).join("")}</tbody>`;
 }
 function draw(){mine();table("E");table("W")}
+// Share card (sharecard.js): this team's projection; #team=XXX reopens the sim on the same team
+function shareSim(){const o=R.teams[team],conf=o.conf==="E"?"East":"West",n=+$("#sims").value;
+  const url=location.origin+location.pathname+"#team="+team;history.replaceState(null,"","#team="+team);
+  const head=o.title>=0.15?`title favorites at ${pct(o.title)}`:o.playoffs>=0.85?`a lock for the playoffs`:o.playoffs>=0.5?`playoff team, ${pct(o.playoffs)}`:o.playin+o.playoffs>=0.5?`play-in bubble`:`lottery bound`;
+  ShareCard.open({kind:`Season sim · ${n.toLocaleString()} seasons`,what:"projection",title:`${TEAM_NAMES[team]}: ${o.projW.toFixed(0)}-${o.projL.toFixed(0)}, ${head}`,teams:[team],
+    stats:[{k:"Projected",v:`${o.projW.toFixed(0)}-${o.projL.toFixed(0)}`,sub:`${o.w}-${o.l} so far`},{k:"Seed",v:seedRange(o.seeds),sub:"likely, in the "+conf},{k:"Playoffs",v:pct(o.playoffs),sub:pct(o.playin)+" play-in"},{k:"Conf finals",v:pct(o.confFinals),sub:pct(o.finals)+" Finals"},{k:"Title",v:pct(o.title),sub:"rating "+(o.rating>0?"+":"")+o.rating.toFixed(1)}],
+    lines:Object.entries(R.teams).filter(([,x])=>x.conf===o.conf).sort((a,b)=>b[1].title-a[1].title).slice(0,3).map(([t,x],i)=>`${conf} title race #${i+1}: ${TEAM_NAMES[t]}, ${pct(x.title)} to win it all, ${x.projW.toFixed(0)} wins`),
+    verdict:`Rest of the season played ${n.toLocaleString()} times, data ${String(D.generated||"").slice(0,10)}`,
+    note:"Season sim",url,text:`The sim has the ${TEAM_NAMES[team]} at ${o.projW.toFixed(0)}-${o.projL.toFixed(0)} with ${pct(o.playoffs)} playoff odds and ${pct(o.title)} to win it all.`,filename:"season-sim-"+team})}
+document.addEventListener("click",e=>{if(e.target.closest("#shareSim")&&R)shareSim()},true);
+addEventListener("sharecard",()=>{if(R)mine()});
 function run(){
   $("#mine").setAttribute("aria-busy","true");
   setTimeout(()=>{const t0=performance.now();R=SeasonSim.run(D,{sims:+$("#sims").value});draw();$("#mine").removeAttribute("aria-busy");
@@ -50,7 +62,7 @@ fetch("data/sim_data.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);
   dedupe(d);D=d;
   const opts=Object.keys(d.teams).sort((a,b)=>TEAM_NAMES[a].localeCompare(TEAM_NAMES[b]));
   $("#team").innerHTML=opts.map(a=>`<option value="${a}">${esc(TEAM_NAMES[a])}</option>`).join("");
-  const mt=myTeam();team=d.teams[mt]?mt:"WAS";$("#team").value=team;
+  const ht=(location.hash.match(/^#team=([A-Z]{3})$/)||[])[1],mt=myTeam();team=d.teams[ht]?ht:d.teams[mt]?mt:"WAS";$("#team").value=team;
   $("#team").onchange=e=>{team=e.target.value;draw()};
   $("#order").onchange=draw;
   $("#sims").onchange=run;run();

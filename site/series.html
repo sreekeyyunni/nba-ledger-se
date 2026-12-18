@@ -130,7 +130,7 @@ details ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
   <section class="card" id="series" hidden>
     <div class="row" style="justify-content:space-between"><div class="banner" id="banner"></div><span class="tally" id="tally"></span></div>
     <div class="games" id="games"></div>
-    <div class="row"><button type="button" id="again">Run it back</button></div>
+    <div class="row"><button type="button" id="again">Run it back</button><button type="button" id="shareSeries" hidden>Share card</button></div>
   </section>
   <details>
     <summary>How the series is simulated</summary>
@@ -146,5 +146,6 @@ details ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;g
 </div>
 <script src="js/sim.js"></script>
 <script src="js/fit.js?v=20261218"></script>
-<script src="js/pages/series.js?v=20261217b"></script>
+<script type="module" src="js/sharecard.js?v=20261218"></script>
+<script src="js/pages/series.js?v=20261218s"></script>
 </body></html>
