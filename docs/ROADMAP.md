@@ -22,6 +22,8 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
 
 ## Now
 
+- Live games (`live.html`) now flags swing plays on the win-probability chart, Dec 18. Check the wording on a few real
+  nights and tune the thresholds in `site/js/swings.js` if it flags too much or too little.
 - Style lab (`stylelab.html`, beta) is live: tune how much each style role is worth once more of the season is in,
   and check the swap list reads sensibly for every team. Playbook animations and scouting report shipped Dec 16 (PR #62).
   Next, separate tasks: fix the rim protection / points-allowed overlap in the winning formula; weight the scouting

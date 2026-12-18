@@ -15,6 +15,9 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
   `site/js/cba.js`, with unit tests in `tests/cba.test.js` (owner said yes to the next cleanup). Same results on every
   page; the rule sentences now read the same everywhere (the Trade lab and war room take the AI GM desk's wording).
   A reactive store, JSDoc type checks and tests in Actions were scoped and dropped for now (owner wants new features).
+- 2026-12-18: Live win probability explains itself (owner picked all five "set the site apart" ideas, "go crazy"): `live.html`
+  numbers the swing plays on the chart and says why each mattered, plus a "tune in?" meter for live games. Rule-based
+  from ESPN's play text, no Gemini, so it costs nothing and works for every game in real time.
 - 2026-12-17: Gemini write-ups (briefing, edge notes, weekly digest, film room, injury lines, AI GM chat) get one
   house voice, `VOICE` in `pipeline/voice.py` (mirrored in `worker/worker.js`): owner found them robotic and wants
   the feel of top NBA columnists. Lead with a take, one or two numbers, say what they mean; no stat dumps or filler.

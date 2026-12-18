@@ -14,7 +14,7 @@ PAGES = {
     "about.html": ("About", "What The Second Apron is: a front office in your pocket for NBA fans who don't have time to watch every game."),
     "recap.html": ("Who's winning this week", "Didn't watch? Every NBA team's last two weeks in plain English: why they're winning or losing, who's hot, and how hard the schedule was."),
     "predict.html": ("Tonight's picks", "Tonight's NBA picks with win odds, the Vegas line next to ours, and a public track record of every pick."),
-    "live.html": ("Live games", "Live NBA scores, play-by-play and win probability, with trade values that move during the game."),
+    "live.html": ("Live games", "Live NBA scores, play-by-play and win probability that explains the swing plays, with trade values that move during the game."),
     "sentiment.html": ("Sentiment", "Who's hot in the news: weekly media sentiment for every NBA team and its key players."),
     "grader.html": ("Transactions", "Every NBA signing, waiver and trade this season, graded on contract value and cap impact."),
     "index.html": ("Contracts and trade values", "Every NBA contract valued against production: player trade values, team rankings and a trade machine with real cap rules."),
