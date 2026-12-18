@@ -1,13 +1,13 @@
-(function(){
-"use strict";
-const $=s=>document.querySelector(s);
+// Be the GM season game: the engine (no DOM). Ported unchanged from the old gm.js so a run plays out the same.
+// State lives in S (exported live binding); the components in gm-season.js read it and call these functions.
+// Reads nothing itself: gm-season.js loads the CSVs and calls loadLeague().
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const N=v=>v===""||v==null||isNaN(+v)?null:+v;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const money=v=>"$"+Math.abs(v).toFixed(1)+"M";
 const sgn=v=>(v>=0?"+":"−")+"$"+Math.abs(v).toFixed(1)+"M";
 const cls=v=>v>=0?"pos":"neg";
-const PLAY_URL="https://sreekeyyunni.github.io/nba-ledger-se/gm.html";
+
 
 // ---- League constants (2026-27, official) ----
 const CAP=164.961,TAX=200.428,APRON1=209.015,APRON2=221.686,MINSAL=2.3;
@@ -313,201 +313,22 @@ function finish(){
   S.phase="end";
 }
 
-// ---- Rendering ----
-function render(){
-  const app=$("#app");document.documentElement.style.setProperty("--tc",S&&S.me?TEAM[S.me][1]:"var(--accent)");
-  if(!S||S.phase==="pick"){app.innerHTML=pickHTML();return}
-  if(S.phase==="mandate"){app.innerHTML=boardHTML()+mandateHTML()+footerHTML();return}
-  if(S.phase==="event"){app.innerHTML=boardHTML()+`<div class="desk"><div style="display:flex;flex-direction:column;gap:16px;min-width:0">${sceneHTML()}</div>${rosterHTML()}</div>`+footerHTML();return}
-  if(S.phase==="end"){app.innerHTML=recapHTML()+footerHTML();loadBoard();return}
-}
-let pickFilter="all";
-function storyline(a){
-  const ros=P.filter(p=>p.team===a);const best=ros.slice().sort((x,y)=>y.tv-x.tv)[0],worst=ros.slice().sort((x,y)=>x.tv-y.tv)[0];
-  return `Best asset: ${best.name}. Toughest contract: ${worst.name} (${money(worst.tot)} left).`;
-}
-function pickHTML(){
-  const exp=BASE_EXP;const sorted=ABBRS.slice().sort((a,b)=>tname(a).localeCompare(tname(b))).filter(a=>pickFilter==="all"||(pickFilter==="E"||pickFilter==="W")&&TEAM[a][2]===pickFilter||pickFilter==="tax"&&BASE[a]>TAX||pickFilter==="bad"&&exp[a]<35);
-  const W=P.filter(p=>p.team==="WAS");const ad=W.find(p=>p.name==="Anthony Davis"),trae=W.find(p=>p.name==="Trae Young");
-  return `<header class="hero"><p class="eyebrow">The Second Apron · 2026-27 season</p><h1>Be the <span>GM</span></h1>
-  <p class="lede">Take over any NBA front office with its real 2026-27 contracts. The owner gives you a mandate, the season throws problems at you, and every trade has to pass the CBA's salary rules. Then the season plays out and you get graded.</p>
-  <ol class="how"><li><b>Pick a team</b> and accept the owner's mandate: contend, retool, rebuild, or cut costs.</li><li><b>Handle five scenarios</b> from November to March: a rookie push, a December surprise, a trade call, the deadline, the stretch run. Real injuries from the latest report are already in.</li><li><b>Watch the season play out</b>: record, playoffs, tax bill, and the assets you leave behind.</li><li><b>Get your grade</b> and post it to the leaderboard or send it to friends.</li></ol></header>
-  ${(()=>{let m=null;try{m=localStorage.getItem("myTeam")}catch(e){}return m&&TEAM[m]&&m!=="WAS"?`<section class="feature" style="--tc:${TEAM[m][1]}">${badge(m,64)}<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><p class="eyebrow">Your team</p><h3>Run the ${esc(nick(m))}</h3><p>Projected for ${Math.round(exp[m])} wins with a ${money(BASE[m])} payroll (${status(BASE[m]).toLowerCase()}). Take over and see how you'd do.</p></div><button class="btn primary" data-pick="${m}">Take the job</button></section>`:""})()}
-  <section class="feature" style="--tc:${TEAM.WAS[1]}">${badge("WAS",64)}<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><p class="eyebrow">Featured challenge</p><h3>Fix the Wizards</h3><p>Projected for ${Math.round(exp.WAS)} wins. ${ad?`Anthony Davis is owed ${money(ad.tot)} over ${ad.yrs} years`:"A big contract to move"}${trae?`, Trae Young is on the books for ${money(trae.tot)}`:""}, and the kids (Sarr, George, Johnson, Riley) need minutes. Can you turn this into a real rebuild?</p></div><button class="btn primary" data-pick="WAS">Take the job</button></section>
-  <div class="filters"><h3>Or pick any team</h3><div class="row"><select id="pf" aria-label="Filter teams"><option value="all">All 30 teams</option><option value="E">East</option><option value="W">West</option><option value="tax">Taxpayers</option><option value="bad">Rebuilding (under 35 wins)</option></select></div></div>
-  <div class="teamgrid">${sorted.map(a=>`<button class="tcard" style="--tc:${TEAM[a][1]}" data-pick="${a}">${badge(a,40)}<b>${tname(a)}</b><span class="meta"><span>Proj. ${Math.round(exp[a])}-${82-Math.round(exp[a])}</span><span>${status(BASE[a])}</span></span><span class="line">${esc(storyline(a))}</span></button>`).join("")}</div>
-  ${myRunsHTML()}${footerHTML()}`;
-}
-function boardHTML(){
-  const s=snapshot(),st=S.start||s,cur=EVENTS[S.step].m;
-  const d=(v,b,f)=>S.start?`<span class="delta ${cls(v-b)}">${Math.abs(v-b)<0.05?"":f(v-b)}</span>`:"";
-  return `<div class="board"><div class="row"><div class="who">${badge(S.me,40)}<div><b>${tname(S.me)}</b><span>${S.mandate?MANDATES[S.mandate].label+" · "+MANDATES[S.mandate].goal:"New GM"}</span></div></div>
-  <dl class="stats"><div><dt>Projected</dt><dd>${Math.round(s.w)}-${82-Math.round(s.w)}${d(s.w,st.w,v=>(v>0?"+":"−")+Math.abs(v).toFixed(1)+"W")}</dd></div><div><dt>Seed</dt><dd>${s.seed}${ord(s.seed)} ${TEAM[S.me][2]==="E"?"East":"West"}</dd></div><div><dt>Payroll</dt><dd>${money(s.pay)}</dd></div><div><dt>Tax bill</dt><dd>${s.tax?money(s.tax):"None"}</dd></div><div><dt>Asset value</dt><dd>${sgn(s.a)}${d(s.a,st.a,v=>sgn(v))}</dd></div></dl></div>
-  <div class="rail" aria-label="Season progress">${MONTHS.map((m,i)=>`<span class="${i<cur?"done":i===cur?"now":""}">${m}</span>`).join("")}</div></div>`;
-}
-function mandateHTML(){
-  const exp=allExp(),w=exp[S.me],pay=S.pay[S.me];
-  const rec=S.challenge&&MANDATES[S.challenge.mandate]?S.challenge.mandate:w>=50?"contend":w<=33?"rebuild":pay>TAX&&w<45?"cut":"retool";
-  const ros=rosterNow(S.me);
-  return `<div class="desk"><div class="scene"><p class="eyebrow">October · Owner's meeting</p><h2>${S.challenge?"Tough spot challenge: ":"Welcome to "}${nick(S.me)}${S.challenge?"":" basketball"}</h2>${S.challenge&&S.challenge.why?`<p class="story"><b>The situation:</b> ${esc(S.challenge.why)}</p>`:""}
-  <p class="story">You've been hired as general manager of the <b>${tname(S.me)}</b>. The roster projects to <b>${Math.round(w)} wins</b>, the payroll is <b>${money(pay)}</b> (${status(pay).toLowerCase()}), and the owner wants to know your plan for the season. Your grade depends on it.${(()=>{const h=P.filter(p=>p.team===S.me&&p.out>0);return h.length?` Already out: ${h.map(p=>`<b>${esc(p.name)}</b> (about ${p.out} games)`).join(", ")}, per the latest injury report.`:""})()}</p>
-  <div class="opts">${Object.entries(MANDATES).map(([k,m])=>`<button class="opt${k===rec?" rec":""}" data-mandate="${k}"><b>${m.label}${k===rec?" · owner's pick":""}</b><span>${m.blurb} Goal: ${m.goal}</span></button>`).join("")}</div>
-  <div class="row"><button class="btn" id="back">Pick a different team</button></div></div>${rosterHTML()}</div>`;
-}
-function sceneHTML(){
-  const E=EVENTS[S.step],ev=S.ev;
-  let h=`<div class="scene"><p class="eyebrow">${MONTHS[E.m]} · Scenario ${S.step} of 5</p><h2>${esc(ev.title)}</h2><p class="story">${ev.story}</p>`;
-  if(ev.deal&&!S.res)h+=offerHTML(ev.deal);
-  if(S.res){
-    const b=S.res.before,a=S.res.after;
-    const fx=[`Projected wins ${(a.w-b.w>=0?"+":"−")+Math.abs(a.w-b.w).toFixed(1)}`,`Assets ${sgn(a.a-b.a)}`,`Payroll ${sgn(a.pay-b.pay)}`];
-    h+=`<div class="outcome"><p>${esc(S.res.text)}</p><div class="fx">${fx.map((f,i)=>`<span class="${i===2?(a.pay-b.pay>0.05?"neg":a.pay-b.pay<-0.05?"pos":""):cls(i===0?a.w-b.w:a.a-b.a)}">${f}</span>`).join("")}</div></div>
-    <div class="row"><button class="btn primary" id="next">${S.step>=5?"Play out the season":"Next: "+MONTHS[EVENTS[S.step+1].m]}</button></div>`;
-  } else if(ev.deadline) h+=tradeDeskHTML();
-  else h+=`<div class="opts">${ev.opts.map(o=>`<button class="opt" data-choice="${o.id}"><b>${o.label}</b><span>${o.desc}</span></button>`).join("")}</div>`;
-  return h+`</div>`;
-}
-function offerHTML(d){
-  const exp=allExp();
-  const li=(ids,pks)=>ids.map(id=>`<li><span>${esc(pl(id).name)}</span><span class="mono">${money(pl(id).sal)} · TV ${sgn(tvEff(id))}</span></li>`).concat(pks.map(id=>`<li><span>${pickLabel(pk(id))}</span><span class="mono">TV ${sgn(pickVal(pk(id),exp))}</span></li>`)).join("")||"<li>Nothing</li>";
-  return `<div class="offer"><div><h4>You send</h4><ul>${li(d.aOut,d.aPk)}</ul></div><div><h4>${esc(tname(d.b))} send</h4><ul>${li(d.bOut,d.bPk)}</ul></div></div>`;
-}
-function rosterHTML(){
-  const t=now()+1e-6,ids=rosterNow(S.me).sort((a,b)=>pl(b).sal-pl(a).sal),exp=allExp();
-  const myPicks=S.picks.filter(p=>p.owner===S.me);
-  return `<aside class="roster"><div class="row" style="justify-content:space-between"><h3>Roster</h3><span class="muted mono" style="font-size:12px">TV = trade value</span></div>
-  <table class="rtable"><thead><tr><th>Player</th><th>Age</th><th>2026-27</th><th>TV</th></tr></thead><tbody>${ids.map(id=>{const p=pl(id),h=hurtAt(id,t),fresh=id<EXTRA0&&P[id].team!==S.me;
-    return `<tr class="${h?"out":""}"><td><span class="pname">${esc(p.name)}</span>${h?" <span class='chip hurt'>out</span>":""}${fresh?" <span class='chip new'>new</span>":""}${p.rookie?" <span class='chip'>rookie</span>":""}</td><td>${p.age}</td><td>${money(p.sal)}</td><td class="${cls(tvEff(id))}">${sgn(tvEff(id))}</td></tr>`}).join("")}</tbody></table>
-  <div><p class="eyebrow" style="color:var(--muted)">Draft picks</p><p style="font-size:13px">${myPicks.length?myPicks.map(p=>`${pickLabel(p)} <span class="mono muted">(${sgn(pickVal(p,exp))})</span>`).join("<br>"):"None left"}</p></div>
-  ${S.log.length?`<div><p class="eyebrow" style="color:var(--muted)">Your moves</p><div class="log">${S.log.map(l=>`<div><span class="m">${l.m}</span><span>${esc(l.t)}</span></div>`).join("")}</div></div>`:""}</aside>`;
-}
-// Trade desk (deadline)
-let TD={b:null,aOut:new Set(),bOut:new Set(),aPk:new Set(),bPk:new Set(),offers:null,msg:""};
-function tdDeal(){return{a:S.me,b:TD.b,aOut:[...TD.aOut],bOut:[...TD.bOut],aPk:[...TD.aPk],bPk:[...TD.bPk]}}
-function tradeDeskHTML(){
-  const exp=allExp();if(!TD.b){TD.b=ABBRS.filter(a=>a!==S.me)[0]}
-  const t=now()+1e-6;
-  const side=(team,sel,psel,isMe)=>{const ids=rosterNow(team).filter(id=>id<EXTRA0).sort((a,b)=>pl(b).sal-pl(a).sal);const pks=S.picks.filter(p=>p.owner===team);
-    const opts=isMe?"":`<select id="tdteam" aria-label="Trade partner">${ABBRS.filter(a=>a!==S.me).sort((x,y)=>tname(x).localeCompare(tname(y))).map(a=>`<option value="${a}"${a===team?" selected":""}>${tname(a)}</option>`).join("")}</select>`;
-    return `<div class="tside"><div class="hd">${badge(team,28)}${isMe?`<b>${tname(team)}</b>`:opts}</div><p class="muted" style="font-size:12px">${status(S.pay[team])} · ${money(S.pay[team])} · ${posture(team,exp)==="win"?"buying":posture(team,exp)==="rebuild"?"selling":"listening"}</p>
-    <div class="tcolh"><span></span><span>Sends</span><span>Salary</span><span>TV</span></div><div class="tlist">${ids.map(id=>{const p=pl(id),on=sel.has(id);return `<label class="trow${on?" on":""}"><input type="checkbox" data-td="${isMe?"a":"b"}" data-id="${id}"${on?" checked":""}${hurtAt(id,t)?" disabled":""}><span class="pname">${esc(p.name)}${hurtAt(id,t)?" <span class='chip hurt'>out</span>":""}</span><span class="mono">${money(p.sal)}</span><span class="mono ${cls(tvEff(id))}">${sgn(tvEff(id))}</span></label>`}).join("")}
-    ${pks.map(p=>{const on=psel.has(p.id);return `<label class="trow${on?" on":""}"><input type="checkbox" data-tdp="${isMe?"a":"b"}" data-id="${p.id}"${on?" checked":""}><span class="pname">${pickLabel(p)}</span><span class="mono">pick</span><span class="mono pos">${sgn(pickVal(p,exp))}</span></label>`}).join("")}</div></div>`};
-  const d=tdDeal(),empty=!d.aOut.length&&!d.bOut.length&&!d.aPk.length&&!d.bPk.length;
-  let verdict="";
-  if(!empty){const j=judge(d,exp);const tone=j.vb>=2?"Deal. They'd sign off on this.":j.vb>=-3?"Close. They want a little more.":"Not interested.";
-    verdict=`<div class="verdict ${j.legal&&j.accept?"ok":"no"}"><b>${j.legal?"✓ Legal under the CBA salary rules.":"✗ Salaries don't work."}</b>${!j.ra.ok?`<span>You: ${esc(j.ra.how)}</span>`:""}${!j.rb.ok?`<span>${nick(d.b)}: ${esc(j.rb.how)}</span>`:""}<span><b>${nick(d.b)} front office:</b> ${tone}</span><span class="muted">For your ${MANDATES[S.mandate].label.toLowerCase()} plan this deal is ${j.va>=3?"a clear win":j.va>=-3?"about even":"a step back"}.</span>${j.fa?`<span><b>Play-style fit:</b> ${j.fa.label} (${j.fa.score>0?"+":""}${j.fa.score.toFixed(1)})${j.fa.reasons.length?" · "+esc(j.fa.reasons.slice(0,2).map(x=>x.text).join("; ")):""}</span>`:""}</div>`}
-  const offers=TD.offers?`<div class="offers">${TD.offers.length?TD.offers.map((o,i)=>`<button class="offerbtn" data-offer="${i}">${badge(o.d.b,26)}<span><b>${nick(o.d.b)}:</b> ${esc(dealSide(o.d.aOut,o.d.aPk).join(", "))} for ${esc(dealSide(o.d.bOut,o.d.bPk).join(", "))}${o.j&&o.j.fa?` <span class="muted">· ${o.j.fa.label.toLowerCase()}</span>`:""}</span></button>`).join(""):"<p class='muted'>No team has a legal deal that works for both sides right now.</p>"}</div>`:"";
-  return `<div class="row"><button class="btn" id="getoffers">${TD.offers?"Ask other teams":"Ask the market for offers"}</button><span class="muted" style="font-size:13px">Deals made today: ${S.deadlineDeals} of 2</span></div>${offers}
-  <div class="tgrid">${side(S.me,TD.aOut,TD.aPk,true)}${side(TD.b,TD.bOut,TD.bPk,false)}</div>${verdict}
-  ${TD.msg?`<div class="outcome"><p>${esc(TD.msg)}</p></div>`:""}
-  <div class="row"><button class="btn primary" id="maketrade"${empty||S.deadlineDeals>=2?" disabled":""}>Propose the trade</button><button class="btn" id="donedeadline">${S.deadlineDeals?"Done for the deadline":"Stand pat"}</button></div>`;
-}
-function recapHTML(){
-  const F=S.final,me=S.me,md=MANDATES[S.mandate];const conf=TEAM[me][2];const st=F.stand[conf];
-  const bar=(l,v,sub)=>`<div class="metric"><span class="eyebrow" style="color:var(--muted)">${l} · weight ${Math.round(md.w[l[0]==="R"?"R":l[0]==="A"?"A":"M"]*100)}%</span><span class="big">${Math.round(v)}<span class="muted" style="font-size:13px"> / 100</span></span><div class="bar"><i style="width:${v}%"></i></div><span class="muted" style="font-size:13px">${sub}</span></div>`;
-  return `<div class="recap"><div class="final"><div style="display:flex;flex-direction:column;gap:10px;min-width:0"><div class="row">${badge(me,48)}<p class="eyebrow">Final report · ${tname(me)} · ${md.label}</p></div><h1 style="font-size:clamp(48px,9vw,88px)">${F.wins}-${F.loss}</h1><p class="lede" style="color:var(--ink)">${F.res}. ${F.champ===me?"Banner season.":`${tname(F.champ)} won the title.`} Preseason projection was ${Math.round(F.proj)} wins.</p><p class="muted">Owner's goal: ${md.goal} <b class="${F.hit?"pos":"neg"}">${F.hit?"Met.":"Missed."}</b></p></div><div style="text-align:center"><div class="grade">${F.grade}</div><p class="mono muted">${F.score} / 100</p></div></div>
-  <div class="cards3">${bar("Results",F.R,`${F.wins} wins vs ${Math.round(F.proj)} projected · ${F.res.toLowerCase()}`)}${bar("Assets",F.A,`${sgn(F.dA)} of trade value and picks${F.ownPick?` · own pick lands #${F.slot}`:""}`)}${bar("Money",F.M,`Payroll ${money(F.pay)} · tax ${F.tax?money(F.tax):"none"}`)}</div>
-  <div class="two"><div class="panel"><h3>${conf==="E"?"East":"West"} standings</h3><table class="stand"><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th></tr></thead><tbody>${st.map((a,i)=>`<tr class="${a===me?"me":""} ${i===5||i===9?"cut":""}"><td>${i+1}</td><td>${badge(a,18)} ${tname(a)}</td><td>${F.wtab[a]}</td><td>${82-F.wtab[a]}</td></tr>`).join("")}</tbody></table><p class="muted" style="font-size:12px">Lines mark the top 6 and the play-in (7-10).</p></div>
-  <div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div class="panel"><h3>Playoff path</h3><div class="path">${F.path.length?F.path.map(p=>`<div><span>${p.r} vs ${nick(p.o)}</span><span class="mono ${p.won?"pos":"neg"}">${p.won?"Won":"Lost"} ${p.s}</span></div>`).join(""):"<p class='muted'>No postseason this year.</p>"}</div></div>
-  <div class="panel"><h3>Your season</h3><div class="log">${S.log.map(l=>`<div><span class="m">${l.m}</span><span>${esc(l.t)}</span></div>`).join("")||"<p class='muted'>No moves.</p>"}</div></div></div></div>
-  <div class="two"><div class="panel"><h3>Share your result</h3><pre class="sharebox" id="sharetxt">${esc(shareText())}</pre><div class="row"><button class="btn primary" id="copy">Copy result</button></div></div>
-  <div class="panel"><h3>Leaderboard</h3><div id="lbpost"></div><div class="lbwrap" id="lb"><p class="muted">Loading the leaderboard…</p></div></div></div>
-  <div class="row"><button class="btn primary" id="again">Replay ${nick(me)} with a new season</button><button class="btn" id="newteam">Pick another team</button></div>${myRunsHTML()}</div>`;
-}
-function shareText(){const F=S.final,md=MANDATES[S.mandate];
-  return `🏀 Be the GM: ${tname(S.me)} (${md.label})\n${F.wins}-${F.loss} · ${F.res}\nAssets ${sgn(F.dA)} · Tax ${F.tax?money(F.tax):"none"}\nGrade ${F.grade} (${F.score}/100) · goal ${F.hit?"met ✅":"missed ❌"}\n${S.log.filter(l=>/Sent|dump/i.test(l.t)).map(l=>"• "+l.t).join("\n")}${S.log.some(l=>/Sent|dump/i.test(l.t))?"\n":""}Can you beat it? ${PLAY_URL}`}
-function footerHTML(){return `<footer><p>Built on the Second Apron's numbers: 2026-27 salaries, Win Shares per 48 with a healthy-minutes projection, and trade value (each contract's discounted surplus over its remaining years). Projected wins come from the minutes-weighted Win Shares of each rotation, scaled to the league. Trades use the 2023 CBA salary-matching rules with 2026-27 cap ${money(CAP)}, tax ${money(TAX)} and aprons ${money(APRON1)} / ${money(APRON2)}.</p><p>Simplified: each team starts owning its own 2027 and 2028 firsts (real pick trades and protections aren't loaded yet), the tax uses non-repeater rates, the draft has no lottery luck, and roster limits and the hard cap aren't enforced. Other front offices value trades by where they are: contenders pay for production now, rebuilders pay for long-term value and picks.</p></footer>`}
-
-// ---- Saved runs (this browser) and leaderboard (shared) ----
-const LS="bethegm.v1";
-function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function runRecord(){const F=S.final;return{team:S.me,mandate:S.mandate,w:F.wins,l:F.loss,res:F.res,grade:F.grade,score:F.score,dA:Math.round(F.dA),tax:Math.round(F.tax*10)/10,at:new Date().toISOString().slice(0,10)}}
-function myRunsHTML(){const runs=lsGet(LS+".runs",[]);if(!runs.length)return"";
-  return `<section class="panel"><h3>Your saved runs</h3><div class="lbwrap"><table class="lb"><thead><tr><th>Date</th><th>Team</th><th>Plan</th><th class="n">Record</th><th>Result</th><th class="n">Grade</th></tr></thead><tbody>${runs.slice().reverse().slice(0,12).map(r=>`<tr><td class="mono">${r.at}</td><td>${badge(r.team,18)} ${nick(r.team)}</td><td>${MANDATES[r.mandate]?MANDATES[r.mandate].label:""}</td><td class="n">${r.w}-${r.l}</td><td>${esc(r.res)}</td><td class="n"><b>${r.grade}</b> ${r.score}</td></tr>`).join("")}</tbody></table></div></section>`}
-let db=null,dbTried=false,lbRows=null,lbUnsub=null,canWrite=null;
-async function initDb(){if(dbTried)return;dbTried=true;try{if(!window.claude||!window.claude.use)return;db=await window.claude.use("db");const user=await window.claude.use("user");if(user&&user.can){try{canWrite=await user.can("data.write")}catch(e){}}
-  if(db){lbUnsub=db.collection("runs").orderBy("score","desc").limit(40).onSnapshot(s=>{lbRows=s.docs.map(d=>d.data());if(S&&S.phase==="end")drawBoard()},()=>{lbRows=lbRows||[];if(S&&S.phase==="end")drawBoard()})}}catch(e){db=null}
-  if(S&&S.phase==="end")drawBoard()}
-function loadBoard(){drawBoard();initDb()}
-function drawBoard(){
-  const box=$("#lb"),post=$("#lbpost");if(!box)return;
-  if(!db){box.innerHTML=`<p class="muted">${dbTried?"The shared leaderboard isn't available in this view. Your run is saved in this browser, and you can copy the result to share it.":"Loading the leaderboard…"}</p>`;if(post)post.innerHTML="";return}
-  const rows=lbRows||[];
-  box.innerHTML=rows.length?`<table class="lb"><thead><tr><th>#</th><th>GM</th><th>Team</th><th class="n">Record</th><th class="n">Grade</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="mono">${i+1}</td><td>${esc(String(r.gm||"Anonymous").slice(0,24))}</td><td>${TEAM[r.team]?badge(r.team,18)+" "+nick(r.team):""} <span class="muted">${MANDATES[r.mandate]?MANDATES[r.mandate].label:""}</span></td><td class="n">${+r.w||0}-${+r.l||0}</td><td class="n"><b>${esc(String(r.grade||""))}</b> ${+r.score||0}</td></tr>`).join("")}</tbody></table>`:`<p class="muted">No runs posted yet. Be the first GM on the board.</p>`;
-  if(post){if(S.saved==="board")post.innerHTML=`<p class="pos" style="font-size:14px">Posted to the leaderboard.</p>`;
-    else if(canWrite===false)post.innerHTML=`<p class="muted" style="font-size:13px">You can view the leaderboard. Posting needs edit access to this page, so copy your result and send it instead.</p>`;
-    else post.innerHTML=`<form class="row" id="postform"><input type="text" id="gmname" maxlength="24" placeholder="Your GM name" aria-label="Your GM name" value="${esc(lsGet(LS+".name",""))}" required><button class="btn primary" type="submit">Post my run</button></form>`}
-}
-async function postRun(name){
-  if(!db)return;lsSet(LS+".name",name);
-  try{await db.collection("runs").add(Object.assign({gm:name.slice(0,24)},runRecord()));S.saved="board";toast("Posted to the leaderboard")}
-  catch(e){if(e&&e.code==="invalid_argument"){canWrite=false;toast("This view can't post to the leaderboard")}else toast("Couldn't post right now. Try again in a moment.")}
-  drawBoard();
-}
-let toastT=null;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2400)}
-
-// ---- Flow ----
-function startTeam(a){S=newState(a);TD={b:null,aOut:new Set(),bOut:new Set(),aPk:new Set(),bPk:new Set(),offers:null,msg:""};render();window.scrollTo(0,0)}
-function chooseMandate(k){S.mandate=k;const s=snapshot();S.start={w:s.w,a:s.a,spend:spend(S.me),pay:S.pay[S.me]};S.log=[];S.step=1;S.phase="event";S.ev=buildEvent();S.res=null;render();window.scrollTo(0,0)}
-function next(){
-  S.res=null;S.step++;
-  if(EVENTS[S.step].key==="end"){finish();const runs=lsGet(LS+".runs",[]);runs.push(runRecord());lsSet(LS+".runs",runs.slice(-40));render();window.scrollTo(0,0);return}
-  S.ev=buildEvent();TD={b:null,aOut:new Set(),bOut:new Set(),aPk:new Set(),bPk:new Set(),offers:null,msg:""};render();window.scrollTo(0,0);
-}
-document.addEventListener("click",e=>{
-  const q=s=>e.target.closest(s);let b;
-  if(b=q("[data-pick]")){startTeam(b.dataset.pick);return}
-  if(b=q("[data-mandate]")){chooseMandate(b.dataset.mandate);return}
-  if(q("#back")||q("#newteam")){S=null;render();window.scrollTo(0,0);return}
-  if(q("#again")){startTeam(S.me);return}
-  if(b=q("[data-choice]")){resolve(b.dataset.choice);render();return}
-  if(q("#next")){next();return}
-  if(q("#getoffers")){const exp=allExp();const want=MANDATES[S.mandate].posture;const pool=ABBRS.filter(a=>a!==S.me).sort(()=>rnd()-.5);const out=[];
-    const btn=q("#getoffers");btn.disabled=true;btn.textContent="Calling around…";
-    setTimeout(()=>{for(const a of pool){if(out.length>=3)break;const o=findOffer(a,exp);if(o)out.push(o)}TD.offers=out;render()},20);return}
-  if(b=q("[data-offer]")){const o=TD.offers[+b.dataset.offer];TD.b=o.d.b;TD.aOut=new Set(o.d.aOut);TD.bOut=new Set(o.d.bOut);TD.aPk=new Set(o.d.aPk);TD.bPk=new Set(o.d.bPk);TD.msg="";render();return}
-  if(q("#maketrade")){const d=tdDeal(),j=judge(d);
-    if(!j.legal){TD.msg="The salaries don't match under the CBA rules. Adjust the players.";render();return}
-    if(!j.accept){TD.msg=`The ${nick(d.b)} pass. ${j.vb>=-3?"Add a little more and they might bite.":"They aren't close."}`;render();return}
-    const before=snapshot();applyDeal(d);S.deadlineDeals++;S.log.push({m:"Feb",t:dealText(d)});const after=snapshot();
-    TD={b:d.b,aOut:new Set(),bOut:new Set(),aPk:new Set(),bPk:new Set(),offers:null,msg:`Done. ${dealText(d)} Projected wins ${(after.w-before.w>=0?"+":"−")+Math.abs(after.w-before.w).toFixed(1)}, assets ${sgn(after.a-before.a)}.`};
-    if(S.deadlineDeals>=2){S.res={text:"Two deals done. The deadline passes.",before:S.ev.before||before,after}}render();return}
-  if(q("#donedeadline")){const s=snapshot();S.res={text:S.deadlineDeals?"The deadline passes with your deals in.":"You stand pat. The roster you have is the roster you'll finish with.",before:S.ev.before||s,after:s};if(!S.deadlineDeals)S.log.push({m:"Feb",t:"Stood pat at the deadline."});render();return}
-  if(q("#copy")){const txt=shareText();const done=()=>toast("Result copied");try{navigator.clipboard.writeText(txt).then(done,()=>selectShare())}catch(err){selectShare()}return}
-});
-function selectShare(){const el=$("#sharetxt");const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Selected. Press Copy to copy it.")}
-document.addEventListener("change",e=>{
-  const t=e.target;
-  if(t.id==="pf"){pickFilter=t.value;render();const f=$("#pf");if(f){f.value=pickFilter;f.focus()}return}
-  if(t.id==="tdteam"){TD.b=t.value;TD.bOut=new Set();TD.bPk=new Set();TD.msg="";render();return}
-  if(t.dataset.td){const s=t.dataset.td==="a"?TD.aOut:TD.bOut;const id=+t.dataset.id;t.checked?s.add(id):s.delete(id);TD.msg="";render();return}
-  if(t.dataset.tdp){const s=t.dataset.tdp==="a"?TD.aPk:TD.bPk;t.checked?s.add(t.dataset.id):s.delete(t.dataset.id);TD.msg="";render();return}
-});
-document.addEventListener("submit",e=>{if(e.target.id==="postform"){e.preventDefault();const n=$("#gmname").value.trim();if(n)postRun(n)}});
-
-// Deadline snapshot so the outcome compares against the start of the day
-const _build=buildEvent;buildEvent=function(){const ev=_build();if(ev&&ev.deadline)ev.before=snapshot();return ev};
-
-// ---- Boot ----
+// ---- Boot helpers (were in the old boot()) ----
 let BASE_EXP={};
-async function boot(){
-  try{
-    const [tv,cv,cc]=await Promise.all(["trade_values","contract_value","team_cap"].map(n=>fetch(`data/${n}.csv`).then(r=>{if(!r.ok)throw new Error(n);return r.text()})));
-    P=buildPlayers(parseCSV(tv),parseCSV(cv));parseCSV(cc).forEach(r=>BASE[r.Team]=N(r.payroll_m));
-  }catch(e){$("#app").innerHTML="<p class='muted'>The league data didn't load. Reload the page to try again.</p>";return}
+function loadLeague(tv,cv,cc){
+  P=buildPlayers(parseCSV(tv),parseCSV(cv));parseCSV(cc).forEach(r=>BASE[r.Team]=N(r.payroll_m));
   // League average Win Shares sets the 41-win midpoint
   S={trades:[],extras:[],mods:{},inj:[],pay:BASE,picks:[],step:0};
   const ws=ABBRS.map(a=>teamWS(a,0.5));MEAN=ws.reduce((s,v)=>s+v,0)/ws.length;
   ABBRS.forEach(a=>BASE_EXP[a]=winsFromWS(teamWS(a,0.5)));
   S=null;
-  const hot=window.claude&&window.claude.hot;
-  const saved=(hot&&hot.data&&hot.data.S)||null;
-  if(saved&&saved.v===1){S=saved;if(S.ev&&S.ev.deadline)TD={b:null,aOut:new Set(),bOut:new Set(),aPk:new Set(),bPk:new Set(),offers:null,msg:""}}
-  if(hot&&hot.snapshot)try{hot.snapshot(()=>({S}))}catch(e){}
-  const hp=new URLSearchParams(location.hash.slice(1));
-  if(hp.get("team")&&TEAM[hp.get("team")]){startTeam(hp.get("team"));S.challenge={mandate:hp.get("mandate"),why:hp.get("why")||""};history.replaceState(null,"",location.pathname)}
-  render();initDb();
 }
-boot();
-})();
+const setS=v=>{S=v};
+// Deadline snapshot so the outcome compares against the start of the day
+function buildEventSnap(){const ev=buildEvent();if(ev&&ev.deadline)ev.before=snapshot();return ev}
+const nextMonth=()=>MONTHS[EVENTS[S.step+1].m];
+const curEvent=()=>EVENTS[S.step];
+
+export{S,P,BASE,BASE_EXP,setS,loadLeague,esc,N,money,sgn,cls,CAP,TAX,APRON1,APRON2,MINSAL,TEAM,ABBRS,tname,nick,MONTHS,MANDATES,
+  rnd,pl,EXTRA0,rosterNow,now,hurtAt,allExp,seedOf,slotOf,pickVal,pickLabel,tvEff,assets,taxBill,spend,status,posture,judge,findOffer,applyDeal,
+  dealSide,dealText,pk,EVENTS,snapshot,buildEventSnap as buildEvent,resolve,finish,newState,ord,nextMonth,curEvent};

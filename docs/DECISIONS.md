@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-18: Be the GM (`gm.html`: season game, Trade lab, 5-year sandbox) rebuilt as Preact components (owner said go after
+  the Preact decision; trade machine and grader next). Same rules, text, URLs, share links and look: the old and new pages were
+  played side by side on seeded seasons and matched element for element before the switch.
+
 - 2026-12-18: Lineup lab (`lineup.html`, Style lab tab), one of five new features the owner asked for ("all of it", "go crazy"):
   any five players on one floor, projected net rating from blended box plus-minus plus capped fit terms (spacing, usage,
   creation, rim protection, rebounding, size, style pairs) and pairwise play-style chemistry. Built with Preact.
