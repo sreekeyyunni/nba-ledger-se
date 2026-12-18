@@ -1,6 +1,96 @@
 {
- "updated_at": "2026-12-17T14:23:45Z",
+ "updated_at": "2026-12-18T13:53:42Z",
  "alerts": [
+  {
+   "id": "vegas:2026-12-18:ORL @ BRK:ORL",
+   "team": "ORL",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on ORL @ BRK (7:30p)",
+   "body": "Our model likes BRK 7 points more than the line. Brooklyn sits at +4.0 because the market correctly discounts a patchwork roster missing Trey Murphy, ignoring the model's modest 3.",
+   "url": "predict.html",
+   "at": "2026-12-18T13:53:42Z"
+  },
+  {
+   "id": "vegas:2026-12-18:ORL @ BRK:BRK",
+   "team": "BRK",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on ORL @ BRK (7:30p)",
+   "body": "Our model likes BRK 7 points more than the line. Brooklyn sits at +4.0 because the market correctly discounts a patchwork roster missing Trey Murphy, ignoring the model's modest 3.",
+   "url": "predict.html",
+   "at": "2026-12-18T13:53:42Z"
+  },
+  {
+   "id": "vegas:2026-12-18:OKC @ CHO:OKC",
+   "team": "OKC",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on OKC @ CHO (7:00p)",
+   "body": "Our model likes CHO 8 points more than the line. Chet Holmgren's absence costs OKC just 1.0 point on paper, leaving Charlotte catching 4.5 points despite trotting out patched-toget",
+   "url": "predict.html",
+   "at": "2026-12-18T13:53:42Z"
+  },
+  {
+   "id": "vegas:2026-12-18:OKC @ CHO:CHO",
+   "team": "CHO",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on OKC @ CHO (7:00p)",
+   "body": "Our model likes CHO 8 points more than the line. Chet Holmgren's absence costs OKC just 1.0 point on paper, leaving Charlotte catching 4.5 points despite trotting out patched-toget",
+   "url": "predict.html",
+   "at": "2026-12-18T13:53:42Z"
+  },
+  {
+   "id": "vegas:2026-12-18:LAL @ MIN:MIN",
+   "team": "MIN",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on LAL @ MIN (8:00p)",
+   "body": "Our model likes MIN 7 points more than the line. Vegas is laying MIN -2.5 because docking Anthony Edwards a meager 0.4 points massively undervalues Minnesota's primary engine, even",
+   "url": "predict.html",
+   "at": "2026-12-18T13:53:42Z"
+  },
+  {
+   "id": "vegas:2026-12-18:LAL @ MIN:LAL",
+   "team": "LAL",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on LAL @ MIN (8:00p)",
+   "body": "Our model likes MIN 7 points more than the line. Vegas is laying MIN -2.5 because docking Anthony Edwards a meager 0.4 points massively undervalues Minnesota's primary engine, even",
+   "url": "predict.html",
+   "at": "2026-12-18T13:53:42Z"
+  },
+  {
+   "id": "vegas:2026-12-18:HOU @ MEM:MEM",
+   "team": "MEM",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on HOU @ MEM (8:00p)",
+   "body": "Our model likes MEM 14 points more than the line. Memphis getting Scotty Pippen Jr. back shores up their perimeter guard depth, yet the model's 50% win probability remains far rosi",
+   "url": "predict.html",
+   "at": "2026-12-18T13:53:42Z"
+  },
+  {
+   "id": "vegas:2026-12-18:HOU @ MEM:HOU",
+   "team": "HOU",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on HOU @ MEM (8:00p)",
+   "body": "Our model likes MEM 14 points more than the line. Memphis getting Scotty Pippen Jr. back shores up their perimeter guard depth, yet the model's 50% win probability remains far rosi",
+   "url": "predict.html",
+   "at": "2026-12-18T13:53:42Z"
+  },
+  {
+   "id": "vegas:2026-12-18:CLE @ DET:DET",
+   "team": "DET",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on CLE @ DET (7:30p)",
+   "body": "Our model likes DET 14 points more than the line. Detroit sitting Cade Cunningham only docks them 1.1 points in the model, but Vegas knows losing their lead initiator flattens the ",
+   "url": "predict.html",
+   "at": "2026-12-18T13:53:42Z"
+  },
+  {
+   "id": "vegas:2026-12-18:CLE @ DET:CLE",
+   "team": "CLE",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on CLE @ DET (7:30p)",
+   "body": "Our model likes DET 14 points more than the line. Detroit sitting Cade Cunningham only docks them 1.1 points in the model, but Vegas knows losing their lead initiator flattens the ",
+   "url": "predict.html",
+   "at": "2026-12-18T13:53:42Z"
+  },
   {
    "id": "vegas:2026-12-17:POR @ IND:POR",
    "team": "POR",
@@ -54,60 +144,6 @@
    "body": "Stephen Curry is newly out, shifting the spread 3.1 points toward IND and hurting GSW.",
    "url": "predict.html",
    "at": "2026-12-17T01:41:07Z"
-  },
-  {
-   "id": "injury:2026-12-16:SAS @ TOR:high",
-   "team": "SAS",
-   "kind": "injury",
-   "title": "Injury news moves SAS @ TOR (SAS @ TOR, 7:30p)",
-   "body": "SAS injury status changed, moving the spread 2.8 points toward TOR, impacting our SAS pick.",
-   "url": "predict.html",
-   "at": "2026-12-16T10:54:36Z"
-  },
-  {
-   "id": "vegas:2026-12-15:DEN @ POR:POR",
-   "team": "POR",
-   "kind": "vegas",
-   "title": "We disagree with Vegas on DEN @ POR (11:00p)",
-   "body": "Our model likes POR 18 points more than the line. The model favors Portland by 1.3 points because its 2.1 power rating overweighs the Blazers relative to market expectations withou",
-   "url": "predict.html",
-   "at": "2026-12-15T14:45:56Z"
-  },
-  {
-   "id": "vegas:2026-12-15:DEN @ POR:DEN",
-   "team": "DEN",
-   "kind": "vegas",
-   "title": "We disagree with Vegas on DEN @ POR (11:00p)",
-   "body": "Our model likes POR 18 points more than the line. The model favors Portland by 1.3 points because its 2.1 power rating overweighs the Blazers relative to market expectations withou",
-   "url": "predict.html",
-   "at": "2026-12-15T14:45:56Z"
-  },
-  {
-   "id": "value:2026-12-14:Cedric Coward",
-   "team": "MEM",
-   "kind": "value",
-   "title": "Cedric Coward trade value up $5.7M",
-   "body": "44 pts, 6 reb, 6 ast vs GSW. Well above his recent norm.",
-   "url": "live.html",
-   "at": "2026-12-15T14:45:56Z"
-  },
-  {
-   "id": "value:2026-12-14:Baylor Scheierman",
-   "team": "BOS",
-   "kind": "value",
-   "title": "Baylor Scheierman trade value up $5.3M",
-   "body": "25 pts, 14 reb, 5 ast vs WAS. Well above his recent norm.",
-   "url": "live.html",
-   "at": "2026-12-15T14:45:56Z"
-  },
-  {
-   "id": "value:2026-12-14:Anthony Black",
-   "team": "ORL",
-   "kind": "value",
-   "title": "Anthony Black trade value up $4.0M",
-   "body": "26 pts, 3 reb, 8 ast vs PHI. Well above his recent norm.",
-   "url": "live.html",
-   "at": "2026-12-15T14:45:56Z"
   }
  ]
 }

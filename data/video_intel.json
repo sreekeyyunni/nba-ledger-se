@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-18T01:00:13Z",
+  "updated_at": "2026-12-18T13:53:37Z",
   "items": [
+    {
+      "title": "Hawks at Nuggets Game Highlights",
+      "url": "https://www.youtube.com/watch?v=Afk2edhAvBk",
+      "teams": [
+        "ATL",
+        "DEN"
+      ],
+      "video_title": "HAWKS at NUGGETS | FULL GAME HIGHLIGHTS | December 17, 2026",
+      "published": "2026-12-18T04:39:47+00:00",
+      "injury_notes": [],
+      "rotation_shifts": [
+        "Trevin Brazile steps into the starting lineup for the Denver Nuggets."
+      ],
+      "sentiment_signal": "positive",
+      "sentiment_note": "The announcers and team display high energy and excitement as the Nuggets dominate early in the game.",
+      "analyzed_at": "2026-12-18T13:53:37Z"
+    },
     {
       "title": "Philadelphia 76ers: Sixth Sense promotional hype video",
       "url": "https://www.youtube.com/watch?v=pBaj9nE8_EU",
@@ -187,25 +204,6 @@
       "sentiment_signal": "positive",
       "sentiment_note": "The mood is positive as Trey Murphy scores his first bucket as a member of the Brooklyn Nets.",
       "analyzed_at": "2026-12-13T22:37:31Z"
-    },
-    {
-      "title": "Hawks vs. Trail Blazers Highlights & Postgame",
-      "url": "https://www.youtube.com/watch?v=YDaCXB3vdIU",
-      "teams": [
-        "ATL",
-        "POR"
-      ],
-      "video_title": "HAWKS at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 12, 2026",
-      "published": "2026-12-13T05:43:24+00:00",
-      "injury_notes": [
-        "Hawks forward Jalen Johnson suffered a right lower leg/ankle injury in the first quarter and exited to the locker room."
-      ],
-      "rotation_shifts": [
-        "Jayson Kent was inserted into the Trail Blazers' starting lineup alongside Ja Morant, Deni Avdija, Toumani Camara, and Donovan Clingan."
-      ],
-      "sentiment_signal": "positive",
-      "sentiment_note": "Alexander-Walker and Flemings praised the team's next-man-up mentality and bench mob resilience after overcoming a 16-point deficit to win.",
-      "analyzed_at": "2026-12-13T09:18:02Z"
     }
   ]
 }

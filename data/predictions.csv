@@ -397,6 +397,18 @@ date,time_et,away,home,away_pts,home_pts,ot,home_prob,home_margin,pick,status,co
 2026-12-16,8:00p,SAC,OKC,102,113,,0.848,11.8,OKC,final,1,live,-10.2,2.2,,,,,,0.847,-14.0
 2026-12-16,8:30p,MIL,HOU,111,122,,0.869,12.9,HOU,final,1,live,-7.8,6.4,,,,,,0.868,-14.5
 2026-12-16,9:30p,LAL,MIN,121,118,,0.564,1.9,MIN,final,0,live,4.2,6.1,,,,,,0.571,-2.5
-2026-12-17,7:00p,POR,IND,,,,0.449,-1.5,POR,live,,live,2.2,-1.4,IND on a back-to-back,"Damian Lillard (out, 0.7 pts); Jrue Holiday (out, 0.5 pts)","Tyrese Haliburton (out, 1.6 pts); Quenton Jackson (out, 0.6 pts)",52-43 2:32 - 2nd,,0.457,2.0
-2026-12-17,7:00p,DAL,PHI,,,,0.719,6.7,PHI,live,,live,-0.3,-0.1,DAL on a back-to-back,"Kyrie Irving (out, 1.1 pts); P.J. Washington (out, 0.3 pts)",,50-49 1:58 - 2nd,,0.720,-7.5
-2026-12-17,9:00p,ATL,DEN,,,,0.611,3.2,DEN,upcoming,,live,0.4,0.1,,"Jalen Johnson (out, 0.4 pts)","Aaron Gordon (out, 0.8 pts); Spencer Jones (out, 0.4 pts)",,,0.616,-4.5
+2026-12-17,7:00p,POR,IND,108,100,,0.449,-1.5,POR,final,1,live,2.4,-0.7,IND on a back-to-back,,,,,0.457,2.0
+2026-12-17,7:00p,DAL,PHI,108,111,,0.719,6.7,PHI,final,1,live,1.1,-0.1,DAL on a back-to-back,,,,,0.720,-7.5
+2026-12-17,9:00p,ATL,DEN,122,115,,0.611,3.2,DEN,final,0,live,1.0,0.6,,,,,,0.616,-4.5
+2026-12-18,7:00p,OKC,CHO,,,,0.379,-3.6,OKC,upcoming,,live,-0.8,-4.0,,"Chet Holmgren (out, 1.0 pts)","Kon Knueppel (out, 0.6 pts)",,0.471,0.389,4.5
+2026-12-18,7:00p,LAC,MIA,,,,0.790,9.3,MIA,upcoming,,live,-5.3,1.1,,"Jordan Miller (out, 0.6 pts); Derrick Jones Jr. (questionable, 0.5 pts); Kris Dunn (questionable, 0.3 pts)",,,0.776,0.790,-11.0
+2026-12-18,7:00p,NYK,WAS,,,,0.289,-6.4,NYK,upcoming,,live,2.1,-5.9,,,"Justin Champagnie (out, 0.9 pts)",,0.310,0.300,7.0
+2026-12-18,7:30p,UTA,BOS,,,,0.827,10.8,BOS,upcoming,,live,-5.5,6.6,,"Darryn Peterson (out, 0.4 pts)","Payton Pritchard (out, 0.5 pts)",,0.894,0.827,-12.5
+2026-12-18,7:30p,ORL,BRK,,,,0.379,-3.6,ORL,upcoming,,live,-0.7,-4.3,,,,,0.457,0.389,4.0
+2026-12-18,7:30p,CLE,DET,,,,0.494,-0.2,CLE,upcoming,,live,-1.1,0.8,,,"Cade Cunningham (out, 1.1 pts); Paul Reed (out, 0.9 pts); Isaiah Joe (questionable, 0.6 pts)",,0.644,0.504,-1.0
+2026-12-18,7:30p,GSW,TOR,,,,0.499,-0.0,GSW,upcoming,,live,-2.7,-3.1,,"Jimmy Butler (out, 1.9 pts); Stephen Curry (questionable, 1.6 pts); Kristaps Porziņģis (out, 0.5 pts)","Kawhi Leonard (out, 1.4 pts); Scottie Barnes (out, 0.7 pts); Collin Murray-Boyles (out, 0.3 pts)",,0.568,0.508,-1.0
+2026-12-18,8:00p,HOU,MEM,,,,0.354,-4.3,HOU,upcoming,,live,6.1,3.8,,,"Ty Jerome (out, 0.5 pts)",,0.500,0.365,4.5
+2026-12-18,8:00p,PHO,MIL,,,,0.320,-5.4,PHO,upcoming,,live,-2.3,-7.7,,"Mark Williams (out, 0.9 pts)",,,0.395,0.331,7.0
+2026-12-18,8:00p,LAL,MIN,,,,0.545,1.3,MIN,upcoming,,live,3.4,4.7,,"Luka Dončić (questionable, 1.9 pts)","Anthony Edwards (out, 0.4 pts)",,0.624,0.553,-2.5
+2026-12-18,8:00p,SAC,NOP,,,,0.731,7.1,NOP,upcoming,,live,-9.8,-4.4,,,,,0.750,0.734,-8.5
+2026-12-18,8:00p,CHI,SAS,,,,0.823,10.7,SAS,upcoming,,live,-2.9,7.6,,,,,0.866,0.823,-13.0
