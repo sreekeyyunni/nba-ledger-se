@@ -2,8 +2,8 @@
 // Each part loads its own CSVs, so one failing doesn't take the others down.
 import {html,render} from "../vendor/preact-htm.js";
 import * as E from "./gm-engine.js?v=20261218";
-import {Season,Toast} from "./gm-season.js?v=20261218";
-import {TradeLab,loadLab} from "./gm-lab.js?v=20261218";
+import {Season,Toast} from "./gm-season.js?v=20261218s";
+import {TradeLab,loadLab} from "./gm-lab.js?v=20261218s";
 import {Dynasty,loadDynasty} from "./gm-dynasty.js?v=20261218";
 
 const $=s=>document.querySelector(s);
