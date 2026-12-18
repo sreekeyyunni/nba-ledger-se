@@ -142,13 +142,18 @@ function FreeAgency({ G, act }) {
     </tbody></table></div></section>`;
 }
 function Final({ G }) {
-  const s = E.score(G), h = G.teams[G.user].hist;
-  const share = () => window.ShareCard && window.ShareCard.open({ kind: "franchise", title: `${NICK[G.user]} franchise run: ${s.grade}`, lines: h.map(x => `${E.SEASON(x.si)}: ${x.w}-${x.l}, ${x.result}`), team: G.user, url: location.href.split("#")[0] });
+  const s = E.score(G), h = G.teams[G.user].hist, [canShare, setCan] = useState(!!window.ShareCard);
+  // Share cards (js/sharecard.js) load only on this screen; without them the button stays hidden
+  useEffect(() => { if (!window.ShareCard) import("../sharecard.js").then(() => setCan(!!window.ShareCard)).catch(() => {}); }, []);
+  const share = () => window.ShareCard.open({ kind: "FRANCHISE MODE", title: `My ${NICK[G.user]} run: ${s.grade}`, teams: [G.user],
+    stats: [{ k: "Record", v: `${s.wins}-${s.games - s.wins}` }, { k: "Titles", v: String(s.titles) }, { k: "Tax paid", v: $m(s.tax) }, { k: "Grade", v: s.grade }],
+    lines: h.slice(-6).map(x => `${E.SEASON(x.si)}: ${x.w}-${x.l}, ${x.result}`), verdict: `${h.length} seasons as GM`, verdictGood: s.total >= 25,
+    url: location.href.split("#")[0], filename: "franchise-" + G.user });
   return html`<section class="card"><h2>Your run is over</h2>
     <h3>Front-office grade: ${s.grade}</h3>
     <p>${s.wins}-${s.games - s.wins} over ${h.length} seasons, ${s.titles} title${s.titles === 1 ? "" : "s"}, ${$m(s.tax)} in luxury tax.</p>
     <${HistTable} G=${G} />
-    ${window.ShareCard && html`<p></p><button class="btn" onClick=${share}>Share my run</button>`}</section>`;
+    ${canShare && html`<p></p><button class="btn" onClick=${share}>Share my run</button>`}</section>`;
 }
 
 // ---------- roster ----------
