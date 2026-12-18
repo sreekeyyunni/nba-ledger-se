@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" href="img/icon-192.png"><meta name="theme-color" content="#0A0B0E"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Second Apron"><link rel="apple-touch-startup-image" href="img/splash/375x667@2.png" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/414x896@2.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/375x812@3.png" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/390x844@3.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/393x852@3.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/402x874@3.png" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/414x896@3.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/420x912@3.png" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/428x926@3.png" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/430x932@3.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/440x956@3.png" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/466x678@3.png" media="(device-width:466px) and (device-height:678px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/626x890@3.png" media="(device-width:626px) and (device-height:890px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><!--/pwa--><!--seo--><meta name="description" content="Ask an AI general manager anything about your NBA team: contracts, cap space, picks and trades that actually work."><link rel="canonical" href="https://sreekeyyunni.github.io/nba-ledger-se/desk.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Second Apron"><meta property="og:title" content="AI GM · The Second Apron"><meta property="og:description" content="Ask an AI general manager anything about your NBA team: contracts, cap space, picks and trades that actually work."><meta property="og:url" content="https://sreekeyyunni.github.io/nba-ledger-se/desk.html"><meta property="og:image" content="https://sreekeyyunni.github.io/nba-ledger-se/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Second Apron: every NBA team as a balance sheet"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI GM · The Second Apron"><meta name="twitter:description" content="Ask an AI general manager anything about your NBA team: contracts, cap space, picks and trades that actually work."><meta name="twitter:image" content="https://sreekeyyunni.github.io/nba-ledger-se/img/og.png"><!--/seo--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<script src="js/nav.js?v=20261216b" data-page="desk"></script>
+<script src="js/nav.js?v=20261218" data-page="desk"></script>
 <script src="js/csv.js?v=20261217"></script>
 <script src="js/cba.js?v=20261218"></script>
 <script src="js/fit.js?v=20261218"></script>
@@ -123,6 +123,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .newtrade{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .newtrade select{font:13px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .foot{max-width:90ch}
+/* Make a deal (js/pages/desk-haggle.js) */
+#haggle:empty{display:none}
+.hg-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.hg-controls label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.hg-controls select{font:14px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 8px;max-width:100%}
+.hg-gm{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hg-gm>div:nth-child(2){flex:1;min-width:140px}
+.hg-patience{display:flex;align-items:center;gap:4px}
+.hg-patience span:not(.sub){width:10px;height:10px;border-radius:50%;border:1px solid var(--team)}
+.hg-patience span.on{background:var(--team)}
+.hg-patience .sub{margin-left:4px}
+.hg-log{display:flex;flex-direction:column;gap:10px;max-height:320px;overflow-y:auto}
+.hg-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
 </style>
 
 <div class="wrap">
@@ -171,10 +184,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </div>
       </section>
     </div>
+    <div id="haggle"></div>
     <p class="sub foot">Trade value adds up each remaining contract year: projected Win Shares with an aging curve, priced at a $/Win Share that grows 7% a year, minus salary, discounted 8% a year. This season's surplus is the 2026-27 year alone. Salary rules follow 2023 CBA Article VII 6(j) and 2(e) with the 2026-27 cap of $164.96M, tax line $200.43M and aprons $209.02M / $221.69M. Payroll is Spotrac total cash. Draft picks are valued by expected slot, protections and odds of conveying. The Stepien rule is checked. Not modeled: cash, trade exceptions, player options, rookie-deal team control, and the two-month re-trade rule. Same data as the Second Apron.</p>
   </div>
 </div>
 
+<script src="js/tradecheck.js?v=20261218"></script>
 <script src="js/pages/desk.js?v=20261218"></script>
+<script type="module" src="js/pages/desk-haggle.js?v=20261218"></script>
 
 </body></html>

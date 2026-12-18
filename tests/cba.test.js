@@ -1,4 +1,4 @@
-// Unit tests for site/js/cba.js, the shared salary-cap and trade rules. Run: node --test tests/
+// Unit tests for site/js/cba.js, the shared salary-cap and trade rules. Run: node --test (repo root)
 // Standard library only (node:test), no packages. Lines are the 2026-27 ones in data/team_cap.csv.
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");

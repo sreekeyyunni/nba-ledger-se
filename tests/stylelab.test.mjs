@@ -1,5 +1,5 @@
 // Tests for Style lab's film tags (site/js/filmtags.js) and math (site/js/pages/stylelab-model.js).
-// Run: node --test tests/   (standard library only)
+// Run: node --test (repo root)   (standard library only)
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
