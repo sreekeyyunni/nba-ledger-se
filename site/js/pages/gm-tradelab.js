@@ -85,14 +85,6 @@ function share(){
   let pay=CAPS[L.a].payroll,val=0;const lines=L.moves.map((m,i)=>{const s=m.r.sides[0];pay=s.payrollAfter;val+=s.valueDelta;
     return `${i+1}. Send ${s.sends.map(x=>x.name).join(", ")||"nothing"} to the ${NICK[m.b]} for ${s.receives.map(x=>x.name).join(", ")||"nothing"} (${sgn(s.valueDelta)})`});
   const txt=`My ${NICK[L.a]} trade deadline on The Second Apron\n${lines.join("\n")}\nPayroll ${money(CAPS[L.a].payroll)} → ${money(pay)} (${status(CAPS[L.a],pay)}) · trade value ${sgn(val)}\nEvery move checked against the CBA salary rules.\n${url}`;
-  // Share card (sharecard.js): image + the #sim= link; falls back to copying the text if the module didn't load
-  if(window.ShareCard){history.replaceState(null,"",url);
-    ShareCard.open({kind:`Mock trade deadline · ${L.moves.length} move${L.moves.length===1?"":"s"}`,what:"trade deadline",
-      title:`My ${NICK[L.a]} deadline: ${L.moves.map(m=>m.r.sides[0].receives.map(x=>x.name).join(", ")).filter(Boolean).slice(0,3).join(", ")||"selling off"}`,
-      teams:[L.a,...L.moves.map(m=>m.b)],lines,
-      stats:[{k:"Moves",v:String(L.moves.length)},{k:"Trade value",v:sgn(val),good:val>=0},{k:"Payroll after",v:money(pay),sub:"was "+money(CAPS[L.a].payroll)},{k:"Cap status",v:status(CAPS[L.a],pay).replace(/^over /,"Over ").replace(/^under /,"Under ")}],
-      verdict:"Every move checked against the 2023 CBA salary-matching rules",verdictGood:true,
-      note:"Be the GM · Trade lab",url,text:`My ${NICK[L.a]} trade deadline (${sgn(val)} trade value), every move CBA-legal:`,filename:`deadline-${L.a}`});return}
   const ok=()=>{L.msg="Trade card copied. Paste it anywhere.";draw()},fail=()=>{L.msg="";draw();const el=$("#lab section");el.insertAdjacentHTML("beforeend",`<pre class="sharebox">${esc(txt)}</pre>`)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fail);else fail()}
 document.addEventListener("change",e=>{const t=e.target;if(!t.closest("#lab"))return;

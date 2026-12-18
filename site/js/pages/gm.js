@@ -410,7 +410,7 @@ function recapHTML(){
   <div class="two"><div class="panel"><h3>${conf==="E"?"East":"West"} standings</h3><table class="stand"><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th></tr></thead><tbody>${st.map((a,i)=>`<tr class="${a===me?"me":""} ${i===5||i===9?"cut":""}"><td>${i+1}</td><td>${badge(a,18)} ${tname(a)}</td><td>${F.wtab[a]}</td><td>${82-F.wtab[a]}</td></tr>`).join("")}</tbody></table><p class="muted" style="font-size:12px">Lines mark the top 6 and the play-in (7-10).</p></div>
   <div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div class="panel"><h3>Playoff path</h3><div class="path">${F.path.length?F.path.map(p=>`<div><span>${p.r} vs ${nick(p.o)}</span><span class="mono ${p.won?"pos":"neg"}">${p.won?"Won":"Lost"} ${p.s}</span></div>`).join(""):"<p class='muted'>No postseason this year.</p>"}</div></div>
   <div class="panel"><h3>Your season</h3><div class="log">${S.log.map(l=>`<div><span class="m">${l.m}</span><span>${esc(l.t)}</span></div>`).join("")||"<p class='muted'>No moves.</p>"}</div></div></div></div>
-  <div class="two"><div class="panel"><h3>Share your result</h3><pre class="sharebox" id="sharetxt">${esc(shareText())}</pre><div class="row"><button class="btn primary" id="sharecard">Share card</button><button class="btn" id="copy">Copy result</button></div></div>
+  <div class="two"><div class="panel"><h3>Share your result</h3><pre class="sharebox" id="sharetxt">${esc(shareText())}</pre><div class="row"><button class="btn primary" id="copy">Copy result</button></div></div>
   <div class="panel"><h3>Leaderboard</h3><div id="lbpost"></div><div class="lbwrap" id="lb"><p class="muted">Loading the leaderboard…</p></div></div></div>
   <div class="row"><button class="btn primary" id="again">Replay ${nick(me)} with a new season</button><button class="btn" id="newteam">Pick another team</button></div>${myRunsHTML()}</div>`;
 }
@@ -474,11 +474,6 @@ document.addEventListener("click",e=>{
     TD={b:d.b,aOut:new Set(),bOut:new Set(),aPk:new Set(),bPk:new Set(),offers:null,msg:`Done. ${dealText(d)} Projected wins ${(after.w-before.w>=0?"+":"−")+Math.abs(after.w-before.w).toFixed(1)}, assets ${sgn(after.a-before.a)}.`};
     if(S.deadlineDeals>=2){S.res={text:"Two deals done. The deadline passes.",before:S.ev.before||before,after}}render();return}
   if(q("#donedeadline")){const s=snapshot();S.res={text:S.deadlineDeals?"The deadline passes with your deals in.":"You stand pat. The roster you have is the roster you'll finish with.",before:S.ev.before||s,after:s};if(!S.deadlineDeals)S.log.push({m:"Feb",t:"Stood pat at the deadline."});render();return}
-  if(q("#sharecard")&&window.ShareCard){const F=S.final,md=MANDATES[S.mandate],moves=S.log.filter(l=>/Sent|dump/i.test(l.t)).map(l=>l.t);
-    ShareCard.open({kind:`Be the GM · ${md.label}`,what:"challenge",title:`My ${tname(S.me)} went ${F.wins}-${F.loss}: ${F.res}`,teams:[S.me],
-      stats:[{k:"Grade",v:F.grade,sub:F.score+"/100",good:/^[AB]/.test(F.grade)},{k:"Record",v:`${F.wins}-${F.loss}`,sub:"projected "+F.proj},{k:"Assets",v:sgn(F.dA),good:F.dA>=0},{k:"Tax bill",v:F.tax?money(F.tax):"None",good:!F.tax}],
-      lines:moves.slice(0,4),verdict:"Goal "+(F.hit?"met":"missed")+": "+md.label,verdictGood:!!F.hit,
-      note:"Be the GM",url:PLAY_URL,text:`I went ${F.wins}-${F.loss} as the ${tname(S.me)} GM (grade ${F.grade}). Can you beat it?`,filename:`be-the-gm-${S.me}`});return}
   if(q("#copy")){const txt=shareText();const done=()=>toast("Result copied");try{navigator.clipboard.writeText(txt).then(done,()=>selectShare())}catch(err){selectShare()}return}
 });
 function selectShare(){const el=$("#sharetxt");const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Selected. Press Copy to copy it.")}

@@ -7,8 +7,8 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 ## December 2026
 
 - 2026-12-18: Every trade and sim result can be shared as a card (owner: "all of it", "go crazy"): an image plus a link
-  that reopens the same state, on the Trade machine, Trade lab, Be the GM, war room, Trade grader, Season sim and
-  Starting 5. Link previews come from the Worker (`/s/<id>`), since GitHub Pages can't vary its tags by hash; cards are
+  that reopens the same state, on the Trade machine, war room, Trade grader, Season sim and Starting 5, then the
+  rebuilt Be the GM (Trade lab and season result) in a follow-up. Link previews come from the Worker (`/s/<id>`), since GitHub Pages can't vary its tags by hash; cards are
   kept 45 days, 300 a day site-wide. For the Reddit and X push around the deadline and the launch.
 - 2026-12-18: Lineup lab (`lineup.html`, Style lab tab), one of five new features the owner asked for ("all of it", "go crazy"):
   any five players on one floor, projected net rating from blended box plus-minus plus capped fit terms (spacing, usage,
