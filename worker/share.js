@@ -9,7 +9,7 @@
 //   GET  /s/<id>.jpg   the card image (what Reddit, X, iMessage and Discord show)
 //
 // Guard rails: the image must really be a 1200x630 JPEG, `url` must point at the site's own pages,
-// 6 uploads a minute per IP (the shared rate limiter), 300 a UTC day site-wide, and cards are kept 45 days.
+// 10 uploads a minute per IP (the shared rate limiter, its own key), 300 a UTC day site-wide, and cards are kept 45 days.
 // Stored in the ShareCards Durable Object (SQLite, Workers free plan).
 
 const SITE_PREFIXES = ["https://sreekeyyunni.github.io/nba-ledger-se/"];

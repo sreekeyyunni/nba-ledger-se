@@ -39,8 +39,9 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
 
 ## Next (proposed, not decided)
 
-- Traffic plan for the trade deadline: shareable trade-value and pick-ownership cards, posts on r/nba and X
-  (the Sunday digest already drafts an X thread).
+- Traffic plan for the trade deadline: posts on r/nba and X (the Sunday digest already drafts an X thread). Share cards
+  for trades and sims shipped Dec 18, 2026 (`sharecard.js`); still to do: a pick-ownership card, and cards for the new
+  offseason sim and lineup lab.
 - Privacy: the repo and URLs show the owner's GitHub handle and the Worker's `sreekar-e` subdomain. Options: an
   own domain on Cloudflare, a project-only GitHub account or organization, a private repo with public Pages elsewhere.
 - Move pages from GitHub Pages to Cloudflare (same static files, no build step) so the repo can go private.
