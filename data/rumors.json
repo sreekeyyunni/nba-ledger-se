@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T05:35:56+00:00",
+ "updated_at": "2026-12-18T12:58:31+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
@@ -22,9 +22,117 @@
   "2026-12-15": 1,
   "2026-12-16": 3,
   "2026-12-17": 3,
-  "2026-12-18": 1
+  "2026-12-18": 3
  },
  "items": [
+  {
+   "title": "NBA trade intel: Execs dissect Nuggets-Clippers deal, struggling Cavs' options",
+   "url": "https://www.espn.com/nba/story/_/id/50810719/trade-deadline-nuggets-clippers-gordon-cavaliers",
+   "published": "2026-12-18T12:51:41Z",
+   "snippet": "Brian Windhorst and Tim MacMahon canvass the league on Aaron Gordon trade aftermath and Cleveland's options before the deadline.",
+   "source": "ESPN",
+   "id": "3cdb690b954e",
+   "kind": "rumor",
+   "teams": [
+    "DEN",
+    "LAC"
+   ],
+   "players": [
+    {
+     "name": "Aaron Gordon",
+     "team": "LAC"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "DEN",
+     "LAC"
+    ],
+    "moves": [
+     {
+      "player": "Aaron Gordon",
+      "from": "LAC",
+      "to": "DEN"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "Executives discuss the aftermath of the Aaron Gordon trade and options for the Cavaliers.",
+   "by": "gemini",
+   "seen_at": "2026-12-18T12:58:31+00:00"
+  },
+  {
+   "title": "Joel Embiid After Scoring 30 Points In Sixers' Win: 'I'm Not Getting Traded'",
+   "url": "https://basketball.realgm.com/wiretap/288885/Joel-Embiid-After-Scoring-30-Points-In-Sixers-Win-Im-Not-Getting-Traded",
+   "published": "2026-12-18T06:37:12+00:00",
+   "snippet": "Joel Embiid addressed the various trade rumors swirling throughout the week after scoring 30 points in the Philadelphia 76ers' 111-108 win over the Dallas Mavericks on Thursday night. \"Why you asking me about me getting traded? I'm not getting traded,\" said Embiid after the win.…",
+   "source": "RealGM",
+   "id": "0a09ed248298",
+   "kind": "rumor",
+   "teams": [
+    "PHI",
+    "DAL"
+   ],
+   "players": [
+    {
+     "name": "Joel Embiid",
+     "team": "PHI"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "PHI",
+     "DAL"
+    ],
+    "moves": [
+     {
+      "player": "Joel Embiid",
+      "from": "PHI",
+      "to": "DAL"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "Joel Embiid addressed trade rumors following the Philadelphia 76ers victory over the Dallas Mavericks.",
+   "by": "gemini",
+   "seen_at": "2026-12-18T07:20:27+00:00"
+  },
+  {
+   "title": "Joel Embiid shines with 30, declares 'I'm not getting traded' after Sixers' win",
+   "url": "https://www.espn.com/nba/story/_/id/50816045/joel-embiid-declares-not-getting-traded-sixers-win",
+   "published": "2026-12-18T06:17:51Z",
+   "snippet": "Sixers star Joel Embiid shrugged off reports that he might be traded and scored 30 points in Thursday's 111-108 win over the Mavericks.",
+   "source": "ESPN",
+   "id": "d3531299be62",
+   "kind": "rumor",
+   "teams": [
+    "PHI",
+    "DAL"
+   ],
+   "players": [
+    {
+     "name": "Joel Embiid",
+     "team": "PHI"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "PHI",
+     "DAL"
+    ],
+    "moves": [
+     {
+      "player": "Joel Embiid",
+      "from": "PHI",
+      "to": "DAL"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "Joel Embiid dismissed trade rumors and stated he is not getting traded after a win against the Mavericks.",
+   "by": "gemini",
+   "seen_at": "2026-12-18T07:20:27+00:00"
+  },
   {
    "title": "Nuggets' David Adelman feels sting of trading away 'friend' Aaron Gordon",
    "url": "https://www.espn.com/nba/story/_/id/50814303/nuggets-david-adelman-feels-sting-trading-away-aaron-gordon",

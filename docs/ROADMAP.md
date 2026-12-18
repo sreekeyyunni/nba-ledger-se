@@ -43,6 +43,9 @@ a goal for now. It should stay cheap or free to run, fully automated, auditable,
 - Predictor retest on the richer ML dataset done Dec 15 (`pipeline/ml/results/retest_summary.md`): the line stays
   best, so live picks are unchanged. Rerun once `pipeline/data/injury_history.csv` has a few months of pregame lists.
 
+- Franchise mode (`franchise.html`, beta) is live: watch that AI free agency and trades look sensible over 5-8 seasons,
+  and tune player aging and asking prices once real users play it. Hook its final screen to share cards when they land.
+
 ## Next (proposed, not decided)
 
 - Traffic plan for the trade deadline: shareable trade-value and pick-ownership cards, posts on r/nba and X
