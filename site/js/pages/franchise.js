@@ -39,7 +39,7 @@ function App() {
     ${tab === "trade" && html`<${Trade} G=${G} act=${act} />`}
     ${tab === "league" && html`<${League} G=${G} />`}
     ${tab === "history" && html`<${History} G=${G} />`}
-    <p class="note">Ratings (OVR) come from this season's win shares per 48 minutes, pulled toward average for players with few minutes, and move each summer on an age curve plus luck. Rookies' real talent is hidden behind a scouting grade. Cap lines are this season's and next season's, then +7% a year; salary matching, aprons, hard caps, the tax and the Stepien rule use the site's shared CBA rules. Saved in this browser only.
+    <p class="note">Ratings (OVR) blend this season's win shares per 48 minutes (pulled toward average for players with few minutes) with minutes per game, and move each summer on an age curve plus luck. Rookies' real talent is hidden behind a scouting grade. Cap lines are this season's and next season's, then +7% a year; salary matching, aprons, hard caps, the tax and the Stepien rule use the site's shared CBA rules. Saved in this browser only.
       ${" "}<button class="btn ghost sm" onClick=${reset}>Start over</button></p>`;
 }
 // A plain confirm would block the page; a second tap within 4 seconds confirms instead

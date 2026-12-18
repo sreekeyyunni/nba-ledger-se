@@ -36,7 +36,8 @@ input[type=number]{width:84px}
 .capbar{position:relative;height:12px;background:var(--line);margin:12px 0 18px;border-radius:2px}
 .capbar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:2px}
 .capbar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);text-decoration:none}
-.capbar u span{position:absolute;top:16px;left:-20px;width:44px;text-align:center;font:600 10px Inter,sans-serif;color:var(--muted)}
+.capbar u span{position:absolute;top:16px;left:-20px;width:44px;text-align:center;font:600 10px Inter,sans-serif;color:var(--muted)}.capbar u:nth-of-type(2n) span{top:-14px}
+.capbar{margin-top:22px}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 14px;overflow-x:auto}
 .tab{font:600 14px Inter,sans-serif;padding:9px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}

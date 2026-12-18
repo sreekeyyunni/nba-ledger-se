@@ -57,7 +57,8 @@ test("the draft gives every first-round pick a rookie-scale deal", () => {
 test("trades check salary matching and the other team's interest", () => {
   const G = E.newGame(B, "WAS", 3, 11);
   const mine = E.roster(G, "WAS"), theirs = E.roster(G, "BOS");
-  // A minimum player for the other team's best player: legal or not, they say no
+  // A minimum player for the other team's most valuable player: legal or not, they say no
+  theirs.sort((a, b) => E.playerValue(G, b, G.teams.BOS.mode) - E.playerValue(G, a, G.teams.BOS.mode));
   const cheap = mine.slice().sort((a, b) => E.salary(a, 0) - E.salary(b, 0))[0];
   const ev = E.evaluateTrade(G, "BOS", { players: [cheap.id], picks: [] }, { players: [theirs[0].id], picks: [] });
   assert.equal(ev.accept, false); assert.ok(ev.need > 0); assert.equal(ev.sides.length, 2);

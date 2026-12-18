@@ -99,10 +99,11 @@ export function newGame(B, user, years, seed) {
     const c = {}; ["2026-27", "2027-28", "2028-29", "2029-30", "2030-31", "2031-32"].forEach((s, i) => { if (N(r[s]) > 0) c[i] = r1(N(r[s])); });
     if (c[0] == null) continue;
     const opt = {}; String(r.option_years || "").split(";").forEach(x => { const [s, o] = x.split(":"); const i = SEASON_INDEX(s); if (i >= 0 && o) opt[i] = o.trim(); });
-    // Talent: this season's WS/48, pulled toward average for small minutes
+    // Talent: this season's WS/48 pulled toward average for small minutes, blended with the role his coach gives him
+    // (minutes a game), since WS/48 alone flatters low-minute bigs
     const ws48 = st ? N(st[2]) : 0.05, mpg = st ? N(st[3]) : 6, w = mpg / (mpg + 16);
-    const age = tv && N(tv.Age) ? Math.round(N(tv.Age)) : 26;
-    addPlayer(G, { name: r.Player, team: r.Team, age, pos: posOf.get(k) || "", r: 0.085 + (ws48 - 0.085) * w,
+    const age = tv && N(tv.Age) ? Math.round(N(tv.Age)) : 26, byWs = 0.085 + (ws48 - 0.085) * w, byRole = clamp((mpg - 8) / 120, 0, 0.24);
+    addPlayer(G, { name: r.Player, team: r.Team, age, pos: posOf.get(k) || "", r: st ? 0.55 * byWs + 0.45 * byRole : 0.04,
       pot: age <= 24 ? gauss(G) * 0.005 : 0, c, opt, rookie: tv ? tv.rookie_scale === "True" : false });
   }
   // Draft picks 2027-2033 from draft_picks.csv (swap rights and slot protections kept), later years made on the fly
@@ -143,6 +144,7 @@ export function ratings(G, hurt) {
   const m = TEAMS.reduce((s, t) => s + raw[t], 0) / TEAMS.length; for (const t of TEAMS) raw[t] = (raw[t] - m) * (G.k || 1);
   // Keep the league from spreading out much past real-world parity as rosters drift over the years
   const sd = Math.sqrt(TEAMS.reduce((s, t) => s + raw[t] * raw[t], 0) / TEAMS.length); if (sd > 5.5) for (const t of TEAMS) raw[t] *= 5.5 / sd;
+  for (const t of TEAMS) raw[t] = clamp(raw[t], -12, 12);
   return raw;
 }
 export const projWins = rating => clamp(Math.round(41 + 2.7 * rating), 12, 70);
@@ -505,7 +507,7 @@ export function evaluateTrade(G, other, give, get) {
     if (!m.ok) out.problems.push(`${who}: ${m.how}`);
     if (hard && post > L[hard] && I > 0) out.problems.push(`${who}: hard-capped at the ${hard === "apron1" ? "1st" : "2nd"} apron this season.`);
     if (m.ok && m.hard && post > (m.exception === "expanded" ? L.apron1 : L.apron2)) out.problems.push(`${who}: ${m.hard}`);
-    if (n > ROSTER_MAX) out.problems.push(`${who}: roster would be ${n} (max ${ROSTER_MAX}).`);
+    if (n > ROSTER_MAX && ins.length > outs.length) out.problems.push(`${who}: roster would be ${n} (max ${ROSTER_MAX}).`);
     if (step) out.problems.push(`${who}: ${step}`);
   }
   // The other team's view: value in minus value out, by its own mode; it wants to win the deal by a little
