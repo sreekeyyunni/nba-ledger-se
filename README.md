@@ -71,7 +71,7 @@ _Written automatically by `scripts/readme_status.py` after each data run. Don't 
 
 **Model record (live picks this season):** 235-125, 65.3% correct.
 
-**Pages (20):** [About](site/about.html) · [Cap sheet](site/capsheet.html) · [AI GM](site/desk.html) · [Be the GM](site/gm.html) · [Transactions](site/grader.html) · [Guess the player](site/guess.html) · [Home](site/home.html) · [Live games](site/live.html) · [Offseason](site/offseason.html) · [Multi-year outlook](site/outlook.html) · [Tonight&#x27;s picks](site/predict.html) · [Ledger query](site/query.html) · [Who&#x27;s winning this week](site/recap.html) · [Sentiment](site/sentiment.html) · [Starting 5](site/series.html) · [Season sim](site/sim.html) · [Style lab](site/stylelab.html) · [Play styles](site/styles.html) · [Tough spots](site/tough.html) · [Deadline war room](site/warroom.html)
+**Pages (21):** [About](site/about.html) · [Cap sheet](site/capsheet.html) · [AI GM](site/desk.html) · [Be the GM](site/gm.html) · [Transactions](site/grader.html) · [Guess the player](site/guess.html) · [Home](site/home.html) · [Lineup lab](site/lineup.html) · [Live games](site/live.html) · [Offseason](site/offseason.html) · [Multi-year outlook](site/outlook.html) · [Tonight&#x27;s picks](site/predict.html) · [Ledger query](site/query.html) · [Who&#x27;s winning this week](site/recap.html) · [Sentiment](site/sentiment.html) · [Starting 5](site/series.html) · [Season sim](site/sim.html) · [Style lab](site/stylelab.html) · [Play styles](site/styles.html) · [Tough spots](site/tough.html) · [Deadline war room](site/warroom.html)
 
 | Data | Updates | Last changed |
 |---|---|---|

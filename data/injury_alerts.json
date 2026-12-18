@@ -1,6 +1,19 @@
 {
-  "updated_at": "2026-12-18T00:04:31Z",
+  "updated_at": "2026-12-18T03:47:50Z",
   "date": "2026-12-17",
   "active": false,
-  "alerts": []
+  "alerts": [
+    {
+      "matchup": "ATL @ DEN",
+      "away": "ATL",
+      "home": "DEN",
+      "time_et": "9:00p",
+      "level": "watch",
+      "spread_shift": 1.5,
+      "team_hurt": "ATL",
+      "new_out": [],
+      "pick": "DEN",
+      "note": "Denver gets a gift as Atlanta's rotation thins out, pushing the spread 1.5 points wider toward the hosts. If that holds, good luck stopping Jokic."
+    }
+  ]
 }
