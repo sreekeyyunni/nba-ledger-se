@@ -345,6 +345,17 @@ async function verdictImage(){
   g.fillStyle=ink;g.font="500 26px 'IBM Plex Sans',sans-serif";wrap(t.win,60,524,1080,34,2);
   g.fillStyle=muted;g.font="400 16px 'IBM Plex Sans',sans-serif";g.fillText("Trade value = projected Win Shares × price per win − salary, every remaining year, discounted. Data: Basketball Reference, Spotrac. As of "+new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+".",60,600);
   return await new Promise(r=>c.toBlob(r,"image/png"))}
+// Share card (sharecard.js): the image plus a #trade= link that reopens this exact trade
+const tradeHash=()=>"#trade="+ShareCard.enc({a:tr.a,b:tr.b,oa:[...tr.out[tr.a]||[]],ob:[...tr.out[tr.b]||[]]});
+function shareTrade(){const t=lastTrade;if(!t||!window.ShareCard)return;
+  const nick=x=>tinfo(x)[0].split(" ").pop(),lead=Math.abs(t.sa.dv)<1?null:t.sa.dv>0?t.A:t.B;
+  const url=location.origin+location.pathname+tradeHash();history.replaceState(null,"",tradeHash());
+  const title=`${nick(t.A)} send ${t.oa.map(label).join(", ")||"nothing"} to the ${nick(t.B)} for ${t.ob.map(label).join(", ")||"nothing"}`;
+  ShareCard.open({kind:"Trade machine verdict",what:"trade",title,teams:lead===t.B?[t.B,t.A]:[t.A,t.B],
+    sides:[t.sa,t.sb].map(s=>({team:s.team,head:"Gets",items:s.ins.map(label),value:sgn(s.dv),good:s.dv>=0})),
+    verdict:(t.legal?"Legal under the CBA salary and pick rules. ":"Not legal as built. ")+t.win,verdictGood:t.legal,
+    note:"Trade value: projected Win Shares × price per win − salary, every remaining year, discounted",
+    url,text:`${title}. ${t.win} Checked on The Second Apron:`,filename:`trade-${t.A}-${t.B}`})}
 async function downloadImage(){
   if(!DL||!lastTrade)return;try{const blob=await verdictImage();await DL.save({filename:`trade-${lastTrade.A}-${lastTrade.B}.png`,data:blob});saveMsg="Image saved."}
   catch(e){saveMsg=e&&e.code==="declined"?"":e&&(e.code==="unavailable"||e.code==="not_granted")?"Downloads aren't available here.":"Couldn't make the image."}
@@ -418,9 +429,11 @@ function drawTrade(){
   if(window.TradeMachineView)TradeMachineView.render(m);else window.__tmPending=m;
 }
 // What the view's checkboxes and team pickers do
+// A shared #trade= link stops matching once the trade is edited
+const clearShareHash=()=>{if(location.hash.startsWith("#trade="))history.replaceState(null,"","#trade")};
 const TM_ACT={
-  toggle(side,name,on){sugg=null;saveMsg="";const s=tr.out[tr[side]]||(tr.out[tr[side]]=new Set());on?s.add(name):s.delete(name);drawTrade()},
-  team(side,v){sugg=null;tr[side]=v;tr.out[v]=tr.out[v]||new Set();drawTrade()}};
+  toggle(side,name,on){clearShareHash();sugg=null;saveMsg="";const s=tr.out[tr[side]]||(tr.out[tr[side]]=new Set());on?s.add(name):s.delete(name);drawTrade()},
+  team(side,v){clearShareHash();sugg=null;tr[side]=v;tr.out[v]=tr.out[v]||new Set();drawTrade()}};
 
 async function boot(){
   try{
@@ -458,6 +471,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#suggest")){suggest();return}
   if(e.target.closest("#saveTrade")){saveTrade();return}
   if(e.target.closest("#tradeImg")){downloadImage();return}
+  if(e.target.closest("#shareTrade")){shareTrade();return}
   const so=e.target.closest("[data-open]");if(so){openSaved(so.dataset.open);return}
   const sd=e.target.closest("[data-del]");if(sd&&DB){DB.collection("trades").doc(sd.dataset.del).delete().catch(()=>{});return}
   const pl=e.target.closest("[data-player]");if(pl){e.preventDefault();openPlayer(pl.dataset.player,pl.dataset.pt);return}
@@ -471,7 +485,11 @@ new MutationObserver(render).observe(document.documentElement,{attributes:true,a
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h.startsWith("player/")){const n=decodeURIComponent(h.slice(7));if(st.tab!=="player"||st.pname!==n)openPlayer(n)}else if(["home","players","teams","trade"].includes(h)&&h!==st.tab){setTab(h);scrollTo(0,0)}});
 // A trade handed over from another page (the AI GM's trade finder): {a,b,outA,outB}
 try{const L=JSON.parse(localStorage.getItem("tmLoad")||"null");localStorage.removeItem("tmLoad");if(L&&caps[L.a]&&caps[L.b]&&location.hash==="#trade"){tr.a=L.a;tr.b=L.b;tr.out={[L.a]:new Set(L.outA||[]),[L.b]:new Set(L.outB||[])};sugg=null}}catch(e){}
-if(location.hash.startsWith("#player/")){st.pfrom="players";openPlayer(decodeURIComponent(location.hash.slice(8)))}else setTab(["#home","#players","#teams","#trade"].includes(location.hash)?location.hash.slice(1):"home");
+// A shared trade link: #trade={a,b,oa,ob} (sharecard.js encoding)
+if(location.hash.startsWith("#trade=")){try{const T=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7).replace(/-/g,"+").replace(/_/g,"/")))));
+  if(caps[T.a]&&caps[T.b]&&T.a!==T.b){tr.a=T.a;tr.b=T.b;tr.out={[T.a]:new Set((T.oa||[]).filter(n=>pick(T.a,n))),[T.b]:new Set((T.ob||[]).filter(n=>pick(T.b,n)))};sugg=null}}catch(e){}
+  setTab("trade")}
+else if(location.hash.startsWith("#player/")){st.pfrom="players";openPlayer(decodeURIComponent(location.hash.slice(8)))}else setTab(["#home","#players","#teams","#trade"].includes(location.hash)?location.hash.slice(1):"home");
 // Tonight's games move trade values live (livevalue.js, ESPN box scores); redraw when a value changes
 if(window.LiveValue)LiveValue.start(S=>{let ch=false;tvals.forEach(t=>{const p=S.players[LiveValue.norm(t.name)],n=p&&p.played&&p.team===t.team?p:null,w=n?n.tonight:0;
   if(Math.abs(((t.night&&t.night.w)||0)-w)>.001)ch=true;t.night=n&&Math.abs(w)>=.05?{w,line:n.line,min:n.min,status:n.final?"Final":n.status}:null;t.tv=t.tv0+w});

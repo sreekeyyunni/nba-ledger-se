@@ -160,11 +160,12 @@ function draw(){
   const gone=five.filter(x=>x.avail===0);if(gone.length)notes.push({t:`${gone.map(x=>x.name).join(", ")} ${gone.length>1?"are":"is"} out for the season and won't suit up`});
   $("#notes").innerHTML=notes.map(n=>`<li class="${n.good?"good":""}">${esc(n.t)}</li>`).join("");
 }
-function play(){
+let lastSeries=null;
+function play(seed){
   const five=fullFive();if(!five)return;
   const o=oppInfo(oppTeam(),five),opp=nick(o.t);
-  seriesSeed=(seriesSeed*1103515245+12345)>>>0;
-  const r=playSeries(five,o,seriesSeed,true);
+  seriesSeed=typeof seed==="number"?seed>>>0:(seriesSeed*1103515245+12345)>>>0;
+  const r=playSeries(five,o,seriesSeed,true);lastSeries={r,o,five,seed:seriesSeed};$("#shareSeries").hidden=true;
   $("#series").hidden=false;$("#banner").textContent="";$("#banner").className="banner";$("#tally").textContent="";$("#games").innerHTML="";
   r.games.forEach((x,i)=>setTimeout(()=>{
     const det=[];
@@ -176,7 +177,7 @@ function play(){
       <div class="score">You ${x.a} – ${x.b} ${esc(opp)}${x.ot}</div><span class="res ${x.won?"w":"l"}">${x.won?"W":"L"}</span>
       <div class="det">${det.join(" · ")} · <span>series ${x.w}–${x.l}</span></div></div>`);
     $("#tally").textContent=`Series ${x.w}–${x.l}`;
-    if(i===r.games.length-1){const win=r.w===4;$("#banner").textContent=win?`You win ${r.w}–${r.l}`:`${opp} win ${r.l}–${r.w}`;$("#banner").className="banner "+(win?"win":"loss")}
+    if(i===r.games.length-1){const win=r.w===4;$("#banner").textContent=win?`You win ${r.w}–${r.l}`:`${opp} win ${r.l}–${r.w}`;$("#banner").className="banner "+(win?"win":"loss");$("#shareSeries").hidden=!window.ShareCard}
   },i*450));
   $("#series").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -195,8 +196,18 @@ $("#random").addEventListener("click",()=>{const pool=P.filter(p=>p.mpg>=20&&p.a
 $("#clear").addEventListener("click",()=>setFive([]));
 document.querySelectorAll("[data-o]").forEach(b=>b.addEventListener("click",()=>{oppMode=b.dataset.o;if(oppMode==="pick"&&!oppPick)oppPick=$("#teamsel").value;draw()}));
 $("#teamsel").addEventListener("change",e=>{oppPick=e.target.value;draw()});
-$("#play").addEventListener("click",play);
-$("#again").addEventListener("click",play);
+$("#play").addEventListener("click",()=>play());
+$("#again").addEventListener("click",()=>play());
+// Share card (sharecard.js): #five= link replays this exact series (same five, opponent and dice)
+function shareHash(){const L=lastSeries;return "#five="+ShareCard.enc({l:L.five.map(p=>p.name),o:oppMode,p:oppPick,s:L.seed})}
+$("#shareSeries").addEventListener("click",()=>{const L=lastSeries;if(!L||!window.ShareCard)return;const win=L.r.w===4,opp=nick(L.o.t);
+  const best={};L.r.games.forEach(g=>{if(g.me)best[g.me.n]=(best[g.me.n]||0)+g.me.v});const mvp=Object.entries(best).sort((a,b)=>b[1]-a[1])[0];
+  const url=location.origin+location.pathname+shareHash();history.replaceState(null,"",shareHash());
+  ShareCard.open({kind:"Pick your starting 5 · best of 7",what:"series",title:win?`My five beat the ${opp} ${L.r.w}–${L.r.l}`:`The ${opp} beat my five ${L.r.l}–${L.r.w}`,
+    teams:[L.o.t],sides:[{name:"My five",head:"Starters",items:L.five.map(p=>`${p.name} (${p.team})`),value:`${L.r.w} wins`,valueLabel:"in the series",good:win},
+      {team:L.o.t,head:oppMode==="pick"?"Opponent":"Projected #1 seed",items:[TEAM[L.o.t]],value:`${L.r.l} wins`,valueLabel:"in the series",good:!win}],
+    verdict:L.r.games.map(g=>`G${g.g} ${g.won?"W":"L"} ${g.a}–${g.b}`).join(" · ")+(mvp?` · Top scorer ${mvp[0]}`:""),verdictGood:win,
+    note:"Starting 5",url,text:(win?`My starting five beat the ${opp} ${L.r.w}–${L.r.l}.`:`My starting five lost to the ${opp} ${L.r.l}–${L.r.w}.`)+" Build yours:",filename:"starting-5"})});
 
 Promise.all([fetch("data/sim_data.json").then(r=>{if(!r.ok)throw new Error("sim_data.json");return r.json()}),
   ...["contract_value","player_styles"].map(n=>fetch(`data/${n}.csv`).then(r=>r.ok?r.text():"").catch(()=>""))
@@ -216,9 +227,12 @@ Promise.all([fetch("data/sim_data.json").then(r=>{if(!r.ok)throw new Error("sim_
   $("#plist").innerHTML=P.map(p=>`<option value="${esc(p.name+" ("+p.team+")")}"></option>`).join("");
   $("#teamsel").innerHTML=Object.keys(TEAM).map(t=>`<option value="${t}">${esc(TEAM[t])}</option>`).join("");
   if(window.StyleFit){FIT=await StyleFit.ready;if(FIT)calibrateFit()}
-  const saved=store.get("s5");
+  let saved=store.get("s5"),replaySeed=null;
+  if(location.hash.startsWith("#five=")){try{const F=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6).replace(/-/g,"+").replace(/_/g,"/")))));
+    if(Array.isArray(F.l)&&F.l.length===5){saved={lineup:F.l,oppMode:["E","W","pick"].includes(F.o)?F.o:"E",oppPick:TEAM[F.p]?F.p:null};replaySeed=+F.s>>>0}}catch(e){}}
   if(saved){oppMode=saved.oppMode||"E";oppPick=saved.oppPick||null;if(oppPick)$("#teamsel").value=oppPick}
   else{const mt=myTeam();if(mt&&DATA.teams[mt])oppMode=DATA.teams[mt].conf}
   setFive(saved&&saved.lineup&&saved.lineup.some(Boolean)?saved.lineup:teamStarters(myTeam()||"WAS"));
+  if(replaySeed!=null&&fullFive())play(replaySeed);
 }).catch(e=>{$("#tapecard").innerHTML=`<p class="err">Couldn't load the player data (${esc(e.message)}).</p>`});
 })();

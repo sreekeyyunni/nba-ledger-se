@@ -241,8 +241,17 @@ function drawResults(G){
   const headline=top.net-bot.net<4?"Close to even":`${nick(top.team)} win this one`;
   const vt=verdictText(G);
   GV("results",{...VIEW,assets:deal.assets.slice(),G,so,legal,headline,vt});
-  $("#sharecard").hidden=false;drawCard(G,headline,vt);
+  $("#sharecard").hidden=false;drawCard(G,headline,vt);lastG={G,headline,vt,legal};$("#sharebtn").hidden=!window.ShareCard;
 }
+// Share card (sharecard.js): image + a #paste= link that regrades the same deal text
+let lastG=null;
+addEventListener("sharecard",()=>{if(lastG)$("#sharebtn").hidden=false});
+function shareGrade(){if(!lastG||!window.ShareCard)return;const {G,headline,vt,legal}=lastG,T=G.teams.slice(0,3),txt=$("#deal").value.trim().slice(0,600);
+  const h="#paste="+encodeURIComponent(txt),url=location.origin+location.pathname+h;history.replaceState(null,"",h);
+  ShareCard.open({kind:"Trade grader",what:"trade grade",title:headline+(T.length?": "+T.map(t=>`${nick(t.team)} ${t.g}`).join(", "):""),teams:T.map(t=>t.team),
+    sides:T.map(t=>({team:t.team,head:"Gets",items:t.gets.map(assetName),grade:t.g,value:sgn(t.net),good:t.net>=0})),
+    verdict:(legal?"Legal under the CBA salary rules. ":"Not legal as reported. ")+vt,verdictGood:legal,
+    note:"Grades on trade value"+(G.teams.length>3?` · ${G.teams.length}-team deal, top 3 shown`:""),url,text:vt,filename:"trade-grade-"+T.map(t=>t.team).join("-")})}
 function render(){drawDeal();const G=grade();drawResults(G);save()}
 
 // ---- Share card -----------------------------------------------------------
@@ -299,6 +308,7 @@ $("#addplayer").addEventListener("change",e=>{const v=e.target.value.trim();cons
   const teams=[...new Set(deal.assets.flatMap(a=>[a.from,a.to]).filter(Boolean))];const other=teams.length===2?teams.find(t=>t!==p.team):null;
   deal.assets.push({kind:"player",p,from:p.team,to:other,id:++seq});e.target.value="";render()});
 $("#addpick").addEventListener("click",()=>{deal.assets.push({kind:"pick",round:1,year:2028,count:1,swap:false,protection:"",from:null,to:null,id:++seq});render()});
+$("#sharebtn").addEventListener("click",shareGrade);
 $("#copy").addEventListener("click",async()=>{const t=$("#vline")?.textContent||"";try{await navigator.clipboard.writeText(t);$("#copy").textContent="Copied"}catch(e){const r=document.createRange();r.selectNodeContents($("#vline"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("#copy").textContent="Selected, press copy"}setTimeout(()=>$("#copy").textContent="Copy verdict",1800)});
 $("#saveimg").addEventListener("click",()=>{$("#cv").toBlob(async b=>{if(!b||!downloads)return;try{await downloads.save({filename:"trade-grade.png",data:b})}catch(e){if(e&&e.code!=="declined")$("#sharenote").textContent="Saving isn't available here. Right-click or long-press the image instead."}},"image/png")});
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>render());

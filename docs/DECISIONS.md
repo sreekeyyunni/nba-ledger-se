@@ -10,6 +10,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
   `grader-view.js`); the rules, grading and data stay in `index.js` and `grader.js`. Same text and links, checked side by side
   against the live pages. Follows the Be the GM rebuild (owner said go).
 
+- 2026-12-18: Every trade and sim result can be shared as a card (owner: "all of it", "go crazy"): an image plus a link
+  that reopens the same state, on the Trade machine, war room, Trade grader, Season sim and Starting 5, then the
+  rebuilt Be the GM (Trade lab and season result) in a follow-up. Link previews come from the Worker (`/s/<id>`), since GitHub Pages can't vary its tags by hash; cards are
+  kept 45 days, 300 a day site-wide. For the Reddit and X push around the deadline and the launch.
 - 2026-12-18: Be the GM (`gm.html`: season game, Trade lab, 5-year sandbox) rebuilt as Preact components (owner said go after
   the Preact decision; trade machine and grader next). Same rules, text, URLs, share links and look: the old and new pages were
   played side by side on seeded seasons and matched element for element before the switch.

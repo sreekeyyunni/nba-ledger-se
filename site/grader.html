@@ -154,7 +154,7 @@ select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);bo
   <section id="results" style="display:flex;flex-direction:column;gap:16px"></section>
 
   <section class="card" id="sharecard" hidden>
-    <div class="row" style="justify-content:space-between"><h2>Share card</h2><div class="row"><button class="btn ghost" id="copy">Copy verdict</button><button class="btn" id="saveimg" hidden>Save image</button></div></div>
+    <div class="row" style="justify-content:space-between"><h2>Share card</h2><div class="row"><button class="btn" id="sharebtn" hidden>Share card</button><button class="btn ghost" id="copy">Copy verdict</button><button class="btn" id="saveimg" hidden>Save image</button></div></div>
     <canvas id="cv" width="1200" height="675" aria-label="Share card image of the verdict"></canvas>
     <p class="sub" id="sharenote">Right-click or long-press the image to save it.</p>
   </section>
@@ -167,7 +167,8 @@ select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);bo
   </section>
 </div>
 
-<script src="js/pages/grader.js?v=20261218b"></script>
+<script type="module" src="js/sharecard.js?v=20261218"></script>
+<script src="js/pages/grader.js?v=20261218t"></script>
 <script type="module" src="js/pages/grader-view.js?v=20261218"></script>
 
 </body></html>
