@@ -119,6 +119,12 @@ function DeadlineDesk({app}){
   <div class="row"><button class="btn primary" id="maketrade" disabled=${empty||S.deadlineDeals>=2} onClick=${propose}>Propose the trade</button><button class="btn" id="donedeadline" onClick=${done}>${S.deadlineDeals?"Done for the deadline":"Stand pat"}</button></div>`}
 
 // ---- Final report ----
+// Share card (sharecard.js): grade, record, assets and tax, with the moves you made; the link opens the game
+function shareCard(){const S=E.S,F=S.final,md=MANDATES[S.mandate];if(!window.ShareCard)return;
+  window.ShareCard.open({kind:`Be the GM · ${md.label}`,what:"challenge",title:`My ${tname(S.me)} went ${F.wins}-${F.loss}: ${F.res}`,teams:[S.me],
+    stats:[{k:"Grade",v:F.grade,sub:F.score+"/100",good:/^[AB]/.test(F.grade)},{k:"Record",v:`${F.wins}-${F.loss}`,sub:"projected "+F.proj},{k:"Assets",v:sgn(F.dA),good:F.dA>=0},{k:"Tax bill",v:F.tax?money(F.tax):"None",good:!F.tax}],
+    lines:S.log.filter(l=>/Sent|dump/i.test(l.t)).map(l=>l.t).slice(0,4),verdict:"Goal "+(F.hit?"met":"missed")+": "+md.label,verdictGood:!!F.hit,
+    note:"Be the GM",url:PLAY_URL,text:`I went ${F.wins}-${F.loss} as the ${tname(S.me)} GM (grade ${F.grade}). Can you beat it?`,filename:`be-the-gm-${S.me}`})}
 function shareText(){const S=E.S,F=S.final,md=MANDATES[S.mandate];
   return `🏀 Be the GM: ${tname(S.me)} (${md.label})\n${F.wins}-${F.loss} · ${F.res}\nAssets ${sgn(F.dA)} · Tax ${F.tax?money(F.tax):"none"}\nGrade ${F.grade} (${F.score}/100) · goal ${F.hit?"met ✅":"missed ❌"}\n${S.log.filter(l=>/Sent|dump/i.test(l.t)).map(l=>"• "+l.t).join("\n")}${S.log.some(l=>/Sent|dump/i.test(l.t))?"\n":""}Can you beat it? ${PLAY_URL}`}
 function Metric({l,k,v,sub}){const md=MANDATES[E.S.mandate];
@@ -132,7 +138,7 @@ function Recap({app}){
   <div class="two"><div class="panel"><h3>${conf==="E"?"East":"West"} standings</h3><table class="stand"><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th></tr></thead><tbody>${st.map((a,i)=>html`<tr class=${`${a===me?"me":""} ${i===5||i===9?"cut":""}`}><td>${i+1}</td><td><${Badge} t=${a} s=${18}/> ${tname(a)}</td><td>${F.wtab[a]}</td><td>${82-F.wtab[a]}</td></tr>`)}</tbody></table><p class="muted" style="font-size:12px">Lines mark the top 6 and the play-in (7-10).</p></div>
   <div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div class="panel"><h3>Playoff path</h3><div class="path">${F.path.length?F.path.map(p=>html`<div><span>${p.r} vs ${nick(p.o)}</span><span class=${"mono "+(p.won?"pos":"neg")}>${p.won?"Won":"Lost"} ${p.s}</span></div>`):html`<p class="muted">No postseason this year.</p>`}</div></div>
   <div class="panel"><h3>Your season</h3>${S.log.length?html`<${Log} log=${S.log}/>`:html`<div class="log"><p class="muted">No moves.</p></div>`}</div></div></div>
-  <div class="two"><div class="panel"><h3>Share your result</h3><pre class="sharebox" id="sharetxt" ref=${shareRef}>${shareText()}</pre><div class="row"><button class="btn primary" id="copy" onClick=${copy}>Copy result</button></div></div>
+  <div class="two"><div class="panel"><h3>Share your result</h3><pre class="sharebox" id="sharetxt" ref=${shareRef}>${shareText()}</pre><div class="row">${window.ShareCard?html`<button class="btn primary" id="sharecard" onClick=${shareCard}>Share card</button>`:null}<button class=${window.ShareCard?"btn":"btn primary"} id="copy" onClick=${copy}>Copy result</button></div></div>
   <div class="panel"><h3>Leaderboard</h3><${Leaderboard} app=${app}/></div></div>
   <div class="row"><button class="btn primary" id="again" onClick=${()=>app.start(me)}>Replay ${nick(me)} with a new season</button><button class="btn" id="newteam" onClick=${app.reset}>Pick another team</button></div><${MyRuns}/></div>`}
 
