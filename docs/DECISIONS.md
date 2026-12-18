@@ -6,6 +6,11 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-18: Preact for new interactive features (owner: five new features "make the case to do React"). Preact
+  + hooks + htm, vendored as one 13 KB ES module (`site/js/vendor/preact-htm.js`), so there is still no build step, no
+  CDN at runtime, and GitHub Pages, Cloudflare and the Gemini handoff keep working. New features (offseason sim,
+  AI GM trade haggling, lineup lab, explained win probability, share cards) are components; Be the GM and the trade machine
+  are being rebuilt in it, and other older pages stay plain JS until moved on purpose. Supersedes the Dec 17 "no React" line.
 - 2026-12-18: The CBA salary-matching, apron, tax and Stepien rules (copied in six page scripts) now live once in
   `site/js/cba.js`, with unit tests in `tests/cba.test.js` (owner said yes to the next cleanup). Same results on every
   page; the rule sentences now read the same everywhere (the Trade lab and war room take the AI GM desk's wording).
