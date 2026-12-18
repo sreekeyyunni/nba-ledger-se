@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" href="img/icon-192.png"><meta name="theme-color" content="#0A0B0E"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Second Apron"><link rel="apple-touch-startup-image" href="img/splash/375x667@2.png" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/414x896@2.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/375x812@3.png" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/390x844@3.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/393x852@3.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/402x874@3.png" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/414x896@3.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/420x912@3.png" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/428x926@3.png" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/430x932@3.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/440x956@3.png" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/466x678@3.png" media="(device-width:466px) and (device-height:678px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><link rel="apple-touch-startup-image" href="img/splash/626x890@3.png" media="(device-width:626px) and (device-height:890px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)"><!--/pwa--><!--seo--><meta name="description" content="Put any five NBA players on one floor and see their projected net rating, positional fit and play-style chemistry."><link rel="canonical" href="https://sreekeyyunni.github.io/nba-ledger-se/lineup.html"><meta property="og:type" content="website"><meta property="og:site_name" content="The Second Apron"><meta property="og:title" content="Lineup lab · The Second Apron"><meta property="og:description" content="Put any five NBA players on one floor and see their projected net rating, positional fit and play-style chemistry."><meta property="og:url" content="https://sreekeyyunni.github.io/nba-ledger-se/lineup.html"><meta property="og:image" content="https://sreekeyyunni.github.io/nba-ledger-se/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Second Apron: every NBA team as a balance sheet"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Lineup lab · The Second Apron"><meta name="twitter:description" content="Put any five NBA players on one floor and see their projected net rating, positional fit and play-style chemistry."><meta name="twitter:image" content="https://sreekeyyunni.github.io/nba-ledger-se/img/og.png"><!--/seo--><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lineup lab · The Second Apron</title>
+<style>
+/* Lineup lab (Dec 2026): any five players on one floor -> projected net rating, positional fit, style chemistry.
+   Colors come from nav.js tokens so day/night modes and team colors work. */
+:root{--bg:#F2F4F9;--surface:#fff;--ink:#0B1B33;--muted:#4F5D78;--line:#D8DEEA;--accent:#1D428A;--good:#15803D;--bad:#C2510C;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.kick{font:700 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:8px 0 6px}
+h1{font:800 clamp(28px,5.5vw,42px)/1.05 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+h2{font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 4px}
+.lede{font-size:16px;color:var(--muted);max-width:720px;margin:0 0 14px}
+.badge{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line);color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px;margin-bottom:16px;min-width:0}
+.sub{margin:0 0 10px;color:var(--muted);font-size:13px}
+.note{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.pos{color:var(--good)}.neg{color:var(--bad)}.mut{color:var(--muted)}
+.btn{font:600 13px Inter,sans-serif;padding:8px 12px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer;min-height:36px}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.link{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline;padding:0}
+select,input[type=search]{font:500 14px Inter,sans-serif;padding:7px 9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:2px;min-height:36px;min-width:0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}.bar .sp{flex:1}
+.warn{border:1px solid var(--warn,#9A6A00);color:var(--warn,#9A6A00);padding:8px 12px;font-size:13px;margin:0 0 12px}
+.pinned{font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+/* court */
+.court{position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px;aspect-ratio:500/470;background:var(--surface);touch-action:manipulation}
+.court svg{position:absolute;inset:0;width:100%;height:100%}
+.court .floor{fill:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+.court .ln{fill:none;stroke:var(--line);stroke-width:3}.court .paint{fill:color-mix(in srgb,var(--accent) 10%,transparent);stroke:var(--line);stroke-width:3}
+.court .rim{fill:none;stroke:var(--accent);stroke-width:3}
+.slot{position:absolute;transform:translate(-50%,-50%);width:clamp(96px,26%,150px);min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border:2px dashed var(--rule2,#C9CED6);background:var(--surface);border-radius:4px;padding:8px 6px;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
+.slot.full{border-style:solid;border-color:var(--line);box-shadow:0 1px 0 var(--line)}
+.slot.on{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.slot.over{border-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--surface))}
+.slot b{font:700 14px/1.15 Inter,sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slot small{font-size:11.5px;color:var(--muted)}
+.slot .plus{font:300 26px/1 Inter,sans-serif;color:var(--muted)}
+.slot .x{position:absolute;top:0;right:0;width:30px;height:30px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+.slot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* projection */
+.headline{display:flex;gap:14px;align-items:center;margin:4px 0 10px}.headline small{display:block;color:var(--muted);font-size:12.5px}.headline b{font-size:17px}
+.big{font:800 46px/1 Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.tile{border:1px solid var(--line);padding:10px;min-width:0}
+.tile .l{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tile .v{font:800 22px/1.2 Inter,sans-serif;white-space:nowrap}.tile .d{font-size:11.5px;line-height:1.25}
+/* pool */
+.pool{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);max-height:calc(100vh - 110px);display:flex;flex-direction:column}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{font:600 12.5px Inter,sans-serif;padding:6px 10px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;min-height:32px}
+.chips button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.chips select{min-height:32px;padding:4px 8px;font-size:12.5px}
+.plist{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:200px;border-top:1px solid var(--line)}
+.plist li{border-bottom:1px solid var(--line)}
+.plist li button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:8px 4px;background:none;border:0;color:var(--ink);text-align:left;cursor:grab;font:inherit}
+.plist li button:hover{background:var(--tint,rgba(0,0,0,.03))}.plist li.in{opacity:.45}.plist li.in button{cursor:default}
+.nm{min-width:0}.nm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.imp{font:700 14px Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:right}.imp small{display:block;font-size:11.5px;font-weight:600}
+.empty{padding:12px 4px;font-size:13px}
+/* breakdown */
+.wf{display:grid;grid-template-columns:120px minmax(0,1fr) 48px;gap:2px 10px;align-items:center;font-size:13px}
+.wl{font-weight:600;line-height:1.2}.wl small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.wbar{position:relative;height:14px}.wbar:before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--line)}
+.wbar i{position:absolute;top:2px;height:10px;border-radius:2px}.wbar i.g{background:var(--good)}.wbar i.b{background:var(--bad)}
+.wv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.wy{grid-column:1/-1;color:var(--muted);font-size:12px;margin:0 0 8px}
+/* roles */
+.roles{list-style:none;margin:0;padding:0}.roles li{display:grid;grid-template-columns:118px minmax(0,1fr) 112px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.roles .bar{height:8px;background:var(--track,#E6E9EE);position:relative}.roles .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+.roles .st{font-weight:600;text-align:right;line-height:1.2}.roles .st small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+.roles .missing .st{color:var(--bad)}.roles .missing .bar i{background:var(--bad)}.roles .thin .st{color:var(--warn,#9A6A00)}.roles .doubled .st{color:var(--warn,#9A6A00)}.roles .covered .st{color:var(--good)}
+/* chemistry */
+.chem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.web{width:100%;max-width:340px;display:block;margin:auto}
+.edge{cursor:pointer;opacity:.55;stroke-linecap:round}.edge.g{stroke:var(--accent)}.edge.b{stroke:var(--bad)}.edge.on{opacity:1}
+.node{fill:var(--surface);stroke:var(--line);stroke-width:2}.nlab{font:600 12px Inter,sans-serif;fill:var(--ink)}
+.pick{border:1px solid var(--line);padding:8px 10px;margin-bottom:8px;font-size:13.5px}.pick ul{margin:4px 0 0;padding-left:16px;font-size:12.5px;color:var(--muted)}
+.plist2{list-style:none;margin:0 0 8px;padding:0}.plist2 button{display:flex;justify-content:space-between;width:100%;padding:5px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:13px Inter,sans-serif;cursor:pointer;text-align:left}
+.plist2 button.on{background:var(--me,rgba(29,66,138,.08));box-shadow:inset 3px 0 0 var(--accent)}
+/* suggestions */
+.sugg{list-style:none;margin:0;padding:0}.sugg li{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.sugg .btn{padding:6px 10px;min-height:32px}
+/* league */
+.lg{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.lg td,.lg th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.lg th{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.lg td:nth-child(4),.lg td:nth-child(5),.lg th:nth-child(4),.lg th:nth-child(5){text-align:right}
+.lg tbody tr{cursor:pointer}.lg tbody tr:hover{background:var(--tint,rgba(0,0,0,.03))}.lg tr.you{background:var(--me,rgba(29,66,138,.08));box-shadow:inset 3px 0 0 var(--accent);cursor:default}
+.lg img{display:inline-block;vertical-align:-4px;margin-right:4px}.lg td.hide{color:var(--muted);font-size:12px}
+.more{margin-top:8px;background:none;border:1px solid var(--line);color:var(--ink);padding:7px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.badge-img{display:block}
+@media (max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.pool{position:static;max-height:none}.plist{max-height:420px}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.chem{grid-template-columns:minmax(0,1fr)}.lg .hide{display:none}
+  .slot{width:30%;min-height:72px;padding:6px 4px}.slot b{font-size:12.5px}.slot img{width:20px;height:20px}.big{font-size:38px}
+  .wf{grid-template-columns:100px minmax(0,1fr) 44px}.roles li{grid-template-columns:100px minmax(0,1fr) 92px}.bar .sp{display:none}}
+@media (max-width:360px){.slot small{display:none}.slot{min-height:60px}.filters{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<script src="js/nav.js?v=20261218" data-page="lineup"></script>
+<script src="js/csv.js?v=20261217"></script>
+<main>
+<p class="kick">Lineup lab <span class="badge">New</span></p>
+<h1>Put any five on the floor</h1>
+<p class="lede">Drag any five players onto the court, from any team. See how they'd score and defend together, which jobs they cover, and which pairs click or clash.</p>
+<div id="app"><section class="card"><p class="sub">Loading players…</p></section></div>
+<p class="note">Lineup lab is an estimate, not a forecast. Talent is each player's box plus-minus (this season blended with last). Fit adds or subtracts a few points for spacing, touches, creation, rim protection, rebounding and size, and chemistry reads each pair's play styles. Want to play your five against another? Try <a href="series.html">Starting 5</a>.</p>
+</main>
+<script src="js/fit.js?v=20261217"></script>
+<script type="module" src="js/pages/lineup.js?v=20261218"></script>
+</body></html>
