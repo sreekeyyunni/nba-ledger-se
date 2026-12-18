@@ -16,7 +16,7 @@ on:
     paths: [".github/workflows/weekly-data.yml", "pipeline/stats.py", "pipeline/contracts.py", "pipeline/contract_value.py",
             "pipeline/trade_value.py", "pipeline/draft_picks.py", "pipeline/alerts.py",
             "pipeline/spotrac_inputs.py", "scripts/build_cap_sheet.py", "scripts/movers.py",
-            "pipeline/pbp.py", "pipeline/play_styles.py", "pipeline/data/style_calibration.json"]
+            "pipeline/pbp.py", "pipeline/play_styles.py", "pipeline/data/style_calibration.json", "pipeline/player_impact.py"]
 permissions:
   contents: write
   issues: write
@@ -93,6 +93,9 @@ jobs:
       - name: Play styles from the play-by-play
         continue-on-error: true   # keep last week's play styles if this fails
         run: python play_styles.py ../data
+      - name: Player impact for the Lineup lab
+        continue-on-error: true   # keep last week's player_impact.csv if this fails
+        run: python player_impact.py ../data
       - name: Cap sheet and weekly movers
         working-directory: .
         run: python scripts/build_cap_sheet.py data && python scripts/movers.py data

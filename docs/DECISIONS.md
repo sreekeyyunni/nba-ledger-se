@@ -6,6 +6,11 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-18: Lineup lab (`lineup.html`, Style lab tab), one of five new features the owner asked for ("all of it", "go crazy"):
+  any five players on one floor, projected net rating from blended box plus-minus plus capped fit terms (spacing, usage,
+  creation, rim protection, rebounding, size, style pairs) and pairwise play-style chemistry. Built with Preact.
+  Fit sizes are set by hand from public lineup research, not fitted on lineup data (none is free); retune later.
+
 - 2026-12-18: Preact for new interactive features (owner: five new features "make the case to do React"). Preact
   + hooks + htm, vendored as one 13 KB ES module (`site/js/vendor/preact-htm.js`), so there is still no build step, no
   CDN at runtime, and GitHub Pages, Cloudflare and the Gemini handoff keep working. New features (offseason sim,
