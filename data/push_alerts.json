@@ -1,6 +1,33 @@
 {
- "updated_at": "2026-12-18T13:53:42Z",
+ "updated_at": "2026-12-19T00:00:53Z",
  "alerts": [
+  {
+   "id": "injury:2026-12-18:OKC @ CHO:high",
+   "team": "OKC",
+   "kind": "injury",
+   "title": "Injury news moves OKC @ CHO (OKC @ CHO, 7:00p)",
+   "body": "Oklahoma City absorbs the injury blow as the spread shifts 2.5 points toward Charlotte, testing their bench early.",
+   "url": "predict.html",
+   "at": "2026-12-19T00:00:53Z"
+  },
+  {
+   "id": "injury:2026-12-18:LAC @ MIA:Davion Mitchell (out, 0.4 pts)",
+   "team": "MIA",
+   "kind": "injury",
+   "title": "Injury news: Davion Mitchell (out, 0.4 pts) out (LAC @ MIA, 7:00p)",
+   "body": "Miami loses Davion Mitchell and his 0.4 points, shifting the spread 1.6 points toward the Clippers.",
+   "url": "predict.html",
+   "at": "2026-12-19T00:00:53Z"
+  },
+  {
+   "id": "injury:2026-12-18:GSW @ TOR:high",
+   "team": "TOR",
+   "kind": "injury",
+   "title": "Injury news moves GSW @ TOR (GSW @ TOR, 7:30p)",
+   "body": "Toronto gets hit harder here, pushing the spread 2.9 points toward Golden State and wrecking any depth they had.",
+   "url": "predict.html",
+   "at": "2026-12-19T00:00:53Z"
+  },
   {
    "id": "vegas:2026-12-18:ORL @ BRK:ORL",
    "team": "ORL",
