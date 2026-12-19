@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-19T00:55:24Z",
+  "updated_at": "2026-12-19T13:17:37Z",
   "items": [
+    {
+      "title": "Warriors at Raptors game highlights",
+      "url": "https://www.youtube.com/watch?v=OWI-9PPQTzY",
+      "teams": [
+        "GSW",
+        "TOR"
+      ],
+      "video_title": "EXTENDED: WARRIORS at RAPTORS | FULL GAME HIGHLIGHTS | December 18, 2026",
+      "published": "2026-12-19T04:34:25+00:00",
+      "injury_notes": [
+        "Stephen Curry back from injury",
+        "Scotty Barnes out with hyper-extended knee"
+      ],
+      "rotation_shifts": [],
+      "sentiment_signal": "neutral",
+      "sentiment_note": "Broadcasters discuss the game flow and player performances neutrally.",
+      "analyzed_at": "2026-12-19T13:17:37Z"
+    },
     {
       "title": "Hawks at Nuggets Game Highlights",
       "url": "https://www.youtube.com/watch?v=Afk2edhAvBk",
@@ -195,22 +213,6 @@
       "sentiment_signal": "positive",
       "sentiment_note": "The mood is joyful and energetic as teammates enthusiastically crash the postgame interview while the player calls his debut performance 'easy'.",
       "analyzed_at": "2026-12-14T09:45:45Z"
-    },
-    {
-      "title": "Jordan Poole Scores First Bucket in Brooklyn",
-      "url": "https://www.youtube.com/watch?v=3fA9DHdfqYY",
-      "teams": [
-        "BRK"
-      ],
-      "video_title": "Jordan Poole Gets The Shooter’s Bounce For His First Nets Bucket",
-      "published": "2026-12-13T20:40:28+00:00",
-      "injury_notes": [],
-      "rotation_shifts": [
-        "Jordan Poole is active and playing for the Brooklyn Nets, scoring his first bucket with the team."
-      ],
-      "sentiment_signal": "positive",
-      "sentiment_note": "The Nets bench celebrates enthusiastically as Jordan Poole hits a three-pointer to extend their lead.",
-      "analyzed_at": "2026-12-13T22:37:06Z"
     }
   ]
 }

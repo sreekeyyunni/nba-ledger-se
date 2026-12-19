@@ -1,6 +1,69 @@
 {
- "updated_at": "2026-12-19T00:00:53Z",
+ "updated_at": "2026-12-19T13:17:41Z",
  "alerts": [
+  {
+   "id": "vegas:2026-12-19:POR @ CHO:POR",
+   "team": "POR",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on POR @ CHO (6:00p)",
+   "body": "Our model likes POR 5 points more than the line. Bettors are giving Charlotte an extra push at +4.5 because Portland's backcourt is totally gutted without Damian Lillard, whose abs",
+   "url": "predict.html",
+   "at": "2026-12-19T13:17:41Z"
+  },
+  {
+   "id": "vegas:2026-12-19:POR @ CHO:CHO",
+   "team": "CHO",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on POR @ CHO (6:00p)",
+   "body": "Our model likes POR 5 points more than the line. Bettors are giving Charlotte an extra push at +4.5 because Portland's backcourt is totally gutted without Damian Lillard, whose abs",
+   "url": "predict.html",
+   "at": "2026-12-19T13:17:41Z"
+  },
+  {
+   "id": "vegas:2026-12-19:ORL @ ATL:ORL",
+   "team": "ORL",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on ORL @ ATL (7:00p)",
+   "body": "Our model likes ATL 5 points more than the line. Atlanta sits as a modest -4.5 favorite because the model docks them only 0.4 points for losing Jalen Johnson's two-way engine, whic",
+   "url": "predict.html",
+   "at": "2026-12-19T13:17:41Z"
+  },
+  {
+   "id": "vegas:2026-12-19:ORL @ ATL:ATL",
+   "team": "ATL",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on ORL @ ATL (7:00p)",
+   "body": "Our model likes ATL 5 points more than the line. Atlanta sits as a modest -4.5 favorite because the model docks them only 0.4 points for losing Jalen Johnson's two-way engine, whic",
+   "url": "predict.html",
+   "at": "2026-12-19T13:17:41Z"
+  },
+  {
+   "id": "vegas:2026-12-19:LAL @ DEN:LAL",
+   "team": "LAL",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on LAL @ DEN (9:00p)",
+   "body": "Our model likes LAL 20 points more than the line. Vegas is treating Denver as a legit -5.5 home favorite, but the computer is anchored to a brutal -0.6 net rating that ignores thei",
+   "url": "predict.html",
+   "at": "2026-12-19T13:17:41Z"
+  },
+  {
+   "id": "vegas:2026-12-19:LAL @ DEN:DEN",
+   "team": "DEN",
+   "kind": "vegas",
+   "title": "We disagree with Vegas on LAL @ DEN (9:00p)",
+   "body": "Our model likes LAL 20 points more than the line. Vegas is treating Denver as a legit -5.5 home favorite, but the computer is anchored to a brutal -0.6 net rating that ignores thei",
+   "url": "predict.html",
+   "at": "2026-12-19T13:17:41Z"
+  },
+  {
+   "id": "value:2026-12-18:Jalen Suggs",
+   "team": "ORL",
+   "kind": "value",
+   "title": "Jalen Suggs trade value up $5.7M",
+   "body": "45 pts, 7 reb, 7 ast vs BRK. Well above his recent norm.",
+   "url": "live.html",
+   "at": "2026-12-19T13:17:41Z"
+  },
   {
    "id": "injury:2026-12-18:OKC @ CHO:high",
    "team": "OKC",
@@ -153,24 +216,6 @@
    "body": "Our model likes DAL 14 points more than the line. The market is heavily shading toward Philadelphia at -7.5 because the model likely undervalues the impact of Dallas missing P.J. W",
    "url": "predict.html",
    "at": "2026-12-17T14:23:45Z"
-  },
-  {
-   "id": "value:2026-12-16:Mikal Bridges",
-   "team": "NYK",
-   "kind": "value",
-   "title": "Mikal Bridges trade value down $4.1M",
-   "body": "5 pts, 1 reb, 3 ast vs NOP. Well below his recent norm.",
-   "url": "live.html",
-   "at": "2026-12-17T04:02:21Z"
-  },
-  {
-   "id": "injury:2026-12-16:GSW @ IND:Stephen Curry (out, 1.6 pts)",
-   "team": "GSW",
-   "kind": "injury",
-   "title": "Injury news: Stephen Curry (out, 1.6 pts) out (GSW @ IND, 7:00p)",
-   "body": "Stephen Curry is newly out, shifting the spread 3.1 points toward IND and hurting GSW.",
-   "url": "predict.html",
-   "at": "2026-12-17T01:41:07Z"
   }
  ]
 }
