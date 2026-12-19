@@ -1,61 +1,61 @@
 {
-  "updated_at": "2026-12-18T01:00:13Z",
+  "updated_at": "2026-12-19T00:55:24Z",
   "windows": {
     "season": {
-      "games": 360,
-      "record": "235-125",
-      "brier_model": 0.2162,
-      "brier_market": 0.2017,
-      "brier_market_games": 360,
-      "brier_model_same_games": 0.2162,
+      "games": 363,
+      "record": "237-126",
+      "brier_model": 0.2163,
+      "brier_market": 0.2019,
+      "brier_market_games": 363,
+      "brier_model_same_games": 0.2163,
       "ats": {
-        "w": 188,
+        "w": 190,
         "l": 166,
         "p": 0
       },
       "clv": {
-        "n": 40,
-        "avg_pts": -0.43,
-        "beat_close_share": 0.425
+        "n": 43,
+        "avg_pts": -0.42,
+        "beat_close_share": 0.419
       }
     },
     "last_14_days": {
       "games": 74,
       "record": "45-29",
-      "brier_model": 0.2298,
-      "brier_market": 0.1796,
+      "brier_model": 0.2343,
+      "brier_market": 0.1853,
       "brier_market_games": 74,
-      "brier_model_same_games": 0.2298,
+      "brier_model_same_games": 0.2343,
       "ats": {
-        "w": 34,
-        "l": 38,
+        "w": 35,
+        "l": 36,
         "p": 0
       },
       "clv": {
-        "n": 40,
-        "avg_pts": -0.43,
-        "beat_close_share": 0.425
+        "n": 43,
+        "avg_pts": -0.42,
+        "beat_close_share": 0.419
       }
     }
   },
   "calibration": [
     {
       "bucket": "50-60%",
-      "games": 111,
+      "games": 112,
       "predicted": 0.552,
-      "actual": 0.532
+      "actual": 0.536
     },
     {
       "bucket": "60-70%",
-      "games": 103,
+      "games": 104,
       "predicted": 0.645,
-      "actual": 0.631
+      "actual": 0.625
     },
     {
       "bucket": "70-80%",
-      "games": 82,
-      "predicted": 0.748,
-      "actual": 0.695
+      "games": 83,
+      "predicted": 0.747,
+      "actual": 0.699
     },
     {
       "bucket": "80-100%",
@@ -65,9 +65,9 @@
     }
   ],
   "diagnosis": [
-    "The model is slightly too confident in the 70-80% bucket, predicting 0.748 while actual win rate was only 0.695 across 82 games.",
-    "The model trails the closing line with a higher Brier score of 0.2162 versus 0.2017 for the market over 360 games, though CLV sample size of 40 is too small to judge definitively.",
-    "The most likely blind spot is overvaluing favorites in high-probability ranges; a concrete fix is to apply shrinkage to win probabilities above 70%."
+    "In the 70-80% bucket (83 games), the model predicted 0.747 but actual win rate was 0.699, showing overconfidence in higher probability ranges.",
+    "The model trails the market with a Brier of 0.2163 vs 0.2019 over 363 games, though CLV sample size of n=43 is too small to definitively judge.",
+    "The blind spot is overvaluing favorites; a concrete fix is to apply shrinkage toward the market closing line."
   ],
-  "diagnosis_at": "2026-12-18T01:00:13Z"
+  "diagnosis_at": "2026-12-19T00:55:24Z"
 }

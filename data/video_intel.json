@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T13:53:37Z",
+  "updated_at": "2026-12-19T00:55:24Z",
   "items": [
     {
       "title": "Hawks at Nuggets Game Highlights",
@@ -17,6 +17,29 @@
       "sentiment_signal": "positive",
       "sentiment_note": "The announcers and team display high energy and excitement as the Nuggets dominate early in the game.",
       "analyzed_at": "2026-12-18T13:53:37Z"
+    },
+    {
+      "title": "Mavericks at 76ers Highlights",
+      "url": "https://www.youtube.com/watch?v=aRH7DeqXhnE",
+      "teams": [
+        "DAL",
+        "PHI"
+      ],
+      "video_title": "EXTENDED: MAVERICKS at 76ERS | FULL GAME HIGHLIGHTS | December 17, 2026",
+      "published": "2026-12-18T03:54:08+00:00",
+      "injury_notes": [
+        "Jabari Walker is out tonight due to illness.",
+        "Kyrie Irving is out tonight due to knee management.",
+        "Derrick Lively II is out tonight due to foot surgery.",
+        "P.J. Washington is out tonight due to a finger sprain.",
+        "Jaylen Brown returns to play for the first time since November 25 due to a hamstring injury."
+      ],
+      "rotation_shifts": [
+        "Jaylen Brown returns to the starting lineup for the first time since November 25."
+      ],
+      "sentiment_signal": "positive",
+      "sentiment_note": "The team and commentators express excitement about Jaylen Brown returning to the lineup.",
+      "analyzed_at": "2026-12-19T00:55:24Z"
     },
     {
       "title": "Philadelphia 76ers: Sixth Sense promotional hype video",
@@ -188,22 +211,6 @@
       "sentiment_signal": "positive",
       "sentiment_note": "The Nets bench celebrates enthusiastically as Jordan Poole hits a three-pointer to extend their lead.",
       "analyzed_at": "2026-12-13T22:37:06Z"
-    },
-    {
-      "title": "Trey Murphy makes Brooklyn Nets debut and scores first basket",
-      "url": "https://www.youtube.com/watch?v=i2R90YlGVb4",
-      "teams": [
-        "BRK"
-      ],
-      "video_title": "Trey Murphy III Debuts in Brooklyn in Style, Then Gets His First Bucket",
-      "published": "2026-12-13T20:27:59+00:00",
-      "injury_notes": [],
-      "rotation_shifts": [
-        "Trey Murphy makes his debut for the Brooklyn Nets, playing in the starting unit early in the first quarter."
-      ],
-      "sentiment_signal": "positive",
-      "sentiment_note": "The mood is positive as Trey Murphy scores his first bucket as a member of the Brooklyn Nets.",
-      "analyzed_at": "2026-12-13T22:37:31Z"
     }
   ]
 }
