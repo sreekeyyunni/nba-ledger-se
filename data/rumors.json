@@ -1,30 +1,53 @@
 {
- "updated_at": "2026-12-18T19:00:04+00:00",
+ "updated_at": "2026-12-19T12:28:49+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
    "name": "ESPN",
    "ok": true,
-   "items": 0
+   "items": 1
   },
   {
    "name": "RealGM",
    "ok": true,
-   "items": 2
+   "items": 0
   },
   {
    "name": "CBS Sports",
    "ok": true,
-   "items": 3
+   "items": 0
   }
  ],
  "gemini_calls": {
   "2026-12-15": 1,
   "2026-12-16": 3,
   "2026-12-17": 3,
-  "2026-12-18": 3
+  "2026-12-18": 3,
+  "2026-12-19": 1
  },
  "items": [
+  {
+   "title": "Naz Reid, 26 games into Hornets tenure, wants to stay in Charlotte",
+   "url": "https://www.espn.com/nba/story/_/id/50825914/naz-reid-wants-stay-hornets",
+   "published": "2026-12-19T11:23:03Z",
+   "snippet": "Naz Reid has been at the center of rampant trade speculation in the past week, but the Hornets' veteran forward says he would prefer to stay in Charlotte.",
+   "source": "ESPN",
+   "id": "e67a17281332",
+   "kind": "rumor",
+   "teams": [
+    "CHO"
+   ],
+   "players": [
+    {
+     "name": "Naz Reid",
+     "team": "CHO"
+    }
+   ],
+   "deal": null,
+   "summary": "Naz Reid prefers to stay in Charlotte despite recent trade speculation.",
+   "by": "gemini",
+   "seen_at": "2026-12-19T12:28:49+00:00"
+  },
   {
    "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Indiana vs. BYU, College Football Playoff predictions",
    "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-indiana-byu-college-football-playoff-predictions/",
