@@ -75,18 +75,18 @@ _Written automatically by `scripts/readme_status.py` after each data run. Don't 
 
 | Data | Updates | Last changed |
 |---|---|---|
-| Predictions | twice daily | Dec 18, 8:53AM ET |
-| Live trade values | twice daily | Dec 18, 8:53AM ET |
+| Predictions | twice daily | Dec 18, 7:55PM ET |
+| Live trade values | twice daily | Dec 18, 7:55PM ET |
 | Betting lines | twice daily | Dec 18, 8:53AM ET |
 | Transactions | twice daily | Dec 17, 8:00PM ET |
-| Trade rumors | every two hours | Dec 18, 7:58AM ET |
-| Daily briefing (Gemini) | twice daily | Dec 17, 8:00PM ET |
-| Injury alerts | hourly, evenings | Dec 17, 10:47PM ET |
-| Contract and trade values | Mondays, adjusted nightly | Dec 18, 8:53AM ET |
+| Trade rumors | every two hours | Dec 18, 2:00PM ET |
+| Daily briefing (Gemini) | twice daily | Dec 18, 7:55PM ET |
+| Injury alerts | hourly, evenings | Dec 18, 7:00PM ET |
+| Contract and trade values | Mondays, adjusted nightly | Dec 18, 7:55PM ET |
 | Player stats | Mondays | Dec 14, 11:39AM ET |
 | Weekly digest | Sundays | Dec 13, 11:44PM ET |
-| Film room (Gemini) | Sundays | Dec 17, 2:52PM ET |
+| Film room (Gemini) | Sundays | Dec 18, 2:56PM ET |
 | Media sentiment (Gemini) | Mondays | Dec 14, 3:45PM ET |
-| Play styles | Mondays | Dec 17, 8:00PM ET |
+| Play styles | Mondays | Dec 18, 7:55PM ET |
 
 <!-- status:end -->
