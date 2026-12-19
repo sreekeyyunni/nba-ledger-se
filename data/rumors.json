@@ -1,16 +1,16 @@
 {
- "updated_at": "2026-12-19T12:28:49+00:00",
+ "updated_at": "2026-12-19T18:33:53+00:00",
  "deadline": "2027-02-11T20:00:00Z",
  "sources": [
   {
    "name": "ESPN",
    "ok": true,
-   "items": 1
+   "items": 0
   },
   {
    "name": "RealGM",
    "ok": true,
-   "items": 0
+   "items": 2
   },
   {
    "name": "CBS Sports",
@@ -23,9 +23,76 @@
   "2026-12-16": 3,
   "2026-12-17": 3,
   "2026-12-18": 3,
-  "2026-12-19": 1
+  "2026-12-19": 2
  },
  "items": [
+  {
+   "title": "Knicks Open To Trading Anyone But Jalen Brunson, Karl-Anthony Towns",
+   "url": "https://basketball.realgm.com/wiretap/288948/Knicks-Open-To-Trading-Anyone-But-Jalen-Brunson-Karl-Anthony-Towns",
+   "published": "2026-12-19T15:01:17+00:00",
+   "snippet": "The New York Knicks lost on the road to the Washington Wizards on Friday to drop into the Play-In Tournament range in the standings. That continued a run of poor play that has the Knicks trying to figure out how to upgrade their roster. On that front, New York is open to moving…",
+   "source": "RealGM",
+   "id": "4cff35b7ddc0",
+   "kind": "rumor",
+   "teams": [
+    "NYK",
+    "WAS"
+   ],
+   "players": [
+    {
+     "name": "Jalen Brunson",
+     "team": "NYK"
+    },
+    {
+     "name": "Karl-Anthony Towns",
+     "team": "NYK"
+    }
+   ],
+   "deal": {
+    "teams": [
+     "NYK",
+     "WAS"
+    ],
+    "moves": [
+     {
+      "player": "Jalen Brunson",
+      "from": "NYK",
+      "to": "WAS"
+     },
+     {
+      "player": "Karl-Anthony Towns",
+      "from": "NYK",
+      "to": "WAS"
+     }
+    ],
+    "picks": ""
+   },
+   "summary": "The Knicks are open to trading anyone on their roster except Jalen Brunson and Karl-Anthony Towns.",
+   "by": "gemini",
+   "seen_at": "2026-12-19T18:33:53+00:00"
+  },
+  {
+   "title": "Naz Reid 'Definitely Wants To Be In Charlotte'",
+   "url": "https://basketball.realgm.com/wiretap/288947/Naz-Reid-Definitely-Wants-To-Be-In-Charlotte",
+   "published": "2026-12-19T14:44:25+00:00",
+   "snippet": "Charlotte Hornets big man Naz Reid is aware that there is trade speculation swirling around him. But Reid made it clear that he wants to stay with the Hornets, despite rumors to the contrary. \"I definitely want to be here,\" Reid said after the Hornets picked up their fourth…",
+   "source": "RealGM",
+   "id": "b4fc19e1bea8",
+   "kind": "rumor",
+   "teams": [
+    "CHO"
+   ],
+   "players": [
+    {
+     "name": "Naz Reid",
+     "team": "CHO"
+    }
+   ],
+   "deal": null,
+   "summary": "Naz Reid addressed trade rumors by stating he wants to remain with the Hornets.",
+   "by": "gemini",
+   "seen_at": "2026-12-19T18:33:53+00:00"
+  },
   {
    "title": "Naz Reid, 26 games into Hornets tenure, wants to stay in Charlotte",
    "url": "https://www.espn.com/nba/story/_/id/50825914/naz-reid-wants-stay-hornets",
