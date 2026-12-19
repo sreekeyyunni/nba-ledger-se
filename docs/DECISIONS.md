@@ -6,6 +6,10 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-19: Home opens with the picks result (owner: "the front page should show results of tonight's picks, and maybe be
+  part of the headlines"): "Picks went X-Y last night" with how Vegas favorites did, and a strip of every game with our pick,
+  the final score and ✓/✗. It flips to tonight's games once the first one is final. Shown win or lose.
+
 - 2026-12-18: The Trade machine and the Trade grader's deal table and grades are drawn by Preact views (`index-trade.js`,
   `grader-view.js`); the rules, grading and data stay in `index.js` and `grader.js`. Same text and links, checked side by side
   against the live pages. Follows the Be the GM rebuild (owner said go).
