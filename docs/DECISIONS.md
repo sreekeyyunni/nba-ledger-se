@@ -6,6 +6,8 @@ history on Dec 14, 2026, so they record what changed more than the full reasonin
 
 ## December 2026
 
+- 2026-12-19 (later): Owner wanted it cleaner ("the picks are the picks"): Home drops the picks record and instead opens
+  with last night's scores, upsets marked, folded into one headlines block with the latest trade and news. Picks stay on Predictions.
 - 2026-12-19: Home opens with the picks result (owner: "the front page should show results of tonight's picks, and maybe be
   part of the headlines"): "Picks went X-Y last night" with how Vegas favorites did, and a strip of every game with our pick,
   the final score and ✓/✗. It flips to tonight's games once the first one is final. Shown win or lose.
