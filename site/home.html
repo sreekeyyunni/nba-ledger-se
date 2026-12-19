@@ -70,7 +70,12 @@ main{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right
 .gm{display:block;padding:12px 14px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;text-decoration:none;font-size:14.5px}
 .gm:hover{border-color:var(--blue)}.gm .tm{display:flex;align-items:center;gap:6px;font-weight:700}.gm .tm img{width:20px;height:20px}.gm small{color:var(--muted);font-weight:500}
 .gm .pk{margin-top:6px;color:var(--blue);font-weight:700}
-.games.strip{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;margin-bottom:18px}.games.strip .gm{flex:0 0 228px;scroll-snap-align:start}.games.strip small{white-space:nowrap}
+/* headlines: last night's scores (ticker) + one-line news */
+#heads .ticker{margin:16px 0 0;border:1px solid var(--rule);border-radius:6px}#heads .ticker b{font-weight:800}#heads .ticker small{color:var(--muted)}#heads .ticker strong.up{color:var(--red);margin:0 0 0 6px}
+.heads{list-style:none;margin:0 0 18px;padding:12px 0 14px;border-bottom:1px solid var(--rule);display:grid;gap:8px}
+.heads li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;font:600 16px/1.4 Inter,sans-serif}
+.heads li b{font:800 11.5px/1.9 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}.heads li b.up{color:var(--red)}
+.heads a{text-decoration:none}.heads a:hover{color:var(--blue)}.heads small{color:var(--muted);font-weight:500;font-size:12.5px}
 /* debate: NBA blue block */
 .play{margin-top:14px}
 #wsn{background:var(--blueblock);color:#fff;padding:24px 26px;border-radius:10px}
@@ -99,8 +104,7 @@ a:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offse
 <div class="ticker"><span><strong>PICKS RECORD:</strong> <a href="predict.html" id="rec">…</a> <span id="recs" hidden></span></span><span><strong>TITLE FAVORITE:</strong> <a href="sim.html" id="ttl">…</a></span><span><strong>LATEST MOVE:</strong> <a href="grader.html" id="trx">…</a></span><span id="injAlert" hidden><strong>INJURY ALERT:</strong> <a href="predict.html" id="injA"></a></span></div>
 <main>
 <header class="mast"><h1>The Second <span>Apron</span></h1><div class="date" id="today"></div></header>
-<section id="pkTop" hidden><div class="sec" style="margin-top:18px"><h2 id="pkH">Picks</h2><a href="predict.html" style="white-space:nowrap">All picks →</a></div>
-<p class="sub" id="pkS" style="margin-top:6px"></p><div class="games strip" id="pkG"></div></section>
+<section id="heads" hidden aria-label="Headlines"><div class="ticker" id="scores" style="display:none"></div><ul class="heads" id="headL"></ul></section>
 <a class="newbar" href="stylelab.html"><b>New · Style lab</b><span>How does your team play, and what would make it win more? Pick your team and try a fix.</span><i>Open →</i></a>
 <section class="lead">
 <div><p class="kick" id="briefK">The briefing</p><div class="brief" id="brief" aria-live="polite"><p class="sub">Loading today's briefing…</p></div></div>
@@ -124,5 +128,5 @@ a:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offse
 </main>
 <script src="js/sim.js"></script>
 <script src="js/pages/home-cover.js?v=20261218"></script>
-<script src="js/pages/home.js?v=20261218"></script><script src="js/pages/home-injuries.js?v=20261217b"></script><script src="js/pages/home-picks.js?v=20261219"></script>
+<script src="js/pages/home.js?v=20261218"></script><script src="js/pages/home-injuries.js?v=20261217b"></script><script src="js/pages/home-headlines.js?v=20261219"></script>
 </body></html>
